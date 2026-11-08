@@ -412,3 +412,7 @@ security/ssch71_ota.pk8
 /unica/mods/viper/PORTING.txt
 /unica/mods/viper/tests/packaging.sh
 /unica/mods/viper/tests/verify.py
+/platform/*/patches/**/src/
+/platform/*/patches/**/tests/
+/target/*/patches/**/src/
+/target/*/patches/**/tests/
