@@ -20,3 +20,7 @@ else
     LOGW "MediaCodecInfo\$CodecCapabilities.smali not found in framework.jar, skipping"
 fi
 unset _SMALI _PATCH
+
+[ "$SOURCE_PLATFORM_SDK_VERSION" -ge 37 ] || return 0
+# shellcheck source=/dev/null
+source "$MODPATH/preserve_generation.sh" || return 1
