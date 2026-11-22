@@ -1,25 +1,16 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: @rezoss_reza <rezoss79@users.noreply.github.com>
-Date: Sun, 19 Jul 2026 00:00:00 +0200
-Subject: [PATCH] Allow more Now Nudge messenger packages
+Subject: [PATCH] Allow-more-Now-Nudge-messenger-packages (One UI 9.5, no debug info)
 
-Samsung's PDE notification classifier only lets KakaoTalk pass the final
-package gate used by PdeNotificationListenerService.filterOutByClassifier().
-Keep KakaoTalk and add common messenger package names used on this ROM so
-valid classified notifications can reach the downstream Now Nudge path.
-
----
-diff --git a/smali_classes12/com/samsung/android/moneta/mlkit/adapter/a.smali b/smali_classes12/com/samsung/android/moneta/mlkit/adapter/a.smali
---- a/smali_classes12/com/samsung/android/moneta/mlkit/adapter/a.smali
-+++ b/smali_classes12/com/samsung/android/moneta/mlkit/adapter/a.smali
-@@ -100,13 +100,57 @@
+--- a/smali_classes14/com/samsung/android/pde/domain/codec/event/a.smali
++++ b/smali_classes14/com/samsung/android/pde/domain/codec/event/a.smali
+@@ -202,9 +202,53 @@
      return-object p0
 
-     :pswitch_9
+     :pswitch_f
 -    const-string p0, "com.kakao.talk"
-+    const/4 p0, 0x7
-
+-
 -    invoke-static {p0}, Lkotlin/collections/u;->listOf(Ljava/lang/Object;)Ljava/util/List;
++    const/4 p0, 0x7
++
 +    new-array p0, p0, [Ljava/lang/Object;
 +
 +    const/4 v0, 0x0
@@ -67,8 +58,3 @@ diff --git a/smali_classes12/com/samsung/android/moneta/mlkit/adapter/a.smali b/
 +    invoke-static {p0}, Lkotlin/collections/u;->listOf([Ljava/lang/Object;)Ljava/util/List;
 
      move-result-object p0
-
-     return-object p0
-
-     :pswitch_a
-     invoke-static {}, Lcom/samsung/android/pde/feature/notification/analyzer/InferenceFeatureAnalyzer;->a()Ljava/util/List;

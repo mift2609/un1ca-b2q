@@ -1,0 +1,9 @@
+// Test-only substitute, compiled separately; NEVER package in the settings APK.
+package io.mesalabs.rezoss.qwen;
+final class VideoSettingsStore {
+ static final String MODEL="gemini-omni-1.2-flash";
+ static final String ENDPOINT="https://generativelanguage.googleapis.com/v1beta/interactions";
+ static boolean enabled(android.content.Context ignored){return true;}
+ static boolean hasKey(android.content.Context ignored){return true;}
+ static String key(android.content.Context ignored){return "LOCAL_FAKE_KEY_ONLY";}
+}

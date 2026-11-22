@@ -1,8 +1,8 @@
-Subject: [PATCH] Connect in-app and notification replies to RezossAI
+Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5, no debug info)
 
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
-@@ -7292,6 +7292,15 @@
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -5880,6 +5880,15 @@
          .end annotation
      .end param
 
@@ -17,8 +17,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :rezoss_native_inapp
      const-string p0, "context"
 
-     invoke-static {p1, p0}, Lbl0/c;->m(Ljava/lang/Object;Ljava/lang/String;)V
-@@ -7608,6 +7617,8 @@
+     invoke-static {p1, p0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V
+@@ -8276,6 +8285,8 @@
          .end annotation
      .end param
 
@@ -26,42 +26,35 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
      const-string v0, "context"
 
-     invoke-static {p1, v0}, Lbl0/c;->m(Ljava/lang/Object;Ljava/lang/String;)V
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
-@@ -1416,6 +1416,19 @@
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
+@@ -1370,6 +1370,13 @@
  .method private final isEnabledPackage(Landroid/content/Context;Landroid/content/ComponentName;)Z
      .locals 0
 
 +    invoke-virtual {p2}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
-+
 +    move-result-object p0
-+
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
-+
 +    move-result p0
-+
 +    if-eqz p0, :rezoss_native_package
-+
 +    return p0
-+
 +    :rezoss_native_package
      invoke-static {p1}, Lcom/samsung/android/smartsuggestions/service/policy/PolicyManager;->getInstance(Landroid/content/Context;)Lcom/samsung/android/smartsuggestions/service/policy/PolicyManager;
 
      move-result-object p0
-@@ -2157,6 +2170,9 @@
+@@ -2122,6 +2129,8 @@
 
-     invoke-static {p4, v0}, Lbl0/c;->l(Ljava/lang/Object;Ljava/lang/String;)V
+     invoke-static {p4, v0}, Lkotlin/jvm/internal/h;->p(Ljava/lang/Object;Ljava/lang/String;)V
 
 +    invoke-static {p2, p4, p1, p3}, Lio/mesalabs/rezoss/ai/InAppReplies;->screen(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/util/List;)V
-+
 +
      sget-object v0, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->isPackageEnabledMap:Ljava/util/HashMap;
 
      invoke-virtual {v0, p4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
---- a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-@@ -1061,7 +1061,7 @@
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
+@@ -1100,7 +1100,7 @@
 
      move-result-object p0
 
@@ -70,24 +63,21 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 
      move-result-object p0
 
---- a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
-@@ -408,6 +408,14 @@
-     move-result-object p1
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
+@@ -451,6 +451,11 @@
 
      invoke-virtual {p1}, Lcom/samsung/android/smartsuggestions/service/policy/Allowlist;->getActivityAllowlist()Ljava/util/Set;
-+
+
 +    move-result-object p1
 +
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/CapturePolicy;->packages(Ljava/util/Set;)Ljava/util/Set;
-+
 +    move-result-object v0
-+
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/CapturePolicy;->activities(Ljava/util/Set;)Ljava/util/Set;
-
      move-result-object p1
 
-@@ -753,6 +761,8 @@
+     invoke-virtual {p0, v0, p1}, Landroid/service/contentcapture/ContentCaptureService;->setContentCaptureWhitelist(Ljava/util/Set;Ljava/util/Set;)V
+@@ -877,6 +882,8 @@
 
      invoke-super {p0, p1, p2}, Landroid/service/contentcapture/ContentCaptureService;->onContentCaptureEvent(Landroid/view/contentcapture/ContentCaptureSessionId;Landroid/view/contentcapture/ContentCaptureEvent;)V
 
@@ -96,16 +86,16 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
      iget-boolean v0, p0, Lcom/samsung/android/smartsuggestions/extservice/services/ContentCaptureService;->mIsOnConnected:Z
 
      if-eqz v0, :cond_1
-@@ -792,6 +802,8 @@
-     .locals 2
+@@ -942,6 +949,8 @@
 
      invoke-super {p0, p1, p2}, Landroid/service/contentcapture/ContentCaptureService;->onCreateContentCaptureSession(Landroid/view/contentcapture/ContentCaptureContext;Landroid/view/contentcapture/ContentCaptureSessionId;)V
-+
-+    invoke-static {p1, p2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->start(Ljava/lang/Object;Ljava/lang/Object;)V
 
++    invoke-static {p1, p2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->start(Ljava/lang/Object;Ljava/lang/Object;)V
++
      new-instance v0, Ljava/lang/StringBuilder;
 
-@@ -861,6 +873,8 @@
+     const-string v1, "onCreateContentCaptureSession() sessionId:"
+@@ -1086,6 +1095,8 @@
 
      invoke-super {p0, p1}, Landroid/service/contentcapture/ContentCaptureService;->onDestroyContentCaptureSession(Landroid/view/contentcapture/ContentCaptureSessionId;)V
 
@@ -114,9 +104,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
      new-instance v0, Ljava/lang/StringBuilder;
 
      const-string v1, "onDestroyContentCaptureSession() sessionId:"
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager.smali
-@@ -937,6 +937,8 @@
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager.smali
+@@ -920,6 +920,8 @@
 
      invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
@@ -126,7 +116,7 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 
      move-result v0
 --- /dev/null
-+++ b/smali_classes16/com/android/tools/r8/annotations/LambdaMethod.smali
++++ b/smali_classes18/com/android/tools/r8/annotations/LambdaMethod.smali
 @@ -0,0 +1,27 @@
 +.class public interface abstract synthetic annotation Lcom/android/tools/r8/annotations/LambdaMethod;
 +.super Ljava/lang/Object;
@@ -156,8 +146,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public abstract proto()Ljava/lang/String;
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/CapturePolicy.smali
-@@ -0,0 +1,433 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/CapturePolicy.smali
+@@ -0,0 +1,403 @@
 +.class public final Lio/mesalabs/rezoss/ai/CapturePolicy;
 +.super Ljava/lang/Object;
 +.source "CapturePolicy.java"
@@ -171,7 +161,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static constructor <clinit>()V
 +    .registers 6
 +
-+    .line 11
 +    const-string v4, "com.samsung.android.messaging"
 +
 +    const-string v5, "com.google.android.apps.messaging"
@@ -196,7 +185,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 10
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -205,7 +193,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static activities(Ljava/util/Set;)Ljava/util/Set;
 +    .registers 7
 +
-+    .line 35
 +    if-nez p0, :cond_8
 +
 +    new-instance p0, Ljava/util/HashSet;
@@ -221,7 +208,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-object p0, v0
 +
-+    .line 36
 +    :goto_e
 +    const-string v0, "com.whatsapp"
 +
@@ -229,29 +215,24 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {p0, v0, v1}, Lio/mesalabs/rezoss/ai/CapturePolicy;->addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 37
 +    const-string v0, "com.whatsapp.w4b"
 +
 +    invoke-static {p0, v0, v1}, Lio/mesalabs/rezoss/ai/CapturePolicy;->addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 38
 +    const-string v0, "org.telegram.messenger"
 +
 +    const-string v1, "org.telegram.ui.LaunchActivity"
 +
 +    invoke-static {p0, v0, v1}, Lio/mesalabs/rezoss/ai/CapturePolicy;->addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 39
 +    const-string v2, "org.telegram.messenger.web"
 +
 +    const-string v3, "com.exteragram.messenger.DefaultIcon"
 +
 +    invoke-static {p0, v2, v3}, Lio/mesalabs/rezoss/ai/CapturePolicy;->addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 40
 +    invoke-static {p0, v2, v1}, Lio/mesalabs/rezoss/ai/CapturePolicy;->addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 41
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -280,7 +261,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct {v5, v0, v1}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 42
 +    invoke-interface {p0, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 +
 +    move-result v0
@@ -299,7 +279,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct {v4, v2, v3}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 43
 +    invoke-interface {p0, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 +
 +    move-result v3
@@ -318,7 +297,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct {v3, v2, v1}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 44
 +    invoke-interface {p0, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 +
 +    move-result v1
@@ -331,33 +309,28 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 41
 +    const-string v1, "RezossQwen"
 +
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 45
 +    return-object p0
 +.end method
 +
 +.method private static addActivity(Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 50
 +    new-instance v0, Landroid/content/ComponentName;
 +
 +    invoke-direct {v0, p1, p2}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 +
 +    invoke-interface {p0, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
-+    .line 51
 +    return-void
 +.end method
 +
 +.method public static inspect(Lorg/json/JSONObject;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 54
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
 +
 +    move-result v0
@@ -366,7 +339,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-void
 +
-+    .line 56
 +    :cond_7
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
@@ -404,7 +376,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {p1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 57
 +    return-void
 +.end method
 +
@@ -422,7 +393,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 21
 +    if-nez p0, :cond_8
 +
 +    new-instance p0, Ljava/util/HashSet;
@@ -438,7 +408,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-object p0, v0
 +
-+    .line 22
 +    :goto_e
 +    sget-object v0, Lio/mesalabs/rezoss/ai/CapturePolicy;->PACKAGES:[Ljava/lang/String;
 +
@@ -457,7 +426,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_12
 +
-+    .line 23
 +    :cond_1c
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
@@ -483,7 +451,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 24
 +    const-string v1, "com.whatsapp"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -500,7 +467,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 25
 +    const-string v1, "com.whatsapp.w4b"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -517,7 +483,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 26
 +    const-string v1, "org.telegram.messenger"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -534,7 +499,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 27
 +    const-string v1, "org.telegram.messenger.web"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -551,7 +515,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 28
 +    const-string v1, "com.samsung.android.messaging"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -568,7 +531,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 29
 +    const-string v1, "com.google.android.apps.messaging"
 +
 +    invoke-interface {p0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -583,17 +545,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 23
 +    const-string v1, "RezossQwen"
 +
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 30
 +    return-object p0
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$0.smali
-@@ -0,0 +1,56 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$0.smali
+@@ -0,0 +1,54 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$0;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -622,7 +582,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:Landroid/content/Context;
@@ -639,7 +598,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public final run()V
 +    .registers 4
 +
-+    .line 0
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$1:Ljava/lang/String;
@@ -651,8 +609,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$1.smali
-@@ -0,0 +1,77 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$1.smali
+@@ -0,0 +1,75 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$1;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -693,7 +651,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 76
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$1;->val$app:Landroid/content/Context;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$1;->val$pkg:Ljava/lang/String;
@@ -714,7 +671,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 6
 +
-+    .line 77
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$1;->val$app:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$1;->val$pkg:Ljava/lang/String;
@@ -731,8 +687,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$2.smali
-@@ -0,0 +1,77 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$2.smali
+@@ -0,0 +1,75 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$2;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -773,7 +729,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 133
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$2;->val$app:Landroid/content/Context;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$2;->val$pkg:Ljava/lang/String;
@@ -794,7 +749,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 6
 +
-+    .line 134
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$2;->val$app:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$2;->val$pkg:Ljava/lang/String;
@@ -811,8 +765,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$3$1.smali
-@@ -0,0 +1,280 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$3$1.smali
+@@ -0,0 +1,261 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$3$1;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -858,7 +812,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 207
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->this$0:Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->val$replies:Ljava/util/ArrayList;
@@ -873,7 +826,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 7
 +
-+    .line 209
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$100()J
 +
@@ -906,7 +858,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_b2
 +
-+    .line 214
 +    :cond_1e
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->val$replies:Ljava/util/ArrayList;
 +
@@ -916,12 +867,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-eqz v0, :cond_50
 +
-+    .line 215
 +    const-string v0, "inapp status=unavailable_preserve"
 +
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 216
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$400()Z
 +
@@ -951,12 +900,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    invoke-static {v0, v2, v3, v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$600(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 217
 +    :cond_45
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastInput:Ljava/lang/String;
 +    invoke-static {v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$702(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 218
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->this$0:Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +
 +    iget-object v0, v0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
@@ -964,17 +911,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->drainQueue(Landroid/content/Context;)V
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$300(Landroid/content/Context;)V
 +
-+    .line 219
 +    return-void
 +
-+    .line 221
 +    :cond_50
 +    const/4 v0, 0x1
 +
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$402(Z)Z
 +
-+    .line 222
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->val$replies:Ljava/util/ArrayList;
@@ -984,7 +928,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastReplies:Ljava/util/ArrayList;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$802(Ljava/util/ArrayList;)Ljava/util/ArrayList;
 +
-+    .line 223
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->this$0:Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +
 +    iget-object v0, v0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
@@ -1001,7 +944,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcast(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    invoke-static {v0, v2, v3}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$900(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 224
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1042,7 +984,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 225
 +    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 +
 +    move-result-wide v2
@@ -1061,10 +1002,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 224
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 226
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->this$0:Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +
 +    iget-object v0, v0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
@@ -1072,17 +1011,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->drainQueue(Landroid/content/Context;)V
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$300(Landroid/content/Context;)V
 +
-+    .line 227
 +    return-void
 +
-+    .line 210
 +    :cond_b2
 +    :goto_b2
 +    const-string v0, "inapp status=stale"
 +
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 211
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3$1;->this$0:Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +
 +    iget-object v0, v0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
@@ -1090,12 +1026,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->drainQueue(Landroid/content/Context;)V
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$300(Landroid/content/Context;)V
 +
-+    .line 212
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$3.smali
-@@ -0,0 +1,97 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$3.smali
+@@ -0,0 +1,93 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$3;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -1138,7 +1073,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 204
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$prompt:Ljava/lang/String;
@@ -1161,7 +1095,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 5
 +
-+    .line 206
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$app:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$3;->val$prompt:Ljava/lang/String;
@@ -1178,7 +1111,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 207
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1000()Landroid/os/Handler;
 +
@@ -1190,12 +1122,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 229
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$4.smali
-@@ -0,0 +1,130 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$4.smali
+@@ -0,0 +1,125 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$4;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -1232,7 +1163,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 247
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$4;->val$id:Ljava/lang/Object;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$4;->val$context:Landroid/content/Context;
@@ -1249,7 +1179,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 4
 +
-+    .line 249
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$4;->val$id:Ljava/lang/Object;
 +
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
@@ -1265,7 +1194,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-void
 +
-+    .line 250
 +    :cond_d
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$400()Z
@@ -1297,7 +1225,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcast(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$900(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 251
 +    :cond_28
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
@@ -1323,12 +1250,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 252
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$5.smali
-@@ -0,0 +1,128 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$5.smali
+@@ -0,0 +1,113 @@
 +.class Lio/mesalabs/rezoss/ai/InAppReplies$5;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -1363,7 +1289,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 257
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$5;->val$context:Landroid/content/Context;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$5;->val$pkg:Ljava/lang/String;
@@ -1378,55 +1303,43 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public run()V
 +    .registers 5
 +
-+    .line 259
 +    # ++operator for: Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$104()J
 +
-+    .line 260
 +    const/4 v0, 0x0
 +
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$202(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 261
 +    const/4 v1, 0x0
 +
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +    invoke-static {v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$402(Z)Z
 +
-+    .line 262
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastInput:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$702(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 263
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastPackage:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1102(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 264
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastKey:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1202(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 265
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->lastReplies:Ljava/util/ArrayList;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$802(Ljava/util/ArrayList;)Ljava/util/ArrayList;
 +
-+    .line 266
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPkg:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1302(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 267
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->queuedSession:Ljava/lang/Object;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1402(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 268
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$502(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 269
 +    # setter for: Lio/mesalabs/rezoss/ai/InAppReplies;->queuedKey:Ljava/lang/String;
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1502(Ljava/lang/String;)Ljava/lang/String;
 +
-+    .line 270
 +    # getter for: Lio/mesalabs/rezoss/ai/InAppReplies;->pending:Ljava/util/concurrent/Future;
 +    invoke-static {}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$1600()Ljava/util/concurrent/Future;
 +
@@ -1443,7 +1356,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-interface {v1, v2}, Ljava/util/concurrent/Future;->cancel(Z)Z
 +
-+    .line 271
 +    :cond_31
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$5;->val$context:Landroid/content/Context;
 +
@@ -1454,12 +1366,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    # invokes: Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    invoke-static {v1, v2, v3, v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->access$600(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 272
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$6.smali
-@@ -0,0 +1,56 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$6.smali
+@@ -0,0 +1,54 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$6;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1488,7 +1399,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:Landroid/content/Context;
@@ -1505,7 +1415,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public final run()V
 +    .registers 4
 +
-+    .line 0
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$1:Ljava/lang/String;
@@ -1517,8 +1426,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$7.smali
-@@ -0,0 +1,56 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$7.smali
+@@ -0,0 +1,54 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$7;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1547,7 +1456,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:Landroid/content/Context;
@@ -1564,7 +1472,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public final run()V
 +    .registers 4
 +
-+    .line 0
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$1:Ljava/lang/String;
@@ -1576,8 +1483,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$8.smali
-@@ -0,0 +1,56 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$8.smali
+@@ -0,0 +1,54 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$8;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1606,7 +1513,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:Landroid/content/Context;
@@ -1623,7 +1529,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public final run()V
 +    .registers 4
 +
-+    .line 0
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:Landroid/content/Context;
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$1:Ljava/lang/String;
@@ -1635,8 +1540,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies$9.smali
-@@ -0,0 +1,56 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$9.smali
+@@ -0,0 +1,54 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$9;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1665,7 +1570,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public synthetic constructor <init>(JLjava/lang/Object;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-wide p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$9;->f$0:J
@@ -1682,7 +1586,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public final run()V
 +    .registers 5
 +
-+    .line 0
 +    iget-wide v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$9;->f$0:J
 +
 +    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$9;->f$1:Ljava/lang/Object;
@@ -1694,8 +1597,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies.smali
-@@ -0,0 +1,2324 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies.smali
+@@ -0,0 +1,2110 @@
 +.class public final Lio/mesalabs/rezoss/ai/InAppReplies;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -1756,7 +1659,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static constructor <clinit>()V
 +    .registers 2
 +
-+    .line 12
 +    new-instance v0, Landroid/os/Handler;
 +
 +    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1767,7 +1669,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    sput-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
-+    .line 13
 +    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
 +
 +    move-result-object v0
@@ -1780,7 +1681,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 10
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -1789,7 +1689,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$000(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 10
 +    invoke-static {p0, p1, p2, p3, p4}, Lio/mesalabs/rezoss/ai/InAppReplies;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
 +
 +    return-void
@@ -1798,7 +1697,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$100()J
 +    .registers 2
 +
-+    .line 10
 +    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +
 +    return-wide v0
@@ -1807,7 +1705,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1000()Landroid/os/Handler;
 +    .registers 1
 +
-+    .line 10
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    return-object v0
@@ -1816,7 +1713,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$104()J
 +    .registers 4
 +
-+    .line 10
 +    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +
 +    const-wide/16 v2, 0x1
@@ -1831,7 +1727,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1102(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->lastPackage:Ljava/lang/String;
 +
 +    return-object p0
@@ -1840,7 +1735,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1202(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->lastKey:Ljava/lang/String;
 +
 +    return-object p0
@@ -1849,7 +1743,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1302(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPkg:Ljava/lang/String;
 +
 +    return-object p0
@@ -1858,7 +1751,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1402(Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedSession:Ljava/lang/Object;
 +
 +    return-object p0
@@ -1867,7 +1759,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1502(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedKey:Ljava/lang/String;
 +
 +    return-object p0
@@ -1876,7 +1767,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$1600()Ljava/util/concurrent/Future;
 +    .registers 1
 +
-+    .line 10
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->pending:Ljava/util/concurrent/Future;
 +
 +    return-object v0
@@ -1885,7 +1775,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$200()Ljava/lang/Object;
 +    .registers 1
 +
-+    .line 10
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
 +    return-object v0
@@ -1894,7 +1783,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$202(Ljava/lang/Object;)Ljava/lang/Object;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
 +    return-object p0
@@ -1903,7 +1791,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$300(Landroid/content/Context;)V
 +    .registers 1
 +
-+    .line 10
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/InAppReplies;->drainQueue(Landroid/content/Context;)V
 +
 +    return-void
@@ -1912,7 +1799,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$400()Z
 +    .registers 1
 +
-+    .line 10
 +    sget-boolean v0, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
 +    return v0
@@ -1921,7 +1807,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$402(Z)Z
 +    .registers 1
 +
-+    .line 10
 +    sput-boolean p0, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
 +    return p0
@@ -1930,7 +1815,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$500()Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
 +    return-object v0
@@ -1939,7 +1823,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$502(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
 +    return-object p0
@@ -1948,7 +1831,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$600(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 10
 +    invoke-static {p0, p1, p2, p3}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
@@ -1957,7 +1839,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$702(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->lastInput:Ljava/lang/String;
 +
 +    return-object p0
@@ -1966,7 +1847,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$800()Ljava/util/ArrayList;
 +    .registers 1
 +
-+    .line 10
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->lastReplies:Ljava/util/ArrayList;
 +
 +    return-object v0
@@ -1975,7 +1855,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$802(Ljava/util/ArrayList;)Ljava/util/ArrayList;
 +    .registers 1
 +
-+    .line 10
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->lastReplies:Ljava/util/ArrayList;
 +
 +    return-object p0
@@ -1984,7 +1863,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic access$900(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 3
 +
-+    .line 10
 +    invoke-static {p0, p1, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcast(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
@@ -1993,7 +1871,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static booleanValue(Ljava/lang/Object;Ljava/lang/String;)Z
 +    .registers 5
 +
-+    .line 86
 +    const/4 v0, 0x0
 +
 +    :try_start_1
@@ -2013,7 +1890,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 87
 +    instance-of p1, p0, Ljava/lang/Boolean;
 +
 +    if-eqz p1, :cond_1e
@@ -2033,18 +1909,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :cond_1e
 +    return v0
 +
-+    .line 88
 +    :catch_1f
 +    move-exception p0
 +
-+    .line 89
 +    return v0
 +.end method
 +
 +.method private static clear(Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 257
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$5;
@@ -2053,58 +1926,45 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 274
 +    return-void
 +.end method
 +
 +.method private static drainQueue(Landroid/content/Context;)V
 +    .registers 6
 +
-+    .line 234
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 235
 +    :cond_5
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPkg:Ljava/lang/String;
 +
-+    .line 236
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedSession:Ljava/lang/Object;
 +
-+    .line 237
 +    sget-object v2, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
-+    .line 238
 +    sget-object v3, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedKey:Ljava/lang/String;
 +
-+    .line 239
 +    const/4 v4, 0x0
 +
 +    sput-object v4, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPkg:Ljava/lang/String;
 +
-+    .line 240
 +    sput-object v4, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedSession:Ljava/lang/Object;
 +
-+    .line 241
 +    sput-object v4, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
-+    .line 242
 +    sput-object v4, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedKey:Ljava/lang/String;
 +
-+    .line 243
 +    invoke-static {p0, v0, v1, v2, v3}, Lio/mesalabs/rezoss/ai/InAppReplies;->enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 244
 +    return-void
 +.end method
 +
 +.method private static enqueue(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 16
 +
-+    .line 166
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->lastKey:Ljava/lang/String;
 +
 +    invoke-virtual {p4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2133,18 +1993,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->pending:Ljava/util/concurrent/Future;
 +
-+    .line 167
 +    invoke-interface {v1}, Ljava/util/concurrent/Future;->isDone()Z
 +
 +    move-result v1
 +
 +    if-nez v1, :cond_4c
 +
-+    .line 168
 +    :cond_22
 +    sput-object p2, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
-+    .line 169
 +    sget-boolean v0, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
 +    if-eqz v0, :cond_32
@@ -2159,11 +2016,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_35
 +
-+    .line 170
 +    :cond_32
 +    invoke-static/range {p0 .. p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcastWaiting(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 171
 +    :goto_35
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
@@ -2185,10 +2040,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 172
 +    return-void
 +
-+    .line 174
 +    :cond_4c
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->pending:Ljava/util/concurrent/Future;
 +
@@ -2208,33 +2061,24 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez v1, :cond_94
 +
-+    .line 175
 +    sput-object p1, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPkg:Ljava/lang/String;
 +
-+    .line 176
 +    sput-object p2, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedSession:Ljava/lang/Object;
 +
-+    .line 177
 +    sput-object p3, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedPrompt:Ljava/lang/String;
 +
-+    .line 178
 +    sput-object p4, Lio/mesalabs/rezoss/ai/InAppReplies;->queuedKey:Ljava/lang/String;
 +
-+    .line 179
 +    sput-object p2, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
-+    .line 180
 +    sget-boolean v0, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
 +    if-nez v0, :cond_71
 +
-+    .line 181
 +    invoke-static {p0, p1, v4, v7}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 182
 +    invoke-static/range {p0 .. p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcastWaiting(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 184
 +    :cond_71
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
@@ -2268,10 +2112,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 185
 +    return-void
 +
-+    .line 187
 +    :cond_94
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
@@ -2285,23 +2127,17 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    sput-boolean v1, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
-+    .line 188
 +    :cond_9f
 +    sput-object p2, Lio/mesalabs/rezoss/ai/InAppReplies;->session:Ljava/lang/Object;
 +
-+    .line 189
 +    sput-object p3, Lio/mesalabs/rezoss/ai/InAppReplies;->lastInput:Ljava/lang/String;
 +
-+    .line 190
 +    sput-object p1, Lio/mesalabs/rezoss/ai/InAppReplies;->lastPackage:Ljava/lang/String;
 +
-+    .line 191
 +    sput-object p4, Lio/mesalabs/rezoss/ai/InAppReplies;->lastKey:Ljava/lang/String;
 +
-+    .line 192
 +    sput-object v7, Lio/mesalabs/rezoss/ai/InAppReplies;->lastReplies:Ljava/util/ArrayList;
 +
-+    .line 193
 +    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +
 +    const-wide/16 v8, 0x1
@@ -2310,24 +2146,19 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    sput-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +
-+    .line 194
 +    sget-boolean v8, Lio/mesalabs/rezoss/ai/InAppReplies;->hasReplies:Z
 +
 +    if-nez v8, :cond_ba
 +
-+    .line 195
 +    invoke-static {p0, p1, v4, v7}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 196
 +    invoke-static/range {p0 .. p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->rebroadcastWaiting(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 198
 +    :cond_ba
 +    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 +
 +    move-result-wide v7
 +
-+    .line 199
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -2360,7 +2191,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 200
 +    sget-object v3, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v4, Lio/mesalabs/rezoss/ai/InAppReplies$9;
@@ -2371,7 +2201,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v3, v4, v9, v10}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 204
 +    sget-object v9, Lio/mesalabs/rezoss/ai/InAppReplies;->WORKER:Ljava/util/concurrent/ExecutorService;
 +
 +    move-wide v3, v0
@@ -2394,14 +2223,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    sput-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->pending:Ljava/util/concurrent/Future;
 +
-+    .line 231
 +    return-void
 +.end method
 +
 +.method public static exit(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 247
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$4;
@@ -2410,14 +2237,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 254
 +    return-void
 +.end method
 +
 +.method private static invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +    .registers 6
 +
-+    .line 158
 +    const-string v0, ""
 +
 +    :try_start_2
@@ -2439,7 +2264,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 159
 +    if-nez p0, :cond_16
 +
 +    goto :goto_1a
@@ -2454,39 +2278,33 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :goto_1a
 +    return-object v0
 +
-+    .line 160
 +    :catch_1b
 +    move-exception p0
 +
-+    .line 161
 +    return-object v0
 +.end method
 +
 +.method private static key(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
 +    .registers 6
 +
-+    .line 143
 +    const-string v0, "getTitle"
 +
 +    invoke-static {p2, v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->valueHash(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 144
 +    const-string v1, "hash"
 +
 +    invoke-static {p2, v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v1
 +
-+    .line 145
 +    invoke-virtual {v1}, Ljava/lang/String;->length()I
 +
 +    move-result v2
 +
 +    if-nez v2, :cond_1a
 +
-+    .line 146
 +    invoke-static {p2}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 +
 +    move-result p2
@@ -2495,7 +2313,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v1
 +
-+    .line 148
 +    :cond_1a
 +    new-instance p2, Ljava/lang/StringBuilder;
 +
@@ -2545,7 +2362,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic lambda$enqueue$0(JLjava/lang/Object;Ljava/lang/String;)V
 +    .registers 6
 +
-+    .line 201
 +    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->generation:J
 +
 +    cmp-long p0, v0, p0
@@ -2572,7 +2388,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez p0, :cond_32
 +
-+    .line 202
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2595,7 +2410,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {p1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 203
 +    :cond_32
 +    return-void
 +.end method
@@ -2603,7 +2417,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic lambda$rebroadcast$1(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 278
 +    const-string v0, "NOW_NUDGE"
 +
 +    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
@@ -2614,7 +2427,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic lambda$rebroadcast$2(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 4
 +
-+    .line 279
 +    const-string v0, "NOW_NUDGE"
 +
 +    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
@@ -2625,7 +2437,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic lambda$rebroadcastWaiting$3(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 5
 +
-+    .line 286
 +    const-string v0, "NOW_NUDGE"
 +
 +    const/4 v1, 0x1
@@ -2638,7 +2449,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static synthetic lambda$rebroadcastWaiting$4(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +    .registers 5
 +
-+    .line 287
 +    const-string v0, "NOW_NUDGE"
 +
 +    const/4 v1, 0x1
@@ -2661,7 +2471,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 322
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyFormat;->parse(Ljava/lang/String;)Ljava/util/ArrayList;
 +
 +    move-result-object p0
@@ -2682,12 +2491,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 277
 +    const-string v0, "NOW_NUDGE"
 +
 +    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    .line 278
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$7;
@@ -2698,7 +2505,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 279
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$8;
@@ -2709,31 +2515,26 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v0, v1, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 280
 +    return-void
 +.end method
 +
 +.method private static rebroadcastWaiting(Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 7
 +
-+    .line 283
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 284
 +    const-string v1, "Generating reply, please wait..."
 +
 +    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    .line 285
 +    const-string v1, "NOW_NUDGE"
 +
 +    const/4 v2, 0x1
 +
 +    invoke-static {p0, p1, v1, v0, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
 +
-+    .line 286
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v2, Lio/mesalabs/rezoss/ai/InAppReplies$0;
@@ -2744,7 +2545,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 287
 +    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v2, Lio/mesalabs/rezoss/ai/InAppReplies$6;
@@ -2755,7 +2555,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v1, v2, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    .line 288
 +    return-void
 +.end method
 +
@@ -2772,7 +2571,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 36
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
 +
 +    move-result v0
@@ -2789,13 +2587,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_1b8
 +
-+    .line 37
 +    :cond_10
 +    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 +
 +    move-result-object v2
 +
-+    .line 38
 +    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p0
@@ -2814,7 +2610,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ne p0, v0, :cond_1a0
 +
-+    .line 39
 +    invoke-virtual {v2}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p0
@@ -2831,17 +2626,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_1a1
 +
-+    .line 44
 +    :cond_33
 +    :try_start_33
 +    new-instance p0, Ljava/util/ArrayList;
 +
 +    invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 45
 +    nop
 +
-+    .line 46
 +    invoke-interface {p3}, Ljava/util/List;->size()I
 +
 +    move-result v0
@@ -2854,7 +2646,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v0
 +
-+    .line 47
 +    nop
 +
 +    :goto_45
@@ -2864,19 +2655,16 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ge v0, v3, :cond_81
 +
-+    .line 48
 +    invoke-interface {p3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v3
 +
-+    .line 49
 +    const-string v4, "getMessageText"
 +
 +    invoke-static {v3, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v4
 +
-+    .line 50
 +    invoke-virtual {v4}, Ljava/lang/String;->length()I
 +
 +    move-result v5
@@ -2889,7 +2677,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v4
 +
-+    .line 51
 +    :cond_61
 +    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 +
@@ -2903,7 +2690,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_7e
 +
-+    .line 52
 +    :cond_6c
 +    const-string v5, "isNonTextMessage"
 +
@@ -2911,12 +2697,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v5
 +
-+    .line 53
 +    if-eqz v5, :cond_75
 +
 +    goto :goto_7e
 +
-+    .line 54
 +    :cond_75
 +    const-string v1, "getSent"
 +
@@ -2924,34 +2708,28 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v1
 +
-+    .line 55
 +    invoke-static {p0, v1, v4}, Lio/mesalabs/rezoss/ai/ReplyFormat;->add(Ljava/util/List;ZLjava/lang/String;)V
 +
-+    .line 47
 +    :goto_7e
 +    add-int/lit8 v0, v0, 0x1
 +
 +    goto :goto_45
 +
-+    .line 57
 +    :cond_81
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyFormat;->encode(Ljava/util/List;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 58
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->isTelegram(Ljava/lang/String;)Z
 +
 +    move-result v3
 +
 +    if-eqz v3, :cond_be
 +
-+    .line 59
 +    invoke-static {p2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->prompt(Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v3
 +
-+    .line 60
 +    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
 +
 +    move-result-object v4
@@ -2974,11 +2752,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-eqz v1, :cond_be
 +
-+    .line 61
 +    :cond_a5
 +    nop
 +
-+    .line 62
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3003,7 +2779,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_bf
 +
-+    .line 65
 +    :cond_be
 +    move-object v5, v0
 +
@@ -3022,7 +2797,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-eqz v0, :cond_ee
 +
-+    .line 66
 +    :try_start_cb
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
@@ -3056,10 +2830,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v7, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 67
 +    return-void
 +
-+    .line 69
 +    :cond_ee
 +    if-eqz v1, :cond_118
 +
@@ -3069,7 +2841,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez p3, :cond_118
 +
-+    .line 70
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3102,11 +2873,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v7, p3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 72
 +    :cond_118
 +    nop
 +
-+    .line 73
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3151,7 +2920,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v6
 +
-+    .line 74
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -3194,7 +2962,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v7, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 76
 +    sget-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$1;
@@ -3209,16 +2976,13 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_17e
 +    .catch Ljava/lang/Exception; {:try_start_cb .. :try_end_17e} :catch_17f
 +
-+    .line 81
 +    goto :goto_19f
 +
-+    .line 79
 +    :catch_17f
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    .line 80
 +    new-instance p1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3247,15 +3011,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v7, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 82
 +    :goto_19f
 +    return-void
 +
-+    .line 38
 +    :cond_1a0
 +    move-object v3, p1
 +
-+    .line 40
 +    :goto_1a1
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
@@ -3277,10 +3038,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v7, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 41
 +    return-void
 +
-+    .line 36
 +    :cond_1b8
 +    :goto_1b8
 +    return-void
@@ -3300,12 +3059,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 291
 +    const/4 v0, 0x0
 +
 +    invoke-static {p0, p1, p2, p3, v0}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
 +
-+    .line 292
 +    return-void
 +.end method
 +
@@ -3323,7 +3080,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 295
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
@@ -3334,7 +3090,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 296
 +    if-eqz v0, :cond_9f
 +
 +    const-string v1, "com.samsung.android.honeyboard/"
@@ -3347,7 +3102,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_9f
 +
-+    .line 297
 +    :cond_16
 +    new-instance v0, Landroid/content/Intent;
 +
@@ -3377,35 +3131,29 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 298
 +    const-string v1, "PACKAGE_NAME"
 +
 +    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 +
-+    .line 299
 +    const-string p1, "REZOSS_QWEN"
 +
 +    const/4 v1, 0x1
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    .line 300
 +    if-eqz p4, :cond_46
 +
 +    const-string p1, "REZOSS_WAITING"
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    .line 301
 +    :cond_46
 +    if-eqz p3, :cond_86
 +
-+    .line 302
 +    new-instance p1, Ljava/util/ArrayList;
 +
 +    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 303
 +    invoke-virtual {p3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 +
 +    move-result-object p3
@@ -3423,7 +3171,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast p4, Ljava/lang/String;
 +
-+    .line 305
 +    :try_start_5d
 +    new-instance v2, Lorg/json/JSONObject;
 +
@@ -3433,14 +3180,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    const-string v4, "Text Reply(Recall Nudge)"
 +
-+    .line 306
 +    invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
 +    move-result-object v2
 +
 +    const-string v3, "title"
 +
-+    .line 307
 +    invoke-virtual {v2, v3, p4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
 +    move-result-object p4
@@ -3449,36 +3194,29 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p4
 +
-+    .line 305
 +    invoke-virtual {p1, p4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +    :try_end_77
 +    .catch Lorg/json/JSONException; {:try_start_5d .. :try_end_77} :catch_78
 +
-+    .line 310
 +    goto :goto_80
 +
-+    .line 308
 +    :catch_78
 +    move-exception p4
 +
-+    .line 309
 +    const-string p4, "RezossQwen"
 +
 +    const-string v2, "inapp status=encoding_failed"
 +
 +    invoke-static {p4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 311
 +    :goto_80
 +    goto :goto_51
 +
-+    .line 312
 +    :cond_81
 +    const-string p3, "SUGGESTIONS"
 +
 +    invoke-virtual {v0, p3, p1}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 +
-+    .line 314
 +    :cond_86
 +    const-string p1, "PREPARE_SUGGESTED_REPLIES"
 +
@@ -3488,28 +3226,23 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-eqz p1, :cond_99
 +
-+    .line 315
 +    const-string p1, "IS_REPLY_PREPARING"
 +
 +    const/4 p2, 0x0
 +
 +    invoke-virtual {v0, p1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    .line 316
 +    const-string p1, "IS_NUDGE_PREPARING"
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    .line 318
 +    :cond_99
 +    const-string p1, "com.samsung.android.permission.SUGGESTED_REPLIES"
 +
 +    invoke-virtual {p0, v0, p1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;Ljava/lang/String;)V
 +
-+    .line 319
 +    return-void
 +
-+    .line 296
 +    :cond_9f
 +    :goto_9f
 +    return-void
@@ -3518,7 +3251,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
 +    .registers 16
 +
-+    .line 94
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
 +
 +    move-result v0
@@ -3529,13 +3261,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return v1
 +
-+    .line 95
 +    :cond_8
 +    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 +
 +    move-result-object v3
 +
-+    .line 96
 +    invoke-virtual {v3}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p0
@@ -3554,7 +3284,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ne p0, v9, :cond_162
 +
-+    .line 97
 +    invoke-virtual {v3}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object p0
@@ -3573,7 +3302,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_164
 +
-+    .line 103
 +    :cond_2c
 +    :try_start_2c
 +    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -3596,15 +3324,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast p0, Ljava/util/List;
 +
-+    .line 104
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 105
 +    nop
 +
-+    .line 106
 +    invoke-interface {p0}, Ljava/util/List;->size()I
 +
 +    move-result v2
@@ -3624,12 +3349,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ge v2, v5, :cond_b8
 +
-+    .line 107
 +    invoke-interface {p0, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v5
 +
-+    .line 108
 +    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
 +    move-result-object v6
@@ -3658,7 +3381,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_b5
 +
-+    .line 109
 +    :cond_76
 +    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
@@ -3680,7 +3402,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast v6, Ljava/lang/String;
 +
-+    .line 110
 +    invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
 +    move-result-object v7
@@ -3699,7 +3420,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v5
 +
-+    .line 111
 +    if-eqz v6, :cond_b5
 +
 +    invoke-virtual {v6}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -3712,7 +3432,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez v7, :cond_b5
 +
-+    .line 112
 +    const-string v4, "USER"
 +
 +    invoke-static {v5}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -3723,17 +3442,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v4
 +
-+    .line 113
 +    invoke-static {v0, v4, v6}, Lio/mesalabs/rezoss/ai/ReplyFormat;->add(Ljava/util/List;ZLjava/lang/String;)V
 +
-+    .line 106
 +    :cond_b5
 +    :goto_b5
 +    add-int/lit8 v2, v2, 0x1
 +
 +    goto :goto_51
 +
-+    .line 116
 +    :cond_b8
 +    if-eqz v4, :cond_c9
 +
@@ -3743,18 +3459,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez p0, :cond_c9
 +
-+    .line 117
 +    invoke-static {v3, p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->clear(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 118
 +    const-string p0, "inapp status=user_sent"
 +
 +    invoke-static {v8, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 119
 +    return v9
 +
-+    .line 121
 +    :cond_c9
 +    if-eqz v4, :cond_e1
 +
@@ -3778,25 +3490,21 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v8, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 122
 +    :cond_e1
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/ReplyFormat;->encode(Ljava/util/List;)Ljava/lang/String;
 +
 +    move-result-object p0
 +
-+    .line 123
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->isTelegram(Ljava/lang/String;)Z
 +
 +    move-result v0
 +
 +    if-eqz v0, :cond_11e
 +
-+    .line 124
 +    invoke-static {p2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->prompt(Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 125
 +    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 +
 +    move-result-object v1
@@ -3819,11 +3527,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-eqz v4, :cond_11e
 +
-+    .line 126
 +    :cond_105
 +    nop
 +
-+    .line 127
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -3848,7 +3554,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_11f
 +
-+    .line 130
 +    :cond_11e
 +    move-object v6, p0
 +
@@ -3869,16 +3574,13 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return v9
 +
-+    .line 131
 +    :cond_12f
 +    nop
 +
-+    .line 132
 +    invoke-static {p1, p2, p3}, Lio/mesalabs/rezoss/ai/InAppReplies;->key(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v7
 +
-+    .line 133
 +    sget-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
 +    new-instance v2, Lio/mesalabs/rezoss/ai/InAppReplies$2;
@@ -3893,16 +3595,13 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_140
 +    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_140} :catch_141
 +
-+    .line 138
 +    goto :goto_161
 +
-+    .line 136
 +    :catch_141
 +    move-exception v0
 +
 +    move-object p0, v0
 +
-+    .line 137
 +    new-instance p1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3931,33 +3630,27 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v8, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 139
 +    :goto_161
 +    return v9
 +
-+    .line 96
 +    :cond_162
 +    move-object v4, p1
 +
 +    move-object v5, p2
 +
-+    .line 98
 +    :goto_164
 +    const-string p0, "inapp status=disabled"
 +
 +    invoke-static {v8, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 99
 +    invoke-static {v3, v5, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->exit(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
 +
-+    .line 100
 +    return v9
 +.end method
 +
 +.method public static supports(Ljava/lang/String;)Z
 +    .registers 8
 +
-+    .line 30
 +    const-string v5, "com.samsung.android.messaging"
 +
 +    const-string v6, "com.google.android.apps.messaging"
@@ -3980,24 +3673,20 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v0
 +
-+    .line 32
 +    invoke-interface {v0, p0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 +
 +    move-result p0
 +
-+    .line 30
 +    return p0
 +.end method
 +
 +.method private static valueHash(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +    .registers 2
 +
-+    .line 152
 +    invoke-static {p0, p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->invokeString(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object p0
 +
-+    .line 153
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
 +    move-result p1
@@ -4021,8 +3710,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-object p0
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/NotificationReplies.smali
-@@ -0,0 +1,248 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/NotificationReplies.smali
+@@ -0,0 +1,225 @@
 +.class public final Lio/mesalabs/rezoss/ai/NotificationReplies;
 +.super Ljava/lang/Object;
 +.source "NotificationReplies.java"
@@ -4036,7 +3725,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 9
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -4045,25 +3733,21 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static suggest(Landroid/content/Context;Landroid/view/textclassifier/ConversationActions$Request;)Landroid/view/textclassifier/ConversationActions;
 +    .registers 9
 +
-+    .line 13
 +    const-string v0, "RezossQwen"
 +
 +    new-instance v1, Ljava/util/ArrayList;
 +
 +    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 15
 +    :try_start_7
 +    new-instance v2, Ljava/util/ArrayList;
 +
 +    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 16
 +    invoke-virtual {p1}, Landroid/view/textclassifier/ConversationActions$Request;->getConversation()Ljava/util/List;
 +
 +    move-result-object p1
 +
-+    .line 17
 +    invoke-interface {p1}, Ljava/util/List;->size()I
 +
 +    move-result v3
@@ -4083,7 +3767,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ge v3, v4, :cond_47
 +
-+    .line 18
 +    invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v4
@@ -4094,12 +3777,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v4
 +
-+    .line 19
 +    if-eqz v4, :cond_44
 +
 +    sget-object v5, Landroid/view/textclassifier/ConversationActions$Message;->PERSON_USER_SELF:Landroid/app/Person;
 +
-+    .line 20
 +    invoke-interface {p1, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v6
@@ -4114,34 +3795,28 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v5
 +
-+    .line 21
 +    invoke-interface {v4}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 +
 +    move-result-object v4
 +
-+    .line 19
 +    invoke-static {v2, v5, v4}, Lio/mesalabs/rezoss/ai/ReplyFormat;->add(Ljava/util/List;ZLjava/lang/String;)V
 +
-+    .line 17
 +    :cond_44
 +    add-int/lit8 v3, v3, 0x1
 +
 +    goto :goto_1b
 +
-+    .line 23
 +    :cond_47
 +    invoke-static {v2}, Lio/mesalabs/rezoss/ai/ReplyFormat;->encode(Ljava/util/List;)Ljava/lang/String;
 +
 +    move-result-object p1
 +
-+    .line 24
 +    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v2
 +
 +    if-nez v2, :cond_84
 +
-+    .line 25
 +    const/16 v2, 0x6d60
 +
 +    invoke-static {p0, p1, v2}, Lio/mesalabs/rezoss/ai/QwenClient;->request(Landroid/content/Context;Ljava/lang/String;I)Ljava/lang/String;
@@ -4169,14 +3844,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast p1, Ljava/lang/String;
 +
-+    .line 26
 +    new-instance v2, Landroid/view/textclassifier/ConversationAction$Builder;
 +
 +    const-string v3, "text_reply"
 +
 +    invoke-direct {v2, v3}, Landroid/view/textclassifier/ConversationAction$Builder;-><init>(Ljava/lang/String;)V
 +
-+    .line 27
 +    invoke-virtual {v2, p1}, Landroid/view/textclassifier/ConversationAction$Builder;->setTextReply(Ljava/lang/CharSequence;)Landroid/view/textclassifier/ConversationAction$Builder;
 +
 +    move-result-object p1
@@ -4191,23 +3864,18 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p1
 +
-+    .line 26
 +    invoke-virtual {v1, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +    :try_end_83
 +    .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_83} :catch_85
 +
-+    .line 28
 +    goto :goto_5f
 +
-+    .line 32
 +    :cond_84
 +    goto :goto_a4
 +
-+    .line 30
 +    :catch_85
 +    move-exception p0
 +
-+    .line 31
 +    new-instance p1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4236,7 +3904,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 33
 +    :goto_a4
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
@@ -4262,7 +3929,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 34
 +    new-instance p0, Landroid/view/textclassifier/ConversationActions;
 +
 +    const-string p1, "rezoss-qwen"
@@ -4272,8 +3938,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-object p0
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/QwenClient$1.smali
-@@ -0,0 +1,118 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/QwenClient$1.smali
+@@ -0,0 +1,112 @@
 +.class Lio/mesalabs/rezoss/ai/QwenClient$1;
 +.super Landroid/os/Handler;
 +.source "QwenClient.java"
@@ -4302,7 +3968,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method constructor <init>(Landroid/os/Looper;Ljava/util/concurrent/atomic/AtomicBoolean;[Ljava/lang/String;Ljava/util/concurrent/CountDownLatch;)V
 +    .registers 5
 +
-+    .line 25
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/QwenClient$1;->val$finished:Ljava/util/concurrent/atomic/AtomicBoolean;
 +
 +    iput-object p3, p0, Lio/mesalabs/rezoss/ai/QwenClient$1;->val$result:[Ljava/lang/String;
@@ -4319,14 +3984,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public handleMessage(Landroid/os/Message;)V
 +    .registers 4
 +
-+    .line 27
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/QwenClient$1;->val$finished:Ljava/util/concurrent/atomic/AtomicBoolean;
 +
 +    const/4 v1, 0x1
 +
 +    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 +
-+    .line 28
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/QwenClient$1;->val$result:[Ljava/lang/String;
 +
 +    invoke-virtual {p1}, Landroid/os/Message;->getData()Landroid/os/Bundle;
@@ -4343,7 +4006,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    aput-object p1, v0, v1
 +
-+    .line 30
 +    new-instance p1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4384,17 +4046,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 31
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$1;->val$done:Ljava/util/concurrent/CountDownLatch;
 +
 +    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 +
-+    .line 32
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/QwenClient$2.smali
-@@ -0,0 +1,219 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/QwenClient$2.smali
+@@ -0,0 +1,199 @@
 +.class Lio/mesalabs/rezoss/ai/QwenClient$2;
 +.super Ljava/lang/Object;
 +.source "QwenClient.java"
@@ -4439,7 +4099,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 34
 +    iput-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$remote:Ljava/util/concurrent/atomic/AtomicReference;
 +
 +    iput-object p2, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$finished:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -4464,7 +4123,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public onBindingDied(Landroid/content/ComponentName;)V
 +    .registers 2
 +
-+    .line 53
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$done:Ljava/util/concurrent/CountDownLatch;
 +
 +    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
@@ -4475,7 +4133,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public onNullBinding(Landroid/content/ComponentName;)V
 +    .registers 2
 +
-+    .line 52
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$done:Ljava/util/concurrent/CountDownLatch;
 +
 +    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
@@ -4486,12 +4143,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V
 +    .registers 10
 +
-+    .line 36
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$remote:Ljava/util/concurrent/atomic/AtomicReference;
 +
 +    monitor-enter p1
 +
-+    .line 37
 +    :try_start_3
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$finished:Ljava/util/concurrent/atomic/AtomicBoolean;
 +
@@ -4505,18 +4160,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-void
 +
-+    .line 38
 +    :cond_d
 +    new-instance v0, Landroid/os/Messenger;
 +
 +    invoke-direct {v0, p2}, Landroid/os/Messenger;-><init>(Landroid/os/IBinder;)V
 +
-+    .line 39
 +    iget-object p2, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$remote:Ljava/util/concurrent/atomic/AtomicReference;
 +
 +    invoke-virtual {p2, v0}, Ljava/util/concurrent/atomic/AtomicReference;->set(Ljava/lang/Object;)V
 +
-+    .line 40
 +    const/4 p2, 0x0
 +
 +    const/4 v1, 0x1
@@ -4525,26 +4177,22 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p2
 +
-+    .line 41
 +    new-instance v1, Landroid/os/Bundle;
 +
 +    invoke-direct {v1}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 42
 +    const-string v2, "input"
 +
 +    iget-object v3, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$input:Ljava/lang/String;
 +
 +    invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 43
 +    const-string v2, "foreground"
 +
 +    iget-boolean v3, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$foreground:Z
 +
 +    invoke-virtual {v1, v2, v3}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 +
-+    .line 44
 +    const-string v2, "deadline"
 +
 +    iget-wide v3, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$deadline:J
@@ -4555,24 +4203,20 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
 +
-+    .line 45
 +    invoke-virtual {p2, v1}, Landroid/os/Message;->setData(Landroid/os/Bundle;)V
 +
-+    .line 46
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$callback:Landroid/os/Messenger;
 +
 +    iput-object v1, p2, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_41
 +    .catchall {:try_start_3 .. :try_end_41} :catchall_4e
 +
-+    .line 47
 +    :try_start_41
 +    invoke-virtual {v0, p2}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_44
 +    .catch Landroid/os/RemoteException; {:try_start_41 .. :try_end_44} :catch_45
 +    .catchall {:try_start_41 .. :try_end_44} :catchall_4e
 +
-+    .line 48
 +    :goto_44
 +    goto :goto_4c
 +
@@ -4586,14 +4230,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_44
 +
-+    .line 49
 +    :goto_4c
 +    monitor-exit p1
 +
-+    .line 50
 +    return-void
 +
-+    .line 49
 +    :catchall_4e
 +    move-exception p2
 +
@@ -4607,7 +4248,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public onServiceDisconnected(Landroid/content/ComponentName;)V
 +    .registers 2
 +
-+    .line 51
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/QwenClient$2;->val$done:Ljava/util/concurrent/CountDownLatch;
 +
 +    invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
@@ -4615,8 +4255,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/QwenClient.smali
-@@ -0,0 +1,680 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/QwenClient.smali
+@@ -0,0 +1,589 @@
 +.class public final Lio/mesalabs/rezoss/ai/QwenClient;
 +.super Ljava/lang/Object;
 +.source "QwenClient.java"
@@ -4626,7 +4266,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 8
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -4635,7 +4274,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static request(Landroid/content/Context;Ljava/lang/String;I)Ljava/lang/String;
 +    .registers 4
 +
-+    .line 10
 +    const/4 v0, 0x0
 +
 +    invoke-static {p0, p1, p2, v0}, Lio/mesalabs/rezoss/ai/QwenClient;->request(Landroid/content/Context;Ljava/lang/String;IZ)Ljava/lang/String;
@@ -4648,7 +4286,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static request(Landroid/content/Context;Ljava/lang/String;IZ)Ljava/lang/String;
 +    .registers 20
 +
-+    .line 14
 +    move-object/from16 v1, p0
 +
 +    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
@@ -4663,17 +4300,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ne v0, v2, :cond_15
 +
-+    .line 15
 +    const-string v0, "RezossQwen"
 +
 +    const-string v1, "ipc status=main_thread_rejected"
 +
 +    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 16
 +    return-object v3
 +
-+    .line 18
 +    :cond_15
 +    new-instance v12, Ljava/util/concurrent/CountDownLatch;
 +
@@ -4681,20 +4315,16 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct {v12, v2}, Ljava/util/concurrent/CountDownLatch;-><init>(I)V
 +
-+    .line 19
 +    new-instance v5, Ljava/util/concurrent/atomic/AtomicReference;
 +
 +    invoke-direct {v5}, Ljava/util/concurrent/atomic/AtomicReference;-><init>()V
 +
-+    .line 20
 +    new-instance v6, Ljava/util/concurrent/atomic/AtomicBoolean;
 +
 +    invoke-direct {v6}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
 +
-+    .line 21
 +    new-array v0, v2, [Ljava/lang/String;
 +
-+    .line 22
 +    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 +
 +    move-result-wide v7
@@ -4705,17 +4335,14 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    add-long/2addr v9, v7
 +
-+    .line 23
 +    new-instance v13, Landroid/os/HandlerThread;
 +
 +    const-string v4, "RezossQwenCallback"
 +
 +    invoke-direct {v13, v4}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 +
-+    .line 24
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->start()V
 +
-+    .line 25
 +    new-instance v11, Landroid/os/Messenger;
 +
 +    new-instance v4, Lio/mesalabs/rezoss/ai/QwenClient$1;
@@ -4728,7 +4355,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct {v11, v4}, Landroid/os/Messenger;-><init>(Landroid/os/Handler;)V
 +
-+    .line 34
 +    new-instance v4, Lio/mesalabs/rezoss/ai/QwenClient$2;
 +
 +    move-object/from16 v7, p1
@@ -4737,10 +4363,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-direct/range {v4 .. v12}, Lio/mesalabs/rezoss/ai/QwenClient$2;-><init>(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicBoolean;Ljava/lang/String;ZJLandroid/os/Messenger;Ljava/util/concurrent/CountDownLatch;)V
 +
-+    .line 55
 +    nop
 +
-+    .line 57
 +    const/4 v8, 0x2
 +
 +    :try_start_52
@@ -4762,7 +4386,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v7
 +
-+    .line 59
 +    invoke-virtual {v1, v7, v4, v2}, Landroid/content/Context;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
 +
 +    move-result v7
@@ -4770,7 +4393,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    .catch Ljava/lang/Exception; {:try_start_5b .. :try_end_65} :catch_104
 +    .catchall {:try_start_5b .. :try_end_65} :catchall_102
 +
-+    .line 60
 +    if-nez v7, :cond_95
 +
 +    :try_start_67
@@ -4783,38 +4405,31 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    .catch Ljava/lang/Exception; {:try_start_67 .. :try_end_6e} :catch_100
 +    .catchall {:try_start_67 .. :try_end_6e} :catchall_165
 +
-+    .line 72
 +    monitor-enter v5
 +
-+    .line 73
 +    :try_start_6f
 +    invoke-virtual {v6, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 +
 +    move-result v0
 +
-+    .line 74
 +    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/os/Messenger;
 +
-+    .line 75
 +    if-nez v0, :cond_88
 +
 +    if-eqz v2, :cond_88
 +
-+    .line 76
 +    invoke-static {v3, v8}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
 +
 +    move-result-object v0
 +
-+    .line 77
 +    iput-object v11, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_83
 +    .catchall {:try_start_6f .. :try_end_83} :catchall_92
 +
-+    .line 78
 +    :try_start_83
 +    invoke-virtual {v2, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_86
@@ -4826,7 +4441,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :catch_87
 +    move-exception v0
 +
-+    .line 80
 +    :cond_88
 +    :goto_88
 +    :try_start_88
@@ -4834,19 +4448,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_89
 +    .catchall {:try_start_88 .. :try_end_89} :catchall_92
 +
-+    .line 81
 +    if-eqz v7, :cond_8e
 +
 +    invoke-virtual {v1, v4}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
 +
-+    .line 82
 +    :cond_8e
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->quitSafely()Z
 +
-+    .line 60
 +    return-object v3
 +
-+    .line 80
 +    :catchall_92
 +    move-exception v0
 +
@@ -4857,7 +4467,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    throw v0
 +
-+    .line 61
 +    :cond_95
 +    :try_start_95
 +    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -4880,7 +4489,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez v9, :cond_d7
 +
-+    .line 62
 +    const-string v0, "RezossQwen"
 +
 +    const-string v9, "ipc status=deadline"
@@ -4890,41 +4498,33 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    .catch Ljava/lang/Exception; {:try_start_95 .. :try_end_af} :catch_100
 +    .catchall {:try_start_95 .. :try_end_af} :catchall_165
 +
-+    .line 63
 +    nop
 +
-+    .line 72
 +    monitor-enter v5
 +
-+    .line 73
 +    :try_start_b1
 +    invoke-virtual {v6, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 +
 +    move-result v0
 +
-+    .line 74
 +    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/os/Messenger;
 +
-+    .line 75
 +    if-nez v0, :cond_ca
 +
 +    if-eqz v2, :cond_ca
 +
-+    .line 76
 +    invoke-static {v3, v8}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
 +
 +    move-result-object v0
 +
-+    .line 77
 +    iput-object v11, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_c5
 +    .catchall {:try_start_b1 .. :try_end_c5} :catchall_d4
 +
-+    .line 78
 +    :try_start_c5
 +    invoke-virtual {v2, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_c8
@@ -4936,7 +4536,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :catch_c9
 +    move-exception v0
 +
-+    .line 80
 +    :cond_ca
 +    :goto_ca
 +    :try_start_ca
@@ -4944,19 +4543,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_cb
 +    .catchall {:try_start_ca .. :try_end_cb} :catchall_d4
 +
-+    .line 81
 +    if-eqz v7, :cond_d0
 +
 +    invoke-virtual {v1, v4}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
 +
-+    .line 82
 +    :cond_d0
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->quitSafely()Z
 +
-+    .line 63
 +    return-object v3
 +
-+    .line 80
 +    :catchall_d4
 +    move-exception v0
 +
@@ -4967,7 +4562,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    throw v0
 +
-+    .line 65
 +    :cond_d7
 +    :try_start_d7
 +    aget-object v9, v0, p1
@@ -4975,38 +4569,31 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    .catch Ljava/lang/Exception; {:try_start_d7 .. :try_end_d9} :catch_100
 +    .catchall {:try_start_d7 .. :try_end_d9} :catchall_165
 +
-+    .line 72
 +    monitor-enter v5
 +
-+    .line 73
 +    :try_start_da
 +    invoke-virtual {v6, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 +
 +    move-result v0
 +
-+    .line 74
 +    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/os/Messenger;
 +
-+    .line 75
 +    if-nez v0, :cond_f3
 +
 +    if-eqz v2, :cond_f3
 +
-+    .line 76
 +    invoke-static {v3, v8}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
 +
 +    move-result-object v0
 +
-+    .line 77
 +    iput-object v11, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_ee
 +    .catchall {:try_start_da .. :try_end_ee} :catchall_fd
 +
-+    .line 78
 +    :try_start_ee
 +    invoke-virtual {v2, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_f1
@@ -5018,7 +4605,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :catch_f2
 +    move-exception v0
 +
-+    .line 80
 +    :cond_f3
 +    :goto_f3
 +    :try_start_f3
@@ -5026,19 +4612,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_f4
 +    .catchall {:try_start_f3 .. :try_end_f4} :catchall_fd
 +
-+    .line 81
 +    if-eqz v7, :cond_f9
 +
 +    invoke-virtual {v1, v4}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
 +
-+    .line 82
 +    :cond_f9
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->quitSafely()Z
 +
-+    .line 65
 +    return-object v9
 +
-+    .line 80
 +    :catchall_fd
 +    move-exception v0
 +
@@ -5049,25 +4631,21 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    throw v0
 +
-+    .line 66
 +    :catch_100
 +    move-exception v0
 +
 +    goto :goto_112
 +
-+    .line 71
 +    :catchall_102
 +    move-exception v0
 +
 +    goto :goto_109
 +
-+    .line 66
 +    :catch_104
 +    move-exception v0
 +
 +    goto :goto_110
 +
-+    .line 71
 +    :catchall_106
 +    move-exception v0
 +
@@ -5081,7 +4659,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_168
 +
-+    .line 66
 +    :catch_10d
 +    move-exception v0
 +
@@ -5090,7 +4667,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :goto_110
 +    move/from16 v7, p1
 +
-+    .line 67
 +    :goto_112
 +    :try_start_112
 +    instance-of v9, v0, Ljava/lang/InterruptedException;
@@ -5103,7 +4679,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v9}, Ljava/lang/Thread;->interrupt()V
 +
-+    .line 68
 +    :cond_11d
 +    const-string v9, "RezossQwen"
 +
@@ -5137,41 +4712,33 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_13d
 +    .catchall {:try_start_112 .. :try_end_13d} :catchall_165
 +
-+    .line 69
 +    nop
 +
-+    .line 72
 +    monitor-enter v5
 +
-+    .line 73
 +    :try_start_13f
 +    invoke-virtual {v6, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 +
 +    move-result v0
 +
-+    .line 74
 +    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/os/Messenger;
 +
-+    .line 75
 +    if-nez v0, :cond_158
 +
 +    if-eqz v2, :cond_158
 +
-+    .line 76
 +    invoke-static {v3, v8}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
 +
 +    move-result-object v0
 +
-+    .line 77
 +    iput-object v11, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_153
 +    .catchall {:try_start_13f .. :try_end_153} :catchall_162
 +
-+    .line 78
 +    :try_start_153
 +    invoke-virtual {v2, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_156
@@ -5183,7 +4750,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :catch_157
 +    move-exception v0
 +
-+    .line 80
 +    :cond_158
 +    :goto_158
 +    :try_start_158
@@ -5191,19 +4757,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_159
 +    .catchall {:try_start_158 .. :try_end_159} :catchall_162
 +
-+    .line 81
 +    if-eqz v7, :cond_15e
 +
 +    invoke-virtual {v1, v4}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
 +
-+    .line 82
 +    :cond_15e
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->quitSafely()Z
 +
-+    .line 69
 +    return-object v3
 +
-+    .line 80
 +    :catchall_162
 +    move-exception v0
 +
@@ -5214,7 +4776,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    throw v0
 +
-+    .line 71
 +    :catchall_165
 +    move-exception v0
 +
@@ -5222,39 +4783,32 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_10b
 +
-+    .line 72
 +    :goto_168
 +    monitor-enter v5
 +
-+    .line 73
 +    :try_start_169
 +    invoke-virtual {v6, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->getAndSet(Z)Z
 +
 +    move-result v0
 +
-+    .line 74
 +    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicReference;->get()Ljava/lang/Object;
 +
 +    move-result-object v2
 +
 +    check-cast v2, Landroid/os/Messenger;
 +
-+    .line 75
 +    if-nez v0, :cond_182
 +
 +    if-eqz v2, :cond_182
 +
-+    .line 76
 +    invoke-static {v3, v8}, Landroid/os/Message;->obtain(Landroid/os/Handler;I)Landroid/os/Message;
 +
 +    move-result-object v0
 +
-+    .line 77
 +    iput-object v11, v0, Landroid/os/Message;->replyTo:Landroid/os/Messenger;
 +    :try_end_17d
 +    .catchall {:try_start_169 .. :try_end_17d} :catchall_18c
 +
-+    .line 78
 +    :try_start_17d
 +    invoke-virtual {v2, v0}, Landroid/os/Messenger;->send(Landroid/os/Message;)V
 +    :try_end_180
@@ -5266,7 +4820,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :catch_181
 +    move-exception v0
 +
-+    .line 80
 +    :cond_182
 +    :goto_182
 +    :try_start_182
@@ -5274,19 +4827,15 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_183
 +    .catchall {:try_start_182 .. :try_end_183} :catchall_18c
 +
-+    .line 81
 +    if-eqz v9, :cond_188
 +
 +    invoke-virtual {v1, v4}, Landroid/content/Context;->unbindService(Landroid/content/ServiceConnection;)V
 +
-+    .line 82
 +    :cond_188
 +    invoke-virtual {v13}, Landroid/os/HandlerThread;->quitSafely()Z
 +
-+    .line 83
 +    throw v7
 +
-+    .line 80
 +    :catchall_18c
 +    move-exception v0
 +
@@ -5298,8 +4847,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    throw v0
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/ReplyFormat.smali
-@@ -0,0 +1,318 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/ReplyFormat.smali
+@@ -0,0 +1,292 @@
 +.class public final Lio/mesalabs/rezoss/ai/ReplyFormat;
 +.super Ljava/lang/Object;
 +.source "ReplyFormat.java"
@@ -5309,7 +4858,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 7
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -5334,7 +4882,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 9
 +    if-eqz p2, :cond_27
 +
 +    invoke-virtual {p2}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -5347,7 +4894,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez v0, :cond_27
 +
-+    .line 10
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -5376,7 +4922,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-interface {p0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 +
-+    .line 11
 +    :cond_27
 +    return-void
 +.end method
@@ -5393,7 +4938,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 14
 +    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
 +
 +    move-result v0
@@ -5404,13 +4948,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object v1
 +
-+    .line 15
 +    :cond_9
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 +
-+    .line 16
 +    new-instance p0, Lorg/json/JSONArray;
 +
 +    invoke-direct {p0, v0}, Lorg/json/JSONArray;-><init>(Ljava/util/Collection;)V
@@ -5419,7 +4961,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 17
 +    :goto_17
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
@@ -5437,12 +4978,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-le v2, v4, :cond_34
 +
-+    .line 18
 +    const/4 p0, 0x0
 +
 +    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 +
-+    .line 19
 +    new-instance p0, Lorg/json/JSONArray;
 +
 +    invoke-direct {p0, v0}, Lorg/json/JSONArray;-><init>(Ljava/util/Collection;)V
@@ -5453,7 +4992,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_17
 +
-+    .line 22
 +    :cond_34
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
@@ -5483,24 +5021,20 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +        }
 +    .end annotation
 +
-+    .line 26
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 27
 +    if-nez p0, :cond_8
 +
 +    return-object v0
 +
-+    .line 29
 +    :cond_8
 +    :try_start_8
 +    new-instance v1, Lorg/json/JSONObject;
 +
 +    invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 +
-+    .line 30
 +    const-string p0, "negative"
 +
 +    const-string v2, "neutral"
@@ -5520,12 +5054,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    aget-object v3, p0, v2
 +
-+    .line 31
 +    invoke-virtual {v1, v3}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v3
 +
-+    .line 32
 +    instance-of v4, v3, Ljava/lang/String;
 +
 +    if-nez v4, :cond_2b
@@ -5536,7 +5068,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object p0
 +
-+    .line 33
 +    :cond_2b
 +    check-cast v3, Ljava/lang/String;
 +
@@ -5544,7 +5075,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v3
 +
-+    .line 34
 +    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v4
@@ -5569,14 +5099,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    const-string v4, "(?is)^(me|other|owner|sender|negative|neutral|positive)\\s*:.*"
 +
-+    .line 35
 +    invoke-virtual {v3, v4}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 +
 +    move-result v4
 +
 +    if-nez v4, :cond_5c
 +
-+    .line 36
 +    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 +
 +    move-result v4
@@ -5585,16 +5113,13 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_5c
 +
-+    .line 37
 +    :cond_56
 +    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    .line 30
 +    add-int/lit8 v2, v2, 0x1
 +
 +    goto :goto_18
 +
-+    .line 36
 +    :cond_5c
 +    :goto_5c
 +    new-instance p0, Ljava/util/ArrayList;
@@ -5605,7 +5130,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object p0
 +
-+    .line 39
 +    :cond_62
 +    goto :goto_67
 +
@@ -5614,12 +5138,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 +
-+    .line 40
 +    :goto_67
 +    return-object v0
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/TelegramCaptureProbe$1.smali
++++ b/smali_classes18/io/mesalabs/rezoss/ai/TelegramCaptureProbe$1.smali
 @@ -0,0 +1,14 @@
 +.class synthetic Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$1;
 +.super Ljava/lang/Object;
@@ -5636,8 +5159,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    name = null
 +.end annotation
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/TelegramCaptureProbe$State.smali
-@@ -0,0 +1,59 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/TelegramCaptureProbe$State.smali
+@@ -0,0 +1,56 @@
 +.class final Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +.super Ljava/lang/Object;
 +.source "TelegramCaptureProbe.java"
@@ -5676,10 +5199,8 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private constructor <init>()V
 +    .registers 2
 +
-+    .line 17
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    .line 21
 +    new-instance v0, Ljava/util/ArrayList;
 +
 +    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -5692,14 +5213,13 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method synthetic constructor <init>(Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$1;)V
 +    .registers 2
 +
-+    .line 17
 +    invoke-direct {p0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;-><init>()V
 +
 +    return-void
 +.end method
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/TelegramCaptureProbe.smali
-@@ -0,0 +1,1358 @@
++++ b/smali_classes18/io/mesalabs/rezoss/ai/TelegramCaptureProbe.smali
+@@ -0,0 +1,1259 @@
 +.class public final Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;
 +.super Ljava/lang/Object;
 +.source "TelegramCaptureProbe.java"
@@ -5740,7 +5260,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method static constructor <clinit>()V
 +    .registers 1
 +
-+    .line 15
 +    new-instance v0, Ljava/util/HashMap;
 +
 +    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -5753,7 +5272,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public constructor <init>()V
 +    .registers 1
 +
-+    .line 9
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    return-void
@@ -5762,7 +5280,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static addMessage(Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 132
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -5795,13 +5312,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-void
 +
-+    .line 133
 +    :cond_1f
 +    iget-object v0, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    .line 134
 +    :goto_24
 +    iget-object p1, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
@@ -5821,7 +5336,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_24
 +
-+    .line 135
 +    :cond_35
 +    return-void
 +.end method
@@ -5829,7 +5343,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static cleanClass(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 2
 +
-+    .line 156
 +    if-eqz p0, :cond_14
 +
 +    const-string v0, "null"
@@ -5850,11 +5363,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_14
 +
-+    .line 157
 +    :cond_13
 +    return-object p0
 +
-+    .line 156
 +    :cond_14
 +    :goto_14
 +    const-string p0, "unavailable"
@@ -5865,7 +5376,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static cleanId(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 2
 +
-+    .line 151
 +    if-eqz p0, :cond_14
 +
 +    const-string v0, "null"
@@ -5886,11 +5396,9 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_14
 +
-+    .line 152
 +    :cond_13
 +    return-object p0
 +
-+    .line 151
 +    :cond_14
 +    :goto_14
 +    const-string p0, "unavailable"
@@ -5901,14 +5409,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static componentFrom(Ljava/lang/Object;)Landroid/content/ComponentName;
 +    .registers 2
 +
-+    .line 110
 +    const-string v0, "getActivityComponent"
 +
 +    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object p0
 +
-+    .line 111
 +    instance-of v0, p0, Landroid/content/ComponentName;
 +
 +    if-eqz v0, :cond_d
@@ -5931,7 +5437,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    monitor-enter v0
 +
-+    .line 64
 +    :try_start_3
 +    sget-object v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
@@ -5943,7 +5448,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-void
 +
-+    .line 64
 +    :catchall_a
 +    move-exception p0
 +
@@ -5962,7 +5466,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    monitor-enter v0
 +
-+    .line 33
 +    :try_start_3
 +    sget-object v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
@@ -5972,14 +5475,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +
-+    .line 34
 +    if-nez v1, :cond_11
 +
 +    invoke-static {p0, p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->startFromEvent(Ljava/lang/Object;Ljava/lang/Object;)Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +
 +    move-result-object v1
 +
-+    .line 35
 +    :cond_11
 +    if-eqz v1, :cond_f8
 +
@@ -5991,7 +5492,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_f8
 +
-+    .line 36
 +    :cond_1b
 +    iget p0, v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->events:I
 +
@@ -6003,42 +5503,33 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :try_end_21
 +    .catchall {:try_start_3 .. :try_end_21} :catchall_fa
 +
-+    .line 38
 +    :try_start_21
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->readType(Ljava/lang/Object;)I
 +
 +    move-result p0
 +
-+    .line 39
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->textFrom(Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v3
 +
-+    .line 40
 +    const-string v4, "getViewNode"
 +
 +    invoke-static {p1, v4}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object p1
 +
-+    .line 41
 +    const-string v4, "unavailable"
 +
-+    .line 42
 +    const-string v5, "unavailable"
 +
-+    .line 43
 +    nop
 +
-+    .line 44
 +    nop
 +
-+    .line 45
 +    const/4 v6, 0x0
 +
 +    if-eqz p1, :cond_64
 +
-+    .line 46
 +    const-string v4, "getIdEntry"
 +
 +    invoke-static {p1, v4}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6053,7 +5544,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v4
 +
-+    .line 47
 +    const-string v5, "getClassName"
 +
 +    invoke-static {p1, v5}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6068,27 +5558,22 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object v5
 +
-+    .line 48
 +    invoke-static {p1}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->textFrom(Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v7
 +
-+    .line 49
 +    invoke-static {v7}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->hasText(Ljava/lang/String;)Z
 +
 +    move-result v8
 +
 +    if-eqz v8, :cond_61
 +
-+    .line 50
 +    nop
 +
-+    .line 51
 +    move v8, v2
 +
 +    goto :goto_66
 +
-+    .line 49
 +    :cond_61
 +    move-object v7, v3
 +
@@ -6096,13 +5581,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_66
 +
-+    .line 45
 +    :cond_64
 +    move-object v7, v3
 +
 +    move v8, v6
 +
-+    .line 54
 +    :goto_66
 +    if-eqz p1, :cond_6a
 +
@@ -6118,12 +5601,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v9
 +
-+    .line 55
 +    if-eqz v9, :cond_74
 +
 +    invoke-static {v1, v7}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->addMessage(Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;Ljava/lang/String;)V
 +
-+    .line 56
 +    :cond_74
 +    const-string v7, "RezossQwen"
 +
@@ -6185,7 +5666,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 58
 +    invoke-static {v3}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->hasText(Ljava/lang/String;)Z
 +
 +    move-result p1
@@ -6222,7 +5702,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    iget-object p1, v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
-+    .line 59
 +    invoke-virtual {p1}, Ljava/util/ArrayList;->size()I
 +
 +    move-result p1
@@ -6247,7 +5726,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 56
 +    invoke-static {v7, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +    :try_end_ec
 +    .catch Ljava/lang/Exception; {:try_start_21 .. :try_end_ec} :catch_ed
@@ -6255,7 +5733,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_f5
 +
-+    .line 61
 +    :catch_ed
 +    move-exception p0
 +
@@ -6271,19 +5748,16 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :goto_f5
 +    nop
 +
-+    .line 62
 +    monitor-exit v0
 +
 +    return-void
 +
-+    .line 35
 +    :cond_f8
 +    :goto_f8
 +    monitor-exit v0
 +
 +    return-void
 +
-+    .line 32
 +    :catchall_fa
 +    move-exception p0
 +
@@ -6302,7 +5776,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    monitor-enter v0
 +
-+    .line 67
 +    :try_start_3
 +    sget-object v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
@@ -6312,7 +5785,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +
-+    .line 68
 +    if-eqz p0, :cond_17
 +
 +    iget-object p0, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
@@ -6337,7 +5809,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return p0
 +
-+    .line 66
 +    :catchall_1a
 +    move-exception p0
 +
@@ -6352,7 +5823,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static hasText(Ljava/lang/String;)Z
 +    .registers 2
 +
-+    .line 147
 +    if-eqz p0, :cond_b
 +
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -6377,14 +5847,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +    .registers 6
 +
-+    .line 126
 +    const/4 v0, 0x0
 +
 +    if-nez p0, :cond_4
 +
 +    return-object v0
 +
-+    .line 127
 +    :cond_4
 +    :try_start_4
 +    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -6409,7 +5877,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object p0
 +
-+    .line 128
 +    :catch_16
 +    move-exception p0
 +
@@ -6419,7 +5886,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static isMessageCandidate(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZI)Z
 +    .registers 7
 +
-+    .line 138
 +    invoke-static {p2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->hasText(Ljava/lang/String;)Z
 +
 +    move-result v0
@@ -6438,7 +5904,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto/16 :goto_8b
 +
-+    .line 139
 +    :cond_11
 +    const/4 p2, 0x1
 +
@@ -6457,7 +5922,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :cond_1b
 +    return v1
 +
-+    .line 140
 +    :cond_1c
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
@@ -6493,7 +5957,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p0
 +
-+    .line 141
 +    const-string p1, "edit"
 +
 +    invoke-virtual {p0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -6518,7 +5981,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-nez p1, :cond_8a
 +
-+    .line 142
 +    const-string p1, "caption"
 +
 +    invoke-virtual {p0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -6545,7 +6007,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_8a
 +
-+    .line 143
 +    :cond_70
 +    const-string p1, "text"
 +
@@ -6577,12 +6038,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :cond_89
 +    return v1
 +
-+    .line 142
 +    :cond_8a
 +    :goto_8a
 +    return v1
 +
-+    .line 138
 +    :cond_8b
 +    :goto_8b
 +    return v1
@@ -6591,7 +6050,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method public static isTelegram(Ljava/lang/String;)Z
 +    .registers 2
 +
-+    .line 86
 +    const-string v0, "org.telegram.messenger.web"
 +
 +    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -6630,7 +6088,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    monitor-enter v0
 +
-+    .line 72
 +    :try_start_3
 +    sget-object v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
@@ -6640,7 +6097,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    check-cast p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +
-+    .line 73
 +    if-eqz p0, :cond_6a
 +
 +    iget-object v1, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
@@ -6653,13 +6109,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_6a
 +
-+    .line 74
 +    :cond_16
 +    new-instance v1, Ljava/util/ArrayList;
 +
 +    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 75
 +    iget-object v2, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
@@ -6674,7 +6128,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result v2
 +
-+    .line 76
 +    nop
 +
 +    :goto_29
@@ -6688,7 +6141,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    if-ge v2, v4, :cond_42
 +
-+    .line 77
 +    :try_start_31
 +    iget-object v4, p0, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->messages:Ljava/util/ArrayList;
 +
@@ -6705,19 +6157,16 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_3e
 +
-+    .line 78
 +    :catch_3d
 +    move-exception v4
 +
 +    :goto_3e
 +    nop
 +
-+    .line 76
 +    add-int/lit8 v2, v2, 0x1
 +
 +    goto :goto_29
 +
-+    .line 80
 +    :cond_42
 +    :try_start_42
 +    const-string p0, "RezossQwen"
@@ -6752,7 +6201,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {p0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 82
 +    invoke-static {v1}, Lio/mesalabs/rezoss/ai/ReplyFormat;->encode(Ljava/util/List;)Ljava/lang/String;
 +
 +    move-result-object p0
@@ -6763,7 +6211,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object p0
 +
-+    .line 73
 +    :cond_6a
 +    :goto_6a
 +    :try_start_6a
@@ -6775,7 +6222,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object p0
 +
-+    .line 71
 +    :catchall_6e
 +    move-exception p0
 +
@@ -6790,14 +6236,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static readType(Ljava/lang/Object;)I
 +    .registers 2
 +
-+    .line 115
 +    const-string v0, "getType"
 +
 +    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object p0
 +
-+    .line 116
 +    instance-of v0, p0, Ljava/lang/Integer;
 +
 +    if-eqz v0, :cond_11
@@ -6820,12 +6264,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static register(Ljava/lang/Object;Landroid/content/ComponentName;Ljava/lang/String;)Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +    .registers 7
 +
-+    .line 96
 +    invoke-virtual {p1}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 97
 +    invoke-virtual {p1}, Landroid/content/ComponentName;->getClassName()Ljava/lang/String;
 +
 +    move-result-object p1
@@ -6834,7 +6276,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p1
 +
-+    .line 98
 +    invoke-static {v0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->isTelegram(Ljava/lang/String;)Z
 +
 +    move-result v1
@@ -6845,7 +6286,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    return-object v2
 +
-+    .line 99
 +    :cond_14
 +    sget-object v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
@@ -6861,24 +6301,19 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-interface {v1}, Ljava/util/Map;->clear()V
 +
-+    .line 100
 +    :cond_23
 +    new-instance v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +
 +    invoke-direct {v1, v2}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;-><init>(Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$1;)V
 +
-+    .line 101
 +    iput-object v0, v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->pkg:Ljava/lang/String;
 +
-+    .line 102
 +    iput-object p1, v1, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;->activity:Ljava/lang/String;
 +
-+    .line 103
 +    sget-object v2, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->sessions:Ljava/util/Map;
 +
 +    invoke-interface {v2, p0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 104
 +    new-instance p0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
@@ -6921,7 +6356,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    invoke-static {p1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 106
 +    return-object v1
 +.end method
 +
@@ -6932,7 +6366,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    monitor-enter v0
 +
-+    .line 26
 +    :try_start_3
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->componentFrom(Ljava/lang/Object;)Landroid/content/ComponentName;
 +
@@ -6941,14 +6374,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_7} :catch_13
 +    .catchall {:try_start_3 .. :try_end_7} :catchall_11
 +
-+    .line 27
 +    if-nez p0, :cond_b
 +
 +    monitor-exit v0
 +
 +    return-void
 +
-+    .line 28
 +    :cond_b
 +    :try_start_b
 +    const-string v1, "session"
@@ -6960,13 +6391,11 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    goto :goto_1b
 +
-+    .line 25
 +    :catchall_11
 +    move-exception p0
 +
 +    goto :goto_1e
 +
-+    .line 29
 +    :catch_13
 +    move-exception p0
 +
@@ -6982,12 +6411,10 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +    :goto_1b
 +    nop
 +
-+    .line 30
 +    monitor-exit v0
 +
 +    return-void
 +
-+    .line 25
 +    :goto_1e
 +    :try_start_1e
 +    monitor-exit v0
@@ -7000,7 +6427,6 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static startFromEvent(Ljava/lang/Object;Ljava/lang/Object;)Lio/mesalabs/rezoss/ai/TelegramCaptureProbe$State;
 +    .registers 3
 +
-+    .line 90
 +    const-string v0, "getContentCaptureContext"
 +
 +    invoke-static {p1, v0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -7011,14 +6437,12 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +
 +    move-result-object p1
 +
-+    .line 91
 +    if-nez p1, :cond_e
 +
 +    const/4 p0, 0x0
 +
 +    return-object p0
 +
-+    .line 92
 +    :cond_e
 +    const-string v0, "event_context"
 +
@@ -7032,21 +6456,18 @@ Subject: [PATCH] Connect in-app and notification replies to RezossAI
 +.method private static textFrom(Ljava/lang/Object;)Ljava/lang/String;
 +    .registers 2
 +
-+    .line 120
 +    const-string v0, "getText"
 +
 +    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/TelegramCaptureProbe;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object p0
 +
-+    .line 121
 +    if-nez p0, :cond_a
 +
 +    const/4 p0, 0x0
 +
 +    return-object p0
 +
-+    .line 122
 +    :cond_a
 +    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 +

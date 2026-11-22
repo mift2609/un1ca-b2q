@@ -1,17 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: UN1CA <noreply@unica.local>
-Date: Sun, 20 Sep 2026 15:10:00 +0200
-Subject: [PATCH] Log Now Nudge assistant request extra keys
+Subject: [PATCH] Log-Now-Nudge-assistant-request-extra-keys (One UI 9.5, no debug info)
 
-Do not log notification text or extra values.  This only logs whether the
-notification-assistant ConversationActions request carries an extras bundle and
-which keys are present, so the next live test can distinguish a caller-side
-missing-extras problem from a SmartSuggestions routing problem.
-
-diff --git a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
---- a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-@@ -891,6 +891,40 @@
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
+@@ -929,6 +929,40 @@
 
      if-eqz v1, :cond_0
 
@@ -52,5 +43,3 @@ diff --git a/smali_classes14/com/samsung/android/smartsuggestions/extservice/ser
      iget-object v1, p0, Lcom/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService;->mPolicy:Lcom/samsung/android/smartsuggestions/service/textclassifier/CustomTextClassifierPolicy;
 
      invoke-virtual {v1, p1}, Lcom/samsung/android/smartsuggestions/service/textclassifier/CustomTextClassifierPolicy;->getNowNudgeExtraValue(Landroid/view/textclassifier/ConversationActions$Request;)Z
---
-2.43.0

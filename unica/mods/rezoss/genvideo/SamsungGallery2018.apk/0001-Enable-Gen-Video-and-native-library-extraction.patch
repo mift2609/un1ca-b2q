@@ -1,0 +1,23 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -297,7 +297,7 @@
+     <uses-permission android:name="com.samsung.android.alive.service.permission.LAUNCH_PERMISSIONS_ACTIVITY"/>
+     <uses-permission android:name="com.samsung.android.alive.service.provider.permission.TEXT_PROVIDER"/>
+     <uses-permission android:name="com.samsung.android.liveeffectservice.REQUEST_SERVICE"/>
+-    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="@bool/enableOnBackInvokedCallback" android:extractNativeLibs="false" android:hardwareAccelerated="true" android:icon="@drawable/mainmenu_icon_gallery" android:label="@string/app_name" android:largeHeap="true" android:logo="@drawable/mainmenu_icon_gallery" android:name="com.samsung.android.gallery.app.activity.GalleryApplication" android:requestLegacyExternalStorage="true" android:requestRawExternalStorageAccess="true" android:resizeableActivity="true" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
++    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:enableOnBackInvokedCallback="@bool/enableOnBackInvokedCallback" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/mainmenu_icon_gallery" android:label="@string/app_name" android:largeHeap="true" android:logo="@drawable/mainmenu_icon_gallery" android:name="com.samsung.android.gallery.app.activity.GalleryApplication" android:requestLegacyExternalStorage="true" android:requestRawExternalStorageAccess="true" android:resizeableActivity="true" android:supportsRtl="true" android:theme="@style/AppTheme.NoActionBar">
+         <meta-data android:name="com.samsung.android.multiwindow.customizable_laptop_window_headers" android:value="true"/>
+         <profileable android:enabled="true" android:shell="true"/>
+         <meta-data android:name="com.samsung.android.notification.blockable" android:value="true"/>
+--- a/smali/com/samsung/android/gallery/support/utils/Features$237.smali
++++ b/smali/com/samsung/android/gallery/support/utils/Features$237.smali
+@@ -41,8 +41,8 @@
+ # virtual methods
+ .method public getEnabling()Z
+     .locals 0
+ 
+-    const/4 p0, 0x0
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method

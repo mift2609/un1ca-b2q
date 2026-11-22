@@ -23,6 +23,6 @@ for name,body in files.items():
  p=WORK/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(body)
 helpers=REPO/'unica/mods/settings/keybox/java/io/mesalabs/unica/keybox'
 subprocess.run(['javac','--release','17','-cp',str(jsonjar)+os.pathsep+str(android),'-d',str(WORK),*[str(WORK/n) for n in files],
-str(ROOT/'java/io/mesalabs/unica/keybox/RomStore.java'),str(ROOT/'tests/RomStoreTest.java'),*[str(helpers/(n+'.java')) for n in ('Profiles','Keybox','Roots','Backend','Diagnostics')]],check=True)
+str(ROOT/'java/io/mesalabs/unica/keybox/DetailedDiagnostics.java'),str(ROOT/'java/io/mesalabs/unica/keybox/RomStore.java'),str(ROOT/'tests/RomStoreTest.java'),*[str(helpers/(n+'.java')) for n in ('Profiles','Keybox','Roots','Backend','Diagnostics')]],check=True)
 subprocess.run(['java','-cp',os.pathsep.join(map(str,[WORK,jsonjar,android])),'io.mesalabs.unica.keybox.RomStoreTest'],check=True)
 print('Host test workspace:',WORK)

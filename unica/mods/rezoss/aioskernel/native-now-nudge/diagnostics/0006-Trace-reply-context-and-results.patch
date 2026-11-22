@@ -1,0 +1,47 @@
+Subject: [PATCH] Diagnostic reply conversation, input and result fingerprints
+
+Temporary runtime-only hooks after existing 0007/later compatibility patches.
+No register or control-flow changes. Helper is built from diagnostics/java.
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -3316,6 +3316,8 @@
+ .method private final runSuggestedReplies(Lcom/samsung/android/smartsuggestions/service/smartreply/base/Conversation;Ljava/lang/String;Lcom/samsung/android/smartsuggestions/service/smartreply/base/SmartReplyRequestParam;JLkotlinx/coroutines/CoroutineScope;Landroid/content/Context;Ljava/lang/String;)V
+     .registers 29
+ 
++    invoke-static/range {p1 .. p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->filtered(Ljava/lang/Object;)V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p3
+@@ -6284,6 +6286,8 @@
+     .annotation build Lorg/jetbrains/annotations/Nullable;
+     .end annotation
+ 
++    invoke-static/range {p3 .. p3}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->capture(Ljava/lang/Object;)V
++
+     invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->resolverExecute()V
+ 
+     move-object/from16 v0, p0
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/prompt/sr/SrPromptProcessor.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/prompt/sr/SrPromptProcessor.smali
+@@ -1140,6 +1140,8 @@
+         }
+     .end annotation
+ 
++    invoke-static/range {p1 .. p3}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->prompt(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
++
+     move-object/from16 v1, p0
+ 
+     move-object/from16 v0, p1
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver$runSuggestedReplies$promptCallback$1.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver$runSuggestedReplies$promptCallback$1.smali
+@@ -110,6 +110,8 @@
+ .method public onComplete(Ljava/lang/StringBuilder;)V
+     .registers 9
+ 
++    invoke-static/range {p0 .. p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->result(Ljava/lang/Object;Ljava/lang/Object;)V
++
+     const-string v0, "builder"
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V

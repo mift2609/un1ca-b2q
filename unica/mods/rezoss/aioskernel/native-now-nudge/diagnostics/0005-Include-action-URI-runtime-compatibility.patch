@@ -1,0 +1,319 @@
+Subject: [PATCH] Apply action ingress hook to installed DEX register syntax
+
+Runtime-only adapter; source0013 uses original locals syntax.
+
+--- a/smali_classes16/com/samsung/android/smartsuggestions/pcc/ingress/PccSettingIngressManager.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/pcc/ingress/PccSettingIngressManager.smali
+@@ -1083,6 +1083,15 @@
+ .method private final isIngressRequired()Z
+     .registers 4
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->enableIngress()Z
++
++    move-result v0
++
++    if-eqz v0, :rezoss_stock_ingress_gate
++
++    return v0
++
++    :rezoss_stock_ingress_gate
+     sget-object p0, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig;->Companion:Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;->isPcc()Z
+--- /dev/null
++++ b/smali_classes12/io/mesalabs/rezoss/ai/LegacyActionUriRoute.smali
+@@ -0,0 +1,294 @@
++.class public final Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;
++.super Ljava/lang/Object;
++.source "LegacyActionUriRoute.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 9
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static enableIngress()Z
++    .registers 4
++
++    .line 31
++    const/4 v0, 0x0
++
++    :try_start_1
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->enabled()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_33
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->isPcc()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_e
++
++    goto :goto_33
++
++    .line 32
++    :cond_e
++    const-string v1, "android.app.ActivityThread"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "currentProcessName"
++
++    new-array v3, v0, [Ljava/lang/Class;
++
++    .line 33
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    new-array v2, v0, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    .line 34
++    const-string v2, "com.samsung.android.smartsuggestions"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    .line 35
++    if-eqz v1, :cond_32
++
++    const-string v2, "RezossActionUri"
++
++    const-string v3, "legacy main-process settings ingress enabled"
++
++    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_32
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_32} :catch_36
++    .catch Ljava/lang/LinkageError; {:try_start_1 .. :try_end_32} :catch_34
++
++    .line 36
++    :cond_32
++    return v1
++
++    .line 31
++    :cond_33
++    :goto_33
++    return v0
++
++    .line 37
++    :catch_34
++    move-exception v1
++
++    goto :goto_37
++
++    :catch_36
++    move-exception v1
++
++    :goto_37
++    return v0
++.end method
++
++.method private static enabled()Z
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 11
++    const-class v0, Landroid/os/Build$VERSION;
++
++    const-string v1, "SEM_PLATFORM_INT"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result v0
++
++    const v2, 0x2c114
++
++    const/4 v3, 0x0
++
++    if-lt v0, v2, :cond_14
++
++    return v3
++
++    .line 12
++    :cond_14
++    const-string v0, "android.app.ActivityThread"
++
++    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v0
++
++    new-array v2, v3, [Ljava/lang/Class;
++
++    .line 13
++    const-string v4, "currentApplication"
++
++    invoke-virtual {v0, v4, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    new-array v2, v3, [Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/content/Context;
++
++    .line 14
++    if-eqz v0, :cond_3a
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "rezoss_now_nudge_native"
++
++    invoke-static {v0, v1, v3}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v0
++
++    const/4 v1, 0x1
++
++    if-ne v0, v1, :cond_3a
++
++    move v3, v1
++
++    :cond_3a
++    return v3
++.end method
++
++.method private static isPcc()Z
++    .registers 6
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 18
++    const-string v0, "com.samsung.android.app.deepsky.baseutil.process.ProcessConfig"
++
++    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v0
++
++    .line 19
++    const-string v1, "Companion"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    .line 20
++    sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
++    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    new-array v4, v3, [Ljava/lang/Class;
++
++    const-string v5, "isPcc"
++
++    invoke-virtual {v2, v5, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    invoke-virtual {v2, v0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    invoke-virtual {v1, v0}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static useInline()Z
++    .registers 4
++
++    .line 24
++    const/4 v0, 0x0
++
++    :try_start_1
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->enabled()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_f
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->isPcc()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_f
++
++    const/4 v1, 0x1
++
++    goto :goto_10
++
++    :cond_f
++    move v1, v0
++
++    .line 25
++    :goto_10
++    if-eqz v1, :cond_19
++
++    const-string v2, "RezossActionUri"
++
++    const-string v3, "legacy PCC signed-inline route"
++
++    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_19
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_19} :catch_1c
++    .catch Ljava/lang/LinkageError; {:try_start_1 .. :try_end_19} :catch_1a
++
++    .line 26
++    :cond_19
++    return v1
++
++    .line 27
++    :catch_1a
++    move-exception v1
++
++    goto :goto_1d
++
++    :catch_1c
++    move-exception v1
++
++    :goto_1d
++    return v0
++.end method

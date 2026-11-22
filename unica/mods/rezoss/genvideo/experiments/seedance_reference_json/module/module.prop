@@ -1,0 +1,6 @@
+id=unica_genvideo_app_compat
+name=UN1CA Gen Video - Seedance Reference JSON Trial
+version=20261122.6.4-seedance-reference-json
+versionCode=10
+author=UN1CA experimental port
+description=Gallery photos and translated presets in reference-image JSON. Uses captured dashboard field names on public API; acceptance unverified. 720p, 1-4 photos, audio enabled. Paid API; no automatic retries.

@@ -1,17 +1,11 @@
-Subject: [PATCH] Preserve WhatsApp and Business chat nudges when personal-data autofill is UNKNOWN
+Subject: [PATCH] Preserve-WhatsApp-conversation-nudge-on-unknown-autofill (One UI 9.5, no debug info)
 
-The exact focused WhatsApp or WhatsApp Business conversation entry stays UNKNOWN for personal-data
-autofill. Skip only its unsupported-field EXIT broadcast after FTU; do not
-route chat text into personal-data understanding or change chat eligibility.
-All other fields retain the original rejection. Existing registers, labels,
-FTU handling and supported-field flow are preserved. Apply after patch 0026.
-
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/autofill/interpreter/AssistDataInterpreter.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/autofill/interpreter/AssistDataInterpreter.smali
-@@ -671,6 +671,101 @@
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/autofill/interpreter/AssistDataInterpreter.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/autofill/interpreter/AssistDataInterpreter.smali
+@@ -594,6 +594,101 @@
      return p0
  .end method
- 
+
 +.method private final preserveWhatsAppConversationNudge(Lcom/samsung/android/smartsuggestions/service/autofill/data/AssistData;)Z
 +    .locals 3
 +
@@ -109,11 +103,11 @@ FTU handling and supported-field flow are preserved. Apply after patch 0026.
 +
  .method private final loadAllInputTypeConfigs()V
      .locals 6
- 
-@@ -1294,6 +1389,17 @@
- 
+
+@@ -1217,6 +1312,17 @@
+
      if-nez v0, :cond_0
- 
+
 +    # Chat entry is not a personal-data autofill field. Do not clear its chat nudge.
 +    invoke-direct {p0, p1}, Lcom/samsung/android/smartsuggestions/service/autofill/interpreter/AssistDataInterpreter;->preserveWhatsAppConversationNudge(Lcom/samsung/android/smartsuggestions/service/autofill/data/AssistData;)Z
 +
@@ -126,5 +120,5 @@ FTU handling and supported-field flow are preserved. Apply after patch 0026.
 +    :whatsapp_original_unsupported_field
 +
      const-string p1, "Focused field is not supported"
- 
+
      invoke-static {v1, p1}, Lcom/samsung/android/smartsuggestions/service/autofill/util/AutofillFlowLogger;->i(Ljava/lang/String;Ljava/lang/String;)V

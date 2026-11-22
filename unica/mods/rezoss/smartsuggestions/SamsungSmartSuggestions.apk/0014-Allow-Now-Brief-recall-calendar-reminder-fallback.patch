@@ -1,5 +1,12 @@
---- a/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/documentgenerator/data/remote/recall/RecallProviderDataSource.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/documentgenerator/data/remote/recall/RecallProviderDataSource.smali
-@@ -159 +159 @@
+Subject: [PATCH] Allow-Now-Brief-recall-calendar-reminder-fallback (One UI 9.5, no debug info)
+
+--- a/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentgenerator/data/remote/recall/RecallProviderDataSource.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentgenerator/data/remote/recall/RecallProviderDataSource.smali
+@@ -156,7 +156,7 @@
+ .method private final createRequestJson(JJ)Ljava/lang/String;
+     .locals 1
+
 -    const-string p0, "\n            {\n              \"query\": \"\",\n              \"intent\": \"\",\n              \"entity\": \"\",\n              \"limit\": \"50\",\n              \"target_search_uris\": [\n                \"content://com.samsung.android.smartsuggestions.search/v1/pde/event\"\n              ],\n              \"pde_query_arg_string\": {\n                \"total-time-filter-field\": \"all\"\n              },\n              \"pde_query_arg_string_array\": {\n                \"android:query-arg-sort-columns\": [\"sort_time\"],\n                \"android:query-arg-sql-sort-order\": [\"ASC\"]\n              },\n              \"time_filter\": ["
 +    const-string p0, "\n            {\n              \"query\": \"\",\n              \"intent\": \"\",\n              \"entity\": \"\",\n              \"limit\": \"50\",\n              \"target_search_uris\": [\n                \"content://com.samsung.android.smartsuggestions.search/v1/pde/event\",\n                \"content://com.samsung.android.smartsuggestions.search/v1/calendar/search\",\n                \"content://com.samsung.android.smartsuggestions.search/v1/reminder/search\"\n              ],\n              \"pde_query_arg_string\": {\n                \"total-time-filter-field\": \"all\"\n              },\n              \"pde_query_arg_string_array\": {\n                \"android:query-arg-sort-columns\": [\"sort_time\"],\n                \"android:query-arg-sql-sort-order\": [\"ASC\"]\n              },\n              \"time_filter\": ["
+
+     const-string v0, ", "

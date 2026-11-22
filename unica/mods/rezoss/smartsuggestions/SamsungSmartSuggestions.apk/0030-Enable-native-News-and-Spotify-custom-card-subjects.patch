@@ -1,0 +1,29 @@
+From: @rezoss_reza <rezoss79@users.noreply.github.com>
+Subject: [PATCH] Enable shipped News and Spotify card providers on the 20263 base
+
+Scope the AI-version compatibility exception to these two global providers.
+Keep China exclusion, news catalog availability, Spotify package/auth checks,
+consent and native content generation. Do not raise the global AI version.
+
+--- a/smali_classes16/com/samsung/android/smartsuggestions/featureconfig/rune/Rune.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/featureconfig/rune/Rune.smali
+@@ -8485,6 +8485,9 @@
+ 
+     move-result v0
+ 
++    # Enable this shipped content provider on the 20263 compatibility base.
++    const/4 v0, 0x1
++
+     if-eqz v0, :cond_0
+ 
+     invoke-static {}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->isChineseModel()Z
+@@ -8898,6 +8901,9 @@
+     invoke-virtual {v0}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->getCOMMON_CONFIG_AI_VERSION_FOR_20271_GT_EQ()Z
+ 
+     move-result v0
++
++    # Enable this shipped content provider on the 20263 compatibility base.
++    const/4 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 

@@ -1,0 +1,1041 @@
+Subject: [PATCH] Generated diagnostic helper from ReplyContextTrace.java
+
+--- /dev/null
++++ b/smali_classes3/io/mesalabs/rezoss/ai/ReplyContextTrace.smali
+@@ -0,0 +1,1036 @@
++.class public final Lio/mesalabs/rezoss/ai/ReplyContextTrace;
++.super Ljava/lang/Object;
++.source "ReplyContextTrace.java"
++
++
++# static fields
++.field private static final SALT:Ljava/lang/String;
++
++.field private static final TAG:Ljava/lang/String; = "RezossReplyContext"
++
++
++# direct methods
++.method static constructor <clinit>()V
++    .registers 1
++
++    .line 15
++    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/util/UUID;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    sput-object v0, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->SALT:Ljava/lang/String;
++
++    return-void
++.end method
++
++.method private constructor <init>()V
++    .registers 1
++
++    .line 16
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method private static call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 31
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    new-array v2, v1, [Ljava/lang/Class;
++
++    invoke-virtual {v0, p1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object p1
++
++    new-array v0, v1, [Ljava/lang/Object;
++
++    invoke-virtual {p1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method private static canonical(Ljava/lang/String;)Ljava/lang/String;
++    .registers 3
++
++    .line 19
++    if-nez p0, :cond_5
++
++    const-string p0, ""
++
++    goto :goto_11
++
++    :cond_5
++    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string v0, "\\s+"
++
++    const-string v1, " "
++
++    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    :goto_11
++    return-object p0
++.end method
++
++.method public static capture(Ljava/lang/Object;)V
++    .registers 2
++
++    .line 61
++    const-string v0, "capture"
++
++    invoke-static {v0, p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->stage(Ljava/lang/String;Ljava/lang/Object;)V
++
++    .line 62
++    return-void
++.end method
++
++.method static digest(Ljava/lang/String;)Ljava/lang/String;
++    .registers 5
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 23
++    const-string v0, "SHA-256"
++
++    invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
++
++    move-result-object v0
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    sget-object v2, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->SALT:Ljava/lang/String;
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    .line 24
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->canonical(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    sget-object v1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
++
++    move-result-object p0
++
++    .line 23
++    invoke-virtual {v0, p0}, Ljava/security/MessageDigest;->digest([B)[B
++
++    move-result-object p0
++
++    .line 25
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    .line 26
++    const/4 v1, 0x0
++
++    :goto_2d
++    const/16 v2, 0xc
++
++    if-ge v1, v2, :cond_49
++
++    aget-byte v2, p0, v1
++
++    and-int/lit16 v2, v2, 0xff
++
++    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v2
++
++    filled-new-array {v2}, [Ljava/lang/Object;
++
++    move-result-object v2
++
++    const-string v3, "%02x"
++
++    invoke-static {v3, v2}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_2d
++
++    .line 27
++    :cond_49
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method private static field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++    .registers 3
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 35
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object p1
++
++    .line 36
++    const/4 v0, 0x1
++
++    invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
++
++    .line 37
++    invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method public static filtered(Ljava/lang/Object;)V
++    .registers 2
++
++    .line 65
++    const-string v0, "reply_conversation"
++
++    invoke-static {v0, p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->stage(Ljava/lang/String;Ljava/lang/Object;)V
++
++    .line 66
++    return-void
++.end method
++
++.method static lastTurn(Ljava/lang/String;)[Ljava/lang/String;
++    .registers 5
++
++    .line 74
++    nop
++
++    .line 75
++    const-string v0, "<dialogue>"
++
++    invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
++
++    move-result v0
++
++    const-string v1, "</dialogue>"
++
++    invoke-virtual {p0, v1}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
++
++    move-result v1
++
++    .line 76
++    if-ltz v0, :cond_17
++
++    if-le v1, v0, :cond_17
++
++    add-int/lit8 v0, v0, 0xa
++
++    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 77
++    :cond_17
++    const-string v0, "<COL>"
++
++    const-string v1, ":"
++
++    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 78
++    const-string v0, "(?m)^[ \\t]*(Others|Friend|User|Me|<\uc0c1\ub300>|<self>)[ \\t]*:[ \\t]*"
++
++    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
++
++    move-result-object v0
++
++    .line 79
++    nop
++
++    .line 80
++    const-string v1, "unknown"
++
++    const/4 v2, -0x1
++
++    .line 81
++    :goto_2d
++    invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
++
++    move-result v3
++
++    if-eqz v3, :cond_3d
++
++    const/4 v1, 0x1
++
++    invoke-virtual {v0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0}, Ljava/util/regex/Matcher;->end()I
++
++    move-result v2
++
++    goto :goto_2d
++
++    .line 82
++    :cond_3d
++    if-gez v2, :cond_46
++
++    const-string p0, ""
++
++    filled-new-array {v1, p0}, [Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++
++    .line 83
++    :cond_46
++    invoke-virtual {p0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object p0
++
++    filled-new-array {v1, p0}, [Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method private static latest(Ljava/lang/Object;)Ljava/lang/String;
++    .registers 2
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 41
++    const-string v0, "getMessages"
++
++    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    .line 42
++    invoke-interface {p0}, Ljava/util/List;->isEmpty()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_11
++
++    const-string p0, ""
++
++    return-object p0
++
++    .line 43
++    :cond_11
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result v0
++
++    add-int/lit8 v0, v0, -0x1
++
++    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object p0
++
++    const-string v0, "getMessage"
++
++    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method public static prompt(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
++    .registers 8
++
++    .line 88
++    :try_start_0
++    const-string p1, "$conversationReplaced"
++
++    invoke-static {p2, p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    .line 89
++    const-string v0, "$id"
++
++    invoke-static {p2, v0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p2
++
++    .line 90
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->lastTurn(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 91
++    invoke-static {p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->latest(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v1
++
++    .line 92
++    const-string v2, "RezossReplyContext"
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v4, "stage=reply_input id="
++
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    const-string v3, " chars="
++
++    invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    invoke-virtual {p0}, Ljava/lang/String;->length()I
++
++    move-result v3
++
++    invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    const-string v3, " prompt="
++
++    invoke-virtual {p2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p2
++
++    .line 93
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string p2, " lastRole="
++
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const/4 p2, 0x0
++
++    aget-object p2, v0, p2
++
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string p2, " last="
++
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const/4 p2, 0x1
++
++    aget-object v3, v0, p2
++
++    .line 94
++    invoke-static {v3}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v3, " expected="
++
++    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-static {v1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v3, " lastMatches="
++
++    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    aget-object p2, v0, p2
++
++    .line 95
++    invoke-static {p2}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->canonical(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p2
++
++    invoke-static {v1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->canonical(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p2
++
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    .line 96
++    invoke-static {p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->snapshot(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 92
++    invoke-static {v2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_94
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_94} :catch_95
++
++    .line 97
++    goto :goto_9b
++
++    :catch_95
++    move-exception p0
++
++    const-string p0, "reply_input"
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->unavailable(Ljava/lang/String;)V
++
++    .line 98
++    :goto_9b
++    return-void
++.end method
++
++.method public static result(Ljava/lang/Object;Ljava/lang/Object;)V
++    .registers 10
++
++    .line 102
++    :try_start_0
++    const-string v0, "$id"
++
++    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    .line 103
++    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    .line 104
++    const-string v0, "\\r?\\n"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 105
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    .line 106
++    nop
++
++    .line 107
++    array-length v2, v0
++
++    const/4 v3, 0x0
++
++    move v4, v3
++
++    :goto_19
++    if-ge v3, v2, :cond_52
++
++    aget-object v5, v0, v3
++
++    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
++
++    move-result-object v6
++
++    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v6
++
++    if-nez v6, :cond_4f
++
++    .line 108
++    const-string v6, " r"
++
++    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    add-int/lit8 v7, v4, 0x1
++
++    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    const-string v6, "="
++
++    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    invoke-virtual {v5}, Ljava/lang/String;->length()I
++
++    move-result v6
++
++    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    const-string v6, ":"
++
++    .line 109
++    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    invoke-static {v5}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v5
++
++    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move v4, v7
++
++    .line 107
++    :cond_4f
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_19
++
++    .line 111
++    :cond_52
++    const-string v0, "RezossReplyContext"
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v3, "stage=generated id="
++
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v2, " chars="
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p1}, Ljava/lang/String;->length()I
++
++    move-result v2
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v2, " count="
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v2, " output="
++
++    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    .line 112
++    invoke-static {p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 111
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_94
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_94} :catch_95
++
++    .line 113
++    goto :goto_9b
++
++    :catch_95
++    move-exception p0
++
++    const-string p0, "generated"
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->unavailable(Ljava/lang/String;)V
++
++    .line 114
++    :goto_9b
++    return-void
++.end method
++
++.method private static snapshot(Ljava/lang/Object;)Ljava/lang/String;
++    .registers 7
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 47
++    const-string v0, "getMessages"
++
++    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    .line 48
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, " messages="
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    .line 49
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result v1
++
++    add-int/lit8 v1, v1, -0x7
++
++    const/4 v2, 0x0
++
++    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
++
++    move-result v1
++
++    :goto_2f
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    if-ge v1, v2, :cond_95
++
++    .line 50
++    invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v2
++
++    .line 51
++    const-string v3, "getMessage"
++
++    invoke-static {v2, v3}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v3
++
++    invoke-static {v3}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v3
++
++    .line 52
++    const-string v4, "getPerson"
++
++    invoke-static {v2, v4}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    .line 53
++    const-string v4, " m"
++
++    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    const-string v5, "="
++
++    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v4
++
++    .line 54
++    const-string v5, "OTHERS"
++
++    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_68
++
++    const-string v2, "incoming"
++
++    goto :goto_75
++
++    :cond_68
++    const-string v5, "USER"
++
++    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_73
++
++    const-string v2, "self"
++
++    goto :goto_75
++
++    :cond_73
++    const-string v2, "unknown"
++
++    :goto_75
++    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    .line 55
++    const-string v4, ":"
++
++    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-virtual {v3}, Ljava/lang/String;->length()I
++
++    move-result v5
++
++    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-static {v3}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->digest(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    .line 49
++    add-int/lit8 v1, v1, 0x1
++
++    goto :goto_2f
++
++    .line 57
++    :cond_95
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method private static stage(Ljava/lang/String;Ljava/lang/Object;)V
++    .registers 5
++
++    .line 69
++    :try_start_0
++    const-string v0, "RezossReplyContext"
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "stage="
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-static {p1}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->snapshot(Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_20
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_20} :catch_21
++
++    .line 70
++    goto :goto_25
++
++    :catch_21
++    move-exception p1
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/ReplyContextTrace;->unavailable(Ljava/lang/String;)V
++
++    .line 71
++    :goto_25
++    return-void
++.end method
++
++.method private static unavailable(Ljava/lang/String;)V
++    .registers 3
++
++    .line 117
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "stage="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v0, " unavailable"
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string v0, "RezossReplyContext"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 118
++    return-void
++.end method

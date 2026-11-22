@@ -1,36 +1,22 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: @rezoss_reza <rezoss79@users.noreply.github.com>
-Date: Fri, 17 Jul 2026 00:15:00 +0200
-Subject: [PATCH] Fix Notification Summary settings action
+Subject: [PATCH] Fix-Notification-Summary-settings-action (One UI 9.5, no debug info)
 
-The S26U SmartSuggestions category spec launches a non-existent
-BriefNotificationSummarySettingsActivity for Notification Summary. Redirect the
-category click to the declared BriefContentsSubSettingsActivity and pass the
-summary_notification parent key so the normal category settings UI is used.
+--- a/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/g.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/g.smali
+@@ -54,9 +54,17 @@
 
----
-diff --git a/smali_classes14/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/b.smali b/smali_classes14/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/b.smali
---- a/smali_classes14/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/b.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/b.smali
-@@ -136,12 +136,20 @@
- 
-     new-instance v0, Lzu/j;
- 
+     const/4 v0, 0x4
+
 -    const-string v1, "com.samsung.android.smartsuggestions.feature.aisuggestion.briefsettings.notification.BriefNotificationSummarySettingsActivity"
 +    const-string v1, "com.samsung.android.smartsuggestions.feature.aisuggestion.briefsettings.contents.BriefContentsSubSettingsActivity"
- 
-     invoke-static {v7, v1, v8, v6, v8}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/CategoryPlatformActionsKt;->explicitActivityIntent$default(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Landroid/content/Intent;
- 
-     move-result-object v1
- 
-+    const-string v2, "parent_key"
+
+     invoke-static {p0, v1, p2, v0, p2}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/category/spec/categories/helper/CategorySpecExtensionsKt;->explicitActivityIntent$default(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Landroid/content/Intent;
 +
-+    const-string v3, "summary_notification"
++    move-result-object p0
 +
-+    invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
++    const-string v0, "parent_key"
 +
-+    move-result-object v1
++    const-string v1, "summary_notification"
 +
-     invoke-direct {v0, v1}, Lzu/j;-><init>(Landroid/content/Intent;)V
- 
-     invoke-static {v0}, Lkotlin/collections/u;->listOf(Ljava/lang/Object;)Ljava/util/List;
++    invoke-virtual {p0, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+     move-result-object p0

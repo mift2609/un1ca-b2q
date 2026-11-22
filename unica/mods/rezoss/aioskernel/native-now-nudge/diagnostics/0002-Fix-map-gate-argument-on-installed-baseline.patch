@@ -1,0 +1,19 @@
+Subject: [PATCH] Apply source 0009 argument correction to installed baseline
+
+Runtime preparation only. Source build uses corrected parent 0009.
+
+--- a/smali_classes16/com/samsung/android/smartsuggestions/feature/recall/RecallProvider.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/feature/recall/RecallProvider.smali
+@@ -1056,11 +1056,7 @@
+     move-result-object v2
+ 
+     :goto_130
+-    invoke-virtual {v1}, Lcom/samsung/android/smartsuggestions/feature/recall/v1/RecallActionRequest;->getQuery()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-static {v3, v2}, Lio/mesalabs/rezoss/ai/NativeMapGate;->filter(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
++    invoke-static {v9, v2}, Lio/mesalabs/rezoss/ai/NativeMapGate;->filter(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v2
+ 

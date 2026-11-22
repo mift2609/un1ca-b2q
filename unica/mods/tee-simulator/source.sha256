@@ -29,7 +29,7 @@ dd1f6229d4a8a39577c29a74ecf1e0411c8391f252685b76bf553bb8fc08ec27  source/app/src
 74510a0975bda753fdfb051a60d41b07ad1d9cc88a753af806e55b74aee74c82  source/app/src/main/java/org/matrix/teesim/RkpStore.kt
 e39a7c04997d38cd617e894a54a25236ef36398151d63e3f5dc9e19c2eb3990d  source/app/src/main/java/org/matrix/teesim/RomAdmin.kt
 f3e2f07f0d6951c8ffc7165fcb40d793ceb97d8da900311d608e66d597b96c5d  source/app/src/main/java/org/matrix/teesim/RomApp.kt
-9d40435ff0a61d8dd2f3126ee41553a2c2e5ef09b153542e4da8ee5ebff2bc46  source/app/src/main/java/org/matrix/teesim/RomProfiles.kt
+708df8a8b9b7832269bf04df9209de9a2dfb04ba432770a64314790e0f4a05c8  source/app/src/main/java/org/matrix/teesim/RomProfiles.kt
 7efea1490cd953ac9d87e97eec83c0099a994a5c3dc9ecc9fb0c63cede81b604  source/app/src/main/java/org/matrix/teesim/RootPublicKey.kt
 9c554401d92c48e338f1a212726ebd50244e4afd51fd3d4403c9766c229c0a4a  source/app/src/main/java/org/matrix/teesim/Scope.kt
 255e101aae74275b3f154174289cb66630cd6ace6369632256ad1b0c488bfa12  source/app/src/main/java/org/matrix/teesim/StartupGuard.kt

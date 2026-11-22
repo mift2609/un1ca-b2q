@@ -1,0 +1,39 @@
+--- smali_classes3/com/samsung/android/connsource/direct/scs/vgm/VgmClient.smali
++++ smali_classes3/com/samsung/android/connsource/direct/scs/vgm/VgmClient.smali
+@@ -2806,6 +2806,8 @@
+ # virtual methods
+ .method public cancel()V
+     .locals 2
++
++    invoke-static {p0}, Lcom/unica/genvideo/SeedanceVideoClient;->cancel(Ljava/lang/Object;)V
+ 
+     iget-object v0, p0, Lcom/samsung/android/connsource/direct/scs/vgm/VgmClient;->cancelRequested:Ljava/util/concurrent/atomic/AtomicBoolean;
+ 
+@@ -2867,6 +2869,27 @@
+         }
+     .end annotation
+ 
++    move-object v0, p0
++
++    move-object/from16 v1, p2
++
++    move-object/from16 v2, p5
++
++    move-object/from16 v3, p6
++
++    move-object/from16 v4, p8
++
++    move-object v5, p1
++
++    invoke-static/range {v0 .. v5}, Lcom/unica/genvideo/SeedanceVideoClient;->tryStart(Ljava/lang/Object;Lcom/samsung/android/connsource/direct/scs/vgm/VgmConnData;Lcom/samsung/android/lvmcommon/ai/AIDelegate$Callback;Lcom/samsung/android/connsource/connector/RequestCancellation;Ljava/lang/Runnable;Landroid/content/Context;)Z
++
++    move-result v0
++
++    if-eqz v0, :seedance_passthrough
++
++    return-void
++
++    :seedance_passthrough
+     move-object/from16 v0, p4
+ 
+     if-nez v0, :cond_0

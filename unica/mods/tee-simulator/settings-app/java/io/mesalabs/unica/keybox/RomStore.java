@@ -58,7 +58,7 @@ final class RomStore {
             JSONObject row=rows.getJSONObject(i),p=Profiles.copy(row);p.remove("id");p.remove("scope");p.remove("deviceIds");p.put("_romSourceId",row.getString("id"));
             p.put("keybox",row.getString("keybox").equals("current")?CURRENT:row.getString("keybox"));
             p.put("autoIncludeNewApps",row.getString("scope").equals("all"));
-            if(!p.has("patchLevel"))p.put("patchLevel",new JSONObject().put("system","system_property").put("vendor","system_property").put("boot","system_property"));
+            if(!p.has("patchLevel"))p.put("patchLevel",new JSONObject().put("system","pif").put("vendor","system_property").put("boot","system_property"));
             if(!p.has("osVersion"))p.put("osVersion","system_property");
             map.put(row.getString("id"),p);
         }
@@ -98,7 +98,7 @@ final class RomStore {
     private JSONObject patchStatus()throws Exception {
         JSONObject root=root(),map=new JSONObject();JSONArray ps=root.getJSONArray("profiles");String pif=prop("persist.sys.pif.security_patch");
         for(int i=0;i<ps.length();i++){
-            JSONObject p=ps.getJSONObject(i),patch=p.optJSONObject("patchLevel");String selected=patch==null?"system_property":patch.optString("system","system_property");
+            JSONObject p=ps.getJSONObject(i),patch=p.optJSONObject("patchLevel");String selected=patch==null?"pif":patch.optString("system","pif");
             String effective=resolveSystemPatch(selected);String expected=pif.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")?pif.substring(0,7):"";
             map.put(p.getString("id"),new JSONObject().put("selected",selected).put("effective",effective).put("pif",pif)
                 .put("state",effective.isEmpty()||expected.isEmpty()?"unverified":effective.equals(expected)?"match":"mismatch"));
@@ -107,6 +107,7 @@ final class RomStore {
             .put("service",prop("init.svc.unica-teesim")).put("ready",prop("sys.unica.teesim.ready"));
     }
     private String resolveSystemPatch(String value)throws Exception {
+        if(value.equals("pif")){String s=prop("persist.sys.pif.security_patch");return s.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")?s.substring(0,7):"";}
         if(value.equals("system_property")){String s=prop("ro.build.version.security_patch");return s.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")?s.substring(0,7):"";}
         if(value.equals("no"))return "";
         if(value.equals("harvested")||value.isEmpty()){
@@ -127,7 +128,7 @@ final class RomStore {
             .put("lib",new JSONObject().put("hook",active?source.optString("hook","unknown"):"unknown").put("api",source.opt("api"))).put("routingReady",active);
     }
     private JSONObject logs(JSONObject args)throws Exception {
-        if(SystemClock.elapsedRealtime()>=nextLogs){logRows.clear();logRows.addAll(Diagnostics.read());nextLogs=SystemClock.elapsedRealtime()+3000;logSeq++;}
+        if(SystemClock.elapsedRealtime()>=nextLogs){logRows.clear();logRows.addAll(DetailedDiagnostics.read());nextLogs=SystemClock.elapsedRealtime()+3000;logSeq++;}
         long after=args.optLong("after",0);JSONArray rows=new JSONArray();
         if(after<logSeq*1000)for(int i=0;i<logRows.size();i++){
             String line=logRows.get(i);rows.put(new JSONObject().put("seq",logSeq*1000+i+1).put("level",line.substring(0,1)).put("tag","ROM").put("text",line.substring(Math.min(4,line.length()))));

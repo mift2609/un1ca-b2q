@@ -1,0 +1,35 @@
+Subject: [PATCH] Remove local custom card count and daily generation limits
+
+Keep account, trusted-time, request, scheduling and server handling intact.
+Use the same count getter when enforcing enabled cards during reload.
+
+--- a/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData.smali
+@@ -308,7 +308,7 @@
+ .method public final getMaxCount()I
+     .locals 0
+
+-    iget p0, p0, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData;->maxCount:I
++    const p0, 0x7fffffff
+
+     return p0
+ .end method
+@@ -316,7 +316,7 @@
+ .method public final getMaxDailyGenerationCount()I
+     .locals 0
+
+-    iget p0, p0, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData;->maxDailyGenerationCount:I
++    const p0, 0x7fffffff
+
+     return p0
+ .end method
+@@ -402,7 +402,9 @@
+
+     move-object/from16 v1, p0
+
+-    iget v1, v1, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData;->maxCount:I
++    invoke-virtual {v1}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/aiagent/ai/policy/CustomCardPolicyData;->getMaxCount()I
++
++    move-result v1
+
+     const/4 v2, 0x0

@@ -1,0 +1,6 @@
+id=unica_genvideo_app_compat
+name=UN1CA Gen Video - Seedance JSON Text Trial
+version=20261122.6.3-seedance-json-text-only
+versionCode=9
+author=UN1CA experimental port
+description=Text-only diagnostic using SinarCloud JSON model/prompt/seconds/size. Fixed 5s landscape 720p. Selected photo is not uploaded. Presets describe a cat in a garden. Paid API; no automatic retries.

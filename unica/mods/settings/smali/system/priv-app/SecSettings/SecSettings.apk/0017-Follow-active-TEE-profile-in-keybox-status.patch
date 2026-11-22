@@ -1,0 +1,251 @@
+From: UN1CA <unica@local>
+Subject: [PATCH] Follow the Play services TEE profile in keybox status
+
+--- a/smali_classes4/io/mesalabs/unica/settings/keybox/KeyboxUtils.smali
++++ b/smali_classes4/io/mesalabs/unica/settings/keybox/KeyboxUtils.smali
+@@ -35,13 +35,7 @@
+ .method public static hasKeyboxData(Landroid/content/Context;)Z
+     .locals 1
+ 
+-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object p0
+-
+-    const-string v0, "unica_keybox_data"
+-
+-    invoke-static {p0, v0}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lio/mesalabs/unica/keybox/ProfileStatus;->keybox(Landroid/content/Context;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+@@ -1075,13 +1069,7 @@
+ 
+     const-string v1, "KeyboxUtils"
+ 
+-    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+-
+-    move-result-object p0
+-
+-    const-string v2, "unica_keybox_data"
+-
+-    invoke-static {p0, v2}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lio/mesalabs/unica/keybox/ProfileStatus;->keybox(Landroid/content/Context;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+--- a/smali_classes4/io/mesalabs/unica/settings/keybox/KeyboxPreferenceController.smali
++++ b/smali_classes4/io/mesalabs/unica/settings/keybox/KeyboxPreferenceController.smali
+@@ -283,7 +283,24 @@
+ 
+     const/4 v2, 0x0
+ 
+-    iget-object p0, p0, Lio/mesalabs/unica/settings/keybox/KeyboxPreferenceController;->mContentObserver:Landroid/database/ContentObserver;
++    const-string v1, "unica_keybox_profiles"
++
++    invoke-static {v1}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/settings/keybox/KeyboxPreferenceController;->mContentObserver:Landroid/database/ContentObserver;
++
++    const/4 p0, 0x0
++
++    invoke-virtual {v0, v1, p0, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++
++    sget-object v1, Lio/mesalabs/unica/settings/keybox/KeyboxPreferenceController;->KEYBOX_DATA_URI:Landroid/net/Uri;
++
++    move-object p0, v2
++
++    const/4 v2, 0x0
++
+ 
+     invoke-virtual {v0, v1, v2, p0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+ 
+
+diff --git a/smali_classes4/io/mesalabs/unica/keybox/ProfileStatus.smali b/smali_classes4/io/mesalabs/unica/keybox/ProfileStatus.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/keybox/ProfileStatus.smali
+@@ -0,0 +1,181 @@
++.class public final Lio/mesalabs/unica/keybox/ProfileStatus;
++.super Ljava/lang/Object;
++.source "ProfileStatus.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .registers 1
++
++    .line 11
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static keybox(Landroid/content/Context;)Ljava/lang/String;
++    .registers 3
++
++    .line 13
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "unica_keybox_profiles"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 14
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object p0
++
++    const-string v1, "unica_keybox_data"
++
++    invoke-static {p0, v1}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    .line 13
++    invoke-static {v0, p0}, Lio/mesalabs/unica/keybox/ProfileStatus;->select(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++.end method
++
++.method static select(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    .registers 13
++
++    .line 18
++    const/4 v0, 0x0
++
++    :try_start_1
++    invoke-static {p0}, Lio/mesalabs/unica/keybox/Profiles;->load(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object p0
++
++    .line 19
++    const-string v1, "profiles"
++
++    invoke-virtual {p0, v1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
++
++    move-result-object v1
++
++    .line 20
++    nop
++
++    .line 21
++    const/4 v2, 0x0
++
++    move-object v4, v0
++
++    move-object v5, v4
++
++    move v3, v2
++
++    :goto_10
++    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
++
++    move-result v6
++
++    if-ge v3, v6, :cond_49
++
++    .line 22
++    invoke-virtual {v1, v3}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
++
++    move-result-object v6
++
++    .line 23
++    const-string v7, "scope"
++
++    invoke-virtual {v6, v7}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v7
++
++    const-string v8, "all"
++
++    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v7
++
++    if-eqz v7, :cond_29
++
++    move-object v5, v6
++
++    .line 24
++    :cond_29
++    const-string v7, "apps"
++
++    invoke-virtual {v6, v7}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
++
++    move-result-object v7
++
++    .line 25
++    move v8, v2
++
++    :goto_30
++    invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
++
++    move-result v9
++
++    if-ge v8, v9, :cond_46
++
++    .line 26
++    invoke-virtual {v7, v8}, Lorg/json/JSONArray;->getString(I)Ljava/lang/String;
++
++    move-result-object v9
++
++    const-string v10, "com.google.android.gms"
++
++    invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v9
++
++    if-eqz v9, :cond_43
++
++    move-object v4, v6
++
++    .line 25
++    :cond_43
++    add-int/lit8 v8, v8, 0x1
++
++    goto :goto_30
++
++    .line 21
++    :cond_46
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_10
++
++    .line 28
++    :cond_49
++    if-nez v4, :cond_4c
++
++    move-object v4, v5
++
++    .line 29
++    :cond_4c
++    if-nez v4, :cond_4f
++
++    goto :goto_53
++
++    :cond_4f
++    invoke-static {p0, v4, p1}, Lio/mesalabs/unica/keybox/Profiles;->xml(Lorg/json/JSONObject;Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++    :try_end_53
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_53} :catch_54
++
++    :goto_53
++    return-object v0
++
++    .line 30
++    :catch_54
++    move-exception p0
++
++    .line 32
++    return-object v0
++.end method
+

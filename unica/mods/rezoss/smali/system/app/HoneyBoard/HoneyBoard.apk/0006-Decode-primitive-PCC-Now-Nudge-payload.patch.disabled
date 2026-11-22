@@ -1,0 +1,43 @@
+Subject: [PATCH] Decode primitive PCC Now Nudge before retention hook
+
+--- a/smali_classes2/com/samsung/android/honeyboard/base/suggestedreplies/receiver/SuggestedRepliesReceiver.smali
++++ b/smali_classes2/com/samsung/android/honeyboard/base/suggestedreplies/receiver/SuggestedRepliesReceiver.smali
+@@ -1227,4 +1227,38 @@
+ 
++.method private static decodePccKeyboardNudge(Landroid/content/Intent;)V
++    .locals 3
++
++    if-eqz p0, :pcc_chip_done
++    const-string v0, "com.samsung.android.intent.action.NOW_NUDGE"
++    invoke-virtual {p0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :pcc_chip_done
++    invoke-virtual {p0}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
++    move-result-object v0
++    if-eqz v0, :pcc_chip_done
++    const-string v2, "SUGGESTIONS"
++    invoke-virtual {v0, v2}, Landroid/os/BaseBundle;->get(Ljava/lang/String;)Ljava/lang/Object;
++    move-result-object v0
++    instance-of v1, v0, [Ljava/lang/String;
++    if-eqz v1, :pcc_chip_done
++    check-cast v0, [Ljava/lang/String;
++    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++    move-result-object v0
++    new-instance v1, Ljava/util/ArrayList;
++    invoke-direct {v1, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
++    invoke-virtual {p0, v2}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
++    invoke-virtual {p0, v2, v1}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
++    const-string v0, "RezossPccNudge"
++    const-string v1, "decoded NOW_NUDGE strings"
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :pcc_chip_done
++    return-void
++.end method
++
+ .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+     .locals 5
++
++    invoke-static {p2}, Lcom/samsung/android/honeyboard/base/suggestedreplies/receiver/SuggestedRepliesReceiver;->decodePccKeyboardNudge(Landroid/content/Intent;)V
+ 

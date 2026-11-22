@@ -54,7 +54,7 @@ export const KEYBOX_RE = /^[^\x00-\x1f\x7f/\\]+$/;
 // `harvested` reuses the
 // value harvested from the device (captured from the real TEE, or fabricated when the harvest
 // could not read one); `system_property` reads the build property.
-export const PATCH_RE = /^(today|no|harvested|system_property|YYYY-MM-05|\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)$/;
+export const PATCH_RE = /^(pif|today|no|harvested|system_property|YYYY-MM-05|\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)$/;
 // harvested | system_property | "16" | "16.0.0" | packed integer like "160000"
 export const OSVER_RE = /^(harvested|system_property|\d+(\.\d+){0,2})$/;
 // Per-profile operation mode.
@@ -93,8 +93,9 @@ const ROM_FIELDS = [
   //     "use the harvested value" — so these are optional, not required. ---
   {
     key: "patchSystem", path: ["patchLevel", "system"], label: "System patch",
-    group: "levels", type: "patch", re: PATCH_RE, required: false, default: "today",
-    picks: ["system_property", "today", "no"],
+    group: "levels", type: "patch", re: PATCH_RE, required: false, default: "pif",
+    picks: ["pif", "system_property", "today", "no"],
+    help: "pif: automatically follow the current PIF system patch date.",
   },
   {
     key: "patchVendor", path: ["patchLevel", "vendor"], label: "Vendor patch",
@@ -129,7 +130,7 @@ const ROM_FIELDS = [
   },
   {
     key: "autoIncludeNewApps", path: ["autoIncludeNewApps"], label: "Include remaining apps",
-    group: "apps", type: "toggle", required: false, default: false,
+    group: "apps", type: "toggle", required: false, default: true,
     help: "Targets all owner-user apps not assigned to another profile. Apps are discovered " +
       "on a rescan, not watched for live.",
   },

@@ -9,6 +9,10 @@ public final class RomStoreTest {
     static void reject(Action action)throws Exception {try{action.run();throw new AssertionError("Accepted unsafe edit");}catch(IllegalArgumentException|JSONException expected){}}
     static JSONObject request(String key,Object value)throws Exception{return new JSONObject().put(key,value);}
     public static void main(String[] args)throws Exception {
+        String detail=DetailedDiagnostics.sanitize("I/TEESimulator( 42): km [10319 com.google.android.gms r01] PatchAttest: emitted 5-cert chain rc=0 key=abcdef serial=12345 nonce=0123456789abcdef0123456789abcdef");
+        if(!DetailedDiagnostics.sanitize("I/TEESimulator( 42): -----BEGIN EC PRIVATE KEY-----").contains("omitted"))throw new AssertionError("Private key logging");
+        if(!detail.contains("emitted 5-cert chain")||!detail.contains("com.google.android.gms")||detail.contains("serial=12345")||detail.contains("key=abcdef"))throw new AssertionError("Detailed log sanitization");
+        if(!Profiles.defaults().getJSONArray("profiles").getJSONObject(0).getString("scope").equals("all"))throw new AssertionError("Default app scope");
         RomStore store=new RomStore(new android.content.Context());
         JSONObject original=Profiles.defaults();original.put("futureMetadata","keep");
         original.getJSONObject("keyboxes").put("My Keybox (1).xml","PRIVATE-SIGNER-CONTENT");
@@ -16,6 +20,8 @@ public final class RomStoreTest {
         profile.put("keybox","My Keybox (1).xml").put("scope","all").put("deviceIds",new JSONObject().put("model","legacy-preserved"));
         Settings.Secure.values.put(Profiles.SETTING,original.toString());
         Settings.Secure.values.put("unica_keybox_data","LEGACY-CURRENT-PRIVATE-CONTENT");
+        JSONObject unsetPatch=store.call("patchStatus",new JSONObject()).getJSONObject("profiles").getJSONObject("unica");
+        if(!unsetPatch.getString("selected").equals("pif")||!unsetPatch.getString("effective").equals("2026-11"))throw new AssertionError("Unset system patch must follow PIF");
         JSONObject loaded=store.call("configLoad",new JSONObject()).getJSONObject("config");
         if(loaded.toString().contains("PRIVATE"))throw new AssertionError("Keybox secret exported to WebView");
         JSONObject edit=loaded.getJSONObject("profiles").getJSONObject("unica");

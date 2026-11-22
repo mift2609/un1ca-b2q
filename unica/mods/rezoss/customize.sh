@@ -17,6 +17,9 @@ fi
 # =============================================================================
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$MODPATH" "system_ext" "." 0 0 755 "u:object_r:system_file:s0"
+# Override the legacy China overlay with the global One UI 9.5 donor.
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/priv-app/SamsungSmartSuggestions" 0 0 755 "u:object_r:system_file:s0"
 source "$MODPATH/memory/integrate.sh" || return 1
 LOG "- Adding mountless AOSP zip boot animation support"
 ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
@@ -49,16 +52,16 @@ REZOSS_SMARTSUGGESTIONS_TMP="$TMP_DIR/rezoss_smartsuggestions_dev_mode"
 REZOSS_SMARTSUGGESTIONS_CERT_PREFIX="aosp"
 $ROM_IS_OFFICIAL && REZOSS_SMARTSUGGESTIONS_CERT_PREFIX="unica"
 EVAL "rm -rf \"$REZOSS_SMARTSUGGESTIONS_TMP\" && mkdir -p \"$REZOSS_SMARTSUGGESTIONS_TMP\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes11.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes11.dex\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes13.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes13.dex\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes14.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes14.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes12.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes12.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes3.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes3.dex\""
 EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes15.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes16.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes16.dex\""
 EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" AndroidManifest.xml > \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes14.dex\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes11.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes13.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes16.dex\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes12.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes3.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
 EVAL "cp -a \"$REZOSS_SMARTSUGGESTIONS_APK\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.apk\""
-EVAL "cd \"$REZOSS_SMARTSUGGESTIONS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes11.dex classes13.dex classes14.dex classes15.dex AndroidManifest.xml"
+EVAL "cd \"$REZOSS_SMARTSUGGESTIONS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes12.dex classes3.dex classes15.dex classes16.dex AndroidManifest.xml"
 EVAL "signapk \"$SRC_DIR/security/${REZOSS_SMARTSUGGESTIONS_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${REZOSS_SMARTSUGGESTIONS_CERT_PREFIX}_platform.pk8\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.apk\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.signed.apk\""
 EVAL "mv -f \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.signed.apk\" \"$REZOSS_SMARTSUGGESTIONS_APK\""
 SET_METADATA "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" 0 0 644 "u:object_r:system_file:s0"
@@ -73,17 +76,11 @@ if ! grep -q 'android:extractNativeLibs="true"' "$REZOSS_SMARTSUGGESTIONS_DECODE
     return 1
 fi
 unset REZOSS_SMARTSUGGESTIONS_DECODED
-LOG "- Applying SmartSuggestions China compatibility patch"
+# The China custom-card schema patches 0010-0013 and 0025 are retired for
+# the global 9.5 donor. Do not apply them to its new category/skill schema.
+LOG "- Applying SmartSuggestions global One UI 9.5 compatibility patches"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0010-China-SmartSuggestions-compatibility.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0011-Enable-Netflix-custom-card-helpers-and-forced-skills.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0012-Bind-event-travel-custom-card-sources.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0013-Allow-calendar-travel-custom-card-prompts.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0025-Remove-Custom-Card-category-limit.patch"
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0009-Fix-Notification-Summary-settings-action.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0014-Allow-Now-Brief-recall-calendar-reminder-fallback.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
@@ -107,6 +104,16 @@ if [[ "$UNICA_ENABLE_NATIVE_NOW_NUDGE" == "true" ]]; then
     for REZOSS_NUDGE_PATCH in "$MODPATH/aioskernel/native-now-nudge/"000[123456789]-*.patch; do
         APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" "$REZOSS_NUDGE_PATCH"
     done
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0010-Use-verified-legacy-SamsungAiCore-transport.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0012-Restore-legacy-PCC-keyboard-visibility.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0013-Restore-signed-PCC-action-URIs.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0014-Generate-notification-replies-before-shade-focus.patch"
+    # Primitive PCC chip transport is unverified; retain the stock ArrayList format.
+    # Sender 0011 and HoneyBoard receiver 0006 are retained as .patch.disabled.
     EVAL "bash \"$MODPATH/aioskernel/native-now-nudge/build_client_helper.sh\" \"$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk\"" || return 1
     # Paradigm applied its incompatible native-model bypass before this mod.
     # Supply recall-specific inference while keeping Samsung's parser/validators.
@@ -131,34 +138,42 @@ fi
 #     'getSUPPORT_AI_SUGGESTION_EDITABLE_CARD_CHN()Z' \
 #     'true' \
 #     > /dev/null
+LOG "- Enabling native News and Spotify custom card providers on the 20263 base"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0030-Enable-native-News-and-Spotify-custom-card-subjects.patch"
+LOG "- Removing local SmartSuggestions custom card quotas"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0028-Remove-local-custom-card-count-and-daily-generation-limits.patch"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0029-Backport-private-interface-database-helper-calls.patch"
 LOG "- Patching SmartSuggestions Now Nudge experimental runtime gates"
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isAvailableAccount(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isOnNowNudgesInApp(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isNowNudgesSwitchOn(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
     'checkAutofillSupported()Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
     'checkKeyboardLocale()Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/policy/AutofillPolicyManager.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/policy/AutofillPolicyManager.smali" "return" \
     'isNudgeAllowed(Landroid/content/ComponentName;)Z' \
     'true' \
     > /dev/null
@@ -994,6 +1009,11 @@ APPLY_PATCH "product" "overlay/framework-res__dm3qxxx__auto_generated_rro_produc
 LOG "- Patch product framework overlay Now Nudge notification allowlist"
 APPLY_PATCH "product" "overlay/framework-res__dm3qxxx__auto_generated_rro_product.apk" \
     "$MODPATH/rro/framework-res__dm3qxxx__auto_generated_rro_product.apk/0002-Add-Now-Nudge-notification-allow-packages.patch"
+# The 9.5 PCC services require the static vendor-intelligence role. Use the
+# framework default-holder resource, preserving the sandbox package checks.
+LOG "- Registering SmartSuggestions as default vendor intelligence"
+APPLY_PATCH "product" "overlay/framework-res__dm3qxxx__auto_generated_rro_product.apk" \
+    "$MODPATH/rro/framework-res__dm3qxxx__auto_generated_rro_product.apk/0003-Register-SmartSuggestions-vendor-intelligence-role.patch"
 
 # =============================================================================
 # Notification Highlights / Galaxy AI Stack
@@ -1053,17 +1073,19 @@ unset LOCAL_SUMMARY_ALLOWLIST
 unset LOCAL_SUMMARY_SERVICE_APK LOCAL_SUMMARY_SERVICE_DIR
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/app/SketchBook/SketchBook.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG "- Overlay S26U Notification highlights AI APKs"
-LOG "- Adding S26U One UI 9 Samsung Intelligence Voice Service"
+LOG "- Adding S26U One UI 9.5 Samsung Intelligence Voice Service"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/priv-app/SamsungIntelliVoiceServices" 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.intellivoiceservice.xml" 0 0 644 "u:object_r:system_file:s0"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungAiCore"
 if [[ "${UNICA_ENABLE_SAMSUNG_AICORE:-true}" == "true" ]]; then
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" 0 0 644 "u:object_r:system_file:s0"
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.aicore.xml" 0 0 644 "u:object_r:system_file:s0"
-    LOG "- Disabling SamsungAiCore neural-wallpaper pipeline"
+    LOG "- Applying tested SamsungAiCore One UI 9.5 PCC and wallpaper compatibility"
     APPLY_PATCH "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" \
-        "$MODPATH/aicore/SamsungAiCore.apk/0003-Disable-crashing-wallpaper-pipeline.patch"
+        "$MODPATH/aicore/SamsungAiCore95.apk/0001-Preserve-protected-PCC-binding-and-disabled-wallpaper.patch"
 else
     LOG "- Removing SamsungAiCore; UN1CA Qwen provider handles notification AI paths"
 fi
@@ -1132,21 +1154,19 @@ unset NMT_LANG S26U_NMT_TARGET_PRELOAD
 # DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.aicore")" \
     # "$WORK_DIR/system/system/priv-app/SamsungAiCore/SamsungAiCore.apk"
 
+# Keep the SCS request model mapping scoped to its two 9.5 interceptors.
+LOG "- Patch SamsungIntelliVoiceServices SCS device-model headers to SM-S948B"
+APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
+    "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0001-Use-S26U-device-model-for-SCS-requests.patch"
+
+# PCC callers still require the existing signature/privileged bind permission.
+if [[ "$UNICA_ENABLE_NATIVE_NOW_NUDGE" == "true" ]]; then
+    APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
+        "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0002-Allow-protected-SmartReply-binding-in-PCC.patch"
+fi
+
 UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT="${UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT:-false}"
 if [[ "$UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT" == "true" && "${UNICA_ENABLE_SAMSUNG_AICORE:-true}" == "true" && "${UNICA_ENABLE_AIOSKERNELSERVICE:-false}" == "true" ]]; then
-REZOSS_SIVS_MODEL_PATCHED_FILE="$APKTOOL_DIR/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk/smali/com/samsung/android/intellivoiceservice/common/connection/server/LlmClientInterceptor.smali"
-REZOSS_SIVS_MODEL_PATCH_MARKER="$APKTOOL_DIR/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk/.rezoss_s26u_device_model_patch_applied"
-if [ -f "$REZOSS_SIVS_MODEL_PATCHED_FILE" ] && grep -qF 'const-string v4, "SM-S948B"' "$REZOSS_SIVS_MODEL_PATCHED_FILE"; then
-    touch "$REZOSS_SIVS_MODEL_PATCH_MARKER"
-fi
-if [ ! -f "$REZOSS_SIVS_MODEL_PATCH_MARKER" ]; then
-    LOG "- Patch SamsungIntelliVoiceServices SCS device-model header to SM-S948B"
-    APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
-        "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0001-Use-S26U-device-model-for-SCS-requests.patch"
-    touch "$REZOSS_SIVS_MODEL_PATCH_MARKER"
-fi
-unset REZOSS_SIVS_MODEL_PATCHED_FILE REZOSS_SIVS_MODEL_PATCH_MARKER
-
 LOG "- Patch SamsungAiCore Vision Model device mapping"
 APPLY_PATCH "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" \
     "$MODPATH/aicore/SamsungAiCore.apk/0001-Map-dm-series-to-m3q-for-vision-model.patch"
@@ -1496,3 +1516,6 @@ fi
 
 # Experimental Wi-Fi modules must match the final selected kernel.
 source "$MODPATH/wondertap/integrate.sh" || return 1
+
+# S26U One UI 9.5 Gallery / Photo Editor Gen Video port (dm3q).
+source "$MODPATH/genvideo/integrate.sh" || return 1

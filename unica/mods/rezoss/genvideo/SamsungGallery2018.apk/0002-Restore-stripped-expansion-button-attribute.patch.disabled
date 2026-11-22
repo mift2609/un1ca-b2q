@@ -1,0 +1,16 @@
+--- a/res/values/attrs.xml
++++ b/res/values/attrs.xml
+@@ -2571,4 +2571,5 @@
+     <attr name="yearTodayStyle" format="reference" />
+     <attr name="yesNoPreferenceStyle" format="reference" />
+     <attr name="zOrderOnTop" format="boolean" />
++    <attr name="state_expansion_button_floated" format="boolean" />
+ </resources>
+--- a/res/values/public.xml
++++ b/res/values/public.xml
+@@ -17490,4 +17490,5 @@
+     <public type="xml" name="sharing_album_setting" id="0x7f170022" />
+     <public type="xml" name="sharing_service" id="0x7f170023" />
+     <public type="xml" name="zoom_enhancer_screen" id="0x7f170024" />
++    <public type="attr" name="state_expansion_button_floated" id="0x7f0405c3" />
+ </resources>

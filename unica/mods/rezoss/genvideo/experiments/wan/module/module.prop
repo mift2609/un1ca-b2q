@@ -1,0 +1,6 @@
+id=unica_genvideo_app_compat
+name=UN1CA Gen Video - Samsung First, Wan Fallback
+version=20261122.5-samsung-first-experimental
+versionCode=5
+author=UN1CA experimental port
+description=Tries Samsung Gen Video first, then one Wan fallback on failure. Wan uploads your photo to prithivMLmods/Wan2.2-Fast, supports one photo and 3-5 seconds at approx 480p. Presets use translated prompts; free quota applies.
