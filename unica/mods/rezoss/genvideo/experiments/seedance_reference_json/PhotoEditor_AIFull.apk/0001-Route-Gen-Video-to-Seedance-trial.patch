@@ -5,7 +5,7 @@
  .method public cancel()V
      .locals 2
 +
-+    invoke-static {p0}, Lcom/unica/genvideo/SeedanceVideoClient;->cancel(Ljava/lang/Object;)V
++    invoke-static {p0}, Lcom/unica/genvideo/GenVideoClient;->cancel(Ljava/lang/Object;)V
  
      iget-object v0, p0, Lcom/samsung/android/connsource/direct/scs/vgm/VgmClient;->cancelRequested:Ljava/util/concurrent/atomic/AtomicBoolean;
  
@@ -25,7 +25,7 @@
 +
 +    move-object v5, p1
 +
-+    invoke-static/range {v0 .. v5}, Lcom/unica/genvideo/SeedanceVideoClient;->tryStart(Ljava/lang/Object;Lcom/samsung/android/connsource/direct/scs/vgm/VgmConnData;Lcom/samsung/android/lvmcommon/ai/AIDelegate$Callback;Lcom/samsung/android/connsource/connector/RequestCancellation;Ljava/lang/Runnable;Landroid/content/Context;)Z
++    invoke-static/range {v0 .. v5}, Lcom/unica/genvideo/GenVideoClient;->tryStart(Ljava/lang/Object;Lcom/samsung/android/connsource/direct/scs/vgm/VgmConnData;Lcom/samsung/android/lvmcommon/ai/AIDelegate$Callback;Lcom/samsung/android/connsource/connector/RequestCancellation;Ljava/lang/Runnable;Landroid/content/Context;)Z
 +
 +    move-result v0
 +

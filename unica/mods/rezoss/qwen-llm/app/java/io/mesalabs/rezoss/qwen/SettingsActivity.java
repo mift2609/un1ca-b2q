@@ -25,7 +25,7 @@ public final class SettingsActivity extends Activity {
     private final ExecutorService storage=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private LinearLayout page;
-    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState,videoRoute,videoKey;
+    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState,videoRoute,videoKey,videoProvider,videoEndpoint,videoModel;
     private String endpoint,model;
     private boolean dark;
     private String localModelName(){
@@ -39,6 +39,10 @@ public final class SettingsActivity extends Activity {
         boolean night=(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
         setTheme(night?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(state);
+        if(android.os.Build.VERSION.SDK_INT>=33 && VideoSettingsStore.enabled(this)
+                && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    !=android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7302);
         String localModel=localModelName();LABELS[0]="ROM default ("+localModel+")";
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         dark=(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
@@ -71,11 +75,13 @@ public final class SettingsActivity extends Activity {
         TextView videoTitle=new TextView(this);videoTitle.setText("Video Generator");videoTitle.setTextSize(21);videoTitle.setTextColor(text());videoTitle.setPadding(dp(12),dp(12),dp(12),dp(12));page.addView(videoTitle);
         LinearLayout video=card(transparent);
         videoRoute=row(video,"",this::chooseVideo);
-        row(video,"Provider\nGoogle Omni · "+VideoSettingsStore.MODEL,null);
+        videoProvider=row(video,"",this::configureVideo);
+        videoEndpoint=row(video,"",this::saveVideoKey);
+        videoModel=row(video,"",this::saveVideoKey);
         videoKey=row(video,"",this::saveVideoKey);
-        row(video,"Remove Google video API key",()->new AlertDialog.Builder(this).setMessage("Remove the video key and use Samsung only?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{VideoSettingsStore.clear(this);main.post(this::refresh);})).show());
-        note("Gallery tries Samsung first. When Google Omni fallback is enabled, a Samsung failure sends the selected photos and preset identifier or custom prompt to Google. Gallery duration, orientation and resolution are preserved. Google API billing is separate from Flow credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
-        note("Preset identifiers are experimental: Omni may not reproduce Samsung's preset behavior. There is one Google attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
+        row(video,"Remove video API key",()->new AlertDialog.Builder(this).setMessage("Remove the video key and use Samsung only?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{VideoSettingsStore.clear(this);main.post(this::refresh);})).show());
+        note("Gallery tries Samsung first. When video API fallback is enabled, a Samsung failure sends the selected photos and preset identifier or custom prompt to the selected provider. Gallery duration, orientation and resolution are preserved. Provider API billing is separate from subscription credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
+        note("Preset identifiers are experimental: API models may not reproduce Samsung's preset behavior. There is one generation attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
         setContentView(scroll);refresh();
     }
     private int text(){return dark?Color.WHITE:0xff111111;}
@@ -110,21 +116,38 @@ public final class SettingsActivity extends Activity {
         setRow(screening,"Call Screening\n"+label(ApiSettingsStore.backend(this,true)));
         setRow(memory,"Memory backend\n"+label(ApiSettingsStore.memoryBackend(this)));
         setRow(endpointRow,"API endpoint\n"+host+"\n"+endpoint);setRow(modelRow,"API model\n"+(model.isEmpty()?"Not configured":model));
-        setRow(videoRoute,"Video backend\n"+(VideoSettingsStore.enabled(this)?"Samsung first → Google Omni on failure":"Samsung only"));
-        setRow(videoKey,"Google video API key\n"+(VideoSettingsStore.hasKey(this)?"Key saved; never displayed":"No Google video key saved"));
+        setRow(videoRoute,"Video backend\n"+(VideoSettingsStore.enabled(this)?"Samsung first → "+VideoSettingsStore.label(this)+" on failure":"Samsung only"));
+        setRow(videoProvider,"Provider\n"+VideoSettingsStore.label(this));
+        setRow(videoEndpoint,"API endpoint\n"+VideoSettingsStore.endpoint(this));
+        setRow(videoModel,"API model\n"+VideoSettingsStore.model(this));
+        setRow(videoKey,"Save video configuration / key\n"+(VideoSettingsStore.hasKey(this)?"Key saved; never displayed":"No video API key saved"));
         setRow(keyState,"Save API configuration / key\n"+(ApiSettingsStore.hasSavedKey(this)?"Key saved; never displayed":"No API key saved"));
     }
     private void chooseVideo(){
-        new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, Google Omni on failure"},(d,i)->{
+        new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure"},(d,i)->{
             if(i==0){storage.execute(()->{try{VideoSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save video settings.");}});return;}
-            new AlertDialog.Builder(this).setTitle("Enable Google Omni fallback?").setMessage("After Samsung fails, selected Gallery photos and the preset identifier or your prompt will be sent to Google using your saved video API key. Google API charges may apply. This does not use Flow subscription credits.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid Google video API key first.");}})).show();
+            new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and the preset identifier or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
         }).show();
     }
-    private void saveVideoKey(){
-        EditText key=new EditText(this);key.setSingleLine(true);key.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);key.setHint("Google AI Studio API key");
-        new AlertDialog.Builder(this).setTitle("Google Omni video API key").setMessage("Saved separately from text-provider keys. Saving returns Video Generator to Samsung only; enable fallback afterward.").setView(key).setNegativeButton("Cancel",(d,w)->key.setText("")).setPositiveButton("Save",(d,w)->{
-            String value=key.getText().toString();key.setText("");storage.execute(()->{try{VideoSettingsStore.save(this,value);main.post(this::refresh);}catch(Exception e){error("Could not save video key. Use a single-line Google API key without spaces.");}});
-        }).show();
+    private void configureVideo(){
+        new AlertDialog.Builder(this).setTitle("Video API provider").setItems(new String[]{"Google Gemini Omni API","OpenRouter API","Custom API"},(d,i)->
+            videoConfig(new String[]{"google","openrouter","custom"}[i])).show();
+    }
+    private void saveVideoKey(){videoConfig(VideoSettingsStore.provider(this));}
+    private void videoConfig(String provider){
+        LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(dp(20),dp(8),dp(20),0);
+        EditText url=new EditText(this);url.setSingleLine(true);url.setHint("HTTPS video endpoint");
+        url.setText(VideoSettingsStore.endpoint(this,provider));
+        url.setEnabled("custom".equals(provider));fields.addView(url);
+        EditText model=new EditText(this);model.setSingleLine(true);model.setHint("Video model ID");
+        model.setText(VideoSettingsStore.model(this,provider));fields.addView(model);
+        EditText key=new EditText(this);key.setSingleLine(true);key.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setHint("API key (blank keeps key for same endpoint)");fields.addView(key);
+        new AlertDialog.Builder(this).setTitle("Video API configuration").setMessage("Custom API must support OpenRouter-compatible POST /videos, job polling and MP4 content download with Bearer authentication. Saving switches to Samsung only; enable fallback afterward.")
+            .setView(fields).setNegativeButton("Cancel",(d,w)->key.setText("")).setPositiveButton("Save",(d,w)->{
+                String u=url.getText().toString(),m=model.getText().toString(),k=key.getText().toString();key.setText("");
+                storage.execute(()->{try{VideoSettingsStore.save(this,provider,u,m,k);main.post(this::refresh);}catch(Exception e){error(e instanceof IllegalArgumentException?e.getMessage():"Could not save video configuration.");}});
+            }).show();
     }
     private void chooseMemory(){
         new AlertDialog.Builder(this).setTitle("Memory backend").setItems(LABELS,(d,i)->{

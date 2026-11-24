@@ -75,6 +75,8 @@ final class ApiClient {
             ACTIVE.put(requestId, connection);
         }
         java.util.concurrent.ScheduledFuture<?> expiry=TIMER.schedule(()->connection.disconnect(),Math.max(1,deadline-SystemClock.elapsedRealtime()),java.util.concurrent.TimeUnit.MILLISECONDS);
+        final long started = SystemClock.elapsedRealtime();
+        String stage = "configure";
         try {
             if(SystemClock.elapsedRealtime()>=deadline)throw new ApiException("deadline");
             connection.setInstanceFollowRedirects(false);
@@ -87,11 +89,17 @@ final class ApiClient {
             connection.setDoOutput(true);
             byte[] body = payload.toString().getBytes(StandardCharsets.UTF_8);
             connection.setFixedLengthStreamingMode(body.length);
-            try (OutputStream output = connection.getOutputStream()) { output.write(body); }
+            stage = "connect";
+            try (OutputStream output = connection.getOutputStream()) {
+                stage = "request_write";
+                output.write(body);
+            }
             if (Thread.currentThread().isInterrupted()) throw new ApiException("cancelled");
+            stage = "response_headers";
             int status = connection.getResponseCode();
             if (status < 200 || status >= 300) throw new ApiException("api_http_" + status);
             byte[] response;
+            stage = "response_read";
             try (InputStream input = connection.getInputStream()) {
                 ByteArrayOutputStream output = new ByteArrayOutputStream();
                 byte[] block = new byte[4096];
@@ -104,6 +112,7 @@ final class ApiClient {
                 }
                 response = output.toByteArray();
             }
+            stage = "response_parse";
             JSONObject result = new JSONObject(new String(response, StandardCharsets.UTF_8));
             JSONArray choices = result.optJSONArray("choices");
             JSONObject choice = choices == null || choices.length() == 0 ? null : choices.optJSONObject(0);
@@ -115,10 +124,13 @@ final class ApiClient {
             content = content.trim();
             if (content.isEmpty() || content.length() > (memory?32768:MAX_OUTPUT_CHARS))
                 throw new ApiException("invalid_output");
+            networkDiagnostic("success", stage, SystemClock.elapsedRealtime() - started, null, maxTokens);
             return content;
         } catch (ApiException failure) {
+            networkDiagnostic(failure.status, stage, SystemClock.elapsedRealtime() - started, failure, maxTokens);
             throw failure;
         } catch (IOException failure) {
+            networkDiagnostic(networkCategory(failure, stage), stage, SystemClock.elapsedRealtime() - started, failure, maxTokens);
             if (SystemClock.elapsedRealtime() >= deadline) throw new ApiException("deadline");
             if (Thread.currentThread().isInterrupted()) throw new ApiException("cancelled");
             throw new ApiException("network_error");
@@ -129,6 +141,42 @@ final class ApiClient {
             synchronized (ACTIVE) { if (ACTIVE.get(requestId) == connection) ACTIVE.remove(requestId); }
             connection.disconnect();
         }
+    }
+
+    // Keep the provider status contract unchanged. Never log exception messages,
+    // stack traces, URLs, keys, prompts, model output or request identifiers.
+    static String networkCategory(IOException failure, String stage) {
+        Throwable cause = failure;
+        for (int i = 0; cause != null && i < 8; i++, cause = cause.getCause()) {
+            if (cause instanceof java.net.UnknownHostException) return "dns";
+            if (cause instanceof javax.net.ssl.SSLException
+                    || cause instanceof java.security.cert.CertificateException) return "tls";
+            if (cause instanceof java.net.SocketTimeoutException)
+                return "connect".equals(stage) ? "connect_timeout" : "response_read".equals(stage)
+                        ? "response_read_timeout" : "response_timeout";
+            if (cause instanceof java.net.ConnectException) return "connection_refused_or_unreachable";
+        }
+        return "response_read".equals(stage) ? "response_read_io" : "transport_io";
+    }
+
+    static String causeClasses(Throwable failure) {
+        StringBuilder result = new StringBuilder();
+        java.util.Set<Throwable> seen = java.util.Collections.newSetFromMap(
+                new java.util.IdentityHashMap<Throwable, Boolean>());
+        for (int i = 0; failure != null && i < 8 && seen.add(failure); i++, failure = failure.getCause()) {
+            if (result.length() > 0) result.append('>');
+            result.append(failure.getClass().getName());
+        }
+        return result.length() == 0 ? "none" : result.toString();
+    }
+
+    private static void networkDiagnostic(String category, String stage, long elapsed, Throwable failure, int maxTokens) {
+        try {
+            android.util.Log.i("RezossApiTransport", "category=" + category
+                    + " stage=" + stage + " elapsedMs=" + elapsed
+                    + " maxTokens=" + maxTokens + " thread=" + Thread.currentThread().getId()
+                    + " causes=" + causeClasses(failure));
+        } catch (Throwable unavailable) { /* Diagnostics must not affect requests. */ }
     }
 
     static void cancel(String requestId) {

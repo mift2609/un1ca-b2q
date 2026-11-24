@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
+    <!-- The video foreground worker must retain network access while waiting for
+         generation/polling. Replaces the temporary root-module exemption. -->
+    <allow-in-power-save package="io.mesalabs.rezoss.qwen" />
     <allow-association target="com.samsung.android.smartsuggestions" allowed="io.mesalabs.unica.localsummary" />
     <allow-association target="io.mesalabs.unica.localsummary" allowed="com.samsung.android.smartsuggestions" />
     <allow-association target="io.mesalabs.unica.localsummary" allowed="android" />

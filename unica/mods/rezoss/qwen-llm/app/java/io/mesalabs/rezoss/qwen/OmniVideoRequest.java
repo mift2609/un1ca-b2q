@@ -33,8 +33,19 @@ final class OmniVideoRequest {
         if(text.trim().isEmpty()||text.length()>8000)throw new IOException("Invalid video prompt");
         input.put(new JSONObject().put("type","text").put("text",text));
         return new JSONObject().put("model",VideoSettingsStore.MODEL).put("input",input)
+                .put("background",true).put("store",true)
                 .put("response_format",new JSONObject().put("type","video").put("aspect_ratio",aspect)
                     .put("duration",seconds+"s").put("resolution",resolution));
+    }
+    /** OpenRouter video-generation schema, also used by compatible custom endpoints. */
+    static JSONObject routed(JSONObject request,String model)throws Exception {
+        JSONObject validated=build(request);
+        JSONArray input=validated.getJSONArray("input"),references=new JSONArray();
+        for(int i=0;i<input.length()-1;i++)references.put(new JSONObject().put("type","image_url")
+            .put("image_url",new JSONObject().put("url","data:image/jpeg;base64,"+input.getJSONObject(i).getString("data"))));
+        return new JSONObject().put("model",model).put("prompt",input.getJSONObject(input.length()-1).getString("text"))
+            .put("input_references",references).put("duration",request.getInt("seconds"))
+            .put("aspect_ratio",request.getString("aspect")).put("resolution",request.getString("resolution").replace("4k","4K"));
     }
     static String video(JSONObject reply) throws Exception {
         if(!"completed".equals(reply.optString("status")))throw new IOException("Google video generation did not complete");

@@ -129,7 +129,7 @@ public final class RomVideoClient {
         if (job != null) job.cancel();
     }
 
-    private static boolean backendEnabled(Context context) {
+    static boolean backendEnabled(Context context) {
         if(context==null)return false;
         try {
             android.os.Bundle config=context.getContentResolver().call(BRIDGE,"config",null,null);
@@ -178,9 +178,10 @@ public final class RomVideoClient {
                 List<Bitmap> images=content.getImages();if(images==null||images.isEmpty()||images.size()>6)throw new IllegalArgumentException("Omni supports 1 to 6 photos");
                 JSONArray refs=new JSONArray();for(Bitmap photo:images){checkActive();refs.put(imageFor(photo));}
                 GenVideoOptions options=content.getOptions();int seconds=options.getDurationSeconds()==null?5:options.getDurationSeconds();
+                seconds=ApiVideoOptions.seconds(context,content.getStyle(),seconds);
                 JSONObject request=new JSONObject().put("images",refs).put("mode",content.getMode().name())
                     .put("preset",content.getStyle()==null?"":content.getStyle()).put("prompt",content.getPrompt()==null?"":content.getPrompt())
-                    .put("seconds",seconds).put("aspect",options.getAspectRatio()).put("resolution",options.getResolution());
+                    .put("seconds",seconds).put("aspect",options.getAspectRatio()).put("resolution",ApiVideoOptions.resolution(context,options.getResolution()));
                 byte[] body=request.toString().getBytes(StandardCharsets.UTF_8);checkActive();data.transfer.prepare(check);
                 android.os.ParcelFileDescriptor[] in=android.os.ParcelFileDescriptor.createPipe(),out=android.os.ParcelFileDescriptor.createPipe();
                 try {

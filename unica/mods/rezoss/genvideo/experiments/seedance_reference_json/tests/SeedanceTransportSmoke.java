@@ -54,8 +54,8 @@ public final class SeedanceTransportSmoke {
             public Context getApplicationContext(){return this;}
             public File getFilesDir(){return dir;}
         };
-        client=Class.forName("com.unica.genvideo.SeedanceVideoClient");
-        jobType=Class.forName("com.unica.genvideo.SeedanceVideoClient$Job");
+        client=Class.forName("com.unica.genvideo.GenVideoClient");
+        jobType=Class.forName("com.unica.genvideo.GenVideoClient$Job");
         Constructor<?> ctor=jobType.getDeclaredConstructors()[0];ctor.setAccessible(true);
         job=ctor.newInstance(new Object(),null,null,new RequestCancellation(),null,context);
         field("deadline",Long.MAX_VALUE);

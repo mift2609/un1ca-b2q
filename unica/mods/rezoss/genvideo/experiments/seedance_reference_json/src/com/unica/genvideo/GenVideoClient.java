@@ -32,7 +32,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** Experimental SinarCloud Seedance backend. No Samsung credentials are forwarded. */
-public final class SeedanceVideoClient {
+public final class GenVideoClient {
     private static final String TAG = "UN1CA_SEEDANCE";
     private static final String BASE = "https://ai.sinarcloud.com";
     private static final int MAX_RESPONSE = 96 * 1024 * 1024;
@@ -40,7 +40,7 @@ public final class SeedanceVideoClient {
     private static final ConcurrentHashMap<Object, Job> JOBS = new ConcurrentHashMap<>();
     private static final Semaphore SLOT = new Semaphore(1);
 
-    private SeedanceVideoClient() {}
+    private GenVideoClient() {}
 
     public static boolean tryStart(Object owner, VgmConnData data,
             AIDelegate.Callback callback, RequestCancellation cancellation, Runnable finished) {
@@ -71,17 +71,17 @@ public final class SeedanceVideoClient {
             return prompt;
         }
         String style = content.getStyle();
-        String base = "Use the subjects in Image 1 and any additional reference images. Create a coherent short video using the supplied photographs as visual references. Keep the main subject recognizable. Begin the transformation immediately and maintain the requested visual style throughout the entire clip. ";
+        String base = "Use the supplied reference images to identify the main subject and relevant visual details. Preserve the subject's recognizable identity while applying the requested visual transformation. Adapt actions to the subject: use natural expressions for people and appropriate movement for animals or objects. Infer unspecified settings and supporting elements from the references. Begin the requested animation immediately. Do not add text, logos, or unrelated subjects. ";
         if (style == null) throw new IllegalArgumentException("Missing video preset");
         switch (style) {
-            case "retro_game": return base + "Transform the complete scene into a retro 16-bit pixel-art game: crisp square pixels, limited arcade palette, sprite-style subject animation, layered side-scrolling background and playful game-like movement. Avoid a photorealistic finish, text or logos.";
-            case "diorama": return base + "Tiny world: transform the scene into a handcrafted miniature tabletop diorama. The subject becomes a detailed tiny figurine among miniature scenery, with pronounced tilt-shift shallow depth of field, toy-like materials and a slow camera orbit revealing the tiny world. Gentle miniature subject movement.";
-            case "birthday": return base + "A lively birthday celebration around the subject: colorful confetti bursts and drifts, balloons gently float, warm party lights sparkle and the subject moves joyfully. Keep the celebration visible for the whole clip. No added lettering.";
-            case "good_vibes": return base + "An upbeat, joyful cinematic moment: natural subject movement, warm golden lighting, gentle breeze and a smooth camera push with a relaxed happy mood. Preserve the photograph's overall appearance.";
-            case "snap_cuts": return base + "A fast-cut montage of the SAME subject: alternate a wide view, a close-up and a playful angled composition with distinct quick cuts and snap zoom transitions. Energetic rhythmic editing, brief freeze-frame accents and consistent subject identity. Do not merely pan across one still image.";
-            case "doodle_deco": return base + "Keep the photographed subject recognizable and overlay animated hand-drawn doodles: outlined stars, hearts, flowers, curved motion strokes and playful squiggles visibly draw themselves around the subject, bounce and sparkle. The subject moves subtly while the doodles continuously animate. No words.";
-            case "collage": return base + "Turn the photo into a moving scrapbook collage: a recognizable cutout of the subject with white paper edges over layered torn colored paper, small overlapping photo cutouts, tape and stickers. Paper layers slide into place, bounce slightly and move with clear parallax. Maintain the paper-cut collage treatment, not a plain camera zoom.";
-            case "photo_booth": return base + "A playful photo-booth strip featuring the same subject in three framed snapshots. Introduce the frames in sequence with brief camera-flash transitions, varied cheerful poses or expressions, then display the finished vertical strip. Stable identity, clean white photo borders, no lettering.";
+            case "retro_game": return base + "Detailed 16-bit pixel art side-scrolling animation of the main subject moving dynamically across an environment inferred from the reference images. Smooth horizontal camera tracking as the character performs one energetic action appropriate to the subject, such as a jump to collect a glowing, floating retro item in mid-air. Layered parallax background, crisp pixel textures, vibrant retro color palette, and classic arcade game animation physics.";
+            case "diorama": return base + "Charming handcrafted stop-motion claymation diorama of the main subject inside a cozy, intricately detailed miniature setting inferred from the reference images. Subtle, slightly choppy stop-motion character animation with visible clay fingerprints, miniature craft textures, and tiny handmade props. Warm, focused overhead lighting and a shallow tilt-shift depth of field that emphasizes the miniature scale.";
+            case "birthday": return base + "Warm cinematic slow-motion portrait of the main subject in a festive celebration setting. Colorful helium balloons float gently upward out of frame as vibrant confetti and streamers rain down through the air. For a person, transition naturally from a soft smile to a bright, joyful laugh; for an animal or object, use gentle, appropriate movement in the festive scene. Cozy indoor ambiance with glowing warm bokeh fairy lights in the background, shallow depth of field, soft 35mm film grain, and rich, inviting color tones.";
+            case "good_vibes": return base + "Minimalist editorial studio portrait of the main subject against a clean, plain wall bathed in rich, warm golden-hour amber sunlight, casting a soft, elongated shadow behind them. Natural, relaxed subtle movement; for a person, a calm, confident expression toward the camera. Clean composition, warm analog color grading, soft directional lighting, and an effortless, serene mood.";
+            case "snap_cuts": return base + "Candid, sun-drenched handheld montage of the main subject in a location or activity inferred from the reference images. Fast-paced, natural jump cuts shifting between intimate close-ups, candid motion shots, wide scenic frames, and warm, unposed interactions with the camera where appropriate to the subject. Bright natural sunlight, organic camera movement, authentic documentary feel, and vibrant, airy color tones.";
+            case "doodle_deco": return base + "Vibrant mixed-media video of the main subject against a bold, solid-colored studio backdrop. Energetic, hand-drawn chalk and marker-style animations in white, yellow, pink, and light blue appear and dance dynamically around the subject, featuring sketchy outlines tracing their movement, twinkling stars, playful squiggles, and glowing accent shapes. High-contrast lighting, crisp editorial look, and upbeat pop-art energy.";
+            case "collage": return base + "Animated scrapbook collage set against a textured, crumpled off-white paper background. A central Polaroid-style frame showcases the main subject, while surrounding white-bordered photo cutouts and paper stickers of secondary moments or objects drawn from the reference images pop into frame sequentially with subtle stop-motion jitter. Accented with hand-drawn pastel stars, playful doodles, and strips of patterned washi tape. Tactile paper craft aesthetic with lively, rhythmic pacing.";
+            case "photo_booth": return base + "A four-panel 2x2 photo booth grid within a portrait canvas, framed by a soft pastel border, featuring the same main subject against a clean, neutral studio backdrop. The four panels animate and populate sequentially, each capturing a distinct, playful pose and candid expression for a person, or an appropriate variation in movement or viewing angle for an animal or object, before all four panels settle into gentle, synchronized motion. Bright, even studio lighting, crisp focus, and a fun, nostalgic photo booth aesthetic.";
             default: throw new IllegalArgumentException("Unsupported Seedance preset");
         }
     }

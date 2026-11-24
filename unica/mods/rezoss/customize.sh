@@ -112,6 +112,11 @@ if [[ "$UNICA_ENABLE_NATIVE_NOW_NUDGE" == "true" ]]; then
         "$MODPATH/aioskernel/native-now-nudge/0013-Restore-signed-PCC-action-URIs.patch"
     APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
         "$MODPATH/aioskernel/native-now-nudge/0014-Generate-notification-replies-before-shade-focus.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0015-Recheck-ambiguous-short-reply-language.patch"
+    # Distinguish repeated WhatsApp bubbles and reset chips for accepted new context.
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0016-Recognize-WhatsApp-bubble-identity-and-reset-stale-context.patch"
     # Primitive PCC chip transport is unverified; retain the stock ArrayList format.
     # Sender 0011 and HoneyBoard receiver 0006 are retained as .patch.disabled.
     EVAL "bash \"$MODPATH/aioskernel/native-now-nudge/build_client_helper.sh\" \"$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk\"" || return 1
@@ -480,6 +485,22 @@ _REZOSS_ENSURE_BOOTANIMATION_SELINUX()
 }
 
 _REZOSS_ENSURE_BOOTANIMATION_SELINUX
+
+# PCC creates translation floating windows through HWUI. Samsung libhwui looks
+# up CFMS during CanvasContext creation; a denied lookup stalls the UI thread.
+if $TARGET_OS_BUILD_SYSTEM_EXT_PARTITION; then
+    REZOSS_PCC_CIL="$WORK_DIR/system_ext/etc/selinux/system_ext_sepolicy.cil"
+else
+    REZOSS_PCC_CIL="$WORK_DIR/system/system/system_ext/etc/selinux/system_ext_sepolicy.cil"
+fi
+if [[ -f "$REZOSS_PCC_CIL" ]]; then
+    _REZOSS_APPEND_UNIQUE_LINE "$REZOSS_PCC_CIL" \
+        "(allow pcc_component CustomFrequencyManager_service (service_manager (find)))"
+else
+    LOGE "Missing system_ext SELinux policy for PCC CFMS lookup"
+    return 1
+fi
+unset REZOSS_PCC_CIL
 
 # =============================================================================
 # S26U One UI 9 Quick Share Apple Devices Extension
@@ -1057,6 +1078,7 @@ DELETE_FROM_WORK_DIR "system" "system/bin/unica-summary-llama"
 DELETE_FROM_WORK_DIR "system" "system/bin/unica-summary-llama-server"
 DELETE_FROM_WORK_DIR "system" "system/etc/unica/local-summary/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 ADD_TO_WORK_DIR "$MODPATH" "system" "system/etc/sysconfig/rezoss-ai-associations.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH" "system" "system/etc/default-permissions/default-permissions-rezoss-video.xml" 0 0 644 "u:object_r:system_file:s0"
 LOG "- Native dm3q local backend: $UNICA_LOCAL_LLM_BACKEND; separate model and optional APIs in UN1CA Extra Settings > AI backend settings"
 LOCAL_SUMMARY_ALLOWLIST="$WORK_DIR/system/system/etc/sysconfig/allowed-system-preload-apps.xml"
 if ! grep -q -F 'package="io.mesalabs.unica.localsummary"' "$LOCAL_SUMMARY_ALLOWLIST"; then

@@ -1,0 +1,42 @@
+Subject: [PATCH] Trace in-chat start state and fixed skip reasons
+
+Diagnostics only. Apply after diagnostic 0001. No register or branch changes.
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
+@@ -1716,6 +1716,8 @@
+ .method private final startSmartReply(Landroid/content/Context;Landroid/view/contentcapture/ContentCaptureSessionId;Ljava/lang/String;)V
+     .locals 18
+ 
++    invoke-static/range {p0 .. p3}, Lio/mesalabs/rezoss/ai/InChatGateTrace;->start(Ljava/lang/Object;Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v3, p2
+@@ -1761,6 +1763,8 @@
+ 
+     const-string/jumbo v0, "startSmartReply, enabled: false"
+ 
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InChatGateTrace;->reason(Ljava/lang/String;)V
++
+     invoke-static {v8, v0}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+@@ -1780,6 +1784,8 @@
+ 
+     const-string/jumbo v0, "startSmartReply, isSmartReplyOn: false, isNowNudgeOn: false"
+ 
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InChatGateTrace;->reason(Ljava/lang/String;)V
++
+     invoke-static {v8, v0}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+@@ -1800,6 +1806,8 @@
+     if-eqz v1, :cond_4
+ 
+     const-string/jumbo v0, "startSmartReply, already sent"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/InChatGateTrace;->reason(Ljava/lang/String;)V
+ 
+     invoke-static {v8, v0}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 

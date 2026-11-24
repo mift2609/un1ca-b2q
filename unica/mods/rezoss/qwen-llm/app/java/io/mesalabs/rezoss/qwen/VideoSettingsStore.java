@@ -27,24 +27,71 @@ final class VideoSettingsStore {
         if (!prefs(c).edit().putBoolean("enabled", enabled).commit()) throw new java.io.IOException("Cannot save video backend");
         if (!enabled) VideoProvider.cancelAll();
     }
+    static String provider(Context c) { return prefs(c).getString("provider", "google"); }
+    private static String profile(String provider,String field){return "profile_"+provider+"_"+field;}
+    static String endpoint(Context c,String provider){
+        return prefs(c).getString(profile(provider,"endpoint"),provider.equals(provider(c))?
+                endpoint(c):"google".equals(provider)?ENDPOINT:"openrouter".equals(provider)?
+                "https://openrouter.ai/api/v1/videos":"");
+    }
+    static String model(Context c,String provider){
+        String saved=prefs(c).getString(profile(provider,"model"),provider.equals(provider(c))?
+                prefs(c).getString("model",""):"");
+        return saved.isEmpty()&&!"custom".equals(provider)?"google/gemini-omni-1.2-flash":saved;
+    }
+    static String endpoint(Context c) { return prefs(c).getString("endpoint", ENDPOINT); }
+    static String model(Context c) { return prefs(c).getString("model", MODEL); }
+    static String label(Context c) {
+        return "google".equals(provider(c)) ? "Google Gemini Omni API" : "openrouter".equals(provider(c)) ? "OpenRouter API" : "Custom API";
+    }
     static synchronized void save(Context c, String value) throws Exception {
-        value = value == null ? "" : value.trim();
-        if (value.length() < 8 || value.length() > 4096 || !value.matches("[!-~]+"))
-            throw new IllegalArgumentException("Enter a single-line Google API key without spaces.");
-        if (!prefs(c).edit().putString("key", encrypt(value)).putBoolean("enabled", false).commit())
-            throw new java.io.IOException("Cannot save Google API key");
+        save(c, provider(c), endpoint(c), model(c), value);
+    }
+    static synchronized void save(Context c, String provider, String endpoint, String model, String value) throws Exception {
+        if (!provider.matches("google|openrouter|custom")) throw new IllegalArgumentException("Choose a video provider.");
+        endpoint = endpoint.trim(); model = model.trim(); value = value == null ? "" : value.trim();
+        try {
+            java.net.URI uri = java.net.URI.create(endpoint);
+            if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null
+                    || uri.getQuery() != null || uri.getFragment() != null || endpoint.length() > 2048)
+                throw new IllegalArgumentException();
+        } catch (IllegalArgumentException e) { throw new IllegalArgumentException("Enter an HTTPS video endpoint without credentials, query or fragment."); }
+        if ("google".equals(provider) && !ENDPOINT.equals(endpoint)
+                || "openrouter".equals(provider) && !"https://openrouter.ai/api/v1/videos".equals(endpoint))
+            throw new IllegalArgumentException("Use the provider's video endpoint or choose Custom API.");
+        if (model.isEmpty() || model.length() > 256 || !model.matches("[!-~]+"))
+            throw new IllegalArgumentException("Enter a single-line video model ID without spaces.");
+        String savedEndpoint=endpoint(c,provider);
+        String savedKey=prefs(c).getString(profile(provider,"key"),
+                provider.equals(provider(c))?prefs(c).getString("key",""):"");
+        if (value.isEmpty() && (!endpoint.equals(savedEndpoint) || savedKey.isEmpty()))
+            throw new IllegalArgumentException("Enter an API key for this provider and endpoint.");
+        if (!value.isEmpty() && (value.length() < 8 || value.length() > 4096 || !value.matches("[!-~]+")))
+            throw new IllegalArgumentException("Enter a single-line API key without spaces.");
+        // Migrate the previously active legacy profile before replacing active fields.
+        String previous=provider(c);
+        String previousEndpoint=endpoint(c),previousModel=model(c),previousKey=prefs(c).getString("key","");
+        String encrypted=value.isEmpty()?savedKey:encrypt(value);
+        SharedPreferences.Editor editor = prefs(c).edit().putString("provider", provider).putString("endpoint", endpoint)
+                .putString("model", model).putBoolean("enabled", false);
+        editor.putString(profile(previous,"endpoint"),previousEndpoint)
+                .putString(profile(previous,"model"),previousModel)
+                .putString(profile(previous,"key"),previousKey);
+        editor.putString(profile(provider,"endpoint"),endpoint)
+                .putString(profile(provider,"model"),model)
+                .putString(profile(provider,"key"),encrypted).putString("key",encrypted);
+        if (!editor.commit()) throw new java.io.IOException("Cannot save video configuration");
         VideoProvider.cancelAll();
     }
     static synchronized String key(Context c) throws Exception {
         String encrypted = prefs(c).getString("key", "");
-        if (encrypted.isEmpty()) throw new IllegalStateException("Save a Google video API key first.");
+        if (encrypted.isEmpty()) throw new IllegalStateException("Save a video API key first.");
         return decrypt(encrypted);
     }
     static synchronized void clear(Context c) {
-        prefs(c).edit().remove("key").putBoolean("enabled", false).commit();
+        prefs(c).edit().remove("key").remove(profile(provider(c),"key")).putBoolean("enabled", false).commit();
         VideoProvider.cancelAll();
-        try { KeyStore store=KeyStore.getInstance("AndroidKeyStore");store.load(null);store.deleteEntry(KEY_ALIAS); }
-        catch (Exception ignored) {}
+        // Other provider profiles share this encryption key. Do not invalidate them.
     }
 
     private static SecretKey key(boolean create) throws Exception {
