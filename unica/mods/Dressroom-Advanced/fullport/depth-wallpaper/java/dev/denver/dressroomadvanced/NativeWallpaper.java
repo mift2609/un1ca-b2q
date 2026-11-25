@@ -2,31 +2,101 @@ package dev.denver.dressroomadvanced;
 
 import android.app.WallpaperManager;
 import android.content.Context;
+import android.content.Intent;
+import android.database.ContentObserver;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
+import android.util.Log;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.security.MessageDigest;
 import java.util.LinkedHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Explicit callbacks from Samsung's layered renderer and wallpaper command endpoint. */
 public final class NativeWallpaper {
+    private static final String TAG = "Dressroom-Advanced";
+    private static final Uri SETTINGS = Uri.parse("content://io.mesalabs.unica.dressroomadvanced.settings");
+    private static final Uri SETTINGS_MASKS = Uri.parse("content://io.mesalabs.unica.dressroomadvanced.settings/masks");
+    private static final int MAX_MASK_BYTES = 16 * 1024 * 1024;
+    private static final int MAX_PIXELS = 8 * 1024 * 1024;
+    private static final float MAX_TILT_SHIFT = .025f;
     private static final ThreadLocal<Pass> pass = new ThreadLocal<>();
     private static final LinkedHashMap<String, WallpaperMotionChannel.Sink> clients = new LinkedHashMap<>();
     private static final WallpaperMotionPacket.Frame[] latest = new WallpaperMotionPacket.Frame[WallpaperMotionPacket.SLOTS];
     private static final Handler main = new Handler(Looper.getMainLooper());
-    private static boolean signalled;
+    private static final ExecutorService loader = Executors.newSingleThreadExecutor(r -> {
+        Thread thread = new Thread(r, "Dressroom-wallpaper-profile");
+        thread.setPriority(Thread.MIN_PRIORITY);
+        return thread;
+    });
+    private static boolean signalled, observerRegistered, sensorRegistered;
+    private static Context appContext;
+    private static ContentObserver settingsObserver;
+    private static SensorManager sensorManager;
+    private static Sensor tiltSensor;
+    private static final float[] rotation = new float[9], orientation = new float[3];
+    private static volatile float tiltX, tiltY;
+    private static volatile Profile profile;
+    private static String requestedProfile = "";
+    private static Bitmap cutout;
+    private static Canvas cutoutCanvas;
+    private static int cutoutWidth, cutoutHeight;
+    private static final Paint cutoutPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private static final Paint maskPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private static final Paint platePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private static final Runnable settled = () -> { signalled = false; signal(); };
+
+    static { maskPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN)); }
+
+    private static final class Profile {
+        final int wallpaper, orientation;
+        final String digest;
+        final Bitmap mask, cleanPlate;
+        final boolean experimentalLiveEffect;
+        Profile(int wallpaper, int orientation, String digest, Bitmap mask,
+                boolean experimentalLiveEffect, Bitmap cleanPlate) {
+            this.wallpaper = wallpaper; this.orientation = orientation; this.digest = digest;
+            this.mask = mask; this.experimentalLiveEffect = experimentalLiveEffect;
+            this.cleanPlate = cleanPlate;
+        }
+        void recycle() {
+            if (!mask.isRecycled()) mask.recycle();
+            if (cleanPlate != null && !cleanPlate.isRecycled()) cleanPlate.recycle();
+        }
+    }
+
     private static final class Pass {
         final int which, wallpaper;
         final Pass previous;
+        Matrix imageMatrix;
         boolean captured;
         Pass(int which, int wallpaper, Pass previous) {
-            this.which = which;
-            this.wallpaper = wallpaper;
-            this.previous = previous;
+            this.which = which; this.wallpaper = wallpaper; this.previous = previous;
         }
     }
+
     private NativeWallpaper() {}
 
     public static void begin(Object engine) {
@@ -39,9 +109,14 @@ public final class NativeWallpaper {
             Context context = (Context) engine.getClass().getMethod("getAppContext").invoke(engine);
             int source = ((Number) engine.getClass().getMethod("getSourceWhich").invoke(engine)).intValue();
             int wallpaper = WallpaperManager.getInstance(context).getWallpaperId(source);
+            int orientationValue = context.getResources().getConfiguration().orientation;
             pass.set(new Pass(which, wallpaper, previous));
+            if (wallpaper >= 0) {
+                prepareContext(context);
+                requestProfile(context, wallpaper, orientationValue);
+            }
         } catch (ReflectiveOperationException | RuntimeException failure) {
-            android.util.Log.w("Dressroom-Advanced", "Wallpaper frame identity unavailable", failure);
+            Log.w(TAG, "Wallpaper frame identity unavailable", failure);
         }
     }
 
@@ -51,9 +126,9 @@ public final class NativeWallpaper {
         else pass.set(current.previous);
     }
 
-    /** Called immediately before the layered bitmap Drawable.draw(canvas). */
+    /** Capture the base transform immediately before the bitmap Drawable is drawn. */
     @SuppressWarnings("deprecation")
-    public static void bitmap(Canvas canvas) {
+    public static void bitmap(Canvas canvas, Drawable drawable) {
         Pass identity = pass.get();
         if (identity == null || identity.captured || identity.which == 0 || canvas == null) return;
         try {
@@ -63,23 +138,260 @@ public final class NativeWallpaper {
             matrix.getValues(values);
             if (values[1] != 0 || values[3] != 0 || values[6] != 0 || values[7] != 0 || values[8] != 1
                     || canvas.getWidth() <= 0 || canvas.getHeight() <= 0) return;
+            identity.imageMatrix = matrix;
+            Profile active = profile;
+            boolean matched;
+            synchronized (NativeWallpaper.class) {
+                matched = active != null && !active.mask.isRecycled()
+                        && active.wallpaper == identity.wallpaper
+                        && active.orientation == (appContext == null ? 0 : appContext.getResources().getConfiguration().orientation)
+                        && drawable instanceof BitmapDrawable
+                        && Math.abs((double) active.mask.getWidth() * canvas.getHeight()
+                                / ((double) active.mask.getHeight() * canvas.getWidth()) - 1) < .01;
+            }
+            float sx = matched ? clamp(tiltX * MAX_TILT_SHIFT) : 0;
+            float sy = matched ? clamp(tiltY * MAX_TILT_SHIFT) : 0;
             WallpaperMotionPacket.Frame frame = new WallpaperMotionPacket.Frame(0, identity.wallpaper,
                     identity.which, canvas.getWidth(), canvas.getHeight(), values[0], values[4],
-                    values[2] / canvas.getWidth(), values[5] / canvas.getHeight());
+                    values[2] / canvas.getWidth(), values[5] / canvas.getHeight(), sx, sy);
             if (frame.valid()) publish(frame);
         } catch (RuntimeException failure) {
-            android.util.Log.w("Dressroom-Advanced", "Wallpaper matrix unavailable", failure);
+            Log.w(TAG, "Wallpaper matrix unavailable", failure);
         }
-        // Only the wallpaper image contributes the transform; effect layers are excluded.
         identity.captured = true;
     }
+
+    /** Draw a clean plate and masked foreground with one wallpaper identity and source transform. */
+    @SuppressWarnings("deprecation")
+    public static void subject(Canvas canvas, Drawable drawable) {
+        Pass identity = pass.get();
+        if (identity == null || !identity.captured || identity.imageMatrix == null
+                || canvas == null || !(drawable instanceof BitmapDrawable)) return;
+        int width = canvas.getWidth(), height = canvas.getHeight();
+        if (width <= 0 || height <= 0) return;
+        float dx = clamp(tiltX * MAX_TILT_SHIFT) * width;
+        float dy = clamp(tiltY * MAX_TILT_SHIFT) * height;
+        try {
+            synchronized (NativeWallpaper.class) {
+                Profile active = profile;
+                int currentOrientation = appContext == null ? 0
+                        : appContext.getResources().getConfiguration().orientation;
+                if (active == null || active.mask.isRecycled()
+                        || active.wallpaper != identity.wallpaper
+                        || active.orientation != currentOrientation
+                        || width <= 0 || height <= 0 || (long) width * height > MAX_PIXELS
+                        || Math.abs((double) active.mask.getWidth() * height
+                                / ((double) active.mask.getHeight() * width) - 1) >= .01) return;
+                boolean cleanPlateMode = active.experimentalLiveEffect
+                        && active.cleanPlate != null && !active.cleanPlate.isRecycled();
+                if (!cleanPlateMode && dx == 0 && dy == 0) return;
+                ensureCutout(width, height);
+                cutout.eraseColor(Color.TRANSPARENT);
+                cutoutCanvas.setMatrix(identity.imageMatrix);
+                drawable.draw(cutoutCanvas);
+                cutoutCanvas.setMatrix(new Matrix());
+                cutoutCanvas.drawBitmap(active.mask, null, new Rect(0, 0, width, height), maskPaint);
+
+                Matrix inverse = new Matrix();
+                if (!identity.imageMatrix.invert(inverse)) return;
+                Matrix screenShift = new Matrix();
+                screenShift.setTranslate(dx, dy);
+                Matrix bitmapMatrix = new Matrix();
+                bitmapMatrix.setConcat(inverse, screenShift);
+                // Finish allocating and validating the cutout before replacing the
+                // already-drawn wallpaper, so allocation failure leaves the source
+                // image intact instead of exposing a clean plate without its subject.
+                if (cleanPlateMode) {
+                    canvas.save();
+                    try {
+                        canvas.setMatrix(identity.imageMatrix);
+                        canvas.drawBitmap(active.cleanPlate, null, drawable.getBounds(), platePaint);
+                    } finally {
+                        canvas.restore();
+                    }
+                }
+                canvas.drawBitmap(cutout, bitmapMatrix, cutoutPaint);
+            }
+        } catch (RuntimeException | OutOfMemoryError failure) {
+            Log.w(TAG, "Depth parallax cutout skipped", failure);
+        }
+    }
+
+    private static void ensureCutout(int width, int height) {
+        if (cutout != null && cutoutWidth == width && cutoutHeight == height) return;
+        if (cutout != null) cutout.recycle();
+        cutout = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        cutoutCanvas = new Canvas(cutout);
+        cutoutWidth = width; cutoutHeight = height;
+    }
+
+    private static synchronized void prepareContext(Context context) {
+        Context app = context.getApplicationContext();
+        appContext = app == null ? context : app;
+        if (!observerRegistered) {
+            settingsObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override public void onChange(boolean selfChange) {
+                    synchronized (NativeWallpaper.class) {
+                        Profile old = profile;
+                        profile = null;
+                        requestedProfile = "";
+                        if (old != null) old.recycle();
+                    }
+                }
+            };
+            appContext.getContentResolver().registerContentObserver(SETTINGS, false, settingsObserver);
+            observerRegistered = true;
+            android.content.IntentFilter filter = new android.content.IntentFilter();
+            filter.addAction(Intent.ACTION_SCREEN_OFF);
+            filter.addAction(Intent.ACTION_SCREEN_ON);
+            appContext.registerReceiver(new android.content.BroadcastReceiver() {
+                @Override public void onReceive(Context receiverContext, android.content.Intent intent) {
+                    if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) stopSensor();
+                    else if (profile != null) startSensor(appContext);
+                }
+            }, filter, Context.RECEIVER_NOT_EXPORTED);
+        }
+    }
+
+    private static void requestProfile(Context context, int wallpaper, int orientationValue) {
+        String key = wallpaper + ":" + orientationValue;
+        synchronized (NativeWallpaper.class) {
+            Profile current = profile;
+            if (current != null && current.wallpaper == wallpaper && current.orientation == orientationValue) {
+                startSensor(context);
+                return;
+            }
+            if (key.equals(requestedProfile)) return;
+            requestedProfile = key;
+        }
+        Context app = context.getApplicationContext();
+        if (app == null) app = context;
+        final Context source = app;
+        loader.execute(() -> {
+            Profile loaded = loadProfile(source, wallpaper, orientationValue);
+            synchronized (NativeWallpaper.class) {
+                if (!key.equals(requestedProfile)) {
+                    if (loaded != null) loaded.recycle();
+                    return;
+                }
+                Profile old = profile;
+                profile = loaded;
+                if (old != null && old != loaded) old.recycle();
+                if (loaded != null) main.post(() -> startSensor(source));
+                else stopSensor();
+            }
+        });
+    }
+
+    private static Profile loadProfile(Context context, int wallpaper, int orientationValue) {
+        Bitmap mask = null, cleanPlate = null;
+        try {
+            Bundle identity = new Bundle();
+            identity.putInt("wallpaperId", wallpaper);
+            identity.putInt("layoutScreen", 0);
+            identity.putInt("layoutOrientation", orientationValue);
+            Bundle result = context.getContentResolver().call(SETTINGS, "readWallpaperDepth", null, identity);
+            if (result == null || !result.getBoolean("depthEnabled")) return null;
+            String digest = result.getString("depthMaskRef", "");
+            if (!digest.matches("[0-9a-f]{64}")) return null;
+            byte[] maskBytes = readProfileBlob(context, digest);
+            if (maskBytes == null) return null;
+            mask = BitmapFactory.decodeByteArray(maskBytes, 0, maskBytes.length);
+            if (!validProfileBitmap(mask)) { if (mask != null) mask.recycle(); return null; }
+
+            boolean liveEffect = result.getBoolean("experimentalLiveEffect");
+            if (liveEffect) {
+                String plateRef = result.getString("cleanPlateRef", "");
+                if (!plateRef.matches("[0-9a-f]{64}")) { mask.recycle(); return null; }
+                byte[] plateBytes = readProfileBlob(context, plateRef);
+                if (plateBytes == null) { mask.recycle(); return null; }
+                cleanPlate = BitmapFactory.decodeByteArray(plateBytes, 0, plateBytes.length);
+                if (!validProfileBitmap(cleanPlate)
+                        || cleanPlate.getWidth() != mask.getWidth()
+                        || cleanPlate.getHeight() != mask.getHeight()) {
+                    mask.recycle();
+                    if (cleanPlate != null) cleanPlate.recycle();
+                    return null;
+                }
+            }
+            return new Profile(wallpaper, orientationValue, digest, mask, liveEffect, cleanPlate);
+        } catch (Exception | LinkageError failure) {
+            Log.w(TAG, "Depth wallpaper profile unavailable", failure);
+            if (mask != null && !mask.isRecycled()) mask.recycle();
+            if (cleanPlate != null && !cleanPlate.isRecycled()) cleanPlate.recycle();
+            return null;
+        }
+    }
+
+    private static byte[] readProfileBlob(Context context, String digest) throws Exception {
+        Uri uri = SETTINGS_MASKS.buildUpon().appendPath(digest).build();
+        try (InputStream input = context.getContentResolver().openInputStream(uri);
+                ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            if (input == null) return null;
+            byte[] chunk = new byte[16384]; int count;
+            while ((count = input.read(chunk)) != -1) {
+                if (output.size() + count > MAX_MASK_BYTES) return null;
+                output.write(chunk, 0, count);
+            }
+            byte[] bytes = output.toByteArray();
+            byte[] hash = MessageDigest.getInstance("SHA-256").digest(bytes);
+            StringBuilder hex = new StringBuilder(64);
+            for (byte b : hash) hex.append(Character.forDigit((b >>> 4) & 15, 16))
+                    .append(Character.forDigit(b & 15, 16));
+            return digest.equals(hex.toString()) ? bytes : null;
+        }
+    }
+
+    private static boolean validProfileBitmap(Bitmap bitmap) {
+        return bitmap != null && !bitmap.isRecycled() && bitmap.getWidth() > 0
+                && bitmap.getHeight() > 0
+                && (long) bitmap.getWidth() * bitmap.getHeight() <= MAX_PIXELS;
+    }
+
+    private static synchronized void startSensor(Context context) {
+        PowerManager power = context.getSystemService(PowerManager.class);
+        if (power != null && !power.isInteractive()) return;
+        if (sensorManager == null) {
+            sensorManager = context.getSystemService(SensorManager.class);
+            if (sensorManager == null) return;
+            tiltSensor = sensorManager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
+            if (tiltSensor == null) tiltSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+            if (tiltSensor == null) return;
+        }
+        if (!sensorRegistered) {
+            sensorRegistered = sensorManager.registerListener(sensorListener, tiltSensor,
+                    SensorManager.SENSOR_DELAY_GAME, new Handler(Looper.getMainLooper()));
+        }
+    }
+
+    private static synchronized void stopSensor() {
+        if (sensorRegistered && sensorManager != null) sensorManager.unregisterListener(sensorListener);
+        sensorRegistered = false;
+        tiltX = tiltY = 0;
+    }
+
+    private static final SensorEventListener sensorListener = new SensorEventListener() {
+        @Override public void onSensorChanged(SensorEvent event) {
+            if (event == null || event.values == null || profile == null) return;
+            try {
+                SensorManager.getRotationMatrixFromVector(rotation, event.values);
+                SensorManager.getOrientation(rotation, orientation);
+                float x = clamp(orientation[2] / .55f), y = clamp(orientation[1] / .55f);
+                tiltX += (x - tiltX) * .18f;
+                tiltY += (y - tiltY) * .18f;
+            } catch (RuntimeException ignored) { }
+        }
+        @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+    };
+
+    private static float clamp(float value) { return Math.max(-1f, Math.min(1f, value)); }
 
     public static boolean command(String action, Bundle data) {
         if (!WallpaperMotionChannel.COMMAND.equals(action)) return false;
         if (data != null) try {
             accept(new WallpaperMotionChannel.Sink(data));
         } catch (Exception | LinkageError failure) {
-            android.util.Log.w("Dressroom-Advanced", "Wallpaper motion channel rejected", failure);
+            Log.w(TAG, "Wallpaper motion channel rejected", failure);
         }
         return true;
     }

@@ -503,30 +503,6 @@ fi
 unset REZOSS_PCC_CIL
 
 # =============================================================================
-# S26U One UI 9 Quick Share Apple Devices Extension
-# =============================================================================
-REZOSS_ENABLE_MOSEY_APPLE_SHARING="${REZOSS_ENABLE_MOSEY_APPLE_SHARING:-true}"
-if [[ "$REZOSS_ENABLE_MOSEY_APPLE_SHARING" == "true" ]]; then
-    LOG "- Adding S26U One UI 9 Mosey system_ext service"
-    # S23U One UI 9 already provides mosey_app/server policy and file contexts.
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "priv-app/MoseyApp" 0 0 755 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "bin/mosey_server" 0 1000 755 "u:object_r:mosey_server_exec:s0"
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "lib64/libmosey_daemon_ffi.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    for f in "init/mosey.rc" "vintf/manifest/manifest_mosey.xml" \
-        "default-permissions/default-permissions-com.google.android.mosey.xml" \
-        "permissions/privapp-permissions-com.google.android.mosey.xml" \
-        "sysconfig/preinstalled-packages-com.google.android.mosey.xml"; do
-        ADD_TO_WORK_DIR "m3qxxx" "system_ext" "etc/$f" 0 0 644 "u:object_r:system_file:s0"
-    done
-else
-    LOG "- Skipping Mosey Quick Share extension; REZOSS_ENABLE_MOSEY_APPLE_SHARING=false"
-    DELETE_FROM_WORK_DIR "system" "system/etc/default-permissions/default-permissions-com.google.android.mosey.xml"
-    DELETE_FROM_WORK_DIR "system" "system/etc/init/rezoss_mosey_permissions.rc"
-    DELETE_FROM_WORK_DIR "system" "system/etc/unica/rezoss_mosey_permissions.sh"
-    DELETE_FROM_WORK_DIR "system_ext" "priv-app/MoseyApp"
-fi
-
-# =============================================================================
 # S26U Prebuilts - Gallery LOG / Camera LOG-LUT / Privacy Display
 # =============================================================================
 LOG "- Adding S26U Privacy Display, Gallery LOG, Camera LOG/LUT, and Horizon Lock support files"
@@ -1461,7 +1437,14 @@ _REZOSS_KERNEL_FROM_CACHE()
     LOGE "Invalid cached kernel version: $KERNEL_VERSION"
     return 1
   fi
-  mapfile -t KERNEL_ZIPS < <(find "$CACHE_DIR" -maxdepth 1 -type f -name "common-5.15.${KERNEL_VERSION}-*.zip" | sort)
+  local KERNEL_ASSET
+  KERNEL_ASSET="$(sed -n 's/^kernel_asset=//p' "$CACHE_DIR/version" | tr -d '\r')"
+  if [[ -n "$KERNEL_ASSET" ]]; then
+    [[ "$KERNEL_ASSET" == "${KERNEL_ASSET##*/}" && "$KERNEL_ASSET" == common-5.15."$KERNEL_VERSION"-*.zip && -f "$CACHE_DIR/$KERNEL_ASSET" ]] || { LOGE "Invalid selected kernel asset"; return 1; }
+    KERNEL_ZIPS=("$CACHE_DIR/$KERNEL_ASSET")
+  else
+    mapfile -t KERNEL_ZIPS < <(find "$CACHE_DIR" -maxdepth 1 -type f -name "common-5.15.${KERNEL_VERSION}-*.zip" | sort)
+  fi
   if [ "${#KERNEL_ZIPS[@]}" -ne 1 ]; then
     LOGE "Expected exactly one cached kernel ZIP for 5.15.$KERNEL_VERSION"
     return 1
@@ -1536,8 +1519,6 @@ elif ! _REZOSS_KERNEL_FROM_CACHE; then
   _REZOSS_RESTORE_ARCHIVED_KERNEL "true" "true"
 fi
 
-# Experimental Wi-Fi modules must match the final selected kernel.
-source "$MODPATH/wondertap/integrate.sh" || return 1
 
 # S26U One UI 9.5 Gallery / Photo Editor Gen Video port (dm3q).
 source "$MODPATH/genvideo/integrate.sh" || return 1

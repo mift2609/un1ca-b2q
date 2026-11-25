@@ -15,6 +15,10 @@ import java.util.List;
 /** API-only options: never changes Samsung's option enums or protobuf input. */
 public final class ApiVideoOptions {
     private static final String PREFS="unica_api_video_options";
+    private static final java.util.WeakHashMap<View,Boolean> attached=new java.util.WeakHashMap<>();
+    public static int popupHeight(View root,int original){
+        return attached.containsKey(root)?ViewGroup.LayoutParams.WRAP_CONTENT:original;
+    }
     private static final java.util.concurrent.ConcurrentHashMap<String,Integer> presetSeconds=new java.util.concurrent.ConcurrentHashMap<>();
     private static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREFS,0);}
     private static int id(Context c,String type,String name){return c.getResources().getIdentifier(name,type,c.getPackageName());}
@@ -98,6 +102,7 @@ public final class ApiVideoOptions {
             choices(duration,new String[]{preset,"5s","10s","15s"},
                     new String[]{"0","5","10","15"},"seconds",
                     Integer.toString(prefs(root.getContext()).getInt("seconds",0)));
+            attached.put(root,Boolean.TRUE);
         }catch(RuntimeException failure){
             android.util.Log.e("UN1CA_VIDEO","Cannot attach API video options",failure);
         }

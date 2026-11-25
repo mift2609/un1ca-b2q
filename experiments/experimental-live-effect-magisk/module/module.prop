@@ -1,0 +1,6 @@
+id=experimental_live_effect_test
+name=Experimental Live Effect Test
+version=0.1
+versionCode=1
+author=Rezoss
+description=Isolated tilt-wallpaper service test for a verified photo and matching mask. No Samsung wallpaper renderer hooks.

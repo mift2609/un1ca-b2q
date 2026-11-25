@@ -65,6 +65,20 @@ public final class VideoProvider extends ContentProvider {
         final String id;final ParcelFileDescriptor input,output;
         volatile HttpURLConnection connection;volatile boolean cancelled;long deadline;
         final AtomicBoolean started=new AtomicBoolean();
+        String diagnosticKey="",diagnosticPrompt="",stage="prepare";
+        String safe(String value){
+            if(value==null)return "";
+            if(!diagnosticKey.isEmpty())value=value.replace(diagnosticKey,"[key redacted]");
+            if(!diagnosticPrompt.isEmpty())value=value.replace(diagnosticPrompt,"[prompt redacted]");
+            value=value.replaceAll("https?://[^\\s]+","[URL redacted]")
+                .replaceAll("[A-Za-z0-9_+/=-]{48,}","[data redacted]").replaceAll("[\\r\\n\\t]+"," ");
+            return value.substring(0,Math.min(350,value.length()));
+        }
+        String providerError(JSONObject reply){
+            Object error=reply.opt("error");
+            if(error instanceof JSONObject)return safe(((JSONObject)error).optString("message"));
+            return error instanceof String?safe((String)error):"";
+        }
         Job(String id,ParcelFileDescriptor input,ParcelFileDescriptor output){this.id=id;this.input=input;this.output=output;}
         void cancel(){cancelled=true;close(input);close(output);HttpURLConnection c=connection;if(c!=null)new Thread(c::disconnect,"UN1CA-Omni-cancel").start();}
         void check()throws IOException{if(cancelled||!VideoSettingsStore.enabled(getContext()))throw new IOException("Video generation cancelled");if(SystemClock.elapsedRealtime()>deadline)throw new IOException("Video generation timed out; remote work may continue");}
@@ -82,6 +96,8 @@ public final class VideoProvider extends ContentProvider {
             return c;
         }
         JSONObject json(String url,String key,boolean google,JSONObject body)throws Exception {
+            diagnosticKey=key;
+            stage=body==null?"poll":"submit";
             HttpURLConnection c=open(url,key,google);
             try {
                 if(body!=null){
@@ -90,7 +106,17 @@ public final class VideoProvider extends ContentProvider {
                     try(OutputStream stream=c.getOutputStream()){stream.write(bytes);}
                 }
                 int status=c.getResponseCode();check();
-                if(status<200||status>=300)throw new IOException("Video API HTTP "+status+"; check billing, model access, quota and supported Gallery options");
+                if(status<200||status>=300){
+                    String detail="";
+                    try{
+                        InputStream error=c.getErrorStream();
+                        if(error!=null){
+                            byte[] bytes=new byte[16384];int count=error.read(bytes);error.close();
+                            if(count>0)detail=providerError(new JSONObject(new String(bytes,0,count,StandardCharsets.UTF_8)));
+                        }
+                    }catch(Exception ignored){}
+                    throw new IOException(stage+" HTTP "+status+(detail.isEmpty()?"":": "+detail));
+                }
                 return new JSONObject(new String(read(c.getInputStream(),google?128*1024*1024:1024*1024),StandardCharsets.UTF_8));
             }finally{c.disconnect();}
         }
@@ -110,9 +136,9 @@ public final class VideoProvider extends ContentProvider {
                 String status=reply.optString("status");
                 if("completed".equals(status))return reply;
                 if("failed".equals(status)||"cancelled".equals(status))
-                    throw new IOException("Google video generation "+status);
+                    throw new IOException("Google poll status="+safe(status)+": "+providerError(reply));
                 if(!"in_progress".equals(status)&&!"queued".equals(status))
-                    throw new IOException("Google returned an unsupported interaction status; remote work may continue");
+                    throw new IOException("Google poll status="+safe(status)+"; remote work may continue");
                 pollDelay();
                 // Retry only safe GET transport failures, never the generation POST.
                 for(int attempt=0;;attempt++) {
@@ -144,6 +170,7 @@ public final class VideoProvider extends ContentProvider {
                     // UI accepts the shared Google/OpenRouter default; direct Google uses its bare ID.
                     if(google&&model.startsWith("google/"))model=model.substring("google/".length());
                     JSONObject body=google?OmniVideoRequest.build(request).put("model",model):OmniVideoRequest.routed(request,model);
+                    diagnosticPrompt=google?body.getJSONArray("input").getJSONObject(body.getJSONArray("input").length()-1).getString("text"):body.getString("prompt");
                     // Exactly one generation POST; GET polling never resubmits paid work.
                     JSONObject reply=json(endpoint,key,google,body);
                     byte[] video;
@@ -154,12 +181,12 @@ public final class VideoProvider extends ContentProvider {
                         String job=endpoint.replaceAll("/+$","")+"/"+id;
                         while(!"completed".equals(reply.optString("status"))) {
                             String status=reply.optString("status");
-                            if(!status.matches("pending|queued|in_progress|processing"))throw new IOException("Video generation failed or returned an unsupported status");
+                            if(!status.matches("pending|queued|in_progress|processing"))throw new IOException("Video poll status="+safe(status)+": "+providerError(reply));
                             for(int i=0;i<30;i++){check();Thread.sleep(1000);}
                             reply=json(job,key,false,null);
                         }
                         // Construct same-origin URLs locally; never forward a key to provider-returned URLs.
-                        HttpURLConnection download=open(job+"/content",key,false);
+                        stage="download";HttpURLConnection download=open(job+"/content",key,false);
                         try {
                             int status=download.getResponseCode();check();
                             if(status<200||status>=300)throw new IOException("Video download HTTP "+status);
@@ -173,6 +200,8 @@ public final class VideoProvider extends ContentProvider {
                     // Do not propagate provider bodies, photo data, prompt or key material.
                     String message=failure instanceof IOException?failure.getMessage():"Video backend unavailable";
                     if(message==null)message="Video backend unavailable";
+                    message=safe(message);
+                    android.util.Log.e("UN1CA_VIDEO",stage+" "+failure.getClass().getSimpleName()+": "+message);
                     result.writeInt(-1);result.writeUTF(message.substring(0,Math.min(500,message.length())));result.flush();
                 }
             }catch(IOException ignored){}finally{

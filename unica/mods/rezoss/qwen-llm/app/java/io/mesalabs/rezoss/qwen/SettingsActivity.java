@@ -80,8 +80,8 @@ public final class SettingsActivity extends Activity {
         videoModel=row(video,"",this::saveVideoKey);
         videoKey=row(video,"",this::saveVideoKey);
         row(video,"Remove video API key",()->new AlertDialog.Builder(this).setMessage("Remove the video key and use Samsung only?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{VideoSettingsStore.clear(this);main.post(this::refresh);})).show());
-        note("Gallery tries Samsung first. When video API fallback is enabled, a Samsung failure sends the selected photos and preset identifier or custom prompt to the selected provider. Gallery duration, orientation and resolution are preserved. Provider API billing is separate from subscription credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
-        note("Preset identifiers are experimental: API models may not reproduce Samsung's preset behavior. There is one generation attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
+        note("Gallery tries Samsung first. When video API fallback is enabled, a Samsung failure sends the selected photos and a visual preset description or custom prompt to the selected provider. Gallery duration, orientation and resolution are preserved. Provider API billing is separate from subscription credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
+        note("API presets use ROM-authored visual descriptions; results may differ from Samsung's previews. There is one generation attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
         setContentView(scroll);refresh();
     }
     private int text(){return dark?Color.WHITE:0xff111111;}
@@ -126,7 +126,7 @@ public final class SettingsActivity extends Activity {
     private void chooseVideo(){
         new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure"},(d,i)->{
             if(i==0){storage.execute(()->{try{VideoSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save video settings.");}});return;}
-            new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and the preset identifier or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
+            new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and a visual preset description or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
         }).show();
     }
     private void configureVideo(){

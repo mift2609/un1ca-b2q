@@ -123,11 +123,18 @@ def refresh(cache):
             if not candidates:
                 raise ValueError('No common-5.15 kernel release asset')
             number, asset = max(candidates, key=lambda item: item[0])
-            if number > int(kernel[1]):
+            selected_asset = re.search(r'^kernel_asset=(.*)$', text, re.M)
+            installed = list(cache.glob('common-5.15.' + kernel[1] + '-*.zip'))
+            active_name = selected_asset[1] if selected_asset else (installed[0].name if len(installed) == 1 else None)
+            if number > int(kernel[1]) or (number == int(kernel[1]) and active_name is not None and active_name != asset['name']):
                 payload = scratch / asset['name']
                 fetch(asset['browser_download_url'], payload)
                 validate(payload, 'Image.gz')
                 text_new = replace_value(text, 'kernel', '5.15.' + str(number))
+                if re.search(r'^kernel_asset=', text_new, re.M):
+                    text_new = replace_value(text_new, 'kernel_asset', asset['name'])
+                else:
+                    text_new = text_new.rstrip() + '\nkernel_asset=' + asset['name'] + '\n'
                 commit(cache, {asset['name']: payload}, text_new)
                 text = text_new
                 print('Updated cached kernel to 5.15.' + str(number))

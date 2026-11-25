@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.mesalabs.liveeffectlab" android:versionCode="9" android:versionName="0.2.9-paced-render-thread">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
+    <application android:label="Experimental Live Effect" android:theme="@android:style/Theme.Material.NoActionBar"
+        android:allowBackup="false" android:extractNativeLibs="true" android:debuggable="true">
+        <activity android:name=".WallpaperTestActivity" android:exported="true" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".ExperimentalLiveEffectWallpaperService"
+            android:label="Experimental Live Effect" android:permission="android.permission.BIND_WALLPAPER"
+            android:process=":wallpaper" android:exported="true">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/experimental_live_effect_wallpaper" />
+        </service>
+    </application>
+</manifest>

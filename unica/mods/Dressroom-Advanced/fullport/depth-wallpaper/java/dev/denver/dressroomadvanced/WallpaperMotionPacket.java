@@ -21,7 +21,9 @@ final class WallpaperMotionPacket {
             float scaleX,
             float scaleY,
             float offsetX,
-            float offsetY) {
+            float offsetY,
+            float subjectOffsetX,
+            float subjectOffsetY) {
         boolean valid() {
             return wallpaper >= 0
                     && (which & 3) == 2
@@ -38,7 +40,11 @@ final class WallpaperMotionPacket {
                     && Float.isFinite(offsetX)
                     && Float.isFinite(offsetY)
                     && Math.abs(offsetX) <= 2
-                    && Math.abs(offsetY) <= 2;
+                    && Math.abs(offsetY) <= 2
+                    && Float.isFinite(subjectOffsetX)
+                    && Float.isFinite(subjectOffsetY)
+                    && Math.abs(subjectOffsetX) <= .04f
+                    && Math.abs(subjectOffsetY) <= .04f;
         }
 
         boolean fits(int id, int w, int h) {
@@ -70,7 +76,9 @@ final class WallpaperMotionPacket {
                         memory.getFloat(base + 20),
                         memory.getFloat(base + 24),
                         memory.getFloat(base + 28),
-                        memory.getFloat(base + 32));
+                        memory.getFloat(base + 32),
+                        memory.getFloat(base + 36),
+                        memory.getFloat(base + 40));
         VarHandle.acquireFence();
         return sequence == (int) INTS.getVolatile(memory, base) && result.valid() ? result : null;
     }
@@ -87,7 +95,9 @@ final class WallpaperMotionPacket {
                 && previous.scaleX == frame.scaleX
                 && previous.scaleY == frame.scaleY
                 && previous.offsetX == frame.offsetX
-                && previous.offsetY == frame.offsetY) return false;
+                && previous.offsetY == frame.offsetY
+                && previous.subjectOffsetX == frame.subjectOffsetX
+                && previous.subjectOffsetY == frame.subjectOffsetY) return false;
         int sequence = (int) INTS.getVolatile(memory, base);
         if ((sequence & 1) != 0 || !INTS.compareAndSet(memory, base, sequence, sequence + 1))
             return false;
@@ -101,6 +111,8 @@ final class WallpaperMotionPacket {
         memory.putFloat(base + 24, frame.scaleY);
         memory.putFloat(base + 28, frame.offsetX);
         memory.putFloat(base + 32, frame.offsetY);
+        memory.putFloat(base + 36, frame.subjectOffsetX);
+        memory.putFloat(base + 40, frame.subjectOffsetY);
         INTS.setVolatile(memory, base, sequence);
         return true;
     }

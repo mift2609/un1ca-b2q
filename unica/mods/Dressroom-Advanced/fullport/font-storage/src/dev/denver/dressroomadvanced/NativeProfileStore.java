@@ -81,6 +81,21 @@ final class NativeProfileStore {
             result.putBoolean("found", true); return result;
         } catch (JSONException error) { throw new IllegalStateException("Invalid stored profile", error); }
     }
+    synchronized Bundle readWallpaperDepth(Bundle identity) {
+        if (identity == null || identity.getInt("wallpaperId", -1) < 0)
+            throw new IllegalArgumentException("Wallpaper identity required");
+        int screen = identity.getInt("layoutScreen", 0);
+        int orientation = identity.getInt("layoutOrientation", 0);
+        if (screen < 0 || screen > 2 || orientation < 0 || orientation > 2)
+            throw new IllegalArgumentException("Invalid display identity");
+        try {
+            String key = "wallpaper-depth:" + identity.getInt("wallpaperId") + ":" + screen + ":" + orientation;
+            JSONObject profile = load().getJSONObject("profiles").optJSONObject(key);
+            return profile == null ? new Bundle() : decode(profile);
+        } catch (JSONException error) {
+            throw new IllegalStateException("Invalid wallpaper depth profile", error);
+        }
+    }
     synchronized Bundle commit(String scope,Bundle profile) {
         JSONObject database=load();put(database,scope,profile);save(database);
         Bundle result=new Bundle();result.putBoolean("saved",true);return result;
@@ -117,6 +132,28 @@ final class NativeProfileStore {
                 }
             }
             database.getJSONObject("profiles").put(key, encode(saved));
+            if ("clock".equals(scope)) {
+                String depthKey = "wallpaper-depth:" + saved.getInt("wallpaperId") + ":"
+                        + saved.getInt("layoutScreen", 0) + ":" + saved.getInt("layoutOrientation", 0);
+                String maskRef = saved.getString("depthMaskRef", "");
+                if (saved.getBoolean("depthEnabled") && maskRef.matches("[0-9a-f]{64}")) {
+                    Bundle depth = new Bundle();
+                    depth.putInt("wallpaperId", saved.getInt("wallpaperId"));
+                    depth.putInt("layoutScreen", saved.getInt("layoutScreen", 0));
+                    depth.putInt("layoutOrientation", saved.getInt("layoutOrientation", 0));
+                    depth.putBoolean("depthEnabled", true);
+                    depth.putString("depthMaskRef", maskRef);
+                    String cleanPlateRef = saved.getString("cleanPlateRef", "");
+                    if (saved.getBoolean("experimentalLiveEffect")
+                            && cleanPlateRef.matches("[0-9a-f]{64}")) {
+                        depth.putBoolean("experimentalLiveEffect", true);
+                        depth.putString("cleanPlateRef", cleanPlateRef);
+                    }
+                    database.getJSONObject("profiles").put(depthKey, encode(depth));
+                } else {
+                    database.getJSONObject("profiles").remove(depthKey);
+                }
+            }
             if("widgets".equals(scope)) {
                 String policy="widget-depth:"+profile.getInt("wallpaperId")+":"+profile.getInt("layoutScreen",0);
                 if(saved.getInt("depthLayouts")==0) database.getJSONObject("profiles").remove(policy);

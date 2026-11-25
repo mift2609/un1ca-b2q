@@ -77,8 +77,11 @@ final class NativeClockPanel {
     private float initialBlurVisibility = -1f;
     private boolean depthEnabled, initialDepthEnabled;
     private boolean depthOwnsManual, initialDepthOwnsManual;
+    private boolean experimentalLiveEffect, initialExperimentalLiveEffect;
+    private String cleanPlateRef = "", initialCleanPlateRef = "";
     private byte[] depthMask, initialDepthMask;
     private android.os.Bundle depthSource = new android.os.Bundle();
+    private android.os.Bundle initialDepthSource = new android.os.Bundle();
     private CompoundButton dateOrderControl;
     private int[] manualProgress;
     private android.os.Bundle fontValues = new android.os.Bundle();
@@ -268,6 +271,7 @@ final class NativeClockPanel {
                         module.editorSettings(context, newType, newFont, newFontPath);
                 depthSource =
                         saved == null ? new android.os.Bundle() : new android.os.Bundle(saved);
+                initialDepthSource = new android.os.Bundle(depthSource);
                 nativeFontStretchable =
                         saved != null && saved.containsKey("fontNativeStretch")
                                 ? saved.getBoolean("fontNativeStretch")
@@ -290,6 +294,8 @@ final class NativeClockPanel {
                     initialBlurVisibility = blurVisibility;
                     depthEnabled = initialDepthEnabled = saved.getBoolean("depthEnabled");
                     depthOwnsManual = initialDepthOwnsManual = saved.getBoolean("depthOwnsManual");
+                    experimentalLiveEffect = initialExperimentalLiveEffect = saved.getBoolean("experimentalLiveEffect");
+                    cleanPlateRef = initialCleanPlateRef = saved.getString("cleanPlateRef", "");
                     depthMask = initialDepthMask = saved.getByteArray("depthMask");
                     font = Reflect.call(data, "getClockFontData");
                     if (FontAxisSettings.nativeStretch(saved)
@@ -307,6 +313,8 @@ final class NativeClockPanel {
                 } else {
                     initialShadowEnabled = false;
                     initialManual = false;
+                    experimentalLiveEffect = initialExperimentalLiveEffect = false;
+                    cleanPlateRef = initialCleanPlateRef = "";
                     hideDate = false;
                     initialHideDate = false;
                     forceBlur = initialForceBlur = false;
@@ -474,7 +482,10 @@ final class NativeClockPanel {
                             flush();
                             if (enabled) holdStretchForDepth();
                             depthEnabled = enabled;
-                            if (!enabled) releaseDepthStretch();
+                            if (!enabled) {
+                                experimentalLiveEffect = false;
+                                releaseDepthStretch();
+                            }
                             updateDepthPreview(data());
                             stage(data());
                             refresh();
@@ -502,6 +513,20 @@ final class NativeClockPanel {
                             } catch (Exception error) {
                                 error(error);
                             }
+                        });
+                label("Experimental live effect needs a clean background image aligned to the wallpaper. Prepare it with the subject removed; this does not generate or align the plate automatically.", 12, false);
+                TextView choosePlate = action(
+                        cleanPlateRef.isEmpty() ? "Choose aligned clean background" : "Replace clean background",
+                        cleanPlateRef.isEmpty() ? "PNG or JPEG; same crop and aspect ratio" : "Saved · " + cleanPlateRef.substring(0, 8));
+                choosePlate.setEnabled(imageAvailable && depthMask != null);
+                choosePlate.setOnClickListener(v -> pickCleanPlate());
+                toggle("Experimental live effect", experimentalLiveEffect,
+                        imageAvailable && depthEnabled && !cleanPlateRef.isEmpty(), enabled -> {
+                            experimentalLiveEffect = enabled;
+                            depthSource.putBoolean("experimentalLiveEffect", enabled);
+                            depthSource.putString("cleanPlateRef", cleanPlateRef);
+                            stage(data());
+                            refresh();
                         });
             }
             section("Typography");
@@ -664,6 +689,9 @@ final class NativeClockPanel {
                             depthEnabled = initialDepthEnabled;
                             depthOwnsManual = initialDepthOwnsManual;
                             depthMask = initialDepthMask;
+                            experimentalLiveEffect = initialExperimentalLiveEffect;
+                            cleanPlateRef = initialCleanPlateRef;
+                            depthSource = new android.os.Bundle(initialDepthSource);
                             followDisplayFont = initialFollowDisplayFont;
                             fontFile = initialFontFile;
                             fontFileName = initialFontFileName;
@@ -1359,6 +1387,8 @@ final class NativeClockPanel {
         settings.putFloat("blurVisibility", blurVisibility);
         settings.putBoolean("depthEnabled", depthEnabled);
         settings.putBoolean("depthOwnsManual", depthOwnsManual);
+        settings.putBoolean("experimentalLiveEffect", experimentalLiveEffect);
+        if (!cleanPlateRef.isEmpty()) settings.putString("cleanPlateRef", cleanPlateRef);
         if (depthMask != null) settings.putByteArray("depthMask", depthMask);
         settings.putFloat("radius", number(value, "getShadowRadius").floatValue());
         settings.putFloat("dx", number(value, "getShadowDx").floatValue());
@@ -1376,6 +1406,8 @@ final class NativeClockPanel {
         if (ready && expectedScreen != ScreenIdentity.current()) return;
         releaseDepthStretch();
         depthEnabled = false;
+        experimentalLiveEffect = false;
+        cleanPlateRef = "";
         depthMask = null;
         initialDepthMask = null;
         DepthSafety.clearMask(depthSource);
@@ -1400,6 +1432,8 @@ final class NativeClockPanel {
         depthMask = settings.getByteArray("depthMask");
         depthSource = new android.os.Bundle(settings);
         depthEnabled = settings.getBoolean("depthEnabled");
+        experimentalLiveEffect = settings.getBoolean("experimentalLiveEffect");
+        cleanPlateRef = settings.getString("cleanPlateRef", "");
         if (initialDepthEnabled) initialDepthMask = depthMask;
         updateDepthPreview(data());
         refresh();
@@ -1543,6 +1577,45 @@ final class NativeClockPanel {
                 });
         addNativeRow(control);
         return control;
+    }
+
+    private void pickCleanPlate() {
+        if (depthMask == null) { setStatus("Detect the wallpaper subject before choosing a clean plate."); return; }
+        android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        android.graphics.BitmapFactory.decodeByteArray(depthMask, 0, depthMask.length, options);
+        if (options.outWidth <= 0 || options.outHeight <= 0) {
+            setStatus("The subject mask dimensions are unavailable.");
+            return;
+        }
+        flush();
+        long session = module.generation();
+        int generation = editGeneration;
+        java.lang.ref.WeakReference<NativeClockPanel> reference = new java.lang.ref.WeakReference<>(this);
+        try {
+            CleanPlatePicker.open(context, options.outWidth, options.outHeight, result -> {
+                NativeClockPanel panel = reference.get();
+                if (panel == null || !panel.root.isAttachedToWindow()
+                        || session != panel.module.generation() || generation != panel.editGeneration) return;
+                String failure = result.getString("error", "");
+                if (!failure.isEmpty()) { panel.setStatus(failure); return; }
+                String ref = result.getString("cleanPlateRef", "");
+                if (!ref.matches("[0-9a-f]{64}")) { panel.setStatus("Clean plate import did not complete."); return; }
+                try {
+                    panel.cleanPlateRef = ref;
+                    if (!panel.depthEnabled) {
+                        panel.holdStretchForDepth();
+                        panel.depthEnabled = true;
+                    }
+                    panel.experimentalLiveEffect = true;
+                    panel.depthSource.putString("cleanPlateRef", ref);
+                    panel.depthSource.putBoolean("experimentalLiveEffect", true);
+                    panel.stage(panel.data());
+                    panel.refresh();
+                    panel.setStatus("Clean plate ready. Apply the clock changes to save this mode.");
+                } catch (Exception error) { panel.error(error); }
+            });
+        } catch (RuntimeException error) { error(error); }
     }
 
     private void pickFont() {

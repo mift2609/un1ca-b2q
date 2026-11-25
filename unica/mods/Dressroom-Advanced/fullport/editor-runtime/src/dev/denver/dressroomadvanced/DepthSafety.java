@@ -17,6 +17,7 @@ final class DepthSafety {
         if (data == null) return;
         clearMask(data);
         data.putBoolean("depthEnabled", false);
+        data.putBoolean("experimentalLiveEffect", false);
         if (data.getBoolean("depthOwnsManual")) {
             data.putBoolean("manual", false);
             data.remove("manualHeights");

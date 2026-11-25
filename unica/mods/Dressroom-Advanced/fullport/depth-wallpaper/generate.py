@@ -158,8 +158,12 @@ def generate(root, kind):
             return method(s,'b(Landroid/view/SurfaceHolder;)V',transform)
         edit('f3/a.smali', engine)
         anchor = '    invoke-virtual {v0, v3}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V'
-        edit('i3/c.smali',lambda s: replace_once(s,anchor,
-            f'    invoke-static {{v3}}, {BASE}NativeWallpaper;->bitmap(Landroid/graphics/Canvas;)V\n\n'+anchor))
+        def image_layer(s):
+            return replace_once(s, anchor,
+                f'    invoke-static {{v3, v0}}, {BASE}NativeWallpaper;->bitmap(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;)V\n\n'
+                + anchor + '\n\n'
+                + f'    invoke-static {{v3, v0}}, {BASE}NativeWallpaper;->subject(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;)V')
+        edit('i3/c.smali', image_layer)
         endpoint = 'com/samsung/android/wallpaper/live/sdk/service/switchable/SwitchableWallpaperService$DelegatorEngine.smali'
         def command(b):
             return entry(b,f'''    invoke-static {{p1, p5}}, {BASE}NativeWallpaper;->command(Ljava/lang/String;Landroid/os/Bundle;)Z

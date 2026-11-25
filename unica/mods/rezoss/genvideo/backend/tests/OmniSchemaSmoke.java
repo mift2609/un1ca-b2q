@@ -42,7 +42,7 @@ public final class OmniSchemaSmoke {
         for(String preset:new String[]{"retro_game","diorama","birthday","good_vibes","snap_cuts","doodle_deco","collage","photo_booth"}){
             JSONObject payload=OmniVideoRequest.build(request(preset));
             String prompt=payload.getJSONArray("input").getJSONObject(1).getString("text");
-            if(!prompt.contains("identifier: "+preset+"."))throw new AssertionError("Identifier rewritten");
+            if(!prompt.equals(OmniVideoRequest.presetPrompt(preset)))throw new AssertionError("Preset prompt mismatch");
             if(payload.has("generation_config")||payload.has("negative_prompt"))throw new AssertionError("Unrequested task or negative prompt");
         }
         JSONObject custom=request("ignored").put("mode","PROMPT").put("prompt","My exact custom prompt").put("seconds",3).put("aspect","16:9").put("resolution","4k");
