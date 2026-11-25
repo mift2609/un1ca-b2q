@@ -12,6 +12,21 @@ SET_PROP "product" "ro.build.characteristics" "tablet"
 # what T870XXS8DXH1 ships (measured 2026-08-02: ro.sf.lcd_density=340). At 340 the 2560x1600
 # panel is sw752dp - still far above sw720dp, so tablet resource buckets apply.
 SET_PROP "vendor" "ro.sf.lcd_density" "340"
+# I-166 (11-21): no sdcardfs under One UI 9. vold reads external_storage.sdcardfs.enabled (default true) and, with the
+# 4.19 kernel's sdcardfs present, layers Android/data and Android/obb through it. On a T870 dirty-flashed from 1.3.0 that
+# layer answers stat() with EINVAL for app folders (root `ls -laZ .../Android/data/com.kakao.talk`: Invalid argument):
+# StorageManagerService.mkdirs failed 1,273 times, Samsung's voice packs died at start. The X810 and S948N donors ship
+# this prop at 0 in their vendor build.prop; the stock T8x0/T97x vendor never set it (Android 13). The lower folders are
+# already Android 11 style (media_rw:u0_aNNN_ext 2770, measured on the T970: 113 of 116), so a plain bind mount works.
+SET_PROP "vendor" "external_storage.sdcardfs.enabled" "0"
+# I-186 (11-25): with sdcardfs off (I-166), vold asks IsFuseBpfEnabled() whether to bind-mount Android/data and obb.
+# On testers' units persist.sys.fuse.bpf.override is true, so vold set ro.fuse.bpf.is_running=true and skipped the bind
+# mounts, while this 4.19 kernel has no FUSE-BPF (# CONFIG_FUSE_BPF is not set). FuseDaemon then refused every app its
+# own Android/data folder (T870 beta2 report: 45,850 "Rejected access to app-private dir", the same unit's beta1: 0), so
+# KakaoTalk and WhatsApp could not receive media. vold reads ro.fuse.bpf.is_running before the override, so set it here.
+SET_PROP "system" "ro.fuse.bpf.is_running" "false"
+grep -qx "ro.fuse.bpf.is_running=false" "$WORK_DIR/system/system/build.prop" 2>/dev/null \
+    || ABORT "[$TARGET_CODENAME] ro.fuse.bpf.is_running=false did not land in the system props"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Fixing the oversized One UI Edge panel"
