@@ -70,7 +70,7 @@ public final class LabActivity extends Activity implements SurfaceHolder.Callbac
         button(row, "Subject mask", () -> pick(MASK, "image/*"));
         button(row, "Import scene", () -> pick(SCENE, "*/*"));
         LinearLayout actions = new LinearLayout(this); root.addView(actions);
-        button(actions, "Generate", this::generate);
+        button(actions, "Samsung Spatial AI", this::generate);
         button(actions, "Play", this::play);
         button(actions, "Pause", this::pause);
         button(actions, "Save diagnostics", this::saveDiagnostics);
@@ -111,7 +111,7 @@ public final class LabActivity extends Activity implements SurfaceHolder.Callbac
         scroll.addView(status); root.addView(scroll, new LinearLayout.LayoutParams(-1, 180));
         SensorManager sm = (SensorManager)getSystemService(SENSOR_SERVICE);
         log("Game rotation vector: " + (sm.getDefaultSensor(15) != null));
-        log("ABI=" + android.os.Build.SUPPORTED_ABIS[0] + "; Samsung mask proof NOT established");
+        log("ABI=" + android.os.Build.SUPPORTED_ABIS[0] + "; generation is routed through Samsung SpatialAiService");
         bound = bindService(new Intent(this, GeneratorService.class), connection, BIND_AUTO_CREATE);
         if (!bound) log("Cannot bind generator service");
     }
@@ -178,11 +178,12 @@ public final class LabActivity extends Activity implements SurfaceHolder.Callbac
         if (generating || importing || generator == null) { log("Generator busy or not connected"); return; }
         if (!new File(getFilesDir(), "photo.png").exists()) { log("Import a photo first"); return; }
         if (useMask && !new File(getFilesDir(), "subject.png").exists()) { log("Import the subject mask first"); return; }
-        releaseRenderer(); loadedScene = null; generating = true;
+        stopExperimentalPreview(); releaseRenderer(); loadedScene = null; generating = true;
         Message message = Message.obtain(null, 1); Bundle data = new Bundle();
         data.putLong("requestId", System.currentTimeMillis());
-        data.putBoolean("mask", useMask); data.putFloat("focal", 35f); message.setData(data); message.replyTo = receiver;
-        try { generator.send(message); log("Generating scene; focal length=35 mm; optional mask=" + useMask); main.postDelayed(timeout, 120000); }
+        data.putBoolean("mask", alignmentSample || useMask); data.putBoolean("alignmentSample", alignmentSample);
+        data.putFloat("focal", 35f); message.setData(data); message.replyTo = receiver;
+        try { generator.send(message); log("Calling Samsung Spatial Core transaction 2; focal length=35 mm; aligned mask=" + (alignmentSample || useMask)); main.postDelayed(timeout, 120000); }
         catch (RemoteException failure) { generating = false; log(DonorRuntime.error(failure)); }
     }
     private void loadScene(File file) {

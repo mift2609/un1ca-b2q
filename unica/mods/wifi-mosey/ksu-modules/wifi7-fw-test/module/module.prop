@@ -1,0 +1,6 @@
+id=s23u_wifi7_fw_test
+name=S23U Wi-Fi 7 firmware test (S26U HMT.2.0)
+version=v1
+versionCode=1
+author=Rezoss
+description=Bind-mounts S26U 9.5 WLAN.HMT.2.0 amss20.bin + phy_ucode20.elf over S23U stock; keeps S23U bdwlan. Auto-disables on failure. Logs in /data/adb/wifi7fw-test.

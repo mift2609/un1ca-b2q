@@ -332,6 +332,147 @@ public final class DressroomModule {
         if (depthAuto != null) depthAuto.retry();
     }
 
+    void generateLiveEffect() { generateLiveEffect(false); }
+
+    /** Samsung effect row: still-image wallpaper shown in an editor session. */
+    boolean liveEffectMenuAvailable() {
+        return editorContext != null && editorBinding != null && depthImageAvailable();
+    }
+
+    /** Samsung effect row "Live effect" toggle. */
+    void liveEffectMenuClicked(android.content.Context context) {
+        if (EditorLiveDepth.active()) {
+            disableLiveEffect();
+            LiveEffectMenu.toast(context, "Live effect off · Apply to save");
+            return;
+        }
+        LiveEffectMenu.toast(context, "Adding live effect…");
+        generateLiveEffect(true);
+    }
+
+    private void menuStatus(boolean fromMenu, android.content.Context context, String message) {
+        depthStatus(message);
+        if (fromMenu) LiveEffectMenu.toast(context, message);
+    }
+
+    void disableLiveEffect() {
+        EditorLiveDepth.stop();
+        Object owner = activeClockController.get();
+        try {
+            Object bound = owner == null || editorBinding == null ? null : editorBinding.renderer(owner);
+            if (!(bound instanceof View clock) || !clock.isAttachedToWindow()) return;
+            int type = editorType(clock), font = editorFont(clock, type);
+            android.os.Bundle settings = editorSettings(clock.getContext(), type, font);
+            if (settings == null) return;
+            settings.putInt("type", type);
+            settings.putInt("font", font);
+            settings.putBoolean("experimentalLiveEffect", false);
+            settings.remove("liveDepth");
+            settings.remove("liveDepthRef");
+            settings.remove("livePlate");
+            settings.remove("livePlateRef");
+            View wallpaper = DepthEffects.wallpaper(clock);
+            stageSettings(wallpaper == null ? clock.getContext() : wallpaper.getContext(), settings);
+            NativeClockPanel current = panel.get();
+            if (current != null) current.adoptDepth(settings, "Live effect off. Apply to save.");
+        } catch (Exception error) {
+            report("Live effect could not be turned off", error);
+        }
+    }
+
+    void generateLiveEffect(boolean fromMenu) {
+        android.content.Context context = editorContext;
+        Object owner = activeClockController.get();
+        if (context == null || owner == null || editorBinding == null || !depthImageAvailable()) {
+            menuStatus(fromMenu, context, "Open a still-image wallpaper preview before generating the live effect.");
+            return;
+        }
+        final View clock;
+        try {
+            Object bound = editorBinding.renderer(owner);
+            if (!(bound instanceof View view) || !view.isAttachedToWindow())
+                throw new IllegalStateException("The clock preview is not ready");
+            clock = view;
+        } catch (Exception error) {
+            menuStatus(fromMenu, context, "Could not access the clock preview: " + error.getMessage());
+            return;
+        }
+        long session = sessionGeneration;
+        View wallpaper = DepthEffects.wallpaper(clock);
+        DepthEffects.scanLiveEffect(
+                context,
+                clock,
+                wallpaper,
+                new DepthEffects.Result() {
+                    @Override public void done(byte[] mask, String message) {
+                        if (session != sessionGeneration) return;
+                        String text = message == null ? "Live effect generation failed" : message;
+                        depthStatus(text);
+                        if (fromMenu) LiveEffectMenu.toast(context, text);
+                    }
+
+                    @Override public void liveEffect(
+                            byte[] mask, byte[] depth, byte[] preview, String message) {
+                        if (session != sessionGeneration || !clock.isAttachedToWindow()) return;
+                        NativeClockPanel current = panel.get();
+                        if (current != null) current.previewLiveEffect(clock, mask, depth, preview);
+                        else {
+                            // Effect row (clock panel closed): stage and preview directly.
+                            applyLiveEffect(clock, mask, depth, preview);
+                            float strength = Float.NaN;
+                            try {
+                                int type = editorType(clock);
+                                android.os.Bundle staged = editorSettings(
+                                        clock.getContext(), type, editorFont(clock, type));
+                                if (staged != null)
+                                    strength = staged.getFloat("liveEffectStrength", Float.NaN);
+                            } catch (Exception ignored) {
+                                // Default strength when the staged clock settings are unavailable.
+                            }
+                            EditorLiveDepth.setStrength(strength);
+                            EditorLiveDepth.start(DepthEffects.wallpaper(clock), depth, mask, preview);
+                        }
+                        depthStatus(message);
+                        if (fromMenu) LiveEffectMenu.toast(context, message);
+                    }
+                },
+                () -> {});
+    }
+
+    void applyLiveEffect(View clock, byte[] mask, byte[] plate) { applyLiveEffect(clock, mask, plate, null); }
+
+    /** plate = depth map PNG (historical name); cleanPlate = Object Eraser background or null. */
+    void applyLiveEffect(View clock, byte[] mask, byte[] plate, byte[] cleanPlate) {
+        if (clock == null || !clock.isAttachedToWindow() || mask == null || plate == null) {
+            depthStatus("Generated live effect is no longer available. Please retry.");
+            return;
+        }
+        try {
+            int type = editorType(clock), font = editorFont(clock, type);
+            android.os.Bundle settings = editorSettings(clock.getContext(), type, font);
+            if (settings == null) settings = new android.os.Bundle();
+            settings.putInt("type", type);
+            settings.putInt("font", font);
+            settings.putBoolean("depthEnabled", true);
+            settings.putBoolean("experimentalLiveEffect", true);
+            settings.putByteArray("depthMask", mask);
+            settings.remove("liveDepthRef");
+            settings.putByteArray("liveDepth", plate);
+            settings.remove("livePlateRef");
+            if (cleanPlate != null) settings.putByteArray("livePlate", cleanPlate);
+            else settings.remove("livePlate");
+            View wallpaper = DepthEffects.wallpaper(clock);
+            stageSettings(wallpaper == null ? clock.getContext() : wallpaper.getContext(), settings);
+            applyEditorDepth(clock);
+            NativeClockPanel current = panel.get();
+            if (current != null) current.adoptDepth(settings, "Preview accepted. Apply the clock changes to save it.");
+            depthStatus("Preview accepted. Apply the clock changes to save it.");
+        } catch (Exception error) {
+            report("Generated live effect could not be applied", error);
+            depthStatus("Could not apply the generated live effect: " + error.getMessage());
+        }
+    }
+
     void widgetDepthChanged() {
         Object owner = activeClockController.get();
         if (editorBinding == null || owner == null) return;

@@ -13,9 +13,10 @@ def configure(path, active):
     if active:
         return
     old = path.read_text()
-    pattern = (r'    <io\.mesalabs\.unica\.settings\.preference\.IconPreference[^>]*'
+    # Accept the original IconPreference row and the icon-less SecPreference row.
+    pattern = (r'    <(io\.mesalabs\.unica\.settings\.preference\.IconPreference|SecPreference)[^>]*'
                r'android:key="unica_power_schedule"[^>]*>\s*'
-               r'<intent[^>]*/>\s*</io\.mesalabs\.unica\.settings\.preference\.IconPreference>\n')
+               r'<intent[^>]*/>\s*</\1>\n')
     new, count = re.subn(pattern, '', old)
     if count > 1 or ('android:key="unica_power_schedule"' in new):
         raise ValueError('Unexpected Power schedule preference structure')

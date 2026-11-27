@@ -6,7 +6,7 @@ import org.json.JSONObject;
 
 final class DepthMetadata {
     static final String SOURCE = "depthSourceMask", FINGERPRINT = "depthSourceFingerprint";
-    static final String[] BLOBS = {"depthMask", SOURCE, "cleanPlate"};
+    static final String[] BLOBS = {"depthMask", SOURCE, "liveDepth", "livePlate"};
 
     static void copy(Bundle from, Bundle to) {
         if (from == null) return;
@@ -14,17 +14,22 @@ final class DepthMetadata {
                 new String[] {
                     SOURCE,
                     SOURCE + "Ref",
+                    "liveDepth",
+                    "livePlate",
                     "depthSourceFingerprint",
                     "depthSourceVersion",
                     "depthImageKey",
-                    "cleanPlateRef",
-                    "experimentalLiveEffect"
+                    "liveDepthRef",
+                    "livePlateRef",
+                    "experimentalLiveEffect",
+                    "liveEffectStrength"
                 }) {
             Object value = from.get(field);
             if (value instanceof byte[] bytes) to.putByteArray(field, bytes.clone());
             else if (value instanceof String text) to.putString(field, text);
             else if (value instanceof Integer number) to.putInt(field, number);
             else if (value instanceof Boolean flag) to.putBoolean(field, flag);
+            else if (value instanceof Float number) to.putFloat(field, number);
         }
     }
 
@@ -41,6 +46,8 @@ final class DepthMetadata {
                         android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP));
         }
         json.put("experimentalLiveEffect", data.getBoolean("experimentalLiveEffect", false));
+        if (data.containsKey("liveEffectStrength"))
+            json.put("liveEffectStrength", (double) data.getFloat("liveEffectStrength"));
         if (data.getInt("depthSourceVersion") == 2) {
             json.put("depthSourceVersion", 2);
             json.put(FINGERPRINT, data.getString(FINGERPRINT, ""));
@@ -62,6 +69,8 @@ final class DepthMetadata {
             }
         }
         data.putBoolean("experimentalLiveEffect", json.optBoolean("experimentalLiveEffect", false));
+        if (json.has("liveEffectStrength"))
+            data.putFloat("liveEffectStrength", (float) json.optDouble("liveEffectStrength"));
         if (json.optInt("depthSourceVersion") == 2) {
             data.putInt("depthSourceVersion", 2);
             data.putString(FINGERPRINT, json.optString(FINGERPRINT, ""));

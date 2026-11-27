@@ -144,7 +144,16 @@ edit('ah/g',lambda s:wrap(s,'o(Lcom/samsung/android/clockpack/plugins/clock/Cloc
     :native_blur_text_done
     return-void''',2))
 manifest=a.decoded/'AndroidManifest.xml';old=manifest.read_text();anchor='</application>'
-new=old.replace(anchor,'    <activity android:name="dev.denver.dressroomadvanced.FontPickerActivity" android:exported="false" />\n    <activity android:name="dev.denver.dressroomadvanced.CleanPlatePickerActivity" android:exported="false" />\n'+anchor)
+new=old.replace(anchor,'    <activity android:name="dev.denver.dressroomadvanced.FontPickerActivity" android:exported="false" />\n'+anchor)
+photo_package='com.sec.android.mimage.photoretouching'
+visible_package=re.search(r'<package\b[^>]*android:name=["\']'+re.escape(photo_package)+r'["\']',new)
+if visible_package is None:
+ if '</queries>' in new:
+  new=new.replace('</queries>','    <package android:name="'+photo_package+'" />\n</queries>',1)
+ else:
+  app=re.search(r'^\s*<application\b',new,re.M)
+  if app is None:raise ValueError('Manifest application element missing')
+  new=new[:app.start()]+'    <queries>\n        <package android:name="'+photo_package+'" />\n    </queries>\n'+new[app.start():]
 changes[manifest]=(old,new)
 if a.output.exists():raise SystemExit('Refusing to overwrite existing patch')
 a.output.write_text('AUTHOR BlueOutside, Rezoss\nSubject: [PATCH] Native Advanced editor lifecycle and manual Samsung font data\n\n'+''.join(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='a/'+str(path.relative_to(a.decoded)),tofile='b/'+str(path.relative_to(a.decoded)))) for path,(old,new) in sorted(changes.items())))

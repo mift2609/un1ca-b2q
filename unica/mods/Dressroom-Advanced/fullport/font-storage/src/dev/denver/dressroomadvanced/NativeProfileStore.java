@@ -143,11 +143,15 @@ final class NativeProfileStore {
                     depth.putInt("layoutOrientation", saved.getInt("layoutOrientation", 0));
                     depth.putBoolean("depthEnabled", true);
                     depth.putString("depthMaskRef", maskRef);
-                    String cleanPlateRef = saved.getString("cleanPlateRef", "");
+                    String liveDepthRef = saved.getString("liveDepthRef", "");
                     if (saved.getBoolean("experimentalLiveEffect")
-                            && cleanPlateRef.matches("[0-9a-f]{64}")) {
+                            && liveDepthRef.matches("[0-9a-f]{64}")) {
                         depth.putBoolean("experimentalLiveEffect", true);
-                        depth.putString("cleanPlateRef", cleanPlateRef);
+                        depth.putString("liveDepthRef", liveDepthRef);
+                        String livePlateRef = saved.getString("livePlateRef", "");
+                        if (livePlateRef.matches("[0-9a-f]{64}")) depth.putString("livePlateRef", livePlateRef);
+                        if (saved.containsKey("liveEffectStrength"))
+                            depth.putFloat("liveEffectStrength", saved.getFloat("liveEffectStrength"));
                     }
                     database.getJSONObject("profiles").put(depthKey, encode(depth));
                 } else {

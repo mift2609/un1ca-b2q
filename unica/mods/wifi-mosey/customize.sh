@@ -28,6 +28,38 @@ if [[ "${REZOSS_ENABLE_WONDERTAP_TEST:-true}" == true ]]; then
 elif [[ "$REZOSS_ENABLE_WONDERTAP_TEST" != false ]]; then
     LOGE 'REZOSS_ENABLE_WONDERTAP_TEST must be true or false'; return 1
 fi
+# Wi-Fi 7: stock S23U WLAN.HMT.1.0 firmware does not advertise WMI_SERVICE_11BE.
+# S26U One UI 9.5 WLAN.HMT.2.0 firmware does (S26U pairs it with host driver
+# 5.2.1.139P; ours is 5.2.1.151T built from source).
+# Only amss20.bin + phy_ucode20.elf change; S23U bdwlan.elf* and regdb.bin stay.
+# Device-validated 2026-11-27 via KSU test module (80211be + 320 MHz reported).
+if [[ "${REZOSS_ENABLE_WIFI7_FIRMWARE:-true}" == true ]]; then
+    (cd "$_WIFI_MOSEY_DIR/wifi7-firmware/vendor/firmware/kiwi" && sha256sum --quiet -c ../../../SHA256SUMS) \
+        || { LOGE 'Wi-Fi 7 firmware payload hash mismatch'; return 1; }
+    [[ -f "$WORK_DIR/vendor/firmware/kiwi/amss20.bin" ]] || { LOGE 'Stock kiwi firmware missing in vendor'; return 1; }
+    for _wifi_file in amss20.bin phy_ucode20.elf; do
+        ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/wifi7-firmware" vendor "firmware/kiwi/$_wifi_file" 0 0 644 "u:object_r:vendor_firmware_file:s0" || return 1
+    done
+elif [[ "$REZOSS_ENABLE_WIFI7_FIRMWARE" != false ]]; then
+    LOGE 'REZOSS_ENABLE_WIFI7_FIRMWARE must be true or false'; return 1
+fi
+# LSPosed module that enables GMS Nearby external providers (Mosey). GMS is a
+# Play-updated /data app, so the gate cannot be patched in the ROM; the module
+# still has to be enabled once in LSPosed Manager (scope: Google Play services).
+# The wondertap/PASSTHRU vdev firmware assert (cmnos_thread_patch.c:1269) is
+# fixed by the MHI Gen3->Gen2 link-speed clamp in s23u_wonder_provider.ko; the
+# hook requires a kernel ZIP built with mhi_link_speed_clamp=true.
+if [[ "${REZOSS_ENABLE_MOSEY_GMS_HOOK:-true}" == true ]]; then
+    if [[ "${REZOSS_ENABLE_WONDERTAP_TEST:-true}" == true ]]; then
+        unzip -p "${_wifi_zips[0]}" driver/manifest.json | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("mhi_link_speed_clamp") is True else 1)' \
+            || { LOGE 'Kernel ZIP lacks mhi_link_speed_clamp; Mosey GMS hook would crash WLAN firmware'; return 1; }
+    fi
+    (cd "$_WIFI_MOSEY_DIR/gms-hook/system/app/MoseyGmsHook" && sha256sum --quiet -c ../../../SHA256SUMS) \
+        || { LOGE 'MoseyGmsHook payload hash mismatch'; return 1; }
+    ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/gms-hook" system app/MoseyGmsHook/MoseyGmsHook.apk 0 0 644 "u:object_r:system_file:s0" || return 1
+elif [[ "$REZOSS_ENABLE_MOSEY_GMS_HOOK" != false ]]; then
+    LOGE 'REZOSS_ENABLE_MOSEY_GMS_HOOK must be true or false'; return 1
+fi
 if [[ "${REZOSS_ENABLE_MOSEY_APPLE_SHARING:-true}" == true ]]; then
     ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR" system system/etc/default-permissions/default-permissions-com.google.android.mosey.xml 0 0 644 "u:object_r:system_file:s0" || return 1
     ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR" system system/etc/init/rezoss_mosey_permissions.rc 0 0 644 "u:object_r:system_file:s0" || return 1

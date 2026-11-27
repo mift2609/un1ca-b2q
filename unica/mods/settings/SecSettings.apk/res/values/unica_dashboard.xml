@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Hub categories -->
+    <string name="unica_dash_look_title">Look &amp; feel</string>
+    <string name="unica_dash_look_summary">Dynamic Island, Quick Tiles, fonts, blur</string>
+    <string name="unica_dash_sound_title">Sound</string>
+    <string name="unica_dash_sound_summary">ViPER4Android, speaker profile, PortROM audio</string>
+    <string name="unica_dash_battery_title">Battery &amp; performance</string>
+    <string name="unica_dash_battery_summary">Battery Saving, power schedule, GPU, SDHMS</string>
+    <string name="unica_dash_camera_title">Camera</string>
+    <string name="unica_dash_camera_summary">Samsung Camera feature flags and values</string>
+    <string name="unica_dash_integrity_title">Integrity &amp; privacy</string>
+    <string name="unica_dash_integrity_summary">Keybox, Play Integrity, app spoofing, HMA</string>
+    <string name="unica_dash_advanced_title">Advanced</string>
+    <string name="unica_dash_advanced_summary">Package manager, screenshots, location, AI</string>
+    <string name="unica_dash_all_settings">All settings</string>
+    <string name="unica_dash_quick_toggles">Quick toggles</string>
+
+    <!-- Sub-page groups -->
+    <string name="unica_dash_cat_display">Display</string>
+    <string name="unica_dash_cat_keybox">Keybox</string>
+    <string name="unica_dash_cat_pif">Play Integrity Fix</string>
+    <string name="unica_dash_cat_app_spoof">Make apps see a different device</string>
+    <string name="unica_dash_cat_privacy">Privacy</string>
+    <string name="unica_dash_cat_installs">App installs</string>
+    <string name="unica_dash_cat_care">Use with care</string>
+    <string name="unica_dash_cat_screen">Screen &amp; location</string>
+    <string name="unica_dash_cat_ai">Galaxy AI</string>
+    <string name="unica_dash_cat_thermal">Thermal</string>
+    <string name="unica_dash_sigver_caption">Lets an app update install even when its signature doesn\'t match. Turn off when you\'re done.</string>
+
+    <!-- Formerly hardcoded English -->
+    <string name="unica_dash_ai_backend_title">AI backend settings</string>
+    <string name="unica_dash_ai_backend_summary">Configure local AI, optional cloud providers and Gallery video fallback.</string>
+    <string name="unica_dash_keybox_manage_title">Manage Keybox</string>
+    <string name="unica_dash_keybox_manage_summary">Keyboxes, app profiles and backend status</string>
+    <string name="unica_dash_pif_settings_title">Play Integrity Fix settings</string>
+    <string name="unica_dash_pif_settings_summary">Pixel profiles, spoof configuration and current profile</string>
+
+    <!-- Status card -->
+    <string name="unica_dash_label_pif">PIF PROFILE</string>
+    <string name="unica_dash_label_keybox">KEYBOX</string>
+    <string name="unica_dash_label_ota">OTA</string>
+    <string name="unica_dash_label_modules">MODULES</string>
+    <string name="unica_dash_pif_none">No profile</string>
+    <string name="unica_dash_pif_off">PIF off</string>
+    <string name="unica_dash_pif_loaded">Fingerprint loaded</string>
+    <string name="unica_dash_pif_hint">Update fingerprint</string>
+    <string name="unica_dash_keybox_none">No keybox</string>
+    <string name="unica_dash_keybox_valid">Not revoked</string>
+    <string name="unica_dash_keybox_revoked">Revoked by Google</string>
+    <string name="unica_dash_keybox_unchecked">Not checked yet</string>
+    <string name="unica_dash_keybox_valid_long">Signed by Google · not revoked</string>
+    <string name="unica_dash_keybox_revoked_long">Revoked by Google · Play Integrity rejects it</string>
+    <string name="unica_dash_keybox_unchecked_long">Revocation not checked yet</string>
+    <string name="unica_dash_keybox_off">Spoofing off</string>
+    <string name="unica_dash_keybox_loaded_in">Loaded in TEE Simulator</string>
+    <string name="unica_dash_keybox_change">Change keybox</string>
+    <string name="unica_dash_keybox_check">Check revocation</string>
+    <string name="unica_dash_ota_none">Up to date</string>
+    <string name="unica_dash_ota_available">Update available</string>
+    <string name="unica_dash_ota_checking">Checking…</string>
+    <string name="unica_dash_ota_unknown">Not checked</string>
+    <string name="unica_dash_ota_error">Couldn\'t check</string>
+    <string name="unica_dash_ota_checked">Checked %1$s · daily</string>
+    <string name="unica_dash_ota_match">Matches this ROM\'s commit</string>
+    <string name="unica_dash_ota_looking">Looking for this build</string>
+    <string name="unica_dash_ota_tap">Tap refresh to check</string>
+    <string name="unica_dash_pif_patch">Security patch %1$s</string>
+    <string name="unica_dash_ota_refresh">Check for OTA now</string>
+    <string name="unica_dash_ota_download">Download update</string>
+    <string name="unica_dash_modules_none">No conflicts</string>
+    <string name="unica_dash_modules_some">%1$d conflict(s)</string>
+    <string name="unica_dash_modules_unscanned">Not scanned</string>
+    <string name="unica_dash_modules_review">Tap to review</string>
+    <string name="unica_dash_modules_scan">Tap to scan</string>
+    <string name="unica_dash_profile_label">Active profile</string>
+
+    <!-- Quick toggles -->
+    <string name="unica_dash_toggle_blur">Live blur</string>
+    <string name="unica_dash_toggle_refresh">Peak refresh rate</string>
+    <string name="unica_dash_toggle_viper">ViPER4Android</string>
+    <string name="unica_dash_toggle_games">Games FPS unlock</string>
+    <string name="unica_dash_on">On</string>
+    <string name="unica_dash_off">Off</string>
+    <string name="unica_dash_unavailable">Unavailable</string>
+
+    <!-- Restart banner -->
+    <string name="unica_dash_restart_title">Restart to apply your changes</string>
+    <string name="unica_dash_restart_summary">Some settings you changed take effect after a restart.</string>
+    <string name="unica_dash_restart_later">Later</string>
+    <string name="unica_dash_restart_now">Restart now</string>
+
+    <!-- Colors (light) -->
+    <color name="unica_dash_hero">#FFE3ECFF</color>
+    <color name="unica_dash_hero_label">#FF3B5486</color>
+    <color name="unica_dash_hero_sub">#FF3B4A66</color>
+    <color name="unica_dash_tile">#FFFFFFFF</color>
+    <color name="unica_dash_toggle_on">#FFDCE7FF</color>
+    <color name="unica_dash_toggle_on_sub">#FF2F4A7A</color>
+    <color name="unica_dash_toggle_off">#FFF2F2F5</color>
+    <color name="unica_dash_icon_on">#FF5B8CFF</color>
+    <color name="unica_dash_icon_off">#FFAEAEB2</color>
+    <color name="unica_dash_primary">#FF2F6BEA</color>
+    <color name="unica_dash_chip_stroke">#FFC7C7CC</color>
+    <color name="unica_dash_st_ok">#FF15803D</color>
+    <color name="unica_dash_st_bad">#FFB42318</color>
+    <color name="unica_dash_st_off">#FF6B7280</color>
+    <color name="unica_dash_st_info">#FF1F5FD1</color>
+    <color name="unica_dash_ic_sound">#FFE2558E</color>
+</resources>

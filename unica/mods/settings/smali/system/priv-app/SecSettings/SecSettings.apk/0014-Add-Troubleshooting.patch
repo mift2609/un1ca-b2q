@@ -12438,7 +12438,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 183
++    .line 185
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$1;->this$0:Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;
 +
 +    iput p2, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$1;->val$scrollY:I
@@ -12453,7 +12453,7 @@ new file mode 100644
 +.method public onGlobalLayout()V
 +    .registers 4
 +
-+    .line 183
++    .line 185
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$1;->this$0:Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;
 +
 +    # getter for: Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->rootScroll:Landroid/widget/ScrollView;
@@ -15894,7 +15894,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/troubleshooting/TroubleshootingAct
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/troubleshooting/TroubleshootingActivity.smali
-@@ -0,0 +1,7374 @@
+@@ -0,0 +1,7416 @@
 +.class public final Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;
 +.super Landroid/app/Activity;
 +.source "TroubleshootingActivity.java"
@@ -16211,7 +16211,7 @@ new file mode 100644
 +.method private accepted(Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 214
++    .line 216
 +    invoke-direct {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->declined()Ljava/util/Set;
 +
 +    move-result-object v0
@@ -16563,7 +16563,7 @@ new file mode 100644
 +.method private busyViews()V
 +    .registers 6
 +
-+    .line 187
++    .line 189
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupProgress:Landroid/widget/ProgressBar;
 +
 +    const/4 v1, 0x0
@@ -16846,7 +16846,7 @@ new file mode 100644
 +.method private checkSetup()V
 +    .registers 4
 +
-+    .line 256
++    .line 258
 +    new-instance v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$52;
 +
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$52;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -16857,14 +16857,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +
-+    .line 258
++    .line 260
 +    return-void
 +.end method
 +
 +.method private collect()V
 +    .registers 4
 +
-+    .line 241
++    .line 243
 +    new-instance v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$47;
 +
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$47;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -16875,7 +16875,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +
-+    .line 255
++    .line 257
 +    return-void
 +.end method
 +
@@ -16913,7 +16913,7 @@ new file mode 100644
 +.method private confirmModule(Ljava/lang/String;Lorg/json/JSONObject;)V
 +    .registers 7
 +
-+    .line 216
++    .line 218
 +    const-string v0, "disable"
 +
 +    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -16942,7 +16942,7 @@ new file mode 100644
 +
 +    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    .line 217
++    .line 219
 +    const-string v3, "id"
 +
 +    invoke-virtual {p2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -17022,7 +17022,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 218
++    .line 220
 +    if-eqz v0, :cond_6a
 +
 +    const-string v2, "Disable"
@@ -17041,7 +17041,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 222
++    .line 224
 +    if-eqz v0, :cond_7a
 +
 +    const-string v1, "Keep enabled"
@@ -17099,7 +17099,7 @@ new file mode 100644
 +.method private decline(Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 215
++    .line 217
 +    const-string v0, "scan"
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->activeSection:Ljava/lang/String;
@@ -17168,7 +17168,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 207
++    .line 209
 +    new-instance v0, Ljava/util/HashSet;
 +
 +    const/4 v1, 0x0
@@ -17195,12 +17195,12 @@ new file mode 100644
 +.method private declinedActive()Z
 +    .registers 8
 +
-+    .line 209
++    .line 211
 +    invoke-direct {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->declined()Ljava/util/Set;
 +
 +    move-result-object v0
 +
-+    .line 210
++    .line 212
 +    const/4 v1, 0x0
 +
 +    move v2, v1
@@ -17297,7 +17297,7 @@ new file mode 100644
 +
 +    goto :goto_6
 +
-+    .line 211
++    .line 213
 +    :cond_5e
 +    move v2, v1
 +
@@ -17370,7 +17370,7 @@ new file mode 100644
 +
 +    goto :goto_5f
 +
-+    .line 212
++    .line 214
 +    :cond_a0
 +    return v1
 +.end method
@@ -17378,7 +17378,7 @@ new file mode 100644
 +.method private static describe(Ljava/lang/Exception;)Ljava/lang/String;
 +    .registers 2
 +
-+    .line 198
++    .line 200
 +    nop
 +
 +    :goto_1
@@ -17712,44 +17712,86 @@ new file mode 100644
 +
 +    goto :goto_d5
 +
-+    .line 119
++    .line 120
 +    :cond_fe
-+    const-string v4, "Status"
++    iget-boolean v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanned:Z
 +
-+    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
++    if-eqz v4, :cond_127
 +
-+    if-lez v5, :cond_108
-+
-+    const-string v4, "Review recommended"
-+
-+    goto :goto_11c
-+
-+    :cond_108
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->warning:Ljava/lang/String;
 +
 +    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v4
 +
-+    if-nez v4, :cond_113
++    if-eqz v4, :cond_127
++
++    const-string v4, "unica_dashboard"
++
++    invoke-virtual {v0, v4, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object v4
++
++    invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v4
++
++    const-string v7, "modules_conflicts"
++
++    invoke-interface {v4, v7, v5}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v4
++
++    const-string v7, "modules_checked"
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v12
++
++    invoke-interface {v4, v7, v12, v13}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v4
++
++    invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
++
++    .line 121
++    :cond_127
++    const-string v4, "Status"
++
++    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
++
++    if-lez v5, :cond_131
++
++    const-string v4, "Review recommended"
++
++    goto :goto_145
++
++    :cond_131
++    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->warning:Ljava/lang/String;
++
++    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v4
++
++    if-nez v4, :cond_13c
 +
 +    const-string v4, "Scan incomplete"
 +
-+    goto :goto_11c
++    goto :goto_145
 +
-+    :cond_113
++    :cond_13c
 +    iget-boolean v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanned:Z
 +
-+    if-eqz v4, :cond_11a
++    if-eqz v4, :cond_143
 +
 +    const-string v4, "No known conflict detected"
 +
-+    goto :goto_11c
++    goto :goto_145
 +
-+    :cond_11a
++    :cond_143
 +    const-string v4, "Not scanned"
 +
-+    :goto_11c
++    :goto_145
 +    const/16 v7, 0x16
 +
 +    invoke-direct {v0, v4, v7}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
@@ -17760,33 +17802,33 @@ new file mode 100644
 +
 +    invoke-virtual {v4, v7, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 +
-+    if-lez v5, :cond_137
++    if-lez v5, :cond_160
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->dark()Z
 +
 +    move-result v5
 +
-+    if-eqz v5, :cond_131
++    if-eqz v5, :cond_15a
 +
 +    const/16 v5, -0x3380
 +
-+    goto :goto_134
++    goto :goto_15d
 +
-+    :cond_131
++    :cond_15a
 +    const v5, -0x76af00
 +
-+    :goto_134
++    :goto_15d
 +    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 +
-+    .line 120
-+    :cond_137
++    .line 122
++    :cond_160
 +    invoke-direct {v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->declinedActive()Z
 +
 +    move-result v4
 +
 +    const/16 v5, 0xe
 +
-+    if-eqz v4, :cond_155
++    if-eqz v4, :cond_17e
 +
 +    const-string v4, "\u26a0 PROBLEM DETECTED \u2014 review pending"
 +
@@ -17806,8 +17848,8 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 121
-+    :cond_155
++    .line 123
++    :cond_17e
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -17842,14 +17884,14 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v12}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 122
++    .line 124
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->warning:Ljava/lang/String;
 +
 +    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v4
 +
-+    if-nez v4, :cond_199
++    if-nez v4, :cond_1c2
 +
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
@@ -17873,8 +17915,8 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 123
-+    :cond_199
++    .line 125
++    :cond_1c2
 +    new-instance v4, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$21;
 +
 +    invoke-direct {v4, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$21;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -17885,7 +17927,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v13, v14, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 124
++    .line 126
 +    new-instance v4, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$32;
 +
 +    invoke-direct {v4, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$32;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -17896,7 +17938,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v13, v14, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 125
++    .line 127
 +    const-string v4, "scan"
 +
 +    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->progress(Ljava/lang/String;)Landroid/widget/ProgressBar;
@@ -17915,7 +17957,7 @@ new file mode 100644
 +
 +    iput-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanStatusView:Landroid/widget/TextView;
 +
-+    .line 126
++    .line 128
 +    invoke-virtual {v0, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getPreferences(I)Landroid/content/SharedPreferences;
 +
 +    move-result-object v4
@@ -17924,7 +17966,7 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    if-eqz v3, :cond_1e6
++    if-eqz v3, :cond_20f
 +
 +    const-string v3, "Restart required. A loaded module can remain active until restart."
 +
@@ -17946,31 +17988,31 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 127
-+    :cond_1e6
++    .line 129
++    :cond_20f
 +    const-string v3, "Root modules"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
 +
-+    .line 128
++    .line 130
 +    move v3, v1
 +
-+    :goto_1ec
++    :goto_215
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->modules:Lorg/json/JSONArray;
 +
 +    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v4
 +
-+    .line 138
++    .line 140
 +    iget-object v14, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->modules:Lorg/json/JSONArray;
 +
-+    .line 128
++    .line 130
 +    const-string v15, "name"
 +
-+    if-ge v3, v4, :cond_302
++    if-ge v3, v4, :cond_32b
 +
-+    .line 129
++    .line 131
 +    invoke-virtual {v14, v3}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 +
 +    move-result-object v4
@@ -17979,28 +18021,28 @@ new file mode 100644
 +
 +    move-result v14
 +
-+    if-eqz v14, :cond_205
++    if-eqz v14, :cond_22e
 +
 +    const-string v14, "Pending removal"
 +
-+    goto :goto_210
++    goto :goto_239
 +
-+    :cond_205
++    :cond_22e
 +    invoke-virtual {v4, v9}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v14
 +
-+    if-eqz v14, :cond_20e
++    if-eqz v14, :cond_237
 +
 +    const-string v14, "Disabled"
 +
-+    goto :goto_210
++    goto :goto_239
 +
-+    :cond_20e
++    :cond_237
 +    const-string v14, "Enabled \u00b7 restart state unverified"
 +
-+    .line 130
-+    :goto_210
++    .line 132
++    :goto_239
 +    new-instance v6, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -18021,16 +18063,16 @@ new file mode 100644
 +
 +    move-result v7
 +
-+    if-eqz v7, :cond_22a
++    if-eqz v7, :cond_253
 +
 +    const-string v7, " \u00b7 Pending update"
 +
-+    goto :goto_22c
++    goto :goto_255
 +
-+    :cond_22a
++    :cond_253
 +    const-string v7, ""
 +
-+    :goto_22c
++    :goto_255
 +    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v6
@@ -18055,12 +18097,12 @@ new file mode 100644
 +
 +    move-result-object v6
 +
-+    .line 131
++    .line 133
 +    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->duplicate(Lorg/json/JSONObject;)Z
 +
 +    move-result v7
 +
-+    if-eqz v7, :cond_266
++    if-eqz v7, :cond_28f
 +
 +    new-instance v7, Ljava/lang/StringBuilder;
 +
@@ -18088,15 +18130,15 @@ new file mode 100644
 +
 +    move-result-object v6
 +
-+    goto :goto_287
++    goto :goto_2b0
 +
-+    .line 132
-+    :cond_266
++    .line 134
++    :cond_28f
 +    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->finding(Lorg/json/JSONObject;)Z
 +
 +    move-result v7
 +
-+    if-eqz v7, :cond_287
++    if-eqz v7, :cond_2b0
 +
 +    new-instance v7, Ljava/lang/StringBuilder;
 +
@@ -18124,12 +18166,12 @@ new file mode 100644
 +
 +    move-result-object v6
 +
-+    .line 133
-+    :cond_287
-+    :goto_287
++    .line 135
++    :cond_2b0
++    :goto_2b0
 +    nop
 +
-+    .line 134
++    .line 136
 +    const-string v7, "owned"
 +
 +    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
@@ -18138,7 +18180,7 @@ new file mode 100644
 +
 +    const-string v14, "id"
 +
-+    if-eqz v7, :cond_2b6
++    if-eqz v7, :cond_2df
 +
 +    invoke-virtual {v4, v14}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 +
@@ -18172,27 +18214,27 @@ new file mode 100644
 +
 +    invoke-direct {v0, v7, v6, v14}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    goto :goto_2fc
++    goto :goto_325
 +
-+    .line 135
-+    :cond_2b6
++    .line 137
++    :cond_2df
 +    invoke-virtual {v4, v9}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v7
 +
-+    if-nez v7, :cond_2ec
++    if-nez v7, :cond_315
 +
 +    invoke-virtual {v4, v8}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v7
 +
-+    if-nez v7, :cond_2ec
++    if-nez v7, :cond_315
 +
 +    invoke-direct {v0, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->finding(Lorg/json/JSONObject;)Z
 +
 +    move-result v7
 +
-+    if-eqz v7, :cond_2ec
++    if-eqz v7, :cond_315
 +
 +    invoke-virtual {v4, v14}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 +
@@ -18226,10 +18268,10 @@ new file mode 100644
 +
 +    invoke-direct {v0, v7, v6, v14}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    goto :goto_2fc
++    goto :goto_325
 +
-+    .line 136
-+    :cond_2ec
++    .line 138
++    :cond_315
 +    invoke-virtual {v4, v14}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v7
@@ -18244,66 +18286,66 @@ new file mode 100644
 +
 +    invoke-direct {v0, v7, v6, v14}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 128
-+    :goto_2fc
++    .line 130
++    :goto_325
 +    add-int/lit8 v3, v3, 0x1
 +
 +    const/4 v6, 0x1
 +
 +    const/4 v7, 0x0
 +
-+    goto/16 :goto_1ec
++    goto/16 :goto_215
 +
-+    .line 138
-+    :cond_302
++    .line 140
++    :cond_32b
 +    invoke-virtual {v14}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_314
++    if-nez v3, :cond_33d
 +
 +    iget-boolean v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanned:Z
 +
-+    if-eqz v3, :cond_30f
++    if-eqz v3, :cond_338
 +
 +    const-string v3, "No modules listed. Check scan coverage above if root access was unavailable."
 +
-+    goto :goto_311
++    goto :goto_33a
 +
-+    :cond_30f
++    :cond_338
 +    const-string v3, "Scan to view installed modules."
 +
-+    :goto_311
++    :goto_33a
 +    invoke-direct {v0, v3, v13}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 139
-+    :cond_314
++    .line 141
++    :cond_33d
 +    const-string v3, "LSPosed conflicts"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
 +
-+    .line 140
++    .line 142
 +    iget-boolean v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanned:Z
 +
 +    const-string v4, "available"
 +
-+    if-nez v3, :cond_326
++    if-nez v3, :cond_34f
 +
 +    const-string v3, "Run a scan to check LSPosed conflicts."
 +
 +    invoke-direct {v0, v3, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    goto/16 :goto_3a8
++    goto/16 :goto_3d1
 +
-+    .line 141
-+    :cond_326
++    .line 143
++    :cond_34f
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->lsposedState:Lorg/json/JSONObject;
 +
 +    invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_34d
++    if-nez v3, :cond_376
 +
 +    new-instance v3, Ljava/lang/StringBuilder;
 +
@@ -18333,10 +18375,10 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    goto :goto_3a8
++    goto :goto_3d1
 +
-+    .line 143
-+    :cond_34d
++    .line 145
++    :cond_376
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->lsposedState:Lorg/json/JSONObject;
 +
 +    const-string v6, "modules"
@@ -18345,18 +18387,18 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    if-eqz v3, :cond_370
++    if-eqz v3, :cond_399
 +
 +    move v6, v1
 +
 +    move v7, v6
 +
-+    :goto_359
++    :goto_382
 +    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v8
 +
-+    if-ge v6, v8, :cond_371
++    if-ge v6, v8, :cond_39a
 +
 +    invoke-virtual {v3, v6}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 +
@@ -18368,20 +18410,20 @@ new file mode 100644
 +
 +    move-result v8
 +
-+    if-eqz v8, :cond_36d
++    if-eqz v8, :cond_396
 +
 +    add-int/lit8 v7, v7, 0x1
 +
-+    :cond_36d
++    :cond_396
 +    add-int/lit8 v6, v6, 0x1
 +
-+    goto :goto_359
++    goto :goto_382
 +
-+    :cond_370
++    :cond_399
 +    move v7, v1
 +
-+    .line 144
-+    :cond_371
++    .line 146
++    :cond_39a
 +    new-instance v3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -18408,7 +18450,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v12}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 145
++    .line 147
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->lsposedState:Lorg/json/JSONObject;
 +
 +    const-string v6, "confirmed_rule_count"
@@ -18417,32 +18459,32 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_39d
++    if-nez v3, :cond_3c6
 +
 +    const-string v3, "LSPosed configuration was read. This ROM currently has no verified LSPosed conflict cases to check; compatibility remains unverified."
 +
 +    invoke-direct {v0, v3, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    goto :goto_3a8
++    goto :goto_3d1
 +
-+    .line 146
-+    :cond_39d
++    .line 148
++    :cond_3c6
 +    invoke-direct {v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->hasConfirmedApps()Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_3a8
++    if-nez v3, :cond_3d1
 +
 +    const-string v3, "No confirmed LSPosed conflicts found. This does not establish compatibility with every module."
 +
 +    invoke-direct {v0, v3, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 148
-+    :cond_3a8
-+    :goto_3a8
++    .line 150
++    :cond_3d1
++    :goto_3d1
 +    move v3, v1
 +
-+    :goto_3a9
++    :goto_3d2
 +    iget-object v6, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->apps:Lorg/json/JSONArray;
 +
 +    invoke-virtual {v6}, Lorg/json/JSONArray;->length()I
@@ -18453,7 +18495,7 @@ new file mode 100644
 +
 +    const/16 v8, 0x11
 +
-+    if-ge v3, v6, :cond_406
++    if-ge v3, v6, :cond_42f
 +
 +    iget-object v6, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->apps:Lorg/json/JSONArray;
 +
@@ -18465,12 +18507,12 @@ new file mode 100644
 +
 +    move-result v9
 +
-+    if-nez v9, :cond_3c2
++    if-nez v9, :cond_3eb
 +
-+    goto :goto_403
++    goto :goto_42c
 +
-+    .line 149
-+    :cond_3c2
++    .line 151
++    :cond_3eb
 +    invoke-virtual {v6, v15}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v9
@@ -18485,7 +18527,7 @@ new file mode 100644
 +
 +    invoke-virtual {v8, v9, v14}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 +
-+    .line 150
++    .line 152
 +    new-instance v8, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -18516,19 +18558,19 @@ new file mode 100644
 +
 +    move-result v8
 +
-+    if-eqz v8, :cond_3f3
++    if-eqz v8, :cond_41c
 +
 +    const/16 v8, -0x7580
 +
-+    goto :goto_3f6
++    goto :goto_41f
 +
-+    :cond_3f3
++    :cond_41c
 +    const v8, -0x4cd9e2
 +
-+    :goto_3f6
++    :goto_41f
 +    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setTextColor(I)V
 +
-+    .line 151
++    .line 153
 +    new-instance v7, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$39;
 +
 +    invoke-direct {v7, v0, v6}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$39;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Lorg/json/JSONObject;)V
@@ -18537,62 +18579,62 @@ new file mode 100644
 +
 +    invoke-direct {v0, v6, v7}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 148
-+    :goto_403
++    .line 150
++    :goto_42c
 +    add-int/lit8 v3, v3, 0x1
 +
-+    goto :goto_3a9
++    goto :goto_3d2
 +
-+    .line 153
-+    :cond_406
++    .line 155
++    :cond_42f
 +    const-string v3, "LSPosed duplicate features"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
 +
-+    .line 154
++    .line 156
 +    iget-boolean v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->scanned:Z
 +
-+    if-nez v3, :cond_415
++    if-nez v3, :cond_43e
 +
 +    const-string v3, "Run a scan to check for duplicate features."
 +
 +    invoke-direct {v0, v3, v13}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    goto :goto_46f
++    goto :goto_498
 +
-+    .line 155
-+    :cond_415
++    .line 157
++    :cond_43e
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->lsposedState:Lorg/json/JSONObject;
 +
 +    invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_423
++    if-nez v3, :cond_44c
 +
 +    const-string v3, "LSPosed enabled state and scope could not be read. Duplicate features could not be checked."
 +
 +    invoke-direct {v0, v3, v13}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    goto :goto_46f
++    goto :goto_498
 +
-+    .line 157
-+    :cond_423
++    .line 159
++    :cond_44c
 +    nop
 +
-+    .line 158
++    .line 160
 +    move v3, v1
 +
 +    move v14, v3
 +
-+    :goto_426
++    :goto_44f
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->apps:Lorg/json/JSONArray;
 +
 +    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v4
 +
-+    if-ge v3, v4, :cond_468
++    if-ge v3, v4, :cond_491
 +
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->apps:Lorg/json/JSONArray;
 +
@@ -18604,12 +18646,12 @@ new file mode 100644
 +
 +    move-result v6
 +
-+    if-nez v6, :cond_43b
++    if-nez v6, :cond_464
 +
-+    goto :goto_465
++    goto :goto_48e
 +
-+    .line 159
-+    :cond_43b
++    .line 161
++    :cond_464
 +    invoke-virtual {v4, v15}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v6
@@ -18650,30 +18692,30 @@ new file mode 100644
 +
 +    const/4 v14, 0x1
 +
-+    .line 158
-+    :goto_465
++    .line 160
++    :goto_48e
 +    add-int/lit8 v3, v3, 0x1
 +
-+    goto :goto_426
++    goto :goto_44f
 +
-+    .line 161
-+    :cond_468
-+    if-nez v14, :cond_46f
++    .line 163
++    :cond_491
++    if-nez v14, :cond_498
 +
 +    const-string v3, "No known duplicate features found among enabled modules with matching scopes. Unlisted modules remain unchecked."
 +
 +    invoke-direct {v0, v3, v13}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 163
-+    :cond_46f
-+    :goto_46f
++    .line 165
++    :cond_498
++    :goto_498
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->apps:Lorg/json/JSONArray;
 +
 +    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v3
 +
-+    if-lez v3, :cond_481
++    if-lez v3, :cond_4aa
 +
 +    new-instance v3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$34;
 +
@@ -18683,13 +18725,13 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 164
-+    :cond_481
++    .line 166
++    :cond_4aa
 +    const-string v3, "PIF and TEE setup"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
 +
-+    .line 165
++    .line 167
 +    new-instance v3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$22;
 +
 +    invoke-direct {v3, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$22;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -18700,7 +18742,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v6, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 166
++    .line 168
 +    const-string v3, "setup"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->progress(Ljava/lang/String;)Landroid/widget/ProgressBar;
@@ -18717,16 +18759,16 @@ new file mode 100644
 +
 +    iput-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupStatusView:Landroid/widget/TextView;
 +
-+    .line 167
++    .line 169
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupReport:Ljava/lang/String;
 +
 +    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_4c2
++    if-nez v3, :cond_4eb
 +
-+    .line 168
++    .line 170
 +    new-instance v3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$23;
 +
 +    invoke-direct {v3, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$23;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -18737,7 +18779,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v6, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 169
++    .line 171
 +    new-instance v3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$24;
 +
 +    invoke-direct {v3, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$24;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -18748,8 +18790,8 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v6, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 171
-+    :cond_4c2
++    .line 173
++    :cond_4eb
 +    const-string v3, "Ask Ai"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
@@ -18762,7 +18804,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v6, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 172
++    .line 174
 +    const-string v3, "Analyze logs"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
@@ -18771,7 +18813,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v13}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 173
++    .line 175
 +    new-instance v3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$26;
 +
 +    invoke-direct {v3, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$26;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -18792,7 +18834,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v6, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 174
++    .line 176
 +    const-string v3, "logs"
 +
 +    invoke-direct {v0, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->progress(Ljava/lang/String;)Landroid/widget/ProgressBar;
@@ -18809,14 +18851,14 @@ new file mode 100644
 +
 +    iput-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->logStatusView:Landroid/widget/TextView;
 +
-+    .line 175
++    .line 177
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->raw:Ljava/lang/String;
 +
 +    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_54d
++    if-nez v3, :cond_576
 +
 +    new-instance v3, Ljava/lang/StringBuilder;
 +
@@ -18878,15 +18920,15 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v3}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 176
-+    :cond_54d
++    .line 178
++    :cond_576
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->analysis:Ljava/lang/String;
 +
 +    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_5cd
++    if-nez v3, :cond_5f6
 +
 +    const-string v3, "AI findings \u2014 verify before acting"
 +
@@ -18904,19 +18946,19 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->text(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    .line 177
++    .line 179
 +    nop
 +
-+    :goto_566
++    :goto_58f
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->analysisParts:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 +
 +    move-result v3
 +
-+    if-ge v1, v3, :cond_5cd
++    if-ge v1, v3, :cond_5f6
 +
-+    .line 178
++    .line 180
 +    iget-object v3, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->analysisParts:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v3, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -18939,19 +18981,19 @@ new file mode 100644
 +
 +    move-result v4
 +
-+    if-eqz v4, :cond_58a
++    if-eqz v4, :cond_5b3
 +
 +    const v4, 0x7fffffff
 +
-+    goto :goto_58b
++    goto :goto_5b4
 +
-+    :cond_58a
++    :cond_5b3
 +    const/4 v4, 0x5
 +
-+    :goto_58b
++    :goto_5b4
 +    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setMaxLines(I)V
 +
-+    .line 179
++    .line 181
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -18966,16 +19008,16 @@ new file mode 100644
 +
 +    move-result v5
 +
-+    if-eqz v5, :cond_5a2
++    if-eqz v5, :cond_5cb
 +
 +    const-string v5, "\u25be "
 +
-+    goto :goto_5a4
++    goto :goto_5cd
 +
-+    :cond_5a2
++    :cond_5cb
 +    const-string v5, "\u25b8 "
 +
-+    :goto_5a4
++    :goto_5cd
 +    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v4
@@ -19002,7 +19044,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v4, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 180
++    .line 182
 +    iget-object v4, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->page:Landroid/widget/LinearLayout;
 +
 +    invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
@@ -19011,13 +19053,13 @@ new file mode 100644
 +
 +    invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 177
++    .line 179
 +    add-int/lit8 v1, v1, 0x1
 +
-+    goto :goto_566
++    goto :goto_58f
 +
-+    .line 182
-+    :cond_5cd
++    .line 184
++    :cond_5f6
 +    const-string v1, "History and restoration"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->card(Ljava/lang/String;)V
@@ -19042,7 +19084,7 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v4, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->button(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
-+    .line 183
++    .line 185
 +    invoke-direct {v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->background()V
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->rootScroll:Landroid/widget/ScrollView;
@@ -19057,7 +19099,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 +
-+    .line 184
++    .line 186
 +    return-void
 +.end method
 +
@@ -19093,7 +19135,7 @@ new file mode 100644
 +.method private explainSetup()V
 +    .registers 4
 +
-+    .line 259
++    .line 261
 +    new-instance v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$17;
 +
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$17;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -19104,7 +19146,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +
-+    .line 262
++    .line 264
 +    return-void
 +.end method
 +
@@ -19254,7 +19296,7 @@ new file mode 100644
 +.method private history(Ljava/lang/String;)V
 +    .registers 8
 +
-+    .line 206
++    .line 208
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getPreferences(I)Landroid/content/SharedPreferences;
@@ -19346,7 +19388,7 @@ new file mode 100644
 +.method private importLog()V
 +    .registers 3
 +
-+    .line 237
++    .line 239
 +    const-string v0, "logs"
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->activeSection:Ljava/lang/String;
@@ -19484,7 +19526,7 @@ new file mode 100644
 +.method static synthetic lambda$preview$43(Landroid/widget/EditText;)V
 +    .registers 3
 +
-+    .line 276
++    .line 278
 +    invoke-virtual {p0}, Landroid/widget/EditText;->getMaxLines()I
 +
 +    move-result v0
@@ -19585,7 +19627,7 @@ new file mode 100644
 +.method private prepareAnalysis()V
 +    .registers 4
 +
-+    .line 263
++    .line 265
 +    new-instance v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$48;
 +
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$48;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -19596,14 +19638,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +
-+    .line 267
++    .line 269
 +    return-void
 +.end method
 +
 +.method private preview()V
 +    .registers 12
 +
-+    .line 269
++    .line 271
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -19640,7 +19682,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 270
++    .line 272
 +    new-instance v1, Landroid/widget/LinearLayout;
 +
 +    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -19663,7 +19705,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v4, v5, v3, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 271
++    .line 273
 +    new-instance v3, Ljava/util/ArrayList;
 +
 +    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
@@ -19672,7 +19714,7 @@ new file mode 100644
 +
 +    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 272
++    .line 274
 +    nop
 +
 +    :goto_47
@@ -19686,7 +19728,7 @@ new file mode 100644
 +
 +    if-ge v5, v6, :cond_e5
 +
-+    .line 273
++    .line 275
 +    new-instance v6, Landroid/widget/CheckBox;
 +
 +    invoke-direct {v6, p0}, Landroid/widget/CheckBox;-><init>(Landroid/content/Context;)V
@@ -19719,7 +19761,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    .line 274
++    .line 276
 +    iget-object v6, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->selection:Lio/mesalabs/unica/troubleshooting/LogTools$Selection;
 +
 +    iget-object v6, v6, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;->titles:Ljava/util/ArrayList;
@@ -19745,7 +19787,7 @@ new file mode 100644
 +    :cond_8c
 +    const-string v6, "Crash details"
 +
-+    .line 275
++    .line 277
 +    :goto_8e
 +    new-instance v7, Landroid/widget/EditText;
 +
@@ -19777,7 +19819,7 @@ new file mode 100644
 +
 +    invoke-virtual {v4, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    .line 276
++    .line 278
 +    new-instance v5, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$ActionRow;
 +
 +    new-instance v9, Ljava/lang/StringBuilder;
@@ -19824,12 +19866,12 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 272
++    .line 274
 +    move v5, v8
 +
 +    goto/16 :goto_47
 +
-+    .line 278
++    .line 280
 +    :cond_e5
 +    new-instance v2, Landroid/widget/ScrollView;
 +
@@ -19837,7 +19879,7 @@ new file mode 100644
 +
 +    invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 +
-+    .line 279
++    .line 281
 +    new-instance v1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -19880,12 +19922,12 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 280
++    .line 282
 +    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object v0
 +
-+    .line 281
++    .line 283
 +    const-string v1, "Copy and open PrivateLM"
 +
 +    const/4 v2, 0x0
@@ -19904,24 +19946,24 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 282
++    .line 284
 +    new-instance v1, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$13;
 +
 +    invoke-direct {v1, p0, v0, v3, v4}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$13;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Landroid/app/AlertDialog;Ljava/util/ArrayList;Ljava/util/ArrayList;)V
 +
 +    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
 +
-+    .line 290
++    .line 292
 +    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
 +
-+    .line 291
++    .line 293
 +    return-void
 +.end method
 +
 +.method private progress(Ljava/lang/String;)Landroid/widget/ProgressBar;
 +    .registers 6
 +
-+    .line 185
++    .line 187
 +    new-instance v0, Landroid/widget/ProgressBar;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/ProgressBar;-><init>(Landroid/content/Context;)V
@@ -19976,7 +20018,7 @@ new file mode 100644
 +.method private relatedMods(Lorg/json/JSONObject;)Ljava/lang/String;
 +    .registers 7
 +
-+    .line 189
++    .line 191
 +    const-string v0, "evidence"
 +
 +    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -20020,7 +20062,7 @@ new file mode 100644
 +
 +    goto :goto_14
 +
-+    .line 190
++    .line 192
 +    :cond_2a
 +    const-string p1, "HMA"
 +
@@ -20091,7 +20133,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, p1}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 +
-+    .line 191
++    .line 193
 +    :cond_70
 +    invoke-virtual {v1}, Ljava/util/LinkedHashSet;->isEmpty()Z
 +
@@ -20117,7 +20159,7 @@ new file mode 100644
 +.method private restart()V
 +    .registers 4
 +
-+    .line 224
++    .line 226
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -20160,7 +20202,7 @@ new file mode 100644
 +.method private restartOffer()V
 +    .registers 4
 +
-+    .line 223
++    .line 225
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -20203,7 +20245,7 @@ new file mode 100644
 +.method private reviewLsposed(Lorg/json/JSONObject;)V
 +    .registers 5
 +
-+    .line 225
++    .line 227
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -20214,7 +20256,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 226
++    .line 228
 +    const-string v1, "duplicate"
 +
 +    invoke-virtual {p1, v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
@@ -20239,7 +20281,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$43;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Lorg/json/JSONObject;)V
 +
-+    .line 227
++    .line 229
 +    const-string v2, "Open manager"
 +
 +    invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -20250,7 +20292,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$44;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Lorg/json/JSONObject;)V
 +
-+    .line 232
++    .line 234
 +    const-string p1, "Keep enabled"
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -20265,7 +20307,7 @@ new file mode 100644
 +.method private run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +    .registers 5
 +
-+    .line 195
++    .line 197
 +    iget-boolean v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->busy:Z
 +
 +    if-eqz v0, :cond_5
@@ -20283,7 +20325,7 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->busyViews()V
 +
-+    .line 196
++    .line 198
 +    iget-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
 +    new-instance p2, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$19;
@@ -20292,14 +20334,14 @@ new file mode 100644
 +
 +    invoke-interface {p1, p2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 +
-+    .line 197
++    .line 199
 +    return-void
 +.end method
 +
 +.method private saveOriginal()V
 +    .registers 4
 +
-+    .line 234
++    .line 236
 +    const-string v0, "logs"
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->activeSection:Ljava/lang/String;
@@ -20330,7 +20372,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 235
++    .line 237
 +    const/16 v1, 0x2a
 +
 +    :try_start_21
@@ -20349,7 +20391,7 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->draw()V
 +
-+    .line 236
++    .line 238
 +    :goto_2e
 +    return-void
 +.end method
@@ -20357,7 +20399,7 @@ new file mode 100644
 +.method private scan()V
 +    .registers 4
 +
-+    .line 199
++    .line 201
 +    new-instance v0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$16;
 +
 +    invoke-direct {v0, p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$16;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;)V
@@ -20368,14 +20410,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->run(Ljava/lang/String;Ljava/lang/String;Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +
-+    .line 205
++    .line 207
 +    return-void
 +.end method
 +
 +.method private setStatus(Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 186
++    .line 188
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->status:Ljava/lang/String;
 +
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->activeSection:Ljava/lang/String;
@@ -20779,7 +20821,7 @@ new file mode 100644
 +.method synthetic lambda$checkSetup$36$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/lang/String;)V
 +    .registers 2
 +
-+    .line 257
++    .line 259
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupReport:Ljava/lang/String;
 +
 +    const-string p1, "Check completed. Review configuration and runtime results below."
@@ -20797,7 +20839,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 257
++    .line 259
 +    invoke-static {p0}, Lio/mesalabs/unica/troubleshooting/SetupChecks;->collect(Landroid/content/Context;)Ljava/lang/String;
 +
 +    move-result-object v0
@@ -20808,14 +20850,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->ui(Ljava/lang/Runnable;)V
 +
-+    .line 258
++    .line 260
 +    return-void
 +.end method
 +
 +.method synthetic lambda$collect$34$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/lang/String;)V
 +    .registers 2
 +
-+    .line 253
++    .line 255
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->raw:Ljava/lang/String;
 +
 +    const-string p1, "This device \u2014 recent logcat and dedicated crash buffer"
@@ -20853,7 +20895,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 242
++    .line 244
 +    move-object/from16 v0, p0
 +
 +    new-instance v1, Ljava/io/File;
@@ -20889,7 +20931,7 @@ new file mode 100644
 +
 +    throw v0
 +
-+    .line 243
++    .line 245
 +    :cond_22
 +    :goto_22
 +    const-string v2, "logcat-"
@@ -20938,7 +20980,7 @@ new file mode 100644
 +
 +    move-result-object v4
 +
-+    .line 244
++    .line 246
 +    :try_start_50
 +    sget-object v6, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 +
@@ -20974,14 +21016,14 @@ new file mode 100644
 +    :try_start_6b
 +    invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 +
-+    .line 245
++    .line 247
 +    const-string v6, "crash-"
 +
 +    invoke-static {v6, v3, v1}, Ljava/io/File;->createTempFile(Ljava/lang/String;Ljava/lang/String;Ljava/io/File;)Ljava/io/File;
 +
 +    move-result-object v1
 +
-+    .line 246
++    .line 248
 +    new-instance v3, Ljava/lang/ProcessBuilder;
 +
 +    const-string v11, "/system/bin/logcat"
@@ -21020,7 +21062,7 @@ new file mode 100644
 +    :try_end_99
 +    .catchall {:try_start_6b .. :try_end_99} :catchall_11d
 +
-+    .line 248
++    .line 250
 +    :try_start_99
 +    sget-object v5, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 +
@@ -21030,14 +21072,14 @@ new file mode 100644
 +
 +    if-eqz v5, :cond_f2
 +
-+    .line 249
++    .line 251
 +    invoke-virtual {v3}, Ljava/lang/Process;->exitValue()I
 +
 +    move-result v5
 +
 +    if-nez v5, :cond_ea
 +
-+    .line 250
++    .line 252
 +    new-instance v5, Ljava/io/FileInputStream;
 +
 +    invoke-direct {v5, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
@@ -21054,7 +21096,7 @@ new file mode 100644
 +    :try_start_b0
 +    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 +
-+    .line 251
++    .line 253
 +    new-instance v5, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -21079,13 +21121,13 @@ new file mode 100644
 +    :try_end_ca
 +    .catchall {:try_start_b0 .. :try_end_ca} :catchall_fa
 +
-+    .line 252
++    .line 254
 +    :try_start_ca
 +    invoke-virtual {v3}, Ljava/lang/Process;->destroyForcibly()Ljava/lang/Process;
 +
 +    invoke-virtual {v1}, Ljava/io/File;->delete()Z
 +
-+    .line 253
++    .line 255
 +    new-instance v1, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$49;
 +
 +    invoke-direct {v1, v0, v5}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$49;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Ljava/lang/String;)V
@@ -21094,15 +21136,15 @@ new file mode 100644
 +    :try_end_d8
 +    .catchall {:try_start_ca .. :try_end_d8} :catchall_11d
 +
-+    .line 254
++    .line 256
 +    invoke-virtual {v4}, Ljava/lang/Process;->destroyForcibly()Ljava/lang/Process;
 +
 +    invoke-virtual {v2}, Ljava/io/File;->delete()Z
 +
-+    .line 255
++    .line 257
 +    return-void
 +
-+    .line 250
++    .line 252
 +    :catchall_df
 +    move-exception v0
 +
@@ -21124,7 +21166,7 @@ new file mode 100644
 +    :goto_e9
 +    throw v6
 +
-+    .line 249
++    .line 251
 +    :cond_ea
 +    new-instance v0, Ljava/io/IOException;
 +
@@ -21134,7 +21176,7 @@ new file mode 100644
 +
 +    throw v0
 +
-+    .line 248
++    .line 250
 +    :cond_f2
 +    new-instance v0, Ljava/io/IOException;
 +
@@ -21146,7 +21188,7 @@ new file mode 100644
 +    :try_end_fa
 +    .catchall {:try_start_e6 .. :try_end_fa} :catchall_fa
 +
-+    .line 252
++    .line 254
 +    :catchall_fa
 +    move-exception v0
 +
@@ -21159,7 +21201,7 @@ new file mode 100644
 +    :try_end_102
 +    .catchall {:try_start_fb .. :try_end_102} :catchall_11d
 +
-+    .line 244
++    .line 246
 +    :catchall_102
 +    move-exception v0
 +
@@ -21202,7 +21244,7 @@ new file mode 100644
 +    :try_end_11d
 +    .catchall {:try_start_109 .. :try_end_11d} :catchall_11d
 +
-+    .line 254
++    .line 256
 +    :catchall_11d
 +    move-exception v0
 +
@@ -21216,7 +21258,7 @@ new file mode 100644
 +.method synthetic lambda$confirmModule$22$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;)V
 +    .registers 4
 +
-+    .line 221
++    .line 223
 +    const-string v0, "modules"
 +
 +    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
@@ -21272,7 +21314,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 219
++    .line 221
 +    invoke-static {p1, p2}, Lio/mesalabs/unica/troubleshooting/ModuleTransport;->request(Ljava/lang/String;Lorg/json/JSONObject;)Lorg/json/JSONObject;
 +
 +    new-instance v0, Ljava/lang/StringBuilder;
@@ -21355,7 +21397,7 @@ new file mode 100644
 +
 +    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 220
++    .line 222
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -21404,21 +21446,21 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 221
++    .line 223
 +    new-instance p2, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$2;
 +
 +    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$2;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Lorg/json/JSONObject;)V
 +
 +    invoke-direct {p0, p2}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->ui(Ljava/lang/Runnable;)V
 +
-+    .line 222
++    .line 224
 +    return-void
 +.end method
 +
 +.method synthetic lambda$confirmModule$24$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/lang/String;Lorg/json/JSONObject;Landroid/content/DialogInterface;I)V
 +    .registers 5
 +
-+    .line 218
++    .line 220
 +    new-instance p3, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$11;
 +
 +    invoke-direct {p3, p0, p1, p2}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$11;-><init>(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;Ljava/lang/String;Lorg/json/JSONObject;)V
@@ -21435,7 +21477,7 @@ new file mode 100644
 +.method synthetic lambda$confirmModule$25$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(ZLorg/json/JSONObject;Landroid/content/DialogInterface;I)V
 +    .registers 5
 +
-+    .line 222
++    .line 224
 +    if-eqz p1, :cond_2e
 +
 +    new-instance p1, Ljava/lang/StringBuilder;
@@ -21487,7 +21529,7 @@ new file mode 100644
 +.method synthetic lambda$draw$10$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 136
++    .line 138
 +    const-string v0, "name"
 +
 +    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -21536,7 +21578,7 @@ new file mode 100644
 +.method synthetic lambda$draw$11$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;)V
 +    .registers 2
 +
-+    .line 151
++    .line 153
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->reviewLsposed(Lorg/json/JSONObject;)V
 +
 +    return-void
@@ -21545,7 +21587,7 @@ new file mode 100644
 +.method synthetic lambda$draw$12$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;)V
 +    .registers 2
 +
-+    .line 159
++    .line 161
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->reviewLsposed(Lorg/json/JSONObject;)V
 +
 +    return-void
@@ -21554,7 +21596,7 @@ new file mode 100644
 +.method synthetic lambda$draw$13$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 3
 +
-+    .line 168
++    .line 170
 +    const-string v0, "PIF and TEE setup"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupReport:Ljava/lang/String;
@@ -21567,7 +21609,7 @@ new file mode 100644
 +.method synthetic lambda$draw$14$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Landroid/widget/TextView;I)V
 +    .registers 5
 +
-+    .line 179
++    .line 181
 +    invoke-virtual {p1}, Landroid/widget/TextView;->getMaxLines()I
 +
 +    move-result v0
@@ -21613,7 +21655,7 @@ new file mode 100644
 +.method synthetic lambda$draw$15$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 4
 +
-+    .line 182
++    .line 184
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getPreferences(I)Landroid/content/SharedPreferences;
@@ -21638,7 +21680,7 @@ new file mode 100644
 +.method synthetic lambda$draw$16$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 3
 +
-+    .line 182
++    .line 184
 +    const-string v0, "Restoration help"
 +
 +    const-string v1, "Restore removes only unchanged disable markers created by this menu. For recovery restoration, remove only the selected module\u2019s disable file whose contents start with \u2018UN1CA troubleshooting v1\u2019. Module files and app data are preserved."
@@ -21651,7 +21693,7 @@ new file mode 100644
 +.method synthetic lambda$draw$6$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 3
 +
-+    .line 123
++    .line 125
 +    const-string v0, "About this check"
 +
 +    const-string v1, "Checks known duplicate-purpose root modules, selected modified files, known LSPosed duplicate purposes, and verified LSPosed conflicts. Duplicate purpose does not prove a crash or a failed integrity check. Built-in files must be present, but this does not prove that feature is enabled or working. Dynamic hooks and scripts may be missed. LSPosed checks require an exact package and matching enabled scope. Duplicate-purpose rules also require the built-in framework class. They do not establish runtime hook execution. Confirmed conflicts require additional verified evidence."
@@ -21664,7 +21706,7 @@ new file mode 100644
 +.method synthetic lambda$draw$7$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 2
 +
-+    .line 126
++    .line 128
 +    const-string v0, "Restart postponed. Changes are pending."
 +
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setStatus(Ljava/lang/String;)V
@@ -21677,7 +21719,7 @@ new file mode 100644
 +.method synthetic lambda$draw$8$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;)V
 +    .registers 3
 +
-+    .line 134
++    .line 136
 +    const-string v0, "restore"
 +
 +    invoke-direct {p0, v0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->confirmModule(Ljava/lang/String;Lorg/json/JSONObject;)V
@@ -21688,7 +21730,7 @@ new file mode 100644
 +.method synthetic lambda$draw$9$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;)V
 +    .registers 3
 +
-+    .line 135
++    .line 137
 +    const-string v0, "disable"
 +
 +    invoke-direct {p0, v0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->confirmModule(Ljava/lang/String;Lorg/json/JSONObject;)V
@@ -21699,7 +21741,7 @@ new file mode 100644
 +.method synthetic lambda$explainSetup$38$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lio/mesalabs/unica/troubleshooting/LogTools$Selection;)V
 +    .registers 2
 +
-+    .line 261
++    .line 263
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->selection:Lio/mesalabs/unica/troubleshooting/LogTools$Selection;
 +
 +    const-string p1, "This device \u2014 PIF and TEE setup report"
@@ -21727,7 +21769,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 260
++    .line 262
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setupReport:Ljava/lang/String;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/troubleshooting/LogTools;->redact(Ljava/lang/String;)Ljava/lang/String;
@@ -21779,7 +21821,7 @@ new file mode 100644
 +
 +    goto :goto_1f
 +
-+    .line 261
++    .line 263
 +    :cond_31
 +    new-instance v1, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$18;
 +
@@ -21787,7 +21829,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->ui(Ljava/lang/Runnable;)V
 +
-+    .line 262
++    .line 264
 +    return-void
 +.end method
 +
@@ -21803,7 +21845,7 @@ new file mode 100644
 +.method synthetic lambda$onActivityResult$30$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 2
 +
-+    .line 239
++    .line 241
 +    const-string v0, "Original log saved. It may contain sensitive information."
 +
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setStatus(Ljava/lang/String;)V
@@ -21819,7 +21861,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 239
++    .line 241
 +    invoke-virtual {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
@@ -21896,7 +21938,7 @@ new file mode 100644
 +.method synthetic lambda$onActivityResult$32$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/lang/String;)V
 +    .registers 2
 +
-+    .line 240
++    .line 242
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->raw:Ljava/lang/String;
 +
 +    const-string p1, "Imported file (device provenance unverified)"
@@ -21934,7 +21976,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 240
++    .line 242
 +    invoke-virtual {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
@@ -22025,7 +22067,7 @@ new file mode 100644
 +.method synthetic lambda$prepareAnalysis$40$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 2
 +
-+    .line 265
++    .line 267
 +    const-string v0, "No system crash, app crash, app-start failure or app-not-responding report found. Nothing was sent for analysis."
 +
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setStatus(Ljava/lang/String;)V
@@ -22036,7 +22078,7 @@ new file mode 100644
 +.method synthetic lambda$prepareAnalysis$41$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lio/mesalabs/unica/troubleshooting/LogTools$Selection;)V
 +    .registers 4
 +
-+    .line 266
++    .line 268
 +    iput-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->selection:Lio/mesalabs/unica/troubleshooting/LogTools$Selection;
 +
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->source:Ljava/lang/String;
@@ -22092,7 +22134,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 264
++    .line 266
 +    iget-object v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->raw:Ljava/lang/String;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/troubleshooting/LogTools;->redact(Ljava/lang/String;)Ljava/lang/String;
@@ -22103,7 +22145,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 265
++    .line 267
 +    iget-object v1, v0, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;->chunks:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
@@ -22120,7 +22162,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 266
++    .line 268
 +    :cond_1b
 +    new-instance v1, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$42;
 +
@@ -22128,14 +22170,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->ui(Ljava/lang/Runnable;)V
 +
-+    .line 267
++    .line 269
 +    return-void
 +.end method
 +
 +.method synthetic lambda$preview$44$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/util/ArrayList;Ljava/util/ArrayList;Landroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 11
 +
-+    .line 283
++    .line 285
 +    new-instance p4, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;
 +
 +    invoke-direct {p4}, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;-><init>()V
@@ -22156,7 +22198,7 @@ new file mode 100644
 +
 +    iput-boolean v1, p4, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;->truncated:Z
 +
-+    .line 284
++    .line 286
 +    move v1, v0
 +
 +    :goto_15
@@ -22178,7 +22220,7 @@ new file mode 100644
 +
 +    if-eqz v2, :cond_89
 +
-+    .line 285
++    .line 287
 +    invoke-virtual {p2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 +
 +    move-result-object v2
@@ -22199,7 +22241,7 @@ new file mode 100644
 +
 +    move-result-object v2
 +
-+    .line 286
++    .line 288
 +    iget-object v2, v2, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;->chunks:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -22286,14 +22328,14 @@ new file mode 100644
 +
 +    goto :goto_41
 +
-+    .line 284
++    .line 286
 +    :cond_89
 +    :goto_89
 +    add-int/lit8 v1, v1, 0x1
 +
 +    goto :goto_15
 +
-+    .line 288
++    .line 290
 +    :cond_8c
 +    iget-object p1, p4, Lio/mesalabs/unica/troubleshooting/LogTools$Selection;->chunks:Ljava/util/ArrayList;
 +
@@ -22313,7 +22355,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 289
++    .line 291
 +    :cond_9e
 +    iget-object p1, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->reviewSource:Ljava/lang/String;
 +
@@ -22325,7 +22367,7 @@ new file mode 100644
 +
 +    invoke-virtual {p3}, Landroid/app/AlertDialog;->dismiss()V
 +
-+    .line 290
++    .line 292
 +    :cond_a9
 +    return-void
 +.end method
@@ -22333,7 +22375,7 @@ new file mode 100644
 +.method synthetic lambda$preview$45$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Landroid/app/AlertDialog;Ljava/util/ArrayList;Ljava/util/ArrayList;Landroid/content/DialogInterface;)V
 +    .registers 6
 +
-+    .line 282
++    .line 284
 +    const/4 p4, -0x1
 +
 +    invoke-virtual {p1, p4}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -22352,7 +22394,7 @@ new file mode 100644
 +.method synthetic lambda$restart$27$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 224
++    .line 226
 +    :try_start_0
 +    const-string p1, "power"
 +
@@ -22388,7 +22430,7 @@ new file mode 100644
 +.method synthetic lambda$restartOffer$26$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 223
++    .line 225
 +    invoke-direct {p0}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->restart()V
 +
 +    return-void
@@ -22397,7 +22439,7 @@ new file mode 100644
 +.method synthetic lambda$reviewLsposed$28$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;Landroid/content/DialogInterface;I)V
 +    .registers 7
 +
-+    .line 228
++    .line 230
 +    new-instance p2, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -22454,14 +22496,14 @@ new file mode 100644
 +
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->history(Ljava/lang/String;)V
 +
-+    .line 229
++    .line 231
 +    const-string p1, "org.lsposed.manager"
 +
 +    filled-new-array {p1}, [Ljava/lang/String;
 +
 +    move-result-object p1
 +
-+    .line 230
++    .line 232
 +    const/4 p2, 0x0
 +
 +    move p3, p2
@@ -22494,7 +22536,7 @@ new file mode 100644
 +
 +    goto :goto_44
 +
-+    .line 231
++    .line 233
 +    :cond_5b
 +    :goto_5b
 +    if-nez p2, :cond_72
@@ -22519,7 +22561,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 232
++    .line 234
 +    :cond_72
 +    return-void
 +.end method
@@ -22527,7 +22569,7 @@ new file mode 100644
 +.method synthetic lambda$reviewLsposed$29$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;Landroid/content/DialogInterface;I)V
 +    .registers 4
 +
-+    .line 232
++    .line 234
 +    new-instance p2, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -22560,7 +22602,7 @@ new file mode 100644
 +.method synthetic lambda$run$17$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Ljava/lang/Exception;)V
 +    .registers 4
 +
-+    .line 196
++    .line 198
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -22615,7 +22657,7 @@ new file mode 100644
 +.method synthetic lambda$run$18$io-mesalabs-unica-troubleshooting-TroubleshootingActivity()V
 +    .registers 2
 +
-+    .line 196
++    .line 198
 +    const/4 v0, 0x0
 +
 +    iput-boolean v0, p0, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->busy:Z
@@ -22628,7 +22670,7 @@ new file mode 100644
 +.method synthetic lambda$run$19$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;)V
 +    .registers 3
 +
-+    .line 196
++    .line 198
 +    :try_start_0
 +    invoke-interface {p1}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$Work;->run()V
 +    :try_end_3
@@ -22683,7 +22725,7 @@ new file mode 100644
 +.method synthetic lambda$scan$20$io-mesalabs-unica-troubleshooting-TroubleshootingActivity(Lorg/json/JSONObject;Lorg/json/JSONArray;Lorg/json/JSONObject;Ljava/lang/String;)V
 +    .registers 7
 +
-+    .line 203
++    .line 205
 +    const-string v0, "modules"
 +
 +    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
@@ -22730,7 +22772,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, p2}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->setStatus(Ljava/lang/String;)V
 +
-+    .line 204
++    .line 206
 +    const/4 p2, 0x0
 +
 +    invoke-virtual {p0, p2}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->getPreferences(I)Landroid/content/SharedPreferences;
@@ -22820,10 +22862,10 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 200
++    .line 202
 +    nop
 +
-+    .line 201
++    .line 203
 +    :try_start_1
 +    const-string v0, "scan"
 +
@@ -22868,7 +22910,7 @@ new file mode 100644
 +
 +    move-object v4, v1
 +
-+    .line 202
++    .line 204
 +    :goto_24
 +    const-string v0, "lsposed"
 +
@@ -22889,7 +22931,7 @@ new file mode 100644
 +
 +    move-result-object v5
 +
-+    .line 203
++    .line 205
 +    new-instance v2, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity$4;
 +
 +    move-object v3, p0
@@ -22898,7 +22940,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v2}, Lio/mesalabs/unica/troubleshooting/TroubleshootingActivity;->ui(Ljava/lang/Runnable;)V
 +
-+    .line 205
++    .line 207
 +    return-void
 +.end method
 +
@@ -22936,10 +22978,10 @@ new file mode 100644
 +.method protected onActivityResult(IILandroid/content/Intent;)V
 +    .registers 7
 +
-+    .line 238
++    .line 240
 +    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 +
-+    .line 239
++    .line 241
 +    const/16 v0, 0x2a
 +
 +    const-string v1, "logs"
@@ -22974,7 +23016,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 240
++    .line 242
 +    :cond_25
 +    const/16 v0, 0x29
 +

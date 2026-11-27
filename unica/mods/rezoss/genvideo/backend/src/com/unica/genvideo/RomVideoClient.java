@@ -207,7 +207,13 @@ public final class RomVideoClient {
                     if(message==null)message="Google video backend unavailable";
                     result=AIDelegate.ResponseResult.makeError(AIDelegate.ERROR_TYPE.ERROR_WRONG_RESPONSE,message,"VIDEO_BACKEND");
                     Log.e(TAG,message);final String visible=message;
-                    if(context!=null)new Handler(Looper.getMainLooper()).post(()->Toast.makeText(context,visible,Toast.LENGTH_LONG).show());
+                    if(context!=null)new Handler(Looper.getMainLooper()).post(()->{
+                        try {
+                            context.startActivity(new android.content.Intent()
+                                .setClassName("io.mesalabs.rezoss.qwen","io.mesalabs.rezoss.qwen.VideoErrorActivity")
+                                .putExtra("message",visible).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                        }catch(RuntimeException error){Log.e(TAG,"Cannot display video error dialog",error);}
+                    });
                 }
             }finally{
                 terminal=true;watchdog.interrupt();close(input);close(output);

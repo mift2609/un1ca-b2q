@@ -257,6 +257,7 @@ final class LiveSubject {
                             new RectF(ready(view).getBounds()),
                             ((android.widget.ImageView) view).getImageMatrix(),
                             global);
+            EditorLiveDepth.applyShift(view, matrix);
             return matrix;
         } catch (Exception error) {
             return null;

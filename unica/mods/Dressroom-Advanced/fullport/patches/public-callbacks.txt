@@ -1,5 +1,3 @@
-Ldev/denver/dressroomadvanced/CleanPlatePicker$1;->$r8$lambda$613J6M7QIcbJge--4BnGa0IYvUU(Ldev/denver/dressroomadvanced/CleanPlatePicker$1;Landroid/content/Context;)V
-Ldev/denver/dressroomadvanced/CleanPlatePickerActivity;->$r8$lambda$H1rPj7JqMbi-U7xVv423VbCYlBw(Ldev/denver/dressroomadvanced/CleanPlatePickerActivity;Landroid/net/Uri;)V
 Ldev/denver/dressroomadvanced/DeferredRefresh;->$r8$lambda$6_I_YPxP04xPsyww4hlvHfuZJVM(Ldev/denver/dressroomadvanced/DeferredRefresh;Ljava/lang/ref/WeakReference;Ldev/denver/dressroomadvanced/DeferredRefresh$Ticket;)V
 Ldev/denver/dressroomadvanced/DepthAuto$Request$0;->m(JJLjava/lang/Object;Ljava/lang/Object;)I
 Ldev/denver/dressroomadvanced/DepthAuto$Request$1;->m([Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/String;
@@ -17,10 +15,10 @@ Ldev/denver/dressroomadvanced/DexSignatures$Read$0;->m(ILjava/lang/Object;)I
 Ldev/denver/dressroomadvanced/DexSignatures$Target$0;->m(ZLjava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)I
 Ldev/denver/dressroomadvanced/DisplayFontResolver;->currentDisplay(Landroid/content/Context;)Ldev/denver/dressroomadvanced/DisplayFontResolver$Source;
 Ldev/denver/dressroomadvanced/DisplayFontResolver;->resolve(Landroid/content/Context;Ljava/lang/String;)Ldev/denver/dressroomadvanced/DisplayFontResolver$Source;
+Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$MyxGenE0F2hIJHisz64X2_f2EVg(Ldev/denver/dressroomadvanced/DressroomModule;JLjava/lang/Object;)V
 Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$QnkFpYhFpmfV41HOxx0YliZjDxQ(Ldev/denver/dressroomadvanced/DressroomModule;Landroid/os/Bundle;)Z
-Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$RCoJI1naLxv6Oy_ROZVl7IUv-T8(Ldev/denver/dressroomadvanced/DressroomModule;I)I
 Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$aASVbmC6X2DKIxRnyJYWQXRNMcU(Ldev/denver/dressroomadvanced/DressroomModule;Landroid/os/Bundle;)Z
-Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$jBDgRYInaPlCUNmcvJQIG-JfYi0(Ldev/denver/dressroomadvanced/DressroomModule;JLjava/lang/Object;)V
+Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$hnlqfLh2KFl618EH46Ag0ub04Iw(Ldev/denver/dressroomadvanced/DressroomModule;I)I
 Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$meSYnVmIaHoOvX8THZzjczhs1cM(Ldev/denver/dressroomadvanced/DressroomModule;)V
 Ldev/denver/dressroomadvanced/DressroomModule;->$r8$lambda$oDIHzlSU4Gcy7eLAiNGHe3td2KA(Ldev/denver/dressroomadvanced/DressroomModule;Landroid/app/Activity;Landroid/view/View;)V
 Ldev/denver/dressroomadvanced/DressroomModule;->get()Ldev/denver/dressroomadvanced/DressroomModule;
@@ -75,7 +73,6 @@ Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$Q19zlKT2dSrA3lS8HNeZ
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$S9_-qUCheVDxOnOE4jzo158DfL4(Ldev/denver/dressroomadvanced/NativeClockPanel;IJ[ZLjava/lang/Object;Landroid/content/DialogInterface;)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$SKNtbs-g_Yd7k-AJ0hD6nxuM7y0(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$T5MG1_Laqfxubm3C7NVo_1bPqjg(Ldev/denver/dressroomadvanced/NativeClockPanel;FLjava/lang/Object;)V
-Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$TN4J3RUvz__8CjrN9CzuuktMGjA(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$TZ7wghuIpeh15vLIWrhJcRBCqHA(Ldev/denver/dressroomadvanced/NativeClockPanel;F)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$WFvRF8G5bhKrBiMHjXzQuL72sg4(Ldev/denver/dressroomadvanced/NativeClockPanel;Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$WU3FnF5v2Ka2v3DFDLoVUEFd-K0(Ldev/denver/dressroomadvanced/NativeClockPanel;Ljava/lang/Object;IJ)V
@@ -86,9 +83,11 @@ Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$aVgm5unytfXfTQz4LDNS
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$ag_d-KQwI7SGarbmgaj7Ym3Mlds(Ldev/denver/dressroomadvanced/NativeClockPanel;F)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$arB-iEeNlV_UsuVlAd01aenQ3TM(Ldev/denver/dressroomadvanced/NativeClockPanel;Ljava/lang/Object;IJLjava/lang/reflect/Method;[Ljava/lang/Object;)Ljava/lang/Object;
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$c-Es-I7DxDoc-1-9Ddy5Qa6bCcc(Ldev/denver/dressroomadvanced/NativeClockPanel;F)V
+Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$dTzZc37b7oxlAmf3NeBu2jFNfwk(Ldev/denver/dressroomadvanced/NativeClockPanel;Landroid/view/View;[B[B[B)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$eMcQQYlLHBdVO7nmMqtLOP7s9RM(Ldev/denver/dressroomadvanced/NativeClockPanel;Ldev/denver/dressroomadvanced/NativeClockPanel$ToggleEdit;Landroid/widget/CompoundButton;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$f-T33RVDuhpaoHQiBD6KNP5mbHM(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$f4LZISx8jmDR9s7lenSYM-O2yAY(Ldev/denver/dressroomadvanced/NativeClockPanel;IJ)V
+Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$fB-vI0J25RX9RuXbR9QXyhxlDXg(Ldev/denver/dressroomadvanced/NativeClockPanel;F)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$gT8mo9zwyQZNOUgfV-gv6rSH3Fs(Ldev/denver/dressroomadvanced/NativeClockPanel;FLjava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$jV20tBFZNJepzsKMa2EWUGOnr_k(Ldev/denver/dressroomadvanced/NativeClockPanel;Z)V
 Ldev/denver/dressroomadvanced/NativeClockPanel;->$r8$lambda$kRribEgFFAUwxFA9AeV_yQcOKG8(Ldev/denver/dressroomadvanced/NativeClockPanel;[ILjava/lang/String;Ldev/denver/dressroomadvanced/NativeClockPanel$ColorEdit;Landroid/widget/TextView;Landroid/view/View;)V
@@ -147,7 +146,10 @@ Ldev/denver/dressroomadvanced/NativeDepth;->apply(Landroid/view/View;Landroid/os
 Ldev/denver/dressroomadvanced/NativeDepth;->beforeDraw(Landroid/view/View;Landroid/graphics/Canvas;)I
 Ldev/denver/dressroomadvanced/NativeDepth;->blurPath(Ljava/lang/Object;Landroid/graphics/Path;)Landroid/graphics/Path;
 Ldev/denver/dressroomadvanced/NativeDepth;->clearBlur(Ljava/lang/Object;)V
+Ldev/denver/dressroomadvanced/NativeDepth;->editorLiveDraw(Landroid/view/View;Landroid/graphics/Canvas;)V
 Ldev/denver/dressroomadvanced/NativeDepth;->editorWallpaperDraw(Landroid/view/View;)V
+Ldev/denver/dressroomadvanced/NativeDepth;->liveEffectMenu(Ljava/lang/Object;[Ljava/lang/Object;)V
+Ldev/denver/dressroomadvanced/NativeDepth;->liveEffectMenuCount(Ljava/lang/Object;I)I
 Ldev/denver/dressroomadvanced/NativeDepth;->weatherOwner(Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeDepth;->weatherSource(Landroid/view/View;)V
 Ldev/denver/dressroomadvanced/NativeDepth;->widgetBlur(Landroid/view/View;Ljava/lang/Object;)Ljava/lang/Object;

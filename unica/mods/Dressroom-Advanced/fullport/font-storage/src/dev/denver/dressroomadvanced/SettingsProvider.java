@@ -49,15 +49,6 @@ public final class SettingsProvider extends ContentProvider {
         throw new SecurityException("Unsupported settings caller");
     }
     @Override public Bundle call(String method, String argument, Bundle extras) {
-        if ("beginCleanPlatePick".equals(method)) {
-            checkCaller(true);
-            return CleanPlateFiles.begin(getContext(), extras == null ? 0 : extras.getInt("expectedWidth", 0),
-                    extras == null ? 0 : extras.getInt("expectedHeight", 0));
-        }
-        if ("cleanPlatePickResult".equals(method)) {
-            checkCaller(true);
-            return CleanPlateFiles.result(getContext(), argument);
-        }
         if ("readWallpaperDepth".equals(method)) {
             checkCaller(false);
             return store.readWallpaperDepth(extras);

@@ -18,6 +18,7 @@ unica/mods/settings/system/etc/unica/gpu/restore binary
 *.apex binary
 *.bin binary
 *.so binary
+*.elf binary
 *.jar binary
 *.pk8 binary
 *.ogg binary

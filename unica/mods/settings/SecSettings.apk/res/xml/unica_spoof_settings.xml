@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto" android:title="@string/unica_spoof_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_spoof_settings">
-    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_0" android:title="@string/unica_design_141126_unica_spoof_settings_group_0" />
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto" android:title="@string/unica_dash_integrity_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_spoof_settings">
+    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_0" android:title="@string/unica_dash_cat_keybox" />
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/unica_dashboard_keybox" android:selectable="false" android:key="unica_dashboard_keybox" settings:controller="io.mesalabs.unica.dashboard.KeyboxCardController" />
     <SecSwitchPreference android:title="@string/unica_keybox_title" android:key="unica_keybox" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.keybox.KeyboxPreferenceController" />
-    <SecPreference android:icon="@drawable/ic_settings_emergency_filled" android:title="Manage Keybox" android:key="unica_keybox_settings" android:summary="Keyboxes, app profiles and backend status">
+    <SecPreference android:title="@string/unica_dash_keybox_manage_title" android:key="unica_keybox_settings" android:summary="@string/unica_dash_keybox_manage_summary">
         <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.keybox.KeyboxActivity" />
     </SecPreference>
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_1" android:title="@string/unica_design_141126_unica_spoof_settings_group_1" />
+    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_1" android:title="@string/unica_dash_cat_pif" />
     <SecSwitchPreference android:title="@string/unica_pif_title" android:key="unica_pif" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.pif.PIFPreferenceController" />
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/unica_dashboard_profile" android:selectable="false" android:key="unica_dashboard_pif" settings:controller="io.mesalabs.unica.dashboard.PifProfileController" />
     <SecPreference android:title="@string/unica_pif_update_title" android:key="unica_pif_update" settings:controller="io.mesalabs.unica.settings.pif.PIFUpdatePreferenceController" />
     <SecPreference android:title="@string/unica_pif_custom_title" android:key="unica_pif_custom" />
-    <SecPreference android:icon="@drawable/ic_settings_battery_usage_others" android:title="Play Integrity Fix settings" android:key="unica_pif_settings" android:summary="Pixel profiles, spoof configuration and current profile">
+    <SecPreference android:title="@string/unica_dash_pif_settings_title" android:key="unica_pif_settings" android:summary="@string/unica_dash_pif_settings_summary">
         <intent android:targetPackage="com.android.settings" android:targetClass="io.mesalabs.unica.pif.PifActivity" />
     </SecPreference>
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_2" android:title="@string/unica_design_141126_unica_spoof_settings_group_2" />
-    <SecPreference android:icon="@drawable/ic_settings_privacy" android:title="@string/unica_hma_privacy_title" android:key="unica_hma_privacy" android:summary="@string/unica_hma_privacy_summary" android:fragment="io.mesalabs.unica.settings.spoof.HideDeveloperStatusFragment" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_3" android:title="@string/unica_design_141126_unica_spoof_settings_group_3" />
-    <SecSwitchPreference android:icon="@drawable/ic_settings_wireless_filled" android:title="@string/unica_adcert_title" android:key="unica_adcert" android:persistent="false" settings:controller="io.mesalabs.unica.movecertificate.AdcertController" />
+    <SecPreferenceCategory android:key="unica_dash_spoof_apps" android:title="@string/unica_dash_cat_app_spoof" />
+    <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_galaxy_store_spoof_title" android:key="unica_galaxy_store_spoof" settings:controller="io.mesalabs.unica.settings.extra.GalaxyStoreSpoofPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
+    <SecPreferenceCategory android:key="unica_design_141126_unica_spoof_settings_2" android:title="@string/unica_dash_cat_privacy" />
+    <SecPreference android:title="@string/unica_hma_privacy_title" android:key="unica_hma_privacy" android:summary="@string/unica_hma_privacy_summary" android:fragment="io.mesalabs.unica.settings.spoof.HideDeveloperStatusFragment" />
+    <SecSwitchPreference android:title="@string/unica_adcert_title" android:key="unica_adcert" android:persistent="false" settings:controller="io.mesalabs.unica.movecertificate.AdcertController" />
 </PreferenceScreen>

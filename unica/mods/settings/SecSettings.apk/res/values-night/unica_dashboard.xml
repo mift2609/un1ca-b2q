@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="unica_dash_hero">#FF13213D</color>
+    <color name="unica_dash_hero_label">#FFA9BEE6</color>
+    <color name="unica_dash_hero_sub">#FFC3D1EE</color>
+    <color name="unica_dash_tile">#FF0E1A31</color>
+    <color name="unica_dash_toggle_on">#FF1E3A6E</color>
+    <color name="unica_dash_toggle_on_sub">#FFC3D1EE</color>
+    <color name="unica_dash_toggle_off">#FF1C1C1E</color>
+    <color name="unica_dash_icon_on">#FF5B8CFF</color>
+    <color name="unica_dash_icon_off">#FF3A3A3C</color>
+    <color name="unica_dash_primary">#FF5B8CFF</color>
+    <color name="unica_dash_chip_stroke">#FF3A3A3C</color>
+    <color name="unica_dash_st_ok">#FF4ADE80</color>
+    <color name="unica_dash_st_bad">#FFF87171</color>
+    <color name="unica_dash_st_off">#FFA1A1AA</color>
+    <color name="unica_dash_st_info">#FF8FB4FF</color>
+</resources>

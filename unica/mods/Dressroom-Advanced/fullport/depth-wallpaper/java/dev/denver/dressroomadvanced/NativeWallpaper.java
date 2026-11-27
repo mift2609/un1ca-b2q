@@ -56,8 +56,12 @@ public final class NativeWallpaper {
     private static ContentObserver settingsObserver;
     private static SensorManager sensorManager;
     private static Sensor tiltSensor;
-    private static final float[] rotation = new float[9], orientation = new float[3];
     private static volatile float tiltX, tiltY;
+    private static final TiltTracker tracker = new TiltTracker();
+    /** Lock-screen engine of the pinned SpriteWallpaper build; redrawn on tilt for the Live effect. */
+    private static java.lang.ref.WeakReference<Object> liveEngine = new java.lang.ref.WeakReference<>(null);
+    private static java.lang.reflect.Method engineReady, engineHolder, engineDraw;
+    private static boolean redrawQueued;
     private static volatile Profile profile;
     private static String requestedProfile = "";
     private static Bitmap cutout;
@@ -65,7 +69,7 @@ public final class NativeWallpaper {
     private static int cutoutWidth, cutoutHeight;
     private static final Paint cutoutPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private static final Paint maskPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private static final Paint platePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private static final Paint meshPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private static final Runnable settled = () -> { signalled = false; signal(); };
 
     static { maskPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN)); }
@@ -73,17 +77,18 @@ public final class NativeWallpaper {
     private static final class Profile {
         final int wallpaper, orientation;
         final String digest;
-        final Bitmap mask, cleanPlate;
-        final boolean experimentalLiveEffect;
-        Profile(int wallpaper, int orientation, String digest, Bitmap mask,
-                boolean experimentalLiveEffect, Bitmap cleanPlate) {
+        final Bitmap mask;
+        /** Live effect: depth-displaced mesh from the on-device depth engine, else null. */
+        final DepthMesh liveMesh;
+        /** Live effect depth strength 0..1 (DressRoom Advanced > Depth slider). */
+        final float strength;
+        Profile(int wallpaper, int orientation, String digest, Bitmap mask, DepthMesh liveMesh,
+                float strength) {
             this.wallpaper = wallpaper; this.orientation = orientation; this.digest = digest;
-            this.mask = mask; this.experimentalLiveEffect = experimentalLiveEffect;
-            this.cleanPlate = cleanPlate;
+            this.mask = mask; this.liveMesh = liveMesh; this.strength = strength;
         }
         void recycle() {
             if (!mask.isRecycled()) mask.recycle();
-            if (cleanPlate != null && !cleanPlate.isRecycled()) cleanPlate.recycle();
         }
     }
 
@@ -92,6 +97,9 @@ public final class NativeWallpaper {
         final Pass previous;
         Matrix imageMatrix;
         boolean captured;
+        /** The full-screen image layer the mesh replaces; Samsung's layered wallpapers draw
+         *  further layers (MASKED/OBJECT subject cutouts) through the same image-layer code. */
+        Drawable background;
         Pass(int which, int wallpaper, Pass previous) {
             this.which = which; this.wallpaper = wallpaper; this.previous = previous;
         }
@@ -111,6 +119,7 @@ public final class NativeWallpaper {
             int wallpaper = WallpaperManager.getInstance(context).getWallpaperId(source);
             int orientationValue = context.getResources().getConfiguration().orientation;
             pass.set(new Pass(which, wallpaper, previous));
+            if (liveEngine.get() != engine) liveEngine = new java.lang.ref.WeakReference<>(engine);
             if (wallpaper >= 0) {
                 prepareContext(context);
                 requestProfile(context, wallpaper, orientationValue);
@@ -130,7 +139,12 @@ public final class NativeWallpaper {
     @SuppressWarnings("deprecation")
     public static void bitmap(Canvas canvas, Drawable drawable) {
         Pass identity = pass.get();
+        if (identity != null && identity.captured && drawable != identity.background && canvas != null) {
+            shiftForeground(identity, canvas);
+            return;
+        }
         if (identity == null || identity.captured || identity.which == 0 || canvas == null) return;
+        identity.background = drawable;
         try {
             Matrix matrix = new Matrix();
             canvas.getMatrix(matrix);
@@ -149,8 +163,17 @@ public final class NativeWallpaper {
                         && Math.abs((double) active.mask.getWidth() * canvas.getHeight()
                                 / ((double) active.mask.getHeight() * canvas.getWidth()) - 1) < .01;
             }
-            float sx = matched ? clamp(tiltX * MAX_TILT_SHIFT) : 0;
-            float sy = matched ? clamp(tiltY * MAX_TILT_SHIFT) : 0;
+            float sx, sy;
+            if (active != null && active.liveMesh != null) {
+                // Depth mesh: the subject moves by its own depth weight; both shifts derive from
+                // one width-based unit, published as fractions of width and height.
+                float unit = DepthMesh.SHIFT * active.strength * active.liveMesh.subjectOffset;
+                sx = matched ? tiltX * unit : 0;
+                sy = matched ? tiltY * unit * canvas.getWidth() / (float) canvas.getHeight() : 0;
+            } else {
+                sx = matched ? clamp(tiltX * MAX_TILT_SHIFT) : 0;
+                sy = matched ? clamp(tiltY * MAX_TILT_SHIFT) : 0;
+            }
             WallpaperMotionPacket.Frame frame = new WallpaperMotionPacket.Frame(0, identity.wallpaper,
                     identity.which, canvas.getWidth(), canvas.getHeight(), values[0], values[4],
                     values[2] / canvas.getWidth(), values[5] / canvas.getHeight(), sx, sy);
@@ -161,12 +184,13 @@ public final class NativeWallpaper {
         identity.captured = true;
     }
 
-    /** Draw a clean plate and masked foreground with one wallpaper identity and source transform. */
+    /** Draw the masked foreground (or the Live effect depth mesh) with one identity and transform. */
     @SuppressWarnings("deprecation")
     public static void subject(Canvas canvas, Drawable drawable) {
         Pass identity = pass.get();
         if (identity == null || !identity.captured || identity.imageMatrix == null
-                || canvas == null || !(drawable instanceof BitmapDrawable)) return;
+                || canvas == null || !(drawable instanceof BitmapDrawable)
+                || drawable != identity.background) return;
         int width = canvas.getWidth(), height = canvas.getHeight();
         if (width <= 0 || height <= 0) return;
         float dx = clamp(tiltX * MAX_TILT_SHIFT) * width;
@@ -182,9 +206,25 @@ public final class NativeWallpaper {
                         || width <= 0 || height <= 0 || (long) width * height > MAX_PIXELS
                         || Math.abs((double) active.mask.getWidth() * height
                                 / ((double) active.mask.getHeight() * width) - 1) >= .01) return;
-                boolean cleanPlateMode = active.experimentalLiveEffect
-                        && active.cleanPlate != null && !active.cleanPlate.isRecycled();
-                if (!cleanPlateMode && dx == 0 && dy == 0) return;
+                if (active.liveMesh != null) {
+                    // The source image is already drawn underneath, so mesh edges never expose
+                    // empty canvas. The canvas still carries imageMatrix (axis-aligned, checked in
+                    // bitmap()), so convert the screen shift into drawable-local units.
+                    if (tiltX == 0 && tiltY == 0) return;
+                    Bitmap image = ((BitmapDrawable) drawable).getBitmap();
+                    if (image == null || image.isRecycled()) return;
+                    float[] m = new float[9];
+                    identity.imageMatrix.getValues(m);
+                    if (m[0] == 0 || m[4] == 0) return;
+                    Matrix toLocal = new Matrix();
+                    toLocal.setRectToRect(new RectF(0, 0, image.getWidth(), image.getHeight()),
+                            new RectF(drawable.getBounds()), Matrix.ScaleToFit.FILL);
+                    float unit = DepthMesh.SHIFT * active.strength * width;
+                    float ux = tiltX * unit / m[0], uy = tiltY * unit / m[4];
+                    active.liveMesh.draw(canvas, image, toLocal, ux, uy, meshPaint);
+                    return;
+                }
+                if (dx == 0 && dy == 0) return;
                 ensureCutout(width, height);
                 cutout.eraseColor(Color.TRANSPARENT);
                 cutoutCanvas.setMatrix(identity.imageMatrix);
@@ -198,23 +238,30 @@ public final class NativeWallpaper {
                 screenShift.setTranslate(dx, dy);
                 Matrix bitmapMatrix = new Matrix();
                 bitmapMatrix.setConcat(inverse, screenShift);
-                // Finish allocating and validating the cutout before replacing the
-                // already-drawn wallpaper, so allocation failure leaves the source
-                // image intact instead of exposing a clean plate without its subject.
-                if (cleanPlateMode) {
-                    canvas.save();
-                    try {
-                        canvas.setMatrix(identity.imageMatrix);
-                        canvas.drawBitmap(active.cleanPlate, null, drawable.getBounds(), platePaint);
-                    } finally {
-                        canvas.restore();
-                    }
-                }
                 canvas.drawBitmap(cutout, bitmapMatrix, cutoutPaint);
             }
         } catch (RuntimeException | OutOfMemoryError failure) {
             Log.w(TAG, "Depth parallax cutout skipped", failure);
         }
+    }
+
+    /**
+     * Samsung layered wallpaper: a MASKED/OBJECT layer (the subject cut out by Samsung's own
+     * mask) is drawn above the background. Move it by the same rigid subject shift as the depth
+     * mesh so the two subject copies coincide. Called before that layer's Drawable.draw, inside
+     * the layer's own save/restore, so the translation never leaks to other layers.
+     */
+    private static void shiftForeground(Pass identity, Canvas canvas) {
+        Profile active = profile;
+        if (active == null || active.liveMesh == null || active.wallpaper != identity.wallpaper
+                || (tiltX == 0 && tiltY == 0)) return;
+        float[] m = new float[9];
+        Matrix matrix = new Matrix();
+        canvas.getMatrix(matrix);
+        matrix.getValues(m);
+        if (m[0] == 0 || m[4] == 0) return;
+        float unit = DepthMesh.SHIFT * active.strength * canvas.getWidth() * active.liveMesh.subjectOffset;
+        canvas.translate(tiltX * unit / m[0], tiltY * unit / m[4]);
     }
 
     private static void ensureCutout(int width, int height) {
@@ -284,7 +331,9 @@ public final class NativeWallpaper {
     }
 
     private static Profile loadProfile(Context context, int wallpaper, int orientationValue) {
-        Bitmap mask = null, cleanPlate = null;
+        Bitmap mask = null, liveDepth = null;
+        DepthMesh liveMesh = null;
+        float strength = DepthMesh.DEFAULT_STRENGTH;
         try {
             Bundle identity = new Bundle();
             identity.putInt("wallpaperId", wallpaper);
@@ -301,24 +350,29 @@ public final class NativeWallpaper {
 
             boolean liveEffect = result.getBoolean("experimentalLiveEffect");
             if (liveEffect) {
-                String plateRef = result.getString("cleanPlateRef", "");
-                if (!plateRef.matches("[0-9a-f]{64}")) { mask.recycle(); return null; }
-                byte[] plateBytes = readProfileBlob(context, plateRef);
-                if (plateBytes == null) { mask.recycle(); return null; }
-                cleanPlate = BitmapFactory.decodeByteArray(plateBytes, 0, plateBytes.length);
-                if (!validProfileBitmap(cleanPlate)
-                        || cleanPlate.getWidth() != mask.getWidth()
-                        || cleanPlate.getHeight() != mask.getHeight()) {
+                String depthRef = result.getString("liveDepthRef", "");
+                if (!depthRef.matches("[0-9a-f]{64}")) { mask.recycle(); return null; }
+                byte[] depthBytes = readProfileBlob(context, depthRef);
+                if (depthBytes == null) { mask.recycle(); return null; }
+                liveDepth = BitmapFactory.decodeByteArray(depthBytes, 0, depthBytes.length);
+                if (!validProfileBitmap(liveDepth)) {
                     mask.recycle();
-                    if (cleanPlate != null) cleanPlate.recycle();
+                    if (liveDepth != null) liveDepth.recycle();
                     return null;
                 }
+                // Depth and mask share the editor's normalized source space.
+                liveMesh = DepthMesh.create(liveDepth, mask);
+                strength = DepthMesh.strength(result.getFloat("liveEffectStrength", Float.NaN));
+                Log.i(TAG, "Live effect depth mesh loaded for wallpaper " + wallpaper
+                        + " (rigid subjects)");
+                liveDepth.recycle();
+                liveDepth = null;
             }
-            return new Profile(wallpaper, orientationValue, digest, mask, liveEffect, cleanPlate);
+            return new Profile(wallpaper, orientationValue, digest, mask, liveMesh, strength);
         } catch (Exception | LinkageError failure) {
             Log.w(TAG, "Depth wallpaper profile unavailable", failure);
             if (mask != null && !mask.isRecycled()) mask.recycle();
-            if (cleanPlate != null && !cleanPlate.isRecycled()) cleanPlate.recycle();
+            if (liveDepth != null && !liveDepth.isRecycled()) liveDepth.recycle();
             return null;
         }
     }
@@ -367,6 +421,7 @@ public final class NativeWallpaper {
     private static synchronized void stopSensor() {
         if (sensorRegistered && sensorManager != null) sensorManager.unregisterListener(sensorListener);
         sensorRegistered = false;
+        tracker.reset();
         tiltX = tiltY = 0;
     }
 
@@ -374,17 +429,49 @@ public final class NativeWallpaper {
         @Override public void onSensorChanged(SensorEvent event) {
             if (event == null || event.values == null || profile == null) return;
             try {
-                SensorManager.getRotationMatrixFromVector(rotation, event.values);
-                SensorManager.getOrientation(rotation, orientation);
-                float x = clamp(orientation[2] / .55f), y = clamp(orientation[1] / .55f);
-                tiltX += (x - tiltX) * .18f;
-                tiltY += (y - tiltY) * .18f;
+                // Relative to a slowly following baseline: absolute pitch pinned the subject
+                // at one extreme whenever the phone was held upright.
+                boolean changed = tracker.update(event.values);
+                tiltX = tracker.x();
+                tiltY = tracker.y();
+                Profile active = profile;
+                if (changed && active != null && active.liveMesh != null) scheduleRedraw();
             } catch (RuntimeException ignored) { }
         }
         @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
     };
 
     private static float clamp(float value) { return Math.max(-1f, Math.min(1f, value)); }
+
+    /**
+     * Static image wallpapers only redraw on events, so the depth mesh asks the engine for one
+     * frame per vsync while the tilt changes (sensor runs on the main looper). Uses the engine's
+     * own public draw entry (f3.a.b(SurfaceHolder)) gated by WallpaperService.Engine.isVisible().
+     * (f3.a.d() is updateDarkModeFilter, true only when the filter changes - not a visibility check.)
+     */
+    private static void scheduleRedraw() {
+        if (redrawQueued) return;
+        redrawQueued = true;
+        android.view.Choreographer.getInstance().postFrameCallback(time -> {
+            redrawQueued = false;
+            Object engine = liveEngine.get();
+            if (engine == null) return;
+            try {
+                if (engineDraw == null) {
+                    Class<?> type = engine.getClass();
+                    engineReady = type.getMethod("isVisible");
+                    engineHolder = type.getMethod("getSurfaceHolder");
+                    engineDraw = type.getMethod("b", android.view.SurfaceHolder.class);
+                }
+                if (!Boolean.TRUE.equals(engineReady.invoke(engine))) return;
+                Object holder = engineHolder.invoke(engine);
+                if (holder != null) engineDraw.invoke(engine, holder);
+            } catch (ReflectiveOperationException | RuntimeException failure) {
+                Log.w(TAG, "Live effect redraw unavailable", failure);
+                liveEngine = new java.lang.ref.WeakReference<>(null);
+            }
+        });
+    }
 
     public static boolean command(String action, Bundle data) {
         if (!WallpaperMotionChannel.COMMAND.equals(action)) return false;

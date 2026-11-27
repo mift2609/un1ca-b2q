@@ -116,6 +116,8 @@ public final class TroubleshootingActivity extends Activity {
 
         int suspects=0;for(int i=0;i<modules.length();i++){JSONObject m=modules.optJSONObject(i);if(!m.optBoolean("disabled")&&!m.optBoolean("removed")&&finding(m))suspects++;}
         for(int i=0;i<apps.length();i++)if(apps.optJSONObject(i).optBoolean("confirmed")||apps.optJSONObject(i).optBoolean("duplicate"))suspects++;
+        // The UN1CA hub Modules tile reads the last completed scan result.
+        if(scanned&&warning.isEmpty())getSharedPreferences("unica_dashboard",MODE_PRIVATE).edit().putInt("modules_conflicts",suspects).putLong("modules_checked",System.currentTimeMillis()).apply();
         card("Status");TextView heading=text(suspects>0?"Review recommended":!warning.isEmpty()?"Scan incomplete":scanned?"No known conflict detected":"Not scanned",22);heading.setTypeface(null,Typeface.BOLD);if(suspects>0)heading.setTextColor(dark()?0xffffcc80:0xff895100);
         if(declinedActive()){TextView unresolved=text("⚠ PROBLEM DETECTED — review pending",18);unresolved.setTypeface(null,Typeface.BOLD);unresolved.setTextColor(0xffd32f2f);text("You kept a flagged module enabled. Review the recommendation below.",14);}
         text("Last completed scan: "+getPreferences(0).getString("last_scan","Never"),13);

@@ -24,6 +24,20 @@ public final class NativeDepth {
     }
 
     public static void editorWallpaperDraw(View image) { DepthEffects.editorWallpaperDraw(image); }
+    /** e7.h0.V1() wrapper: menu slot count including the restored Live effect item. */
+    public static int liveEffectMenuCount(Object controller, int original) {
+        return LiveEffectMenu.count(controller, original);
+    }
+
+    /** e7.w0.U1() wrapper: inserts Samsung's Live effect item into the effect row. */
+    public static void liveEffectMenu(Object controller, Object[] items) {
+        LiveEffectMenu.fill(controller, items);
+    }
+
+    /** After CropImageView.draw: Live effect depth-mesh preview overlay. */
+    public static void editorLiveDraw(View image, android.graphics.Canvas canvas) {
+        EditorLiveDepth.draw(image, canvas);
+    }
     public static void weatherSource(View surface) {
         surface.post(() -> DepthEffects.weatherSource(surface));
     }

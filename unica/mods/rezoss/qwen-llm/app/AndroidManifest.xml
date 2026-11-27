@@ -21,6 +21,10 @@
             android:permission="io.mesalabs.rezoss.permission.QWEN_ENGINE" />
         <service android:name=".VideoGenerationService" android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <activity android:name=".VideoErrorActivity" android:exported="true"
+            android:permission="io.mesalabs.rezoss.permission.VIDEO_API"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
         <activity android:name=".SettingsActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
