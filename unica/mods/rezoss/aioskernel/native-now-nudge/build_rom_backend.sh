@@ -9,6 +9,7 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 case "${UNICA_LOCAL_LLM_BACKEND:-gemma-gpu}" in
     gemma-gpu)
         STAGE=$(mktemp -d /tmp/unica-gemma-rom.XXXXXX)
+        [[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$STAGE"' EXIT
         bash "$ROOT/gemma/build.sh" "$STAGE/build"
         mkdir -p "$(dirname -- "$OUTPUT")"
         cp "$STAGE/build/AIOS-Gemma4-E2B-GPU.apk" "$OUTPUT"

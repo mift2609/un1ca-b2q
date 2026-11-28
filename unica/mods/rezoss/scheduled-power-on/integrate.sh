@@ -14,6 +14,7 @@ elif [[ "$TARGET_CODENAME" == "dm3q" ]]; then
         *) ABORT "Scheduled power-on driver changed; revalidate its ioctl ABI before enabling this mod" ;;
     esac
     REZOSS_POWERON_STAGE=$(mktemp -d /tmp/rezoss-poweron.XXXXXX) || return 1
+    REGISTER_TMP_CLEANUP "$REZOSS_POWERON_STAGE"
     mkdir -p "$REZOSS_POWERON_STAGE/system/system/app/RezossPowerOn" || return 1
     bash "$MODPATH/scheduled-power-on/build.sh" \
         "$REZOSS_POWERON_STAGE/system/system/app/RezossPowerOn/RezossPowerOn.apk" || return 1

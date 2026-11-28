@@ -13,6 +13,8 @@ _REZOSS_INTEGRATE_GEN_VIDEO()
     local root="$MODPATH/genvideo" app package decoded config library patch video_build public_list expected
     video_build=$(mktemp -d "$TMP_DIR/genvideo-backend.XXXXXX") || return 1
     bash "$root/backend/build.sh" "$video_build" || return 1
+    # build.sh keeps its /tmp work dir for validate.sh; the ROM flow drops it.
+    REGISTER_TMP_CLEANUP "$(cat "$video_build/build-workdir.txt")"
     python3 "$root/verify_payload.py" || return 1
     for library in saiv samsungkeystoreutils; do
         [[ -f "$WORK_DIR/system/system/etc/permissions/$library.xml" ]] || {

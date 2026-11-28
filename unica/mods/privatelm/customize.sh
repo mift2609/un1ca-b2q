@@ -7,6 +7,7 @@
 _PRIVATE_LM_APK="$WORK_DIR/system/system/app/PrivateLM/PrivateLM.apk"
 [[ -f "$_PRIVATE_LM_APK" ]] || ABORT "PrivateLM APK is missing"
 _PRIVATE_LM_STAGE=$(mktemp -d /tmp/unica-privatelm-libs.XXXXXX) || return 1
+REGISTER_TMP_CLEANUP "$_PRIVATE_LM_STAGE"
 unzip -q "$_PRIVATE_LM_APK" 'lib/arm64-v8a/*.so' -d "$_PRIVATE_LM_STAGE/native" || return 1
 for _PRIVATE_LM_REQUIRED in libflutter.so libapp.so; do
     [[ -s "$_PRIVATE_LM_STAGE/native/lib/arm64-v8a/$_PRIVATE_LM_REQUIRED" ]] \

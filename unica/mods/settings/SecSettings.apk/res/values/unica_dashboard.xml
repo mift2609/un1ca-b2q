@@ -52,6 +52,7 @@
     <string name="unica_dash_keybox_unchecked">Not checked yet</string>
     <string name="unica_dash_keybox_valid_long">Signed by Google · not revoked</string>
     <string name="unica_dash_keybox_revoked_long">Revoked by Google · Play Integrity rejects it</string>
+    <string name="unica_dash_keybox_failed">Couldn\'t check</string>
     <string name="unica_dash_keybox_unchecked_long">Revocation not checked yet</string>
     <string name="unica_dash_keybox_off">Spoofing off</string>
     <string name="unica_dash_keybox_loaded_in">Loaded in TEE Simulator</string>

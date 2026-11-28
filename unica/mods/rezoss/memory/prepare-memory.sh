@@ -16,6 +16,7 @@ MEMORY_AI_TOOLS="$MEMORY_AI_SDK/build-tools/37.0.0"
 MEMORY_AI_APKTOOL="${MEMORY_APKTOOL:-$SRC_DIR/out/tools/bin/apktool}"
 MEMORY_AI_FRAMEWORK="$SRC_DIR/out/tools/apktool/framework"
 MEMORY_AI_TMP=$(mktemp -d /tmp/rezoss-memory-ai.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$MEMORY_AI_TMP"' EXIT
 "$MEMORY_AI_APKTOOL" d -j 4 -p "$MEMORY_AI_FRAMEWORK" "$MEMORY_AI_INPUT" -o "$MEMORY_AI_TMP/decoded"
 LC_ALL=C patch --dry-run --fuzz=0 -p1 -d "$MEMORY_AI_TMP/decoded" -N --forward < "$MEMORY_AI_SOURCE/ai/0001-Add-UN1CA-Memory-backend.patch"
 LC_ALL=C patch --fuzz=0 --no-backup-if-mismatch -p1 -d "$MEMORY_AI_TMP/decoded" -N --forward < "$MEMORY_AI_SOURCE/ai/0001-Add-UN1CA-Memory-backend.patch"

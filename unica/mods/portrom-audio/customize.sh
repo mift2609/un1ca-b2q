@@ -5,7 +5,8 @@ SKIPUNZIP=1
 # Snapshot after paradigm's audio pack and the earlier S Pen/boot-sound mods.
 # Never replace the original media/audio tree at build time.
 if [[ "$TARGET_CODENAME" == "dm3q" && "$TARGET_PLATFORM_SDK_VERSION" == "37" ]]; then
-    PORTROM_STAGE="$(mktemp -d /tmp/unica-portrom-stage.XXXXXX)"
+    PORTROM_STAGE="$(mktemp -d /tmp/unica-portrom-stage.XXXXXX)" || return 1
+    REGISTER_TMP_CLEANUP "$PORTROM_STAGE"
     python3 "$MODPATH/prepare.py" "$WORK_DIR" "$PORTROM_STAGE" \
         || { ABORT "PortROM audio preparation failed"; return 1; }
     ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/unica/portrom-audio" \
@@ -20,6 +21,6 @@ if [[ "$TARGET_CODENAME" == "dm3q" && "$TARGET_PLATFORM_SDK_VERSION" == "37" ]];
         0 0 644 "u:object_r:system_file:s0" || return 1
     ADD_TO_WORK_DIR "$PORTROM_STAGE" "system" "system/etc/init/unica_portrom_audio.rc" \
         0 0 644 "u:object_r:system_file:s0" || return 1
-    LOG "- PortROM staging retained at $PORTROM_STAGE"
+    LOG "- PortROM staging at $PORTROM_STAGE (removed after mods; UNICA_KEEP_TMP=true keeps it)"
     unset PORTROM_STAGE
 fi

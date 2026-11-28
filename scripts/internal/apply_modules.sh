@@ -7,6 +7,9 @@
 #[
 source "$SRC_DIR/scripts/utils/module_utils.sh" || exit 1
 
+# Sourced mods register /tmp staging dirs; remove them when this stage exits.
+trap 'CLEAN_REGISTERED_TMP' EXIT
+
 APPLY_MODULE()
 {
     local MODPATH="$1"

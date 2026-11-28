@@ -933,6 +933,7 @@ DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.aodservi
 # The Galaxy Store APK may change obfuscated class names. Preserve any cached
 # decode (including partial failed applies) and decode the downloaded APK fresh.
 REZOSS_AOD_TEMP="$(mktemp -d /tmp/unica-aod.XXXXXX)" || return 1
+REGISTER_TMP_CLEANUP "$REZOSS_AOD_TEMP"
 REZOSS_AOD_DECODE="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"
 REZOSS_AOD_PATCH_DIR="$REZOSS_AOD_TEMP/patches"
 if [[ -d "$REZOSS_AOD_DECODE" ]]; then

@@ -42,7 +42,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 26
++    .line 25
 +    iput-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController$1;->this$0:Lio/mesalabs/unica/viper/ViperPreferenceController;
 +
 +    invoke-direct {p0, p2}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -55,7 +55,7 @@ new file mode 100644
 +.method public onChange(Z)V
 +    .registers 3
 +
-+    .line 28
++    .line 27
 +    iget-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController$1;->this$0:Lio/mesalabs/unica/viper/ViperPreferenceController;
 +
 +    # getter for: Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
@@ -76,7 +76,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0}, Lio/mesalabs/unica/viper/ViperPreferenceController;->updateState(Landroidx/preference/Preference;)V
 +
-+    .line 29
++    .line 28
 +    :cond_13
 +    return-void
 +.end method
@@ -85,7 +85,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/viper/ViperPreferenceController.sm
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/viper/ViperPreferenceController.smali
-@@ -0,0 +1,495 @@
+@@ -0,0 +1,480 @@
 +.class public final Lio/mesalabs/unica/viper/ViperPreferenceController;
 +.super Lcom/android/settings/core/TogglePreferenceController;
 +.source "ViperPreferenceController.java"
@@ -112,7 +112,7 @@ new file mode 100644
 +.method static constructor <clinit>()V
 +    .registers 1
 +
-+    .line 23
++    .line 22
 +    const-string v0, "content://com.llsl.viper4android.unica"
 +
 +    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -127,10 +127,10 @@ new file mode 100644
 +.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 33
++    .line 32
 +    invoke-direct {p0, p1, p2}, Lcom/android/settings/core/TogglePreferenceController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 26
++    .line 25
 +    new-instance p2, Lio/mesalabs/unica/viper/ViperPreferenceController$1;
 +
 +    new-instance v0, Landroid/os/Handler;
@@ -145,17 +145,17 @@ new file mode 100644
 +
 +    iput-object p2, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->observer:Landroid/database/ContentObserver;
 +
-+    .line 34
++    .line 33
 +    iput-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
-+    .line 35
++    .line 34
 +    return-void
 +.end method
 +
 +.method static synthetic access$000(Lio/mesalabs/unica/viper/ViperPreferenceController;)Landroidx/preference/Preference;
 +    .registers 1
 +
-+    .line 21
++    .line 20
 +    iget-object p0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
 +
 +    return-object p0
@@ -164,7 +164,7 @@ new file mode 100644
 +.method private call(Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
 +    .registers 6
 +
-+    .line 53
++    .line 54
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -179,7 +179,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 54
++    .line 55
 +    if-eqz p1, :cond_18
 +
 +    const-string p2, "enabled"
@@ -190,10 +190,10 @@ new file mode 100644
 +
 +    if-eqz p2, :cond_18
 +
-+    .line 57
++    .line 58
 +    return-object p1
 +
-+    .line 55
++    .line 56
 +    :cond_18
 +    new-instance p1, Ljava/lang/IllegalStateException;
 +
@@ -207,7 +207,7 @@ new file mode 100644
 +.method private text(Ljava/lang/String;)Ljava/lang/String;
 +    .registers 5
 +
-+    .line 97
++    .line 98
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
@@ -226,7 +226,7 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 98
++    .line 99
 +    if-nez v0, :cond_15
 +
 +    goto :goto_1b
@@ -247,10 +247,10 @@ new file mode 100644
 +.method public displayPreference(Landroidx/preference/PreferenceScreen;)V
 +    .registers 3
 +
-+    .line 79
++    .line 80
 +    invoke-super {p0, p1}, Lcom/android/settings/core/TogglePreferenceController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
 +
-+    .line 80
++    .line 81
 +    const-string v0, "unica_viper_enabled"
 +
 +    invoke-virtual {p1, v0}, Landroidx/preference/PreferenceScreen;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
@@ -259,7 +259,7 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
 +
-+    .line 81
++    .line 82
 +    iget-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
 +
 +    if-eqz p1, :cond_14
@@ -268,7 +268,7 @@ new file mode 100644
 +
 +    invoke-virtual {p0, p1}, Lio/mesalabs/unica/viper/ViperPreferenceController;->updateState(Landroidx/preference/Preference;)V
 +
-+    .line 82
++    .line 83
 +    :cond_14
 +    return-void
 +.end method
@@ -276,10 +276,9 @@ new file mode 100644
 +.method public getAvailabilityStatus()I
 +    .registers 4
 +
-+    .line 39
++    .line 40
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
-+    .line 38
 +    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 +
 +    move-result-object v0
@@ -296,35 +295,21 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_21
++    if-eqz v0, :cond_14
 +
-+    new-instance v0, Ljava/io/File;
++    goto :goto_15
 +
-+    const-string v1, "/vendor/lib64/soundfx/libv4a_re.so"
-+
-+    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-+
-+    .line 39
-+    invoke-virtual {v0}, Ljava/io/File;->isFile()Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_21
-+
-+    goto :goto_22
-+
-+    :cond_21
++    :cond_14
 +    const/4 v2, 0x3
 +
-+    .line 38
-+    :goto_22
++    :goto_15
 +    return v2
 +.end method
 +
 +.method public getSliceHighlightMenuRes()I
 +    .registers 2
 +
-+    .line 101
++    .line 102
 +    const/4 v0, 0x0
 +
 +    return v0
@@ -333,7 +318,7 @@ new file mode 100644
 +.method public isChecked()Z
 +    .registers 3
 +
-+    .line 61
++    .line 62
 +    :try_start_0
 +    const-string v0, "get"
 +
@@ -353,7 +338,7 @@ new file mode 100644
 +
 +    return v0
 +
-+    .line 62
++    .line 63
 +    :catch_e
 +    move-exception v0
 +
@@ -365,7 +350,7 @@ new file mode 100644
 +.method public onStart()V
 +    .registers 5
 +
-+    .line 43
++    .line 44
 +    invoke-virtual {p0}, Lio/mesalabs/unica/viper/ViperPreferenceController;->getAvailabilityStatus()I
 +
 +    move-result v0
@@ -374,7 +359,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 44
++    .line 45
 +    :cond_7
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
@@ -390,7 +375,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1, v2, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 +
-+    .line 45
++    .line 46
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
 +
 +    if-eqz v0, :cond_1e
@@ -399,7 +384,7 @@ new file mode 100644
 +
 +    invoke-virtual {p0, v0}, Lio/mesalabs/unica/viper/ViperPreferenceController;->updateState(Landroidx/preference/Preference;)V
 +
-+    .line 46
++    .line 47
 +    :cond_1e
 +    return-void
 +.end method
@@ -407,7 +392,7 @@ new file mode 100644
 +.method public onStop()V
 +    .registers 3
 +
-+    .line 49
++    .line 50
 +    iget-object v0, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
@@ -418,14 +403,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
 +
-+    .line 50
++    .line 51
 +    return-void
 +.end method
 +
 +.method public setChecked(Z)Z
 +    .registers 7
 +
-+    .line 67
++    .line 68
 +    const-string v0, "enabled"
 +
 +    const/4 v1, 0x0
@@ -437,10 +422,10 @@ new file mode 100644
 +
 +    invoke-direct {v3}, Landroid/os/Bundle;-><init>()V
 +
-+    .line 68
++    .line 69
 +    invoke-virtual {v3, v0, p1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 +
-+    .line 69
++    .line 70
 +    const-string v4, "set"
 +
 +    invoke-direct {p0, v4, v3}, Lio/mesalabs/unica/viper/ViperPreferenceController;->call(Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
@@ -455,7 +440,7 @@ new file mode 100644
 +
 +    return v1
 +
-+    .line 70
++    .line 71
 +    :cond_19
 +    iget-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->preference:Landroidx/preference/Preference;
 +
@@ -467,15 +452,15 @@ new file mode 100644
 +    :try_end_22
 +    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_22} :catch_23
 +
-+    .line 71
++    .line 72
 +    :cond_22
 +    return v2
 +
-+    .line 72
++    .line 73
 +    :catch_23
 +    move-exception p1
 +
-+    .line 73
++    .line 74
 +    iget-object p1, p0, Lio/mesalabs/unica/viper/ViperPreferenceController;->context:Landroid/content/Context;
 +
 +    const-string v0, "unica_viper_error"
@@ -490,17 +475,17 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 +
-+    .line 74
++    .line 75
 +    return v1
 +.end method
 +
 +.method public updateState(Landroidx/preference/Preference;)V
 +    .registers 4
 +
-+    .line 85
++    .line 86
 +    invoke-super {p0, p1}, Lcom/android/settings/core/TogglePreferenceController;->updateState(Landroidx/preference/Preference;)V
 +
-+    .line 87
++    .line 88
 +    :try_start_3
 +    const-string v0, "get"
 +
@@ -516,7 +501,7 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 88
++    .line 89
 +    instance-of v1, p1, Landroidx/preference/TwoStatePreference;
 +
 +    if-eqz v1, :cond_1a
@@ -527,7 +512,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v0}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
 +
-+    .line 89
++    .line 90
 +    :cond_1a
 +    if-eqz v0, :cond_1f
 +
@@ -547,14 +532,14 @@ new file mode 100644
 +    :try_end_28
 +    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_28} :catch_29
 +
-+    .line 93
++    .line 94
 +    goto :goto_3e
 +
-+    .line 90
++    .line 91
 +    :catch_29
 +    move-exception v0
 +
-+    .line 91
++    .line 92
 +    instance-of v0, p1, Landroidx/preference/TwoStatePreference;
 +
 +    if-eqz v0, :cond_35
@@ -567,7 +552,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroidx/preference/TwoStatePreference;->setChecked(Z)V
 +
-+    .line 92
++    .line 93
 +    :cond_35
 +    const-string v0, "unica_viper_error"
 +
@@ -577,7 +562,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 +
-+    .line 94
++    .line 95
 +    :goto_3e
 +    return-void
 +.end method

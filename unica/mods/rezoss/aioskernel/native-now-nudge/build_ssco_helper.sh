@@ -9,6 +9,7 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
 TOOLS=$SDK/build-tools/37.0.0
 WORK=$(mktemp -d /tmp/nudge-ssco-helper.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 [[ ! -e "$DECODED/smali_classes2" ]] || { echo 'Unexpected classes2; inspect DEX overlap' >&2; exit 1; }
 mkdir -p "$WORK/classes" "$WORK/dex"
 javac -source 8 -target 8 -Xlint:-options -classpath "$SDK/platforms/android-37.0/android.jar" \

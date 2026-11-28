@@ -12,6 +12,7 @@ MEMORY_PORT_OUTPUT=$(realpath -m "$2")
     echo "Unexpected One UI Home; revalidate Memory gesture patch" >&2; exit 1;
 }
 MEMORY_PORT_TMP=$(mktemp -d /tmp/rezoss-memory-launcher.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$MEMORY_PORT_TMP"' EXIT
 "$SRC_DIR/out/tools/bin/apktool" d -r --no-debug-info -j 4 \
     -p "$SRC_DIR/out/tools/apktool/framework" "$MEMORY_PORT_INPUT" -o "$MEMORY_PORT_TMP/decoded"
 LC_ALL=C patch --dry-run --fuzz=0 -p1 -d "$MEMORY_PORT_TMP/decoded" -N --forward \

@@ -329,22 +329,45 @@ if $TARGET_USE_DYNAMIC_PARTITIONS; then
     GENERATE_OP_LIST
 fi
 
-for p in $PARTITIONS_LIST; do
-    if [ ! -f "$TMP_DIR/$p.img" ]; then
-        continue
-    fi
+CONVERT_PARTITION()
+{
+    local p="$1"
 
     LOG "- Converting $p.img to $p.new.dat"
-    EVAL "img2sdat -o \"$TMP_DIR\" --tgt-block-map \"$TMP_DIR/$p.map\" \"$TMP_DIR/$p.img\"" || exit 1
+    EVAL "img2sdat -o \"$TMP_DIR\" --tgt-block-map \"$TMP_DIR/$p.map\" \"$TMP_DIR/$p.img\"" || return 1
     rm -f "$TMP_DIR/$p.img" "$TMP_DIR/$p.map"
 
     if ! $DEBUG; then
         LOG "- Compressing $p.new.dat"
         # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/common.py#3585
-        EVAL "brotli --quality=6 --output=\"$TMP_DIR/$p.new.dat.br\" \"$TMP_DIR/$p.new.dat\"" || exit 1
+        EVAL "brotli --quality=6 --output=\"$TMP_DIR/$p.new.dat.br\" \"$TMP_DIR/$p.new.dat\"" || return 1
         rm -f "$TMP_DIR/$p.new.dat"
+        LOG "- Compressed $p.new.dat.br"
+    fi
+
+    return 0
+}
+
+# brotli and img2sdat are single-threaded and every output is prefixed with the
+# partition name, so convert all partitions concurrently.
+CONVERT_JOBS=()
+for p in $PARTITIONS_LIST; do
+    if [ ! -f "$TMP_DIR/$p.img" ]; then
+        continue
+    fi
+
+    CONVERT_PARTITION "$p" &
+    CONVERT_JOBS+=("$!:$p")
+done
+
+CONVERT_FAILED=false
+for j in "${CONVERT_JOBS[@]}"; do
+    if ! wait "${j%%:*}"; then
+        LOGE "Failed to convert ${j#*:} partition"
+        CONVERT_FAILED=true
     fi
 done
+$CONVERT_FAILED && exit 1
 
 if [ -d "$WORK_DIR/kernel" ]; then
     KERNEL_IMAGES="boot.img dt.img dtbo.img init_boot.img vendor_boot.img"
@@ -393,7 +416,11 @@ fi
 LOG "- Creating zip"
 EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 # For S23U TWRP compatible
-EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=1 -mmt=$(nproc) \"$TMP_DIR/rom.zip\" -r * -x!rom.zip -xr!*.bak -xr!*.bak.*" || exit 1
+EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=1 -mmt=$(nproc) \"$TMP_DIR/rom.zip\" -r * -x!rom.zip -x!*.new.dat.br -xr!*.bak -xr!*.bak.*" || exit 1
+# Brotli streams do not deflate further (~0.2%); store them to skip a full pass.
+if compgen -G "$TMP_DIR/*.new.dat.br" > /dev/null; then
+    EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=0 \"$TMP_DIR/rom.zip\" ./*.new.dat.br" || exit 1
+fi
 
 if ! $DEBUG || $ROM_IS_OFFICIAL; then
     LOG "- Signing zip"

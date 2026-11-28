@@ -20,6 +20,7 @@ DRESSROOM_ADVANCED_APPLY_STAGE()
     DECODE_APK "$PARTITION" "$APK_FILE" || return 1
     DECODED="$APKTOOL_DIR/$PARTITION/${APK_FILE//system\//}"
     PREPARED=$(mktemp -d /tmp/dressroom-native-full.XXXXXX) || return 1
+    REGISTER_TMP_CLEANUP "$PREPARED"
     LOG "- Dressroom-Advanced by @BlueOutside: full native $STAGE integration"
     python3 "$PORT_DIR/fullport/prepare.py" "$STAGE" "$DECODED" "$PREPARED/patches" --implementation || return 1
     for PATCH_FILE in "$PREPARED/patches/"*.patch; do

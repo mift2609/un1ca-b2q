@@ -34,10 +34,12 @@ public final class StatusCardController extends DashController
         DashboardJob.schedule(context);
         long checked = Dash.prefs(context).getLong("ota_checked", 0);
         if (System.currentTimeMillis() - checked > STALE && !Checks.otaChecking) Checks.runAsync(context, true, true);
+        else Checks.keyboxIfUnchecked(context);
     }
 
     @Override public void onStart() {
         Dash.prefs(context).registerOnSharedPreferenceChangeListener(this);
+        Checks.keyboxIfUnchecked(context); // e.g. back from picking a keybox in the TEE Simulator
         bind();
     }
 
@@ -57,6 +59,11 @@ public final class StatusCardController extends DashController
         Dash.onClick(root, "unica_dash_download", v -> Dash.open(context, Dash.SETTINGS, "io.mesalabs.unica.ota.OtaActivity"));
         Dash.onClick(root, "unica_dash_tile_modules", v -> Dash.open(context, Dash.SETTINGS,
                 "io.mesalabs.unica.troubleshooting.TroubleshootingActivity"));
+        Dash.onClick(root, "unica_dash_kb_refresh", v -> {
+            if (Checks.keyboxChecking) return;
+            Checks.runAsync(context, false, true);
+            bind();
+        });
         Dash.onClick(root, "unica_dash_ota_refresh", v -> {
             if (Checks.otaChecking) return;
             Checks.runAsync(context, true, true);

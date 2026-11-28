@@ -9,6 +9,7 @@
     <id name="unica_dash_tile_keybox" />
     <id name="unica_dash_kb_value" />
     <id name="unica_dash_kb_note" />
+    <id name="unica_dash_kb_refresh" />
     <id name="unica_dash_tile_ota" />
     <id name="unica_dash_ota_value" />
     <id name="unica_dash_ota_note" />

@@ -70,7 +70,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/Checks.smali b/smali_cla
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/Checks.smali
-@@ -0,0 +1,916 @@
+@@ -0,0 +1,1052 @@
 +.class final Lio/mesalabs/unica/dashboard/Checks;
 +.super Ljava/lang/Object;
 +.source "Checks.java"
@@ -82,6 +82,8 @@ new file mode 100644
 +.field private static final FOLDER_PAGE:Ljava/lang/String; = "https://drive.google.com/embeddedfolderview?id=1AwB5M1gD24vCJm97u0CtZSdWzF0Vus7B"
 +
 +.field private static final OTA:Ljava/util/regex/Pattern;
++
++.field private static final RETRY:J = 0x927c0L
 +
 +.field private static final REVOCATIONS:Ljava/lang/String; = "https://android.googleapis.com/attestation/status"
 +
@@ -123,7 +125,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 127
++    .line 151
 +    new-instance v0, Ljava/net/URL;
 +
 +    invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -134,63 +136,63 @@ new file mode 100644
 +
 +    check-cast p0, Ljava/net/HttpURLConnection;
 +
-+    .line 128
++    .line 152
 +    const/16 v0, 0x3a98
 +
 +    invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 +
-+    .line 129
++    .line 153
 +    const/16 v0, 0x7530
 +
 +    invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 +
-+    .line 130
++    .line 154
 +    const/4 v0, 0x1
 +
 +    invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 +
-+    .line 131
++    .line 155
 +    const-string v0, "User-Agent"
 +
 +    const-string v1, "Mozilla/5.0 (Linux; Android) UN1CA-Settings"
 +
 +    invoke-virtual {p0, v0, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 133
++    .line 157
 +    :try_start_20
 +    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 +
 +    move-result v0
 +
-+    .line 134
++    .line 158
 +    const/16 v1, 0xc8
 +
 +    if-ne v0, v1, :cond_67
 +
-+    .line 135
++    .line 159
 +    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 +
 +    move-result-object v0
 +    :try_end_2c
 +    .catchall {:try_start_20 .. :try_end_2c} :catchall_80
 +
-+    .line 136
++    .line 160
 +    :try_start_2c
 +    new-instance v1, Ljava/io/ByteArrayOutputStream;
 +
 +    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 +
-+    .line 137
++    .line 161
 +    const/high16 v2, 0x10000
 +
 +    new-array v2, v2, [B
 +
-+    .line 138
++    .line 162
 +    const/4 v3, 0x0
 +
 +    move v4, v3
 +
-+    .line 139
++    .line 163
 +    :goto_37
 +    invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
 +
@@ -198,18 +200,18 @@ new file mode 100644
 +
 +    if-lez v5, :cond_4c
 +
-+    .line 140
++    .line 164
 +    add-int/2addr v4, v5
 +
-+    .line 141
++    .line 165
 +    if-gt v4, p1, :cond_44
 +
-+    .line 142
++    .line 166
 +    invoke-virtual {v1, v2, v3, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 +
 +    goto :goto_37
 +
-+    .line 141
++    .line 165
 +    :cond_44
 +    new-instance p1, Ljava/io/IOException;
 +
@@ -219,7 +221,7 @@ new file mode 100644
 +
 +    throw p1
 +
-+    .line 144
++    .line 168
 +    :cond_4c
 +    const-string p1, "UTF-8"
 +
@@ -229,7 +231,7 @@ new file mode 100644
 +    :try_end_52
 +    .catchall {:try_start_2c .. :try_end_52} :catchall_5b
 +
-+    .line 145
++    .line 169
 +    if-eqz v0, :cond_57
 +
 +    :try_start_54
@@ -237,14 +239,14 @@ new file mode 100644
 +    :try_end_57
 +    .catchall {:try_start_54 .. :try_end_57} :catchall_80
 +
-+    .line 147
++    .line 171
 +    :cond_57
 +    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 +
-+    .line 144
++    .line 168
 +    return-object p1
 +
-+    .line 135
++    .line 159
 +    :catchall_5b
 +    move-exception p1
 +
@@ -267,7 +269,7 @@ new file mode 100644
 +    :goto_66
 +    throw p1
 +
-+    .line 134
++    .line 158
 +    :cond_67
 +    new-instance p1, Ljava/io/IOException;
 +
@@ -295,174 +297,308 @@ new file mode 100644
 +    :try_end_80
 +    .catchall {:try_start_63 .. :try_end_80} :catchall_80
 +
-+    .line 147
++    .line 171
 +    :catchall_80
 +    move-exception p1
 +
 +    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 +
-+    .line 148
++    .line 172
 +    throw p1
 +.end method
 +
 +.method static keybox(Landroid/content/Context;)V
-+    .registers 9
++    .registers 10
 +
-+    .line 72
-+    const-string v0, "kb_checked"
++    .line 94
++    const-string v0, "kb_failed_sha"
++
++    const-string v1, "kb_checked"
 +
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
-+    move-result-object v1
++    move-result-object v2
 +
-+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 +
-+    move-result-object v1
++    move-result-object v2
 +
-+    .line 74
-+    const/4 v2, 0x0
++    .line 95
++    nop
 +
-+    :try_start_b
++    .line 97
++    const/4 v3, 0x0
++
++    const/4 v4, 0x0
++
++    :try_start_f
 +    invoke-static {p0}, Lio/mesalabs/unica/keybox/DashboardKeybox;->active(Landroid/content/Context;)[Ljava/lang/String;
 +
 +    move-result-object p0
-+    :try_end_f
-+    .catchall {:try_start_b .. :try_end_f} :catchall_4c
++    :try_end_13
++    .catchall {:try_start_f .. :try_end_13} :catchall_54
 +
-+    .line 75
-+    const-string v3, "kb_state"
++    .line 98
++    const-string v5, "kb_state"
 +
-+    const-string v4, "kb_sha"
++    const-string v6, "kb_sha"
 +
-+    if-nez p0, :cond_2c
++    if-nez p0, :cond_30
 +
-+    .line 76
-+    :try_start_15
-+    invoke-interface {v1, v4}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++    .line 99
++    :try_start_19
++    invoke-interface {v2, v6}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object p0
 +
-+    const-string v4, "none"
++    const-string v6, "none"
 +
-+    invoke-interface {p0, v3, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-+    :try_end_1e
-+    .catchall {:try_start_15 .. :try_end_1e} :catchall_4c
++    invoke-interface {p0, v5, v6}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++    :try_end_22
++    .catchall {:try_start_19 .. :try_end_22} :catchall_54
 +
-+    .line 85
-+    sput-boolean v2, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++    .line 109
++    sput-boolean v3, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
 +
-+    .line 86
++    .line 110
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
-+    move-result-wide v2
++    move-result-wide v3
 +
-+    invoke-interface {v1, v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
++    invoke-interface {v2, v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object p0
 +
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 77
++    .line 100
 +    return-void
 +
-+    .line 79
-+    :cond_2c
-+    const/4 v5, 0x1
++    .line 102
++    :cond_30
++    const/4 v7, 0x1
 +
-+    :try_start_2d
-+    aget-object v6, p0, v5
++    :try_start_31
++    aget-object v8, p0, v7
++
++    invoke-static {v8}, Lio/mesalabs/unica/keybox/DashboardKeybox;->sha(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v4
++
++    .line 103
++    aget-object p0, p0, v7
 +
 +    invoke-static {}, Lio/mesalabs/unica/dashboard/Checks;->revocations()Ljava/util/Set;
 +
 +    move-result-object v7
 +
-+    invoke-static {v6, v7}, Lio/mesalabs/unica/keybox/DashboardKeybox;->revoked(Ljava/lang/String;Ljava/util/Set;)Z
++    invoke-static {p0, v7}, Lio/mesalabs/unica/keybox/DashboardKeybox;->revoked(Ljava/lang/String;Ljava/util/Set;)Z
 +
-+    move-result v6
++    move-result p0
 +
-+    .line 80
-+    aget-object p0, p0, v5
++    .line 104
++    invoke-interface {v2, v6, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 +
-+    invoke-static {p0}, Lio/mesalabs/unica/keybox/DashboardKeybox;->sha(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v6
++
++    if-eqz p0, :cond_4a
++
++    const-string p0, "revoked"
++
++    goto :goto_4c
++
++    :cond_4a
++    const-string p0, "valid"
++
++    :goto_4c
++    invoke-interface {v6, v5, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object p0
 +
-+    invoke-interface {v1, v4, p0}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++    invoke-interface {p0, v0}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++    :try_end_53
++    .catchall {:try_start_31 .. :try_end_53} :catchall_54
 +
-+    move-result-object p0
++    goto :goto_62
 +
-+    if-eqz v6, :cond_46
-+
-+    const-string v4, "revoked"
-+
-+    goto :goto_48
-+
-+    :cond_46
-+    const-string v4, "valid"
-+
-+    :goto_48
-+    invoke-interface {p0, v3, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-+    :try_end_4b
-+    .catchall {:try_start_2d .. :try_end_4b} :catchall_4c
-+
-+    goto :goto_56
-+
-+    .line 81
-+    :catchall_4c
++    .line 105
++    :catchall_54
 +    move-exception p0
 +
-+    .line 83
-+    :try_start_4d
++    .line 107
++    :try_start_55
 +    const-string p0, "kb_failed"
 +
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
-+    move-result-wide v3
++    move-result-wide v5
 +
-+    invoke-interface {v1, p0, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
-+    :try_end_56
-+    .catchall {:try_start_4d .. :try_end_56} :catchall_65
++    invoke-interface {v2, p0, v5, v6}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 +
-+    .line 85
-+    :goto_56
-+    sput-boolean v2, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++    move-result-object p0
 +
-+    .line 86
++    invoke-interface {p0, v0, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++    :try_end_62
++    .catchall {:try_start_55 .. :try_end_62} :catchall_71
++
++    .line 109
++    :goto_62
++    sput-boolean v3, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++
++    .line 110
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
-+    move-result-wide v2
++    move-result-wide v3
 +
-+    invoke-interface {v1, v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
++    invoke-interface {v2, v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object p0
 +
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 87
++    .line 111
 +    nop
 +
-+    .line 88
++    .line 112
 +    return-void
 +
-+    .line 85
-+    :catchall_65
++    .line 109
++    :catchall_71
 +    move-exception p0
 +
-+    sput-boolean v2, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++    sput-boolean v3, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
 +
-+    .line 86
++    .line 110
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
-+    move-result-wide v2
++    move-result-wide v3
 +
-+    invoke-interface {v1, v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
++    invoke-interface {v2, v1, v3, v4}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object v0
 +
 +    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 87
++    .line 111
 +    throw p0
++.end method
++
++.method static keyboxIfUnchecked(Landroid/content/Context;)V
++    .registers 8
++
++    .line 55
++    sget-boolean v0, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++
++    if-eqz v0, :cond_5
++
++    return-void
++
++    .line 57
++    :cond_5
++    :try_start_5
++    invoke-static {p0}, Lio/mesalabs/unica/keybox/DashboardKeybox;->active(Landroid/content/Context;)[Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 58
++    if-nez v0, :cond_c
++
++    return-void
++
++    .line 59
++    :cond_c
++    const/4 v1, 0x1
++
++    aget-object v0, v0, v1
++
++    invoke-static {v0}, Lio/mesalabs/unica/keybox/DashboardKeybox;->sha(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 60
++    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
++
++    move-result-object v2
++
++    .line 61
++    if-eqz v0, :cond_4d
++
++    const-string v3, "kb_sha"
++
++    const/4 v4, 0x0
++
++    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_27
++
++    goto :goto_4d
++
++    .line 62
++    :cond_27
++    const-string v3, "kb_failed_sha"
++
++    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v3
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_48
++
++    .line 63
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v3
++
++    const-string v0, "kb_failed"
++
++    const-wide/16 v5, 0x0
++
++    invoke-interface {v2, v0, v5, v6}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
++
++    move-result-wide v5
++
++    sub-long/2addr v3, v5
++
++    const-wide/32 v5, 0x927c0
++
++    cmp-long v0, v3, v5
++
++    if-gez v0, :cond_48
++
++    return-void
++
++    .line 64
++    :cond_48
++    const/4 v0, 0x0
++
++    invoke-static {p0, v0, v1}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
++    :try_end_4c
++    .catchall {:try_start_5 .. :try_end_4c} :catchall_4e
++
++    .line 66
++    goto :goto_4f
++
++    .line 61
++    :cond_4d
++    :goto_4d
++    return-void
++
++    .line 65
++    :catchall_4e
++    move-exception p0
++
++    .line 67
++    :goto_4f
++    return-void
 +.end method
 +
 +.method static synthetic lambda$runAsync$0(ZLandroid/content/Context;Z)V
@@ -487,7 +623,7 @@ new file mode 100644
 +.method static ota(Landroid/content/Context;)V
 +    .registers 11
 +
-+    .line 50
++    .line 72
 +    const-string v0, "ota_checked"
 +
 +    const-string v1, "ota_target"
@@ -498,7 +634,7 @@ new file mode 100644
 +
 +    const-string v4, "error"
 +
-+    .line 52
++    .line 74
 +    const/4 v5, 0x0
 +
 +    const/4 v6, 0x0
@@ -508,10 +644,10 @@ new file mode 100644
 +
 +    move-result-object v7
 +
-+    .line 53
++    .line 75
 +    if-eqz v7, :cond_47
 +
-+    .line 54
++    .line 76
 +    const-string v8, "https://drive.google.com/embeddedfolderview?id=1AwB5M1gD24vCJm97u0CtZSdWzF0Vus7B"
 +
 +    const/high16 v9, 0x400000
@@ -520,7 +656,7 @@ new file mode 100644
 +
 +    move-result-object v8
 +
-+    .line 55
++    .line 77
 +    const-string v9, "flip-entry"
 +
 +    invoke-virtual {v8, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -529,20 +665,20 @@ new file mode 100644
 +
 +    if-eqz v9, :cond_3f
 +
-+    .line 56
++    .line 78
 +    invoke-static {v8, v7}, Lio/mesalabs/unica/dashboard/Checks;->pick(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 +
 +    move-result-object v7
 +
-+    .line 57
++    .line 79
 +    if-eqz v7, :cond_34
 +
-+    .line 58
++    .line 80
 +    aget-object v8, v7, v5
 +    :try_end_2a
 +    .catchall {:try_start_c .. :try_end_2a} :catchall_4f
 +
-+    .line 59
++    .line 81
 +    const/4 v9, 0x1
 +
 +    :try_start_2b
@@ -556,7 +692,7 @@ new file mode 100644
 +
 +    goto :goto_35
 +
-+    .line 62
++    .line 84
 +    :catchall_30
 +    move-exception v7
 +
@@ -566,11 +702,11 @@ new file mode 100644
 +
 +    goto :goto_51
 +
-+    .line 57
++    .line 79
 +    :cond_34
 +    move-object v7, v6
 +
-+    .line 61
++    .line 83
 +    :goto_35
 +    if-nez v6, :cond_3a
 +
@@ -586,13 +722,13 @@ new file mode 100644
 +
 +    goto :goto_52
 +
-+    .line 62
++    .line 84
 +    :catchall_3d
 +    move-exception v8
 +
 +    goto :goto_51
 +
-+    .line 55
++    .line 77
 +    :cond_3f
 +    :try_start_3f
 +    new-instance v7, Ljava/io/IOException;
@@ -603,7 +739,7 @@ new file mode 100644
 +
 +    throw v7
 +
-+    .line 53
++    .line 75
 +    :cond_47
 +    new-instance v7, Ljava/io/IOException;
 +
@@ -615,21 +751,21 @@ new file mode 100644
 +    :try_end_4f
 +    .catchall {:try_start_3f .. :try_end_4f} :catchall_4f
 +
-+    .line 62
++    .line 84
 +    :catchall_4f
 +    move-exception v7
 +
 +    move-object v7, v6
 +
-+    .line 63
++    .line 85
 +    :goto_51
 +    nop
 +
-+    .line 65
++    .line 87
 +    :goto_52
 +    sput-boolean v5, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
-+    .line 66
++    .line 88
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object p0
@@ -646,7 +782,7 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 67
++    .line 89
 +    invoke-interface {p0, v1, v7}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 +
 +    move-result-object p0
@@ -661,32 +797,32 @@ new file mode 100644
 +
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 68
++    .line 90
 +    nop
 +
-+    .line 69
++    .line 91
 +    return-void
 +.end method
 +
 +.method static pick(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
 +    .registers 10
 +
-+    .line 92
++    .line 116
 +    sget-object v0, Lio/mesalabs/unica/dashboard/Checks;->OTA:Ljava/util/regex/Pattern;
 +
 +    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 +
 +    move-result-object p0
 +
-+    .line 93
++    .line 117
 +    nop
 +
-+    .line 94
++    .line 118
 +    const/4 v0, 0x0
 +
 +    const-wide/16 v1, -0x1
 +
-+    .line 95
++    .line 119
 +    :goto_a
 +    invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 +
@@ -694,7 +830,7 @@ new file mode 100644
 +
 +    if-eqz v3, :cond_41
 +
-+    .line 96
++    .line 120
 +    const/4 v3, 0x3
 +
 +    invoke-virtual {p0, v3}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -709,7 +845,7 @@ new file mode 100644
 +
 +    goto :goto_a
 +
-+    .line 97
++    .line 121
 +    :cond_1c
 +    const/4 v3, 0x1
 +
@@ -727,15 +863,15 @@ new file mode 100644
 +
 +    move-result-wide v6
 +
-+    .line 98
++    .line 122
 +    cmp-long v4, v6, v1
 +
 +    if-lez v4, :cond_40
 +
-+    .line 99
++    .line 123
 +    nop
 +
-+    .line 100
++    .line 124
 +    new-array v0, v5, [Ljava/lang/String;
 +
 +    const/4 v1, 0x0
@@ -756,11 +892,11 @@ new file mode 100644
 +
 +    move-wide v1, v6
 +
-+    .line 102
++    .line 126
 +    :cond_40
 +    goto :goto_a
 +
-+    .line 103
++    .line 127
 +    :cond_41
 +    return-object v0
 +.end method
@@ -782,7 +918,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 119
++    .line 143
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    const-string v1, "https://android.googleapis.com/attestation/status"
@@ -801,17 +937,17 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 120
++    .line 144
 +    new-instance v1, Ljava/util/HashSet;
 +
 +    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 +
-+    .line 121
++    .line 145
 +    invoke-virtual {v0}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
 +
 +    move-result-object v0
 +
-+    .line 122
++    .line 146
 +    :goto_1c
 +    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 +
@@ -839,7 +975,7 @@ new file mode 100644
 +
 +    goto :goto_1c
 +
-+    .line 123
++    .line 147
 +    :cond_37
 +    return-object v1
 +.end method
@@ -887,21 +1023,21 @@ new file mode 100644
 +.method static sameCommit(Ljava/lang/String;Ljava/lang/String;)Z
 +    .registers 5
 +
-+    .line 107
++    .line 131
 +    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 +
 +    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 +
 +    move-result-object p0
 +
-+    .line 108
++    .line 132
 +    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 +
 +    invoke-virtual {p1, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 +
 +    move-result-object p1
 +
-+    .line 109
++    .line 133
 +    invoke-virtual {p0}, Ljava/lang/String;->length()I
 +
 +    move-result v0
@@ -914,7 +1050,7 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 110
++    .line 134
 +    const/4 v1, 0x7
 +
 +    const/4 v2, 0x0
@@ -936,7 +1072,7 @@ new file mode 100644
 +.method static sortKey(Ljava/lang/String;Ljava/lang/String;)J
 +    .registers 5
 +
-+    .line 115
++    .line 139
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2414,7 +2550,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/KeyboxCardController.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/KeyboxCardController.smali
-@@ -0,0 +1,227 @@
+@@ -0,0 +1,232 @@
 +.class public final Lio/mesalabs/unica/dashboard/KeyboxCardController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "KeyboxCardController.java"
@@ -2465,14 +2601,14 @@ new file mode 100644
 +.method private bind()V
 +    .registers 7
 +
-+    .line 50
++    .line 51
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 51
++    .line 52
 +    :cond_5
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->context:Landroid/content/Context;
 +
@@ -2482,7 +2618,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 52
++    .line 53
 +    iget-object v2, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
 +
 +    const/4 v3, 0x0
@@ -2497,7 +2633,7 @@ new file mode 100644
 +
 +    invoke-static {v2, v5, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
 +
-+    .line 53
++    .line 54
 +    iget-object v2, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
 +
 +    const-string v3, "unica_dash_kb_long"
@@ -2506,7 +2642,7 @@ new file mode 100644
 +
 +    invoke-static {v2, v3, v0}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 54
++    .line 55
 +    return-void
 +.end method
 +
@@ -2595,7 +2731,7 @@ new file mode 100644
 +.method public onSharedPreferenceChanged(Landroid/content/SharedPreferences;Ljava/lang/String;)V
 +    .registers 3
 +
-+    .line 46
++    .line 47
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->main:Landroid/os/Handler;
 +
 +    new-instance p2, Lio/mesalabs/unica/dashboard/KeyboxCardController$0;
@@ -2604,7 +2740,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 47
++    .line 48
 +    return-void
 +.end method
 +
@@ -2621,16 +2757,21 @@ new file mode 100644
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
 +    .line 38
-+    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/KeyboxCardController;->bind()V
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->context:Landroid/content/Context;
++
++    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Checks;->keyboxIfUnchecked(Landroid/content/Context;)V
 +
 +    .line 39
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/KeyboxCardController;->bind()V
++
++    .line 40
 +    return-void
 +.end method
 +
 +.method public onStop()V
 +    .registers 2
 +
-+    .line 42
++    .line 43
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -2639,7 +2780,7 @@ new file mode 100644
 +
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
-+    .line 43
++    .line 44
 +    return-void
 +.end method
 
@@ -4152,7 +4293,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/Status.smali b/smali_cla
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/Status.smali
-@@ -0,0 +1,976 @@
+@@ -0,0 +1,1011 @@
 +.class final Lio/mesalabs/unica/dashboard/Status;
 +.super Ljava/lang/Object;
 +.source "Status.java"
@@ -4308,37 +4449,37 @@ new file mode 100644
 +    move-result-object v6
 +
 +    .line 57
-+    if-eqz v6, :cond_68
-+
-+    const-string v7, "kb_sha"
-+
-+    const/4 v8, 0x0
-+
-+    invoke-interface {v4, v7, v8}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v7
-+
-+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v6
++    const/4 v7, 0x0
 +
 +    if-eqz v6, :cond_68
 +
-+    const-string v6, "kb_state"
++    const-string v8, "kb_sha"
 +
-+    invoke-interface {v4, v6, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-interface {v4, v8, v7}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v8
++
++    invoke-virtual {v6, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v8
++
++    if-eqz v8, :cond_68
++
++    const-string v8, "kb_state"
++
++    invoke-interface {v4, v8, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v2
 +
 +    .line 58
 +    :cond_68
-+    const-string v4, "valid"
++    const-string v8, "valid"
 +
-+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result v4
++    move-result v8
 +
-+    if-eqz v4, :cond_90
++    if-eqz v8, :cond_90
 +
 +    .line 59
 +    aget-object v0, v0, v3
@@ -4382,9 +4523,9 @@ new file mode 100644
 +
 +    .line 62
 +    :cond_90
-+    const-string v4, "revoked"
++    const-string v8, "revoked"
 +
-+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v8, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v2
 +
@@ -4430,11 +4571,46 @@ new file mode 100644
 +
 +    .line 66
 +    :cond_b6
-+    aget-object v0, v0, v3
++    if-eqz v6, :cond_d5
 +
-+    if-eqz p1, :cond_c5
++    const-string v1, "kb_failed_sha"
++
++    invoke-interface {v4, v1, v7}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_d5
 +
 +    .line 67
++    aget-object p1, v0, v3
++
++    const-string v0, "Couldn\'t check"
++
++    new-array v1, v3, [Ljava/lang/Object;
++
++    const-string v2, "unica_dash_keybox_failed"
++
++    invoke-static {p0, v2, v0, v1}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p0
++
++    filled-new-array {p1, p0, v5}, [Ljava/lang/String;
++
++    move-result-object p0
++
++    return-object p0
++
++    .line 68
++    :cond_d5
++    aget-object v0, v0, v3
++
++    if-eqz p1, :cond_e4
++
++    .line 69
 +    const-string p1, "Revocation not checked yet"
 +
 +    new-array v1, v3, [Ljava/lang/Object;
@@ -4445,10 +4621,10 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    goto :goto_cf
++    goto :goto_ee
 +
-+    .line 68
-+    :cond_c5
++    .line 70
++    :cond_e4
 +    const-string p1, "Not checked yet"
 +
 +    new-array v1, v3, [Ljava/lang/Object;
@@ -4459,12 +4635,12 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    :goto_cf
++    :goto_ee
 +    filled-new-array {v0, p0, v5}, [Ljava/lang/String;
 +
 +    move-result-object p0
 +
-+    .line 66
++    .line 68
 +    return-object p0
 +.end method
 +
@@ -4522,7 +4698,7 @@ new file mode 100644
 +.method static modules(Landroid/content/Context;)[Ljava/lang/String;
 +    .registers 7
 +
-+    .line 95
++    .line 97
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object v0
@@ -4535,12 +4711,12 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 96
++    .line 98
 +    const/4 v1, 0x0
 +
 +    if-gez v0, :cond_29
 +
-+    .line 97
++    .line 99
 +    const-string v0, "Not scanned"
 +
 +    new-array v2, v1, [Ljava/lang/Object;
@@ -4553,7 +4729,7 @@ new file mode 100644
 +
 +    new-array v1, v1, [Ljava/lang/Object;
 +
-+    .line 98
++    .line 100
 +    const-string v2, "unica_dash_modules_scan"
 +
 +    const-string v3, "Tap to scan"
@@ -4568,10 +4744,10 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 97
++    .line 99
 +    return-object p0
 +
-+    .line 99
++    .line 101
 +    :cond_29
 +    const-string v2, "Tap to review"
 +
@@ -4579,7 +4755,7 @@ new file mode 100644
 +
 +    if-nez v0, :cond_46
 +
-+    .line 100
++    .line 102
 +    const-string v0, "No conflicts"
 +
 +    new-array v4, v1, [Ljava/lang/Object;
@@ -4592,7 +4768,7 @@ new file mode 100644
 +
 +    new-array v1, v1, [Ljava/lang/Object;
 +
-+    .line 101
++    .line 103
 +    invoke-static {p0, v3, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object p0
@@ -4603,10 +4779,10 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 100
++    .line 102
 +    return-object p0
 +
-+    .line 102
++    .line 104
 +    :cond_46
 +    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
@@ -4626,7 +4802,7 @@ new file mode 100644
 +
 +    new-array v1, v1, [Ljava/lang/Object;
 +
-+    .line 103
++    .line 105
 +    invoke-static {p0, v3, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object p0
@@ -4637,14 +4813,14 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 102
++    .line 104
 +    return-object p0
 +.end method
 +
 +.method static ota(Landroid/content/Context;)[Ljava/lang/String;
 +    .registers 10
 +
-+    .line 72
++    .line 74
 +    sget-boolean v0, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
 +    const-string v1, "unica_dash_st_off"
@@ -4653,7 +4829,7 @@ new file mode 100644
 +
 +    if-eqz v0, :cond_20
 +
-+    .line 73
++    .line 75
 +    const-string v0, "Checking\u2026"
 +
 +    new-array v3, v2, [Ljava/lang/Object;
@@ -4666,7 +4842,7 @@ new file mode 100644
 +
 +    new-array v2, v2, [Ljava/lang/Object;
 +
-+    .line 74
++    .line 76
 +    const-string v3, "unica_dash_ota_looking"
 +
 +    const-string v4, "Looking for this build"
@@ -4679,16 +4855,16 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 73
++    .line 75
 +    return-object p0
 +
-+    .line 75
++    .line 77
 +    :cond_20
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object v0
 +
-+    .line 76
++    .line 78
 +    const-string v3, "ota_state"
 +
 +    const/4 v4, 0x0
@@ -4697,7 +4873,7 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    .line 77
++    .line 79
 +    const-string v4, "ota_checked"
 +
 +    const-wide/16 v5, 0x0
@@ -4706,7 +4882,7 @@ new file mode 100644
 +
 +    move-result-wide v7
 +
-+    .line 78
++    .line 80
 +    cmp-long v0, v7, v5
 +
 +    if-nez v0, :cond_3a
@@ -4732,7 +4908,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 79
++    .line 81
 +    :goto_4a
 +    const-string v4, "available"
 +
@@ -4742,7 +4918,7 @@ new file mode 100644
 +
 +    if-eqz v4, :cond_6d
 +
-+    .line 80
++    .line 82
 +    const-string v0, "Update available"
 +
 +    new-array v1, v2, [Ljava/lang/Object;
@@ -4755,7 +4931,7 @@ new file mode 100644
 +
 +    new-array v1, v2, [Ljava/lang/Object;
 +
-+    .line 81
++    .line 83
 +    const-string v2, "unica_dash_ota_match"
 +
 +    const-string v3, "Matches this ROM\'s commit"
@@ -4770,10 +4946,10 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 80
++    .line 82
 +    return-object p0
 +
-+    .line 82
++    .line 84
 +    :cond_6d
 +    const-string v4, "none"
 +
@@ -4783,7 +4959,7 @@ new file mode 100644
 +
 +    if-eqz v4, :cond_86
 +
-+    .line 83
++    .line 85
 +    const-string v1, "Up to date"
 +
 +    new-array v2, v2, [Ljava/lang/Object;
@@ -4802,7 +4978,7 @@ new file mode 100644
 +
 +    return-object p0
 +
-+    .line 84
++    .line 86
 +    :cond_86
 +    const-string v4, "error"
 +
@@ -4812,7 +4988,7 @@ new file mode 100644
 +
 +    if-eqz v3, :cond_9d
 +
-+    .line 85
++    .line 87
 +    const-string v3, "Couldn\'t check"
 +
 +    new-array v2, v2, [Ljava/lang/Object;
@@ -4829,7 +5005,7 @@ new file mode 100644
 +
 +    return-object p0
 +
-+    .line 86
++    .line 88
 +    :cond_9d
 +    const-string v0, "Not checked"
 +
@@ -4843,7 +5019,7 @@ new file mode 100644
 +
 +    new-array v2, v2, [Ljava/lang/Object;
 +
-+    .line 87
++    .line 89
 +    const-string v3, "unica_dash_ota_tap"
 +
 +    const-string v4, "Tap refresh to check"
@@ -4856,14 +5032,14 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 86
++    .line 88
 +    return-object p0
 +.end method
 +
 +.method static otaAvailable(Landroid/content/Context;)Z
 +    .registers 3
 +
-+    .line 91
++    .line 93
 +    sget-boolean v0, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
 +    if-nez v0, :cond_19
@@ -5480,11 +5656,61 @@ new file mode 100644
 +    return-void
 +.end method
 
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController$7.smali b/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController$7.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/StatusCardController$7;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/StatusCardController;"
++    method = "lambda$wire$6"
++    proto = "(Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/StatusCardController;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/StatusCardController;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController$7;->f$0:Lio/mesalabs/unica/dashboard/StatusCardController;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController$7;->f$0:Lio/mesalabs/unica/dashboard/StatusCardController;
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/dashboard/StatusCardController;->lambda$wire$6$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
++
++    return-void
++.end method
+
 diff --git a/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController.smali b/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController.smali
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController.smali
-@@ -0,0 +1,730 @@
+@@ -0,0 +1,781 @@
 +.class public final Lio/mesalabs/unica/dashboard/StatusCardController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "StatusCardController.java"
@@ -5541,14 +5767,14 @@ new file mode 100644
 +.method private bind()V
 +    .registers 5
 +
-+    .line 68
++    .line 75
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 70
++    .line 77
 +    :cond_5
 +    :try_start_5
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
@@ -5579,7 +5805,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 71
++    .line 78
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_rom"
@@ -5594,7 +5820,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 72
++    .line 79
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_device"
@@ -5629,7 +5855,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 73
++    .line 80
 +    const-string v0, "pif"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5642,19 +5868,19 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 74
++    .line 81
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0, v2}, Lio/mesalabs/unica/dashboard/Status;->keybox(Landroid/content/Context;Z)[Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 75
++    .line 82
 +    const-string v1, "kb"
 +
 +    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 76
++    .line 83
 +    const-string v0, "ota"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5665,7 +5891,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 77
++    .line 84
 +    const-string v0, "mod"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5676,7 +5902,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 78
++    .line 85
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_download"
@@ -5685,7 +5911,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 79
++    .line 86
 +    if-eqz v0, :cond_9b
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5706,22 +5932,22 @@ new file mode 100644
 +    :try_end_9b
 +    .catchall {:try_start_5 .. :try_end_9b} :catchall_9c
 +
-+    .line 82
++    .line 89
 +    :cond_9b
 +    goto :goto_a4
 +
-+    .line 80
++    .line 87
 +    :catchall_9c
 +    move-exception v0
 +
-+    .line 81
++    .line 88
 +    const-string v1, "UnicaDashboard"
 +
 +    const-string v2, "Status card update failed"
 +
 +    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 +
-+    .line 83
++    .line 90
 +    :goto_a4
 +    return-void
 +.end method
@@ -5729,7 +5955,7 @@ new file mode 100644
 +.method private deviceName()Ljava/lang/String;
 +    .registers 3
 +
-+    .line 101
++    .line 108
 +    :try_start_0
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -5743,7 +5969,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 102
++    .line 109
 +    if-eqz v0, :cond_15
 +
 +    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -5756,15 +5982,15 @@ new file mode 100644
 +
 +    return-object v0
 +
-+    .line 104
++    .line 111
 +    :cond_15
 +    goto :goto_17
 +
-+    .line 103
++    .line 110
 +    :catchall_16
 +    move-exception v0
 +
-+    .line 105
++    .line 112
 +    :goto_17
 +    sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 +
@@ -5774,7 +6000,7 @@ new file mode 100644
 +.method private static oneUi()Ljava/lang/String;
 +    .registers 3
 +
-+    .line 92
++    .line 99
 +    :try_start_0
 +    const-string v0, "ro.build.version.oneui"
 +
@@ -5788,7 +6014,7 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 93
++    .line 100
 +    if-lez v0, :cond_32
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -5829,15 +6055,15 @@ new file mode 100644
 +
 +    return-object v0
 +
-+    .line 95
++    .line 102
 +    :cond_32
 +    goto :goto_34
 +
-+    .line 94
++    .line 101
 +    :catch_33
 +    move-exception v0
 +
-+    .line 96
++    .line 103
 +    :goto_34
 +    const-string v0, "ONE UI"
 +
@@ -5847,7 +6073,7 @@ new file mode 100644
 +.method private tile(Ljava/lang/String;[Ljava/lang/String;)V
 +    .registers 8
 +
-+    .line 86
++    .line 93
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -5884,7 +6110,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
 +
-+    .line 87
++    .line 94
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -5915,21 +6141,21 @@ new file mode 100644
 +
 +    invoke-static {v0, p1, p2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 88
++    .line 95
 +    return-void
 +.end method
 +
 +.method private wire()V
 +    .registers 4
 +
-+    .line 53
++    .line 55
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 54
++    .line 56
 +    :cond_5
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
@@ -5941,7 +6167,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 55
++    .line 57
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$2;
@@ -5952,7 +6178,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 56
++    .line 58
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$3;
@@ -5963,7 +6189,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 57
++    .line 59
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$4;
@@ -5974,7 +6200,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 58
++    .line 60
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$5;
@@ -5985,18 +6211,29 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 60
++    .line 62
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$6;
 +
 +    invoke-direct {v1, p0}, Lio/mesalabs/unica/dashboard/StatusCardController$6;-><init>(Lio/mesalabs/unica/dashboard/StatusCardController;)V
 +
++    const-string v2, "unica_dash_kb_refresh"
++
++    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
++
++    .line 67
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
++
++    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$7;
++
++    invoke-direct {v1, p0}, Lio/mesalabs/unica/dashboard/StatusCardController$7;-><init>(Lio/mesalabs/unica/dashboard/StatusCardController;)V
++
 +    const-string v2, "unica_dash_ota_refresh"
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 65
++    .line 72
 +    return-void
 +.end method
 +
@@ -6052,11 +6289,11 @@ new file mode 100644
 +
 +    cmp-long p1, v2, v0
 +
-+    if-lez p1, :cond_38
++    if-lez p1, :cond_39
 +
 +    sget-boolean p1, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
-+    if-nez p1, :cond_38
++    if-nez p1, :cond_39
 +
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -6064,15 +6301,23 @@ new file mode 100644
 +
 +    invoke-static {p1, v0, v0}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
 +
++    goto :goto_3e
++
 +    .line 37
-+    :cond_38
++    :cond_39
++    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
++
++    invoke-static {p1}, Lio/mesalabs/unica/dashboard/Checks;->keyboxIfUnchecked(Landroid/content/Context;)V
++
++    .line 38
++    :goto_3e
 +    return-void
 +.end method
 +
 +.method synthetic lambda$wire$0$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 54
++    .line 56
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6087,7 +6332,7 @@ new file mode 100644
 +.method synthetic lambda$wire$1$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 55
++    .line 57
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/dashboard/Dash;->openKeybox(Landroid/content/Context;)V
@@ -6098,7 +6343,7 @@ new file mode 100644
 +.method synthetic lambda$wire$2$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 56
++    .line 58
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6113,7 +6358,7 @@ new file mode 100644
 +.method synthetic lambda$wire$3$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 57
++    .line 59
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6128,7 +6373,7 @@ new file mode 100644
 +.method synthetic lambda$wire$4$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 58
++    .line 60
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6141,16 +6386,43 @@ new file mode 100644
 +.end method
 +
 +.method synthetic lambda$wire$5$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
++    .registers 4
++
++    .line 63
++    sget-boolean p1, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
++
++    if-eqz p1, :cond_5
++
++    return-void
++
++    .line 64
++    :cond_5
++    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
++
++    const/4 v0, 0x0
++
++    const/4 v1, 0x1
++
++    invoke-static {p1, v0, v1}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
++
++    .line 65
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
++
++    .line 66
++    return-void
++.end method
++
++.method synthetic lambda$wire$6$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 61
++    .line 68
 +    sget-boolean p1, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
 +    if-eqz p1, :cond_5
 +
 +    return-void
 +
-+    .line 62
++    .line 69
 +    :cond_5
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -6158,17 +6430,17 @@ new file mode 100644
 +
 +    invoke-static {p1, v0, v0}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
 +
-+    .line 63
++    .line 70
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 64
++    .line 71
 +    return-void
 +.end method
 +
 +.method public onSharedPreferenceChanged(Landroid/content/SharedPreferences;Ljava/lang/String;)V
 +    .registers 3
 +
-+    .line 49
++    .line 51
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->main:Landroid/os/Handler;
 +
 +    new-instance p2, Lio/mesalabs/unica/dashboard/StatusCardController$0;
@@ -6177,14 +6449,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 50
++    .line 52
 +    return-void
 +.end method
 +
 +.method public onStart()V
 +    .registers 2
 +
-+    .line 40
++    .line 41
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -6193,17 +6465,22 @@ new file mode 100644
 +
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
-+    .line 41
++    .line 42
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
++
++    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Checks;->keyboxIfUnchecked(Landroid/content/Context;)V
++
++    .line 43
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 42
++    .line 44
 +    return-void
 +.end method
 +
 +.method public onStop()V
 +    .registers 2
 +
-+    .line 45
++    .line 47
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -6212,7 +6489,7 @@ new file mode 100644
 +
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
-+    .line 46
++    .line 48
 +    return-void
 +.end method
 

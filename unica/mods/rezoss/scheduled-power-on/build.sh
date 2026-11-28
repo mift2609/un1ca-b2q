@@ -11,6 +11,7 @@ NDK=${ANDROID_NDK_HOME:-$SDK/ndk/28.2.13676358}
 CERT=aosp
 if ${ROM_IS_OFFICIAL:-false}; then CERT=unica; fi
 WORK=$(mktemp -d /tmp/rezoss-poweron-build.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 echo "Build workspace: $WORK"
 mkdir -p "$WORK/classes" "$WORK/dex" "$WORK/lib/arm64-v8a"
 mapfile -t SOURCES < <(find "$ROOT/java" -type f -name '*.java' | sort)

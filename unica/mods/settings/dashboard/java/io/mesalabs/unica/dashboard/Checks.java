@@ -46,6 +46,28 @@ final class Checks {
         }, "unica-dashboard-check").start();
     }
 
+    /**
+     * Checks the active keybox now when it has no verdict yet: first run, or a
+     * different keybox picked in the TEE Simulator. A failed attempt for the
+     * same keybox is retried after RETRY so an offline device is not hammered.
+     */
+    static void keyboxIfUnchecked(Context context) {
+        if (keyboxChecking) return;
+        try {
+            String[] active = DashboardKeybox.active(context);
+            if (active == null) return;
+            String sha = DashboardKeybox.sha(active[1]);
+            SharedPreferences p = Dash.prefs(context);
+            if (sha == null || sha.equals(p.getString("kb_sha", null))) return;
+            if (sha.equals(p.getString("kb_failed_sha", null))
+                    && System.currentTimeMillis() - p.getLong("kb_failed", 0) < RETRY) return;
+            runAsync(context, false, true);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static final long RETRY = 10L * 60 * 1000;
+
     static void ota(Context context) {
         String state = "error", file = null, target = null;
         try {
@@ -70,17 +92,19 @@ final class Checks {
 
     static void keybox(Context context) {
         SharedPreferences.Editor edit = Dash.prefs(context).edit();
+        String sha = null;
         try {
             String[] active = DashboardKeybox.active(context);
             if (active == null) {
                 edit.remove("kb_sha").putString("kb_state", "none");
                 return;
             }
+            sha = DashboardKeybox.sha(active[1]);
             boolean revoked = DashboardKeybox.revoked(active[1], revocations());
-            edit.putString("kb_sha", DashboardKeybox.sha(active[1])).putString("kb_state", revoked ? "revoked" : "valid");
+            edit.putString("kb_sha", sha).putString("kb_state", revoked ? "revoked" : "valid").remove("kb_failed_sha");
         } catch (Throwable unavailable) {
-            // Keep the previous verdict; the tile shows "Not checked" for an unknown keybox.
-            edit.putLong("kb_failed", System.currentTimeMillis());
+            // Keep the previous verdict; the tile shows "Couldn't check" for this keybox.
+            edit.putLong("kb_failed", System.currentTimeMillis()).putString("kb_failed_sha", sha);
         } finally {
             keyboxChecking = false;
             edit.putLong("kb_checked", System.currentTimeMillis()).apply();

@@ -9,6 +9,7 @@ OUTPUT_DIR=${1:?Usage: build.sh NEW_OUTPUT_DIRECTORY}
 [[ ! -e "$OUTPUT_DIR" ]] || { echo "Refusing existing output directory: $OUTPUT_DIR" >&2; exit 1; }
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}; TOOLS=$SDK/build-tools/37.0.0
 WORK=$(mktemp -d /tmp/unica-gemma-backends.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 BASE=$ROOT/prebuilt/AIOS-V73-base.apk
 printf '%s  %s\n' aef3822a21d4c8821bbfd0b8db2630d8db7b3a1f86bd3d3e9c5e2a0f7fbd5a8c "$BASE" | sha256sum -c -
 python3 "$HERE/fetch_runtime.py" "$WORK/deps" "${GEMMA_RUNTIME_CACHE:-$SRC_DIR/out/archived/gemma4-e2b-device-20261031}"

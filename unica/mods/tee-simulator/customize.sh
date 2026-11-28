@@ -14,6 +14,7 @@ fi
 if ! python3 "$MODPATH/check_sources.py"; then
     LOG "- TEE Simulator sources changed; rebuilding backend"
     local_teesim_build="$(mktemp -d /tmp/unica-teesim-rom-build.XXXXXX)" || return 1
+    REGISTER_TMP_CLEANUP "$local_teesim_build"
     python3 "$MODPATH/build_backend.py" --work-dir "$local_teesim_build" || {
         ABORT "TEE Simulator sources changed; backend rebuild failed" || return 1
     }

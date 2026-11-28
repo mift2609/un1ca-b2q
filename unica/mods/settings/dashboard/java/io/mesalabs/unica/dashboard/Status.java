@@ -63,6 +63,8 @@ final class Status {
             return new String[] {active[0], detailed
                     ? Dash.str(c, "unica_dash_keybox_revoked_long", "Revoked by Google · Play Integrity rejects it")
                     : Dash.str(c, "unica_dash_keybox_revoked", "Revoked by Google"), BAD};
+        if (sha != null && sha.equals(p.getString("kb_failed_sha", null)))
+            return new String[] {active[0], Dash.str(c, "unica_dash_keybox_failed", "Couldn't check"), OFF};
         return new String[] {active[0], detailed
                 ? Dash.str(c, "unica_dash_keybox_unchecked_long", "Revocation not checked yet")
                 : Dash.str(c, "unica_dash_keybox_unchecked", "Not checked yet"), OFF};

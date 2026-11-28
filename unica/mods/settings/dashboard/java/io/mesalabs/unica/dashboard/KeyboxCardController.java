@@ -35,6 +35,7 @@ public final class KeyboxCardController extends DashController
 
     @Override public void onStart() {
         Dash.prefs(context).registerOnSharedPreferenceChangeListener(this);
+        Checks.keyboxIfUnchecked(context);
         bind();
     }
 

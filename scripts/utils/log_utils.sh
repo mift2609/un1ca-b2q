@@ -24,6 +24,14 @@ _GET_CALLER_INFO()
         echo -n ") "
     fi
 }
+
+# Wall-clock prefix so slow steps can be located in build logs.
+# Set UNICA_LOG_TIMESTAMPS=false to disable.
+_GET_LOG_TIMESTAMP()
+{
+    [[ "${UNICA_LOG_TIMESTAMPS:-true}" == "true" ]] || return 0
+    printf "[%(%H:%M:%S)T] " -1
+}
 # ]
 
 # LOG <message>
@@ -32,7 +40,7 @@ LOG()
 {
     local INDENT="${INDENT_LEVEL:=0}"
 
-    echo -e "$(printf "%*s%s" "$INDENT" "" "$1")"
+    echo -e "$(_GET_LOG_TIMESTAMP)$(printf "%*s%s" "$INDENT" "" "$1")"
 }
 
 # LOGE <message>
@@ -42,7 +50,7 @@ LOGE()
     local RED="\033[0;31m"
     local RESET="\033[0m"
 
-    echo -e "${RED}$(_GET_CALLER_INFO)${1}${RESET}" >&2
+    echo -e "${RED}$(_GET_LOG_TIMESTAMP)$(_GET_CALLER_INFO)${1}${RESET}" >&2
 }
 
 # LOGW <message>
@@ -52,7 +60,7 @@ LOGW()
     local YELLOW="\033[0;33m"
     local RESET="\033[0m"
 
-    echo -e "${YELLOW}$(_GET_CALLER_INFO)${1}${RESET}" >&2
+    echo -e "${YELLOW}$(_GET_LOG_TIMESTAMP)$(_GET_CALLER_INFO)${1}${RESET}" >&2
 }
 
 # LOG_STEP_IN <bold> <message>
