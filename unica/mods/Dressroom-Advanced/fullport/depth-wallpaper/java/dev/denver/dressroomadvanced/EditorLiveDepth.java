@@ -34,7 +34,8 @@ final class EditorLiveDepth {
     private static WeakReference<View> target = new WeakReference<>(null);
     private static DepthMesh mesh;
     private static SensorManager sensors;
-    private static boolean listening;
+    private static Sensor sensor;
+    private static boolean listening, held;
 
     private static final SensorEventListener listener = new SensorEventListener() {
         @Override public void onSensorChanged(SensorEvent event) {
@@ -66,18 +67,37 @@ final class EditorLiveDepth {
         tracker.reset();
         Context context = crop.getContext();
         sensors = context.getSystemService(SensorManager.class);
-        Sensor sensor = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
+        sensor = sensors == null ? null : sensors.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
         if (sensor == null && sensors != null) sensor = sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
-        if (sensor != null)
-            listening = sensors.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME,
-                    new Handler(Looper.getMainLooper()));
+        held = false;
+        listen();
         crop.invalidate();
         LiveEffectMenu.activated(true);
+    }
+
+    private static void listen() {
+        if (sensor != null && sensors != null && !listening)
+            listening = sensors.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME,
+                    new Handler(Looper.getMainLooper()));
+    }
+
+    /**
+     * Native Apply: freeze the preview at its current offset so tilt updates do not keep
+     * re-recording the wallpaper view while Samsung redraws and snapshots the editor.
+     */
+    static void hold(boolean value) {
+        if (held == value) return;
+        held = value;
+        if (value) {
+            if (listening && sensors != null) sensors.unregisterListener(listener);
+            listening = false;
+        } else if (mesh != null) listen();
     }
 
     static void stop() {
         if (listening && sensors != null) sensors.unregisterListener(listener);
         listening = false;
+        held = false;
         mesh = null;
         tracker.reset();
         View old = target.get();
@@ -101,7 +121,8 @@ final class EditorLiveDepth {
     static void draw(View view, Canvas canvas) {
         DepthMesh active = mesh;
         if (active == null || view != target.get()) return;
-        if (!view.isAttachedToWindow()) { stop(); return; }
+        // Never stop (invalidate + Samsung menu update) while a frame is being recorded.
+        if (!view.isAttachedToWindow()) { new Handler(Looper.getMainLooper()).post(EditorLiveDepth::stop); return; }
         float unit = unit(view), ux = tracker.x() * unit, uy = tracker.y() * unit;
         if (ux == 0 && uy == 0) return;
         if (!(view instanceof ImageView image)) return;

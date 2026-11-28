@@ -63,8 +63,22 @@ public final class DashboardKeybox {
         }
     }
 
-    /** True when any certificate serial is on Google's revocation list. */
+    /**
+     * True when any certificate serial is on Google's revocation list.
+     * Keybox.parse(xml, aosp) trusts either Google roots (false) or only the
+     * AOSP test roots (true), so try Google first, then the AOSP test keybox.
+     */
     public static boolean revoked(String xml, Set<String> serials) throws Exception {
-        return Keybox.parse(xml, true).revoked(serials);
+        Keybox keybox;
+        try {
+            keybox = Keybox.parse(xml, false);
+        } catch (Exception google) {
+            try {
+                keybox = Keybox.parse(xml, true);
+            } catch (Exception aosp) {
+                throw google;
+            }
+        }
+        return keybox.revoked(serials);
     }
 }

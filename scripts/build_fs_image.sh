@@ -18,6 +18,7 @@ MOUNT_POINT=""
 OUTPUT_FILE=""
 FILE_CONTEXT_FILE=""
 FS_CONFIG_FILE=""
+DEFERRED_SPARSE=false
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/build_image.py#266
 BUILD_IMAGE_MKFS()
@@ -126,9 +127,19 @@ BUILD_IMAGE_MKFS()
     EVAL "$BUILD_CMD" || exit 1
 
     if $MANUAL_SPARSE; then
-        EVAL "img2simg \"$OUTPUT_FILE\" \"$OUTPUT_FILE.sparse\"" || exit 1
-        mv -f "$OUTPUT_FILE.sparse" "$OUTPUT_FILE"
+        if [[ "$FS_TYPE" == "erofs" ]] && $AVB_SIGN; then
+            # avbtool is ~2.7x slower on sparse input; convert after signing.
+            DEFERRED_SPARSE=true
+        else
+            CONVERT_TO_SPARSE
+        fi
     fi
+}
+
+CONVERT_TO_SPARSE()
+{
+    EVAL "img2simg \"$OUTPUT_FILE\" \"$OUTPUT_FILE.sparse\"" || exit 1
+    mv -f "$OUTPUT_FILE.sparse" "$OUTPUT_FILE"
 }
 
 # https://android.googlesource.com/platform/build/+/refs/tags/android-15.0.0_r1/tools/releasetools/verity_utils.py#224
@@ -491,6 +502,11 @@ fi
 if $AVB_SIGN; then
     LOG "- Signing image with AVB"
     EVAL "$(GET_AVBTOOL_CMD)" || exit 1
+fi
+
+if $DEFERRED_SPARSE; then
+    LOG "- Converting image to sparse"
+    CONVERT_TO_SPARSE
 fi
 
 LOG_STEP_OUT

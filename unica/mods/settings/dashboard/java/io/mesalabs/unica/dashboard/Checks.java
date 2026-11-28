@@ -103,6 +103,7 @@ final class Checks {
             boolean revoked = DashboardKeybox.revoked(active[1], revocations());
             edit.putString("kb_sha", sha).putString("kb_state", revoked ? "revoked" : "valid").remove("kb_failed_sha");
         } catch (Throwable unavailable) {
+            android.util.Log.w("UnicaDashboard", "Keybox revocation check failed: " + unavailable);
             // Keep the previous verdict; the tile shows "Couldn't check" for this keybox.
             edit.putLong("kb_failed", System.currentTimeMillis()).putString("kb_failed_sha", sha);
         } finally {

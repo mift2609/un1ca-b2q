@@ -90,6 +90,7 @@ public final class DressroomModule {
             if(activity!=editorActivity.get()) return true;
             if(nativeSaveActive) return false;
             prepareSave(); nativeSaveActive=true; depthSaveHolds++;
+            EditorLiveDepth.hold(true);
             return true;
         }catch(Exception error){savePreparationFailed(error);return false;}
     }
@@ -823,6 +824,7 @@ public final class DressroomModule {
     }
 
     private void savePreparationFailed(Exception error) {
+        EditorLiveDepth.hold(false);
         report("Apply postponed; editor settings were kept", error);
         android.content.Context context = editorContext;
         if (context == null && editorWidgets != null) context = editorWidgets.context();
@@ -837,6 +839,7 @@ public final class DressroomModule {
     }
 
     private void releaseSaveHold() {
+        EditorLiveDepth.hold(false);
         nativeSaveActive = false;
         depthSaveHolds = Math.max(0, depthSaveHolds - 1);
         saving.cancel();
