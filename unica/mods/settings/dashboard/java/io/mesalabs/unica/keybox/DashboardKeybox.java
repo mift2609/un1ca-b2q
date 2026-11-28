@@ -21,7 +21,16 @@ public final class DashboardKeybox {
         try {
             ContentResolver resolver = context.getContentResolver();
             String legacy = Settings.Secure.getString(resolver, "unica_keybox_data");
-            JSONObject root = Profiles.load(Settings.Secure.getString(resolver, Profiles.SETTING));
+            String raw = Settings.Secure.getString(resolver, Profiles.SETTING);
+            JSONObject root;
+            try {
+                root = Profiles.load(raw);
+            } catch (Exception strict) {
+                // Display only: a config written by a newer TEE Simulator may use
+                // values this build's validator does not know yet. The file name
+                // and routing are still readable, so do not report "No keybox".
+                root = new JSONObject(raw);
+            }
             JSONArray rows = root.getJSONArray("profiles");
             JSONObject selected = null, fallback = null;
             for (int i = 0; i < rows.length(); i++) {

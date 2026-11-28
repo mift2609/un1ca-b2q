@@ -154,7 +154,15 @@ final class WidgetPanel {
                     b.getBoolean("layout"),
                     next -> {
                         next.putBoolean("layout", !b.getBoolean("layout"));
-                        if (!next.getBoolean("layout")) {
+                        if (next.getBoolean("layout")) {
+                            // Start from a grid that holds the current widgets; the stock 4 x 1
+                            // default would be rejected before the size sliders are reachable.
+                            int[] fit = editor.fittingGrid(next.getInt("columns"), next.getInt("rows"));
+                            if (fit != null) {
+                                next.putInt("columns", fit[0]);
+                                next.putInt("rows", fit[1]);
+                            }
+                        } else {
                             next.putInt("columns", 4);
                             next.putInt("rows", 1);
                             next.putBoolean("vertical", false);

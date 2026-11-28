@@ -1,0 +1,21 @@
+Vendored third-party code for libunica_mosey.so (fetched 2026-11-28)
+
+lsplant/   LSPlant, LGPL-3.0 (lsplant/LICENSE)
+           https://github.com/LSPosed/LSPlant  commit 3a240637e621677457c202150100d3ebcab924c6
+           Only lsplant/src/main/jni (incl. external/dex_builder ac7fb2230954ee311808bad469b0db501f31bfb8) plus LICENSE/README.
+xDL/       xDL, MIT (xDL/LICENSE)
+           https://github.com/hexhacking/xDL  commit 1e0b6254165a2ddcbd32f77a371700c69155acf8 (LSPlant test submodule)
+           Only xdl/src/main/cpp.
+dobby/     Dobby, Apache-2.0 (dobby/LICENSE)
+           Prebuilt static library + headers extracted unchanged from Maven
+           io.github.vvb2060.ndk:dobby:1.2 (the artifact LSPlant's own tests use)
+           dobby-1.2.aar sha256 251f48ae21686d7f69276c50644ca345f450e45110057437f7d76bb14cddf3a1
+           libdobby.a (arm64-v8a) sha256 609ed766e94c21313a4373ed62a3b296bd12c8b4bfabfab4df19a611b0a38746
+           Source reference: https://github.com/JingMatrix/Dobby commit 05a09ac6807a6bb1726350e40ea4b127c1c79809
+gradle-wrapper/  Gradle wrapper from the LSPlant repository (Apache-2.0).
+
+Build-time downloads (pinned in build.py, not vendored): Android Gradle Plugin
+8.9.3, NDK 30.0.16248370, org.lsposed.libcxx:libcxx:30.0.16248370 (prefab C++
+module runtime required by LSPlant), CMake 3.31.6.
+libunica_mosey.so is LGPL-3.0-compatible GPL-3.0 code linking LSPlant statically;
+complete corresponding source is this directory plus ../jni.

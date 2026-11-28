@@ -23,6 +23,13 @@ public final class RestartBannerController extends DashController
         super(context, key);
     }
 
+    /* Settings re-applies visibility from isAvailable() (displayPreference and
+     * DashboardFragment.updatePreferenceVisibility), so the banner must be
+     * CONDITIONALLY_UNAVAILABLE when no restart is pending, not just hidden. */
+    @Override public int getAvailabilityStatus() {
+        return Dash.restartPending(context) ? 0 : 2;
+    }
+
     @Override public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
         preference = screen.findPreference(getPreferenceKey());

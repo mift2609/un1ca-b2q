@@ -49,6 +49,12 @@ final class EditorWidgets {
         return !legacy() || legacyGridReady;
     }
 
+    /** Grid to use when enabling Custom grid: the requested one if the widgets fit, else the smallest that does. */
+    int[] fittingGrid(int columns, int rows) throws Exception {
+        int[][] spans = module.widgetEngine.spans(grid());
+        return spans == null ? null : WidgetLayout.smallestFit(columns, rows, spans, vertical());
+    }
+
     private static Object optionalDeviceRole(Object device, String role)
             throws ReflectiveOperationException {
         try {
@@ -127,7 +133,9 @@ final class EditorWidgets {
     }
 
     String rowTag(EditorBinding.Row row) {
-        return module.editorBinding().rowTag(row);
+        EditorBinding binding = module.editorBinding();
+        if (binding == null) throw new IllegalStateException("Editor controls are not ready. Reopen the editor.");
+        return binding.rowTag(row);
     }
 
     void reset() {
@@ -791,7 +799,10 @@ final class EditorWidgets {
         syncManagerPreview(manager);
         Reflect.call(manager,"init",Reflect.call(manager,"getWidgetDisplayType"));
         if(draft.getBoolean("layout")) {
-            boolean vertical=(Boolean)Reflect.call(Reflect.call(data(),"getWidgetAlignType"),"isVertical");
+            // The widget editor owner is gone after its panel closes; the draft keeps the arrangement.
+            boolean vertical=this.owner.get()!=null
+                    ?(Boolean)Reflect.call(Reflect.call(data(),"getWidgetAlignType"),"isVertical")
+                    :draft.getBoolean("vertical");
             int[] dimensions=WidgetLayout.dimensions(draft.getInt("columns"),draft.getInt("rows"),draft.getBoolean("vertical"),vertical);
             // Samsung's size manager may still carry 4x1. The same draft determines both
             // the visible editor boundary and the plugin's native grid-cell capacity.

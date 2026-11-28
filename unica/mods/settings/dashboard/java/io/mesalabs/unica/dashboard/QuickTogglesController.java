@@ -2,6 +2,8 @@
 package io.mesalabs.unica.dashboard;
 
 import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -22,6 +24,7 @@ public final class QuickTogglesController extends DashController implements Life
         {"viper", "io.mesalabs.unica.viper.ViperPreferenceController", "unica_viper_enabled"},
         {"games", "io.mesalabs.unica.settings.extra.GamesPropsPreferenceController", "unica_games_spoof"},
     };
+    private static final Uri VIPER = Uri.parse("content://com.llsl.viper4android.unica");
     private final Object[] controllers = new Object[TOGGLES.length];
     private View root;
 
@@ -52,12 +55,28 @@ public final class QuickTogglesController extends DashController implements Life
         }
     }
 
-    private static boolean available(Object controller) {
+    private boolean available(Object controller) {
         if (controller == null) return false;
+        int status = -1;
         try {
-            int status = (Integer) controller.getClass().getMethod("getAvailabilityStatus").invoke(controller);
-            return status == 0 || status == 1;
+            status = (Integer) controller.getClass().getMethod("getAvailabilityStatus").invoke(controller);
+            if (status == 0 || status == 1) return true;
         } catch (Throwable failed) {
+            Log.w(TAG, "Availability of " + controller.getClass().getSimpleName() + " failed", failed);
+        }
+        // ViperPreferenceController also requires its driver file to be visible
+        // from the Settings process; the tile only needs the control provider.
+        if (controller.getClass().getName().equals(TOGGLES[2][1]) && viperReachable()) return true;
+        Log.i(TAG, controller.getClass().getSimpleName() + " unavailable, status " + status);
+        return false;
+    }
+
+    private boolean viperReachable() {
+        try {
+            Bundle result = context.getContentResolver().call(VIPER, "get", null, null);
+            return result != null && result.containsKey("enabled");
+        } catch (Throwable unavailable) {
+            Log.i(TAG, "ViPER control provider unreachable: " + unavailable);
             return false;
         }
     }

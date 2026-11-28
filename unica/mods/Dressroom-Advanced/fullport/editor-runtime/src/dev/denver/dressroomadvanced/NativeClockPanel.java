@@ -80,6 +80,8 @@ final class NativeClockPanel {
     private boolean experimentalLiveEffect, initialExperimentalLiveEffect;
     private float liveEffectStrength = DepthMesh.DEFAULT_STRENGTH;
     private String liveDepthRef = "", initialLiveDepthRef = "";
+    // Depth map bytes of an effect generated this session (no liveDepthRef until Apply packs it).
+    private byte[] liveDepth, initialLiveDepth;
     private String livePlateRef = "", initialLivePlateRef = "";
     private byte[] depthMask, initialDepthMask;
     private android.os.Bundle depthSource = new android.os.Bundle();
@@ -298,6 +300,7 @@ final class NativeClockPanel {
                     depthOwnsManual = initialDepthOwnsManual = saved.getBoolean("depthOwnsManual");
                     experimentalLiveEffect = initialExperimentalLiveEffect = saved.getBoolean("experimentalLiveEffect");
                     liveDepthRef = initialLiveDepthRef = saved.getString("liveDepthRef", "");
+                    liveDepth = initialLiveDepth = saved.getByteArray("liveDepth");
                     livePlateRef = initialLivePlateRef = saved.getString("livePlateRef", "");
                     liveEffectStrength = DepthMesh.strength(saved.getFloat("liveEffectStrength", Float.NaN));
                     EditorLiveDepth.setStrength(liveEffectStrength);
@@ -321,6 +324,7 @@ final class NativeClockPanel {
                     initialManual = false;
                     experimentalLiveEffect = initialExperimentalLiveEffect = false;
                     liveDepthRef = initialLiveDepthRef = "";
+                    liveDepth = initialLiveDepth = null;
                     livePlateRef = initialLivePlateRef = "";
                     hideDate = false;
                     initialHideDate = false;
@@ -491,6 +495,8 @@ final class NativeClockPanel {
                             depthEnabled = enabled;
                             if (!enabled) {
                                 experimentalLiveEffect = false;
+                                liveDepth = null;
+                                liveDepthRef = "";
                                 EditorLiveDepth.stop();
                                 releaseDepthStretch();
                             }
@@ -522,27 +528,18 @@ final class NativeClockPanel {
                                 error(error);
                             }
                         });
-                TextView liveEffect = action(
-                        "Live effect",
-                        liveDepthRef.isEmpty() && !experimentalLiveEffect
-                                ? "3D depth motion from on-device AI · tilt to preview"
-                                : "On · tap to regenerate");
-                liveEffect.setEnabled(imageAvailable);
-                liveEffect.setOnClickListener(v -> {
-                    if (!(renderer instanceof View)) return;
-                    try {
-                        flush();
-                        module.generateLiveEffect();
-                        setStatus("Adding live effect…");
-                    } catch (Exception error) { error(error); }
-                });
-                if (experimentalLiveEffect || !liveDepthRef.isEmpty() || EditorLiveDepth.active()) {
-                    slider("Depth strength", 0f, DepthMesh.MAX_STRENGTH, liveEffectStrength, true, v -> {
+                // On/off lives in Samsung's wallpaper effect row ("Live effect", LiveEffectMenu);
+                // Advanced only tunes the strength of an active effect.
+                if (experimentalLiveEffect || liveDepth != null || !liveDepthRef.isEmpty() || EditorLiveDepth.active()) {
+                    slider("Depth strength", 0f, DepthMesh.MAX_STRENGTH, liveEffectStrength, true, 0,
+                            NativeClockPanel::strengthScale, v -> {
                         liveEffectStrength = DepthMesh.strength(v);
                         EditorLiveDepth.setStrength(liveEffectStrength);
                         stage(data());
                     });
-                    label("Tilt the phone to preview. Above 100% gives stronger parallax; edges near the subject stretch more.", 12, false);
+                    label("Tilt the phone to preview. Stronger settings stretch the edges near the subject more.", 12, false);
+                } else if (imageAvailable) {
+                    label("Live effect: turn it on from Samsung's wallpaper effect row (Live effect), then adjust its depth strength here.", 12, false);
                 }
             }
             section("Typography");
@@ -707,6 +704,7 @@ final class NativeClockPanel {
                             depthMask = initialDepthMask;
                             experimentalLiveEffect = initialExperimentalLiveEffect;
                             liveDepthRef = initialLiveDepthRef;
+                            liveDepth = initialLiveDepth;
                             livePlateRef = initialLivePlateRef;
                             depthSource = new android.os.Bundle(initialDepthSource);
                             followDisplayFont = initialFollowDisplayFont;
@@ -1407,6 +1405,8 @@ final class NativeClockPanel {
         settings.putBoolean("experimentalLiveEffect", experimentalLiveEffect);
         settings.putFloat("liveEffectStrength", liveEffectStrength);
         if (!liveDepthRef.isEmpty()) settings.putString("liveDepthRef", liveDepthRef);
+        // stageSettings replaces the draft; keep a generated depth map that has no ref yet.
+        if (liveDepth != null) settings.putByteArray("liveDepth", liveDepth);
         if (!livePlateRef.isEmpty()) settings.putString("livePlateRef", livePlateRef);
         if (depthMask != null) settings.putByteArray("depthMask", depthMask);
         settings.putFloat("radius", number(value, "getShadowRadius").floatValue());
@@ -1428,6 +1428,7 @@ final class NativeClockPanel {
         experimentalLiveEffect = false;
         EditorLiveDepth.stop();
         liveDepthRef = "";
+        liveDepth = null;
         livePlateRef = "";
         depthMask = null;
         initialDepthMask = null;
@@ -1455,6 +1456,7 @@ final class NativeClockPanel {
         depthEnabled = settings.getBoolean("depthEnabled");
         experimentalLiveEffect = settings.getBoolean("experimentalLiveEffect");
         liveDepthRef = settings.getString("liveDepthRef", "");
+        liveDepth = settings.getByteArray("liveDepth");
         livePlateRef = settings.getString("livePlateRef", "");
         if (settings.containsKey("liveEffectStrength"))
             liveEffectStrength = DepthMesh.strength(settings.getFloat("liveEffectStrength"));
@@ -1759,6 +1761,28 @@ final class NativeClockPanel {
             int precision,
             SliderEdit edit)
             throws Exception {
+        return slider(name, min, max, current, percent, precision, null, edit);
+    }
+
+    /** Min-to-Max readout for the Live effect strength (no raw percentage). */
+    private static String strengthScale(float value) {
+        float t = DepthMesh.MAX_STRENGTH > 0 ? value / DepthMesh.MAX_STRENGTH : 0;
+        if (t <= .005f) return "Min";
+        if (t >= .995f) return "Max";
+        int filled = Math.max(1, Math.min(9, Math.round(t * 10)));
+        return "Min " + "\u25CF".repeat(filled) + "\u25CB".repeat(10 - filled) + " Max";
+    }
+
+    private View slider(
+            String name,
+            float min,
+            float max,
+            float current,
+            boolean percent,
+            int precision,
+            java.util.function.Function<Float, String> readout,
+            SliderEdit edit)
+            throws Exception {
         LinearLayout parent = currentGroup;
         currentGroup = new LinearLayout(context);
         currentGroup.setOrientation(LinearLayout.VERTICAL);
@@ -1767,7 +1791,8 @@ final class NativeClockPanel {
                 label(
                         name
                                 + "   "
-                                + (precision > 0 ? axisValue(current) : format(current, percent)),
+                                + (readout != null ? readout.apply(current)
+                                        : precision > 0 ? axisValue(current) : format(current, percent)),
                         15,
                         false);
         View slider = nativeView(EditorBinding.Row.SLIDER);
@@ -1798,7 +1823,8 @@ final class NativeClockPanel {
                                 caption.setText(
                                         name
                                                 + "   "
-                                                + (precision > 0
+                                                + (readout != null ? readout.apply(value)
+                                                        : precision > 0
                                                         ? axisValue(value)
                                                         : format(value, percent)));
                                 edit.apply(value);

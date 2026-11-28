@@ -435,6 +435,18 @@ final class DepthEffects {
         return false;
     }
 
+    /** First editor clock preview (AbsClockView under clock_preview) below root, or null. */
+    static View findEditorClock(View root) {
+        if (root == null || !root.isShown()) return null;
+        if (isClockView(root) && isEditorClock(root)) return root;
+        if (root instanceof android.view.ViewGroup group)
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findEditorClock(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        return null;
+    }
+
     static boolean isEditorClock(View view) {
         for (View current = view;
                 current != null;

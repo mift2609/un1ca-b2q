@@ -43,17 +43,46 @@ if [[ "${REZOSS_ENABLE_WIFI7_FIRMWARE:-true}" == true ]]; then
 elif [[ "$REZOSS_ENABLE_WIFI7_FIRMWARE" != false ]]; then
     LOGE 'REZOSS_ENABLE_WIFI7_FIRMWARE must be true or false'; return 1
 fi
-# LSPosed module that enables GMS Nearby external providers (Mosey). GMS is a
-# Play-updated /data app, so the gate cannot be patched in the ROM; the module
-# still has to be enabled once in LSPosed Manager (scope: Google Play services).
-# The wondertap/PASSTHRU vdev firmware assert (cmnos_thread_patch.c:1269) is
-# fixed by the MHI Gen3->Gen2 link-speed clamp in s23u_wonder_provider.ko; the
-# hook requires a kernel ZIP built with mhi_link_speed_clamp=true.
-if [[ "${REZOSS_ENABLE_MOSEY_GMS_HOOK:-true}" == true ]]; then
-    if [[ "${REZOSS_ENABLE_WONDERTAP_TEST:-true}" == true ]]; then
-        unzip -p "${_wifi_zips[0]}" driver/manifest.json | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("mhi_link_speed_clamp") is True else 1)' \
-            || { LOGE 'Kernel ZIP lacks mhi_link_speed_clamp; Mosey GMS hook would crash WLAN firmware'; return 1; }
-    fi
+# Both GMS hooks force GMS Nearby flag 45704091 (external provider registry,
+# needed for Mosey). The wondertap/PASSTHRU vdev firmware assert
+# (cmnos_thread_patch.c:1269) is fixed by the MHI Gen3->Gen2 link-speed clamp in
+# s23u_wonder_provider.ko, so either hook needs a kernel ZIP built with
+# mhi_link_speed_clamp=true.
+_wifi_check_clamp()
+{
+    [[ "${REZOSS_ENABLE_WONDERTAP_TEST:-true}" == true ]] || return 0
+    unzip -p "${_wifi_zips[0]}" driver/manifest.json | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("mhi_link_speed_clamp") is True else 1)' \
+        || { LOGE 'Kernel ZIP lacks mhi_link_speed_clamp; Mosey GMS hook would crash WLAN firmware'; return 1; }
+}
+# ROM framework hook (default): framework.jar Instrumentation.newApplication ->
+# io.mesalabs.unica.MoseyGmsHooks, active only in com.google.android.gms and
+# .persistent, LSPlant+Dobby backend in /system/lib64/libunica_mosey.so. It never
+# loads in com.google.android.gms.unstable (DroidGuard), so Play Integrity keeps
+# DEVICE/STRONG. Runtime switch: persist.sys.unica.mosey_gms=false.
+# Sources and rebuild: gms-framework-hook/build.py (README.txt there).
+if [[ "${REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK:-true}" == true ]]; then
+    _wifi_check_clamp || return 1
+    python3 "$_WIFI_MOSEY_DIR/gms-framework-hook/build.py" --check \
+        || { LOGE 'Mosey framework hook payload is stale; run gms-framework-hook/build.py'; return 1; }
+    APPLY_PATCH "system" "system/framework/framework.jar" \
+        "$_WIFI_MOSEY_DIR/gms-framework-hook/framework.jar/0001-Introduce-MoseyGmsHooks.patch" || return 1
+    SMALI_PATCH "system" "system/framework/framework.jar" \
+        "smali/android/app/Instrumentation.smali" "replace" \
+        'newApplication(Ljava/lang/ClassLoader;Ljava/lang/String;Landroid/content/Context;)Landroid/app/Application;' \
+        'return-object p0' \
+        '    invoke-static {p3}, Lio/mesalabs/unica/MoseyGmsHooks;->onNewApplication(Landroid/content/Context;)V\n\n    return-object p0' \
+        > /dev/null || return 1
+    ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/gms-framework-hook/payload" "system" "system/lib64/libunica_mosey.so" 0 0 644 "u:object_r:system_lib_file:s0" || return 1
+elif [[ "$REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK" != false ]]; then
+    LOGE 'REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK must be true or false'; return 1
+fi
+# Legacy LSPosed module (default false). LSPosed injects into every GMS process
+# including DroidGuard's com.google.android.gms.unstable, which drops Play
+# Integrity to BASIC (device-confirmed 2026-11-28). Kept only as a fallback.
+if [[ "${REZOSS_ENABLE_MOSEY_GMS_HOOK:-false}" == true ]]; then
+    _wifi_check_clamp || return 1
+    [[ "${REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK:-true}" == true ]] && \
+        LOGW 'Both Mosey GMS hooks enabled; keep the LSPosed module disabled to preserve Play Integrity'
     (cd "$_WIFI_MOSEY_DIR/gms-hook/system/app/MoseyGmsHook" && sha256sum --quiet -c ../../../SHA256SUMS) \
         || { LOGE 'MoseyGmsHook payload hash mismatch'; return 1; }
     ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/gms-hook" system app/MoseyGmsHook/MoseyGmsHook.apk 0 0 644 "u:object_r:system_file:s0" || return 1
@@ -83,4 +112,5 @@ elif [[ "${REZOSS_ENABLE_MOSEY_APPLE_SHARING}" == false ]]; then
 else
     LOGE 'REZOSS_ENABLE_MOSEY_APPLE_SHARING must be true or false'; return 1
 fi
+unset -f _wifi_check_clamp
 unset _WIFI_MOSEY_DIR _wifi_ver _wifi_zips _wifi_tmp _wifi_file _wifi_allowlist _wifi_asset

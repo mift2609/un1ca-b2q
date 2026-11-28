@@ -120,14 +120,21 @@ final class WidgetEngine {
 
 
     boolean fits(Object grid, Bundle candidate) throws ReflectiveOperationException {
+        int[][] spans = spans(grid);
+        return spans != null
+                && WidgetLayout.fits(candidate.getInt("columns"), candidate.getInt("rows"), spans);
+    }
+
+    /** Current widget spans {width, height} in cells, or null when the grid exposes none. */
+    int[][] spans(Object grid) throws ReflectiveOperationException {
         Object list = Reflect.call(grid, "getModuleInfo");
-        if (!(list instanceof java.util.List<?> modules)) return false;
+        if (!(list instanceof java.util.List<?> modules)) return null;
         int[][] spans = new int[modules.size()][2];
         for (int i = 0; i < modules.size(); i++) {
             spans[i][0] = ((Number) Reflect.call(modules.get(i), "getWidth")).intValue();
             spans[i][1] = ((Number) Reflect.call(modules.get(i), "getHeight")).intValue();
         }
-        return WidgetLayout.fits(candidate.getInt("columns"), candidate.getInt("rows"), spans);
+        return spans;
     }
 
     void refreshAll() {

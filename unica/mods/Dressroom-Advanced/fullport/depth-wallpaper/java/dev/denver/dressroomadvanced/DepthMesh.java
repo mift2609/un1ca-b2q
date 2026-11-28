@@ -27,7 +27,7 @@ final class DepthMesh {
     private static final int MAX_ROWS = 360;
     /** Shift per unit of (depth - mean) at strength 1, as a fraction of the view width. */
     static final float SHIFT = .045f;
-    static final float DEFAULT_STRENGTH = .6f, MAX_STRENGTH = 2f;
+    static final float DEFAULT_STRENGTH = .6f, MAX_STRENGTH = 3f;
     private static final float EDGE = .05f;
     private final int cols, rows;
     private final float[] weights, verts, texs;

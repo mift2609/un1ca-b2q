@@ -111,6 +111,23 @@ final class WidgetLayout {
         return true;
     }
 
+    /**
+     * Keeps {columns, rows} when the widgets fit, else the smallest grid with the arrangement's
+     * orientation that holds them (preferring more columns at equal area); null if none does.
+     */
+    static int[] smallestFit(int columns, int rows, int[][] spans, boolean vertical) {
+        if (matchesOrientation(columns, rows, vertical) && fits(columns, rows, spans))
+            return new int[] {columns, rows};
+        for (int area = 1; area <= 32; area++)
+            for (int c = 8; c >= 1; c--) {
+                if (area % c != 0) continue;
+                int r = area / c;
+                if (r <= 8 && matchesOrientation(c, r, vertical) && fits(c, r, spans))
+                    return new int[] {c, r};
+            }
+        return null;
+    }
+
     static boolean fits(int columns, int rows, int[][] spans) {
         if (columns < 1 || columns > 8 || rows < 1 || rows > 8 || columns * rows > 32) return false;
         boolean[][] used = new boolean[rows][columns];

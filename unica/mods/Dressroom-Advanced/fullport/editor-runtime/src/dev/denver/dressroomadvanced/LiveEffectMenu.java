@@ -56,6 +56,7 @@ final class LiveEffectMenu {
                 Reflect.call(mediator, "k", wallpaper, items);
                 Reflect.call(mediator, "g", NAME, EditorLiveDepth.active());
             }
+            DressroomModule.get().restoreSavedLiveEffect();
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             DressroomModule.note("Live effect menu item", failure);
         }

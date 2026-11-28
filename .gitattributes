@@ -24,6 +24,8 @@ unica/mods/settings/system/etc/unica/gpu/restore binary
 *.ogg binary
 *.ico binary
 *.jpg binary
+*.PNG binary
+*.pdf binary
 *.png binary
 *.qmg binary
 *.webp binary

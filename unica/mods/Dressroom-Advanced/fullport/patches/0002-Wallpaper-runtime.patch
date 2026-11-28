@@ -48,7 +48,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +
 +.field private static final MAX_ROWS:I = 0x168
 +
-+.field static final MAX_STRENGTH:F = 2.0f
++.field static final MAX_STRENGTH:F = 3.0f
 +
 +.field static final SHIFT:F = 0.045f
 +
@@ -1914,7 +1914,7 @@ Subject: [PATCH] Add native Dressroom Advanced implementation and attribution
 +    goto :goto_15
 +
 +    :cond_a
-+    const/high16 v0, 0x40000000    # 2.0f
++    const/high16 v0, 0x40400000    # 3.0f
 +
 +    invoke-static {v0, p0}, Ljava/lang/Math;->min(FF)F
 +

@@ -19734,7 +19734,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/keybox/Profiles.smali b/smali_clas
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/keybox/Profiles.smali
-@@ -0,0 +1,1174 @@
+@@ -0,0 +1,1229 @@
 +.class final Lio/mesalabs/unica/keybox/Profiles;
 +.super Ljava/lang/Object;
 +.source "Profiles.java"
@@ -19863,6 +19863,14 @@ new file mode 100644
 +    const-string v2, "unica"
 +
 +    invoke-static {v2}, Lio/mesalabs/unica/keybox/Profiles;->profile(Ljava/lang/String;)Lorg/json/JSONObject;
++
++    move-result-object v2
++
++    const-string v3, "scope"
++
++    const-string v4, "all"
++
++    invoke-virtual {v2, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
 +    move-result-object v2
 +
@@ -20217,7 +20225,7 @@ new file mode 100644
 +.end method
 +
 +.method static validate(Lorg/json/JSONObject;)V
-+    .registers 21
++    .registers 24
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
 +            Lorg/json/JSONException;
@@ -20241,7 +20249,7 @@ new file mode 100644
 +
 +    const/high16 v2, 0x40000
 +
-+    if-gt v1, v2, :cond_227
++    if-gt v1, v2, :cond_24b
 +
 +    const-string v1, "version"
 +
@@ -20251,7 +20259,7 @@ new file mode 100644
 +
 +    const/4 v2, 0x1
 +
-+    if-ne v1, v2, :cond_227
++    if-ne v1, v2, :cond_24b
 +
 +    .line 39
 +    const-string v1, "keyboxes"
@@ -20267,7 +20275,7 @@ new file mode 100644
 +
 +    const/16 v4, 0x8
 +
-+    if-gt v3, v4, :cond_21f
++    if-gt v3, v4, :cond_243
 +
 +    .line 41
 +    invoke-virtual {v1}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
@@ -20319,13 +20327,13 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    if-lt v3, v2, :cond_217
++    if-lt v3, v2, :cond_23b
 +
 +    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
 +
 +    move-result v3
 +
-+    if-gt v3, v4, :cond_217
++    if-gt v3, v4, :cond_23b
 +
 +    .line 44
 +    new-instance v3, Ljava/util/HashSet;
@@ -20348,7 +20356,7 @@ new file mode 100644
 +
 +    move-result v8
 +
-+    if-ge v6, v8, :cond_216
++    if-ge v6, v8, :cond_23a
 +
 +    .line 46
 +    invoke-virtual {v0, v6}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -20368,13 +20376,13 @@ new file mode 100644
 +
 +    move-result v10
 +
-+    if-eqz v10, :cond_20e
++    if-eqz v10, :cond_232
 +
 +    invoke-interface {v3, v9}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 +
 +    move-result v9
 +
-+    if-eqz v9, :cond_20e
++    if-eqz v9, :cond_232
 +
 +    .line 48
 +    const-string v9, "keybox"
@@ -20483,7 +20491,7 @@ new file mode 100644
 +
 +    move-result v9
 +
-+    if-eqz v9, :cond_206
++    if-eqz v9, :cond_22a
 +
 +    .line 51
 +    :goto_e6
@@ -20504,7 +20512,7 @@ new file mode 100644
 +
 +    const/16 v12, 0x1000
 +
-+    if-gt v11, v12, :cond_1fe
++    if-gt v11, v12, :cond_222
 +
 +    .line 53
 +    move v11, v5
@@ -20624,7 +20632,7 @@ new file mode 100644
 +
 +    move-result-object v9
 +
-+    if-eqz v9, :cond_1c9
++    if-eqz v9, :cond_1ec
 +
 +    const-string v11, "vendor"
 +
@@ -20639,85 +20647,128 @@ new file mode 100644
 +    move v12, v5
 +
 +    :goto_16c
-+    const/4 v13, 0x3
++    const/4 v14, 0x3
 +
-+    if-ge v12, v13, :cond_1c9
++    if-ge v12, v14, :cond_1ec
 +
-+    aget-object v13, v11, v12
++    aget-object v14, v11, v12
 +
-+    invoke-virtual {v9, v13, v10}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v14, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result-object v13
++    move-result v15
 +
-+    const-string v18, "today"
++    const-string v2, "pif"
 +
-+    const-string v19, "YYYY-MM-05"
++    if-eqz v15, :cond_17b
 +
-+    const-string v14, "system_property"
++    move-object v15, v2
 +
-+    const-string v15, "harvested"
++    goto :goto_17c
 +
-+    const-string v16, ""
++    :cond_17b
++    move-object v15, v10
 +
-+    const-string v17, "no"
++    :goto_17c
++    invoke-virtual {v9, v14, v15}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
-+    filled-new-array/range {v14 .. v19}, [Ljava/lang/String;
++    move-result-object v15
 +
-+    move-result-object v14
++    invoke-virtual {v15, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    invoke-static {v14}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++    move-result v2
 +
-+    move-result-object v14
++    if-eqz v2, :cond_195
 +
-+    invoke-interface {v14, v13}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++    invoke-virtual {v14, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result v14
++    move-result v2
 +
-+    if-nez v14, :cond_1c6
++    if-eqz v2, :cond_18d
 +
-+    const-string v14, "[0-9]{4}-[0-9]{2}(-[0-9]{2})?"
++    goto :goto_195
 +
-+    invoke-virtual {v13, v14}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++    :cond_18d
++    new-instance v0, Lorg/json/JSONException;
 +
-+    move-result v14
++    const-string v1, "Follow PIF is only valid for system patch"
 +
-+    if-eqz v14, :cond_1be
++    invoke-direct {v0, v1}, Lorg/json/JSONException;-><init>(Ljava/lang/String;)V
 +
-+    :try_start_197
-+    invoke-virtual {v13}, Ljava/lang/String;->length()I
++    throw v0
 +
-+    move-result v14
++    :cond_195
++    :goto_195
++    const-string v21, "today"
 +
-+    const/4 v15, 0x7
++    const-string v22, "YYYY-MM-05"
 +
-+    if-ne v14, v15, :cond_1b1
++    const-string v16, "pif"
 +
-+    new-instance v14, Ljava/lang/StringBuilder;
++    const-string v17, "system_property"
 +
-+    invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
++    const-string v18, "harvested"
 +
-+    invoke-virtual {v14, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const-string v19, ""
 +
-+    move-result-object v13
++    const-string v20, "no"
++
++    filled-new-array/range {v16 .. v22}, [Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-static {v2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v2
++
++    invoke-interface {v2, v15}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_1e8
++
++    const-string v2, "[0-9]{4}-[0-9]{2}(-[0-9]{2})?"
++
++    invoke-virtual {v15, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_1e0
++
++    :try_start_1b9
++    invoke-virtual {v15}, Ljava/lang/String;->length()I
++
++    move-result v2
++
++    const/4 v14, 0x7
++
++    if-ne v2, v14, :cond_1d3
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v2, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
 +
 +    const-string v14, "-01"
 +
-+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    move-result-object v13
++    move-result-object v2
 +
-+    invoke-virtual {v13}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +
-+    move-result-object v13
++    move-result-object v15
 +
-+    :cond_1b1
-+    invoke-static {v13}, Ljava/time/LocalDate;->parse(Ljava/lang/CharSequence;)Ljava/time/LocalDate;
-+    :try_end_1b4
-+    .catch Ljava/lang/Exception; {:try_start_197 .. :try_end_1b4} :catch_1b5
++    :cond_1d3
++    invoke-static {v15}, Ljava/time/LocalDate;->parse(Ljava/lang/CharSequence;)Ljava/time/LocalDate;
++    :try_end_1d6
++    .catch Ljava/lang/Exception; {:try_start_1b9 .. :try_end_1d6} :catch_1d7
 +
-+    goto :goto_1c6
++    goto :goto_1e8
 +
-+    :catch_1b5
++    :catch_1d7
 +    move-exception v0
 +
 +    new-instance v0, Lorg/json/JSONException;
@@ -20728,7 +20779,7 @@ new file mode 100644
 +
 +    throw v0
 +
-+    :cond_1be
++    :cond_1e0
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Use YYYY-MM-DD, harvested, system_property or no"
@@ -20737,60 +20788,62 @@ new file mode 100644
 +
 +    throw v0
 +
-+    :cond_1c6
-+    :goto_1c6
++    :cond_1e8
++    :goto_1e8
 +    add-int/lit8 v12, v12, 0x1
++
++    const/4 v2, 0x1
 +
 +    goto :goto_16c
 +
 +    .line 56
-+    :cond_1c9
-+    const-string v9, "deviceIds"
++    :cond_1ec
++    const-string v2, "deviceIds"
 +
-+    invoke-virtual {v8, v9}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
++    invoke-virtual {v8, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 +
-+    move-result-object v8
++    move-result-object v2
 +
-+    if-eqz v8, :cond_1fa
++    if-eqz v2, :cond_21d
 +
-+    sget-object v9, Lio/mesalabs/unica/keybox/Profiles;->IDS:[Ljava/lang/String;
++    sget-object v8, Lio/mesalabs/unica/keybox/Profiles;->IDS:[Ljava/lang/String;
 +
-+    array-length v10, v9
++    array-length v9, v8
 +
-+    move v11, v5
++    move v10, v5
 +
-+    :goto_1d5
-+    if-ge v11, v10, :cond_1fa
++    :goto_1f8
++    if-ge v10, v9, :cond_21d
 +
-+    aget-object v12, v9, v11
++    aget-object v11, v8, v10
 +
-+    const-string v13, ""
++    const-string v12, ""
 +
-+    invoke-virtual {v8, v12, v13}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v2, v11, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 +
-+    move-result-object v12
++    move-result-object v11
 +
-+    invoke-virtual {v12}, Ljava/lang/String;->length()I
-+
-+    move-result v13
-+
-+    const/16 v14, 0x80
-+
-+    if-gt v13, v14, :cond_1f2
-+
-+    const-string v13, "(?s).*[\\x00-\\x1f].*"
-+
-+    invoke-virtual {v12, v13}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++    invoke-virtual {v11}, Ljava/lang/String;->length()I
 +
 +    move-result v12
 +
-+    if-nez v12, :cond_1f2
++    const/16 v13, 0x80
 +
-+    add-int/lit8 v11, v11, 0x1
++    if-gt v12, v13, :cond_215
 +
-+    goto :goto_1d5
++    const-string v12, "(?s).*[\\x00-\\x1f].*"
 +
-+    :cond_1f2
++    invoke-virtual {v11, v12}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
++
++    move-result v11
++
++    if-nez v11, :cond_215
++
++    add-int/lit8 v10, v10, 0x1
++
++    goto :goto_1f8
++
++    :cond_215
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Invalid identity value"
@@ -20800,13 +20853,15 @@ new file mode 100644
 +    throw v0
 +
 +    .line 45
-+    :cond_1fa
++    :cond_21d
 +    add-int/lit8 v6, v6, 0x1
++
++    const/4 v2, 0x1
 +
 +    goto/16 :goto_69
 +
 +    .line 52
-+    :cond_1fe
++    :cond_222
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Too many target packages"
@@ -20816,7 +20871,7 @@ new file mode 100644
 +    throw v0
 +
 +    .line 50
-+    :cond_206
++    :cond_22a
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Invalid target scope"
@@ -20826,7 +20881,7 @@ new file mode 100644
 +    throw v0
 +
 +    .line 47
-+    :cond_20e
++    :cond_232
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Use a unique name: letters, numbers, underscore or dash"
@@ -20836,11 +20891,11 @@ new file mode 100644
 +    throw v0
 +
 +    .line 58
-+    :cond_216
++    :cond_23a
 +    return-void
 +
 +    .line 43
-+    :cond_217
++    :cond_23b
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Keep between one and eight profiles"
@@ -20850,7 +20905,7 @@ new file mode 100644
 +    throw v0
 +
 +    .line 40
-+    :cond_21f
++    :cond_243
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "At most eight saved keyboxes"
@@ -20860,7 +20915,7 @@ new file mode 100644
 +    throw v0
 +
 +    .line 38
-+    :cond_227
++    :cond_24b
 +    new-instance v0, Lorg/json/JSONException;
 +
 +    const-string v1, "Configuration too large or unsupported"
