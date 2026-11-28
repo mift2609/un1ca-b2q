@@ -73,7 +73,7 @@ if [[ "${REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK:-true}" == true ]]; then
         '    invoke-static {p3}, Lio/mesalabs/unica/MoseyGmsHooks;->onNewApplication(Landroid/content/Context;)V\n\n    return-object p0' \
         > /dev/null || return 1
     ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/gms-framework-hook/payload" "system" "system/lib64/libunica_mosey.so" 0 0 644 "u:object_r:system_lib_file:s0" || return 1
-elif [[ "$REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK" != false ]]; then
+elif [[ "${REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK:-true}" != false ]]; then
     LOGE 'REZOSS_ENABLE_MOSEY_GMS_FRAMEWORK_HOOK must be true or false'; return 1
 fi
 # Legacy LSPosed module (default false). LSPosed injects into every GMS process
@@ -86,7 +86,7 @@ if [[ "${REZOSS_ENABLE_MOSEY_GMS_HOOK:-false}" == true ]]; then
     (cd "$_WIFI_MOSEY_DIR/gms-hook/system/app/MoseyGmsHook" && sha256sum --quiet -c ../../../SHA256SUMS) \
         || { LOGE 'MoseyGmsHook payload hash mismatch'; return 1; }
     ADD_TO_WORK_DIR "$_WIFI_MOSEY_DIR/gms-hook" system app/MoseyGmsHook/MoseyGmsHook.apk 0 0 644 "u:object_r:system_file:s0" || return 1
-elif [[ "$REZOSS_ENABLE_MOSEY_GMS_HOOK" != false ]]; then
+elif [[ "${REZOSS_ENABLE_MOSEY_GMS_HOOK:-false}" != false ]]; then
     LOGE 'REZOSS_ENABLE_MOSEY_GMS_HOOK must be true or false'; return 1
 fi
 if [[ "${REZOSS_ENABLE_MOSEY_APPLE_SHARING:-true}" == true ]]; then
