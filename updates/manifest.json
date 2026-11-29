@@ -289,6 +289,32 @@
       "incremental": 0
     },
     {
+      "datetime": 1795967798,
+      "device": "y2q",
+      "filename": "UN1CA_OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234_291126-171239_y2q-sign_GZK3.zip",
+      "id": "cbd7501f75c1a6833c7c80286fe0c3aade5cdb738b0d33258245c615f413771a",
+      "patch": "2026-11-05",
+      "size": 7898214956,
+      "urls": [
+        "https://huggingface.co/datasets/ssch11/ssch71rom/resolve/main/y2q/UN1CA_OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234_291126-171239_y2q-sign_GZK3.zip"
+      ],
+      "version": "OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234",
+      "incremental": 0
+    },
+    {
+      "datetime": 1795967798,
+      "device": "y2q",
+      "filename": "UN1CA_OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234_291126-171239_y2q-sign_GZK3-INCREMENTAL_1795614087.zip",
+      "id": "dafd73096ea01e4ee948c5475afbc63fd88d2444ac55e61c05048f09563ee30b",
+      "patch": "2026-11-05",
+      "size": 160512416,
+      "urls": [
+        "https://github.com/ssch71/UN1CA/releases/download/ota-y2q-1795967798/UN1CA_OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234_291126-171239_y2q-sign_GZK3-INCREMENTAL_1795614087.zip"
+      ],
+      "version": "OneUI9.0_3.2.1_UnOfficial_by_ssch71-1b75234",
+      "incremental": 1795614087
+    },
+    {
       "datetime": 1795614087,
       "device": "y2q",
       "filename": "UN1CA_OneUI9.0_3.2.1_UnOfficial_by_ssch71-cfad972_251126-143914_y2q-sign_GZIF.zip",
