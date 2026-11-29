@@ -63,7 +63,6 @@ LOG_STEP_IN "- Setting Adaptive HFR flags"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Enabling Vulkan"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "true"
 LOG_STEP_OUT
 
 # Memory Guardian only offers "Speed up the app in use" when Chimera reports the Aggressive mode,
