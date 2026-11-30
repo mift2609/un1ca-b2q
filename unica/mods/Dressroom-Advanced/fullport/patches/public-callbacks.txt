@@ -31,8 +31,9 @@ Ldev/denver/dressroomadvanced/EditorClockRefresh$1;->$r8$lambda$d0k3Y3stfKih4QFI
 Ldev/denver/dressroomadvanced/EditorScrollView;->$r8$lambda$px2U1NNAzNkZcxchlFu9RSwwU5k(Ldev/denver/dressroomadvanced/EditorScrollView;)V
 Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$8moWLt-s4n-8CJdTGOYcR4HuYa8(Ldev/denver/dressroomadvanced/EditorWidgets;JLjava/lang/Object;)V
 Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$IMahIoqFyyXpRzZ_9o6L7OCgAlw(Ldev/denver/dressroomadvanced/EditorWidgets;Landroid/content/Context;)V
-Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$JNed5MiuVIaljD4iIcqj9GY4yVQ(Ldev/denver/dressroomadvanced/EditorWidgets;Ljava/lang/Object;Landroid/view/View;IIIIIIII)V
-Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$X8BRBttsfxodMVAQE-kabhEM3VE(Ldev/denver/dressroomadvanced/EditorWidgets;Landroid/content/Context;)V
+Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$JfL3lGPDLXOv2OoZEyEfzZGRz0Y(Ldev/denver/dressroomadvanced/EditorWidgets;Landroid/content/Context;)V
+Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$VefA1GewfC7LOXZzZqy238TyuVE(Ldev/denver/dressroomadvanced/EditorWidgets;Ljava/lang/Object;)V
+Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$cxsP76cg8rdVdCXPYQ4fNodbKCM(Ldev/denver/dressroomadvanced/EditorWidgets;Ljava/lang/Object;Landroid/view/View;IIIIIIII)V
 Ldev/denver/dressroomadvanced/EditorWidgets;->$r8$lambda$hkEFMtFtLeKlr4j-0-ozLZCt2TI(Ldev/denver/dressroomadvanced/EditorWidgets;)Z
 Ldev/denver/dressroomadvanced/FoldStateMonitor;->$r8$lambda$D1RsBeX2Yv83YSJEIB4uTfubFXk(Ldev/denver/dressroomadvanced/FoldStateMonitor;Z)V
 Ldev/denver/dressroomadvanced/FontAxes$Axis$0;->m(ZFFFLjava/lang/Object;Ljava/lang/Object;)I
@@ -253,6 +254,7 @@ Ldev/denver/dressroomadvanced/NativeWidgets;->pickerTablet(Ljava/lang/Object;Lja
 Ldev/denver/dressroomadvanced/NativeWidgets;->placement(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->preview(Ljava/lang/Object;Landroid/os/Bundle;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->previewEnd(Ljava/lang/Object;Z)V
+Ldev/denver/dressroomadvanced/NativeWidgets;->previewScreen(Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->profileChanged()V
 Ldev/denver/dressroomadvanced/NativeWidgets;->reflow(Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->restore(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V

@@ -24,6 +24,11 @@ public final class NativeWidgets {
         if(m.editorWidgets!=null)try{m.editorWidgets.addMenu(toolbar,toolbar.getClass().getClassLoader());}
         catch(Exception e){m.report("Widget toolbar",e);}
     }
+    /** Samsung switched the editor preview (LOCK/HOME/AOD); Advanced is lock-side only. */
+    public static void previewScreen(Object type) {
+        DressroomModule m=owner();
+        if(m.editorWidgets!=null)m.editorWidgets.previewScreen(type);
+    }
     public static void create(Object item) {
         DressroomModule m=owner();if(m.editorWidgets!=null)try{m.editorWidgets.nativeCreate(item);}catch(Exception e){m.report("Widget preview",e);}
     }

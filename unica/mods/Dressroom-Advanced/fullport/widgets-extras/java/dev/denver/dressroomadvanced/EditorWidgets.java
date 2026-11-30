@@ -718,14 +718,58 @@ final class EditorWidgets {
 
 
 
+    // Samsung's editor hosts lock and home previews in one activity and shares one
+    // toolbar; Advanced (widgets/Extras) only applies to the lock-side previews.
+    private String previewScreen;
+    private WeakReference<Object> toolbar = new WeakReference<>(null);
+
+    void previewScreen(Object type) {
+        String next = type instanceof Enum<?> e ? e.name() : null;
+        if (next == null || next.equals(previewScreen)) return;
+        boolean refresh = "HOME".equals(previewScreen) || "HOME".equals(next);
+        previewScreen = next;
+        Object current = toolbar.get();
+        if (!refresh || current == null) return;
+        try {
+            View anchor = (View) Reflect.field(current, "c");
+            anchor.post(() -> {
+                try {
+                    Reflect.call(current, "l");
+                } catch (Exception e) {
+                    module.report("Widget toolbar refresh", e);
+                }
+            });
+        } catch (Exception e) {
+            module.report("Widget toolbar refresh", e);
+        }
+    }
+
+    private boolean homePreview() {
+        return "HOME".equals(previewScreen);
+    }
+
     void addMenu(Object toolbar, ClassLoader loader) throws Exception {
+        this.toolbar = new WeakReference<>(toolbar);
         if (legacy()) {
+            if (homePreview()) return;
             Context context = (Context) Reflect.field(toolbar, "a");
             legacyBinding.addMenu(toolbar, () -> open(context), TAG);
             return;
         }
         Object models = Reflect.field(toolbar, "g");
         if (models == null || Array.getLength(models) == 0) return;
+        if (homePreview()) {
+            List<Object> kept = new ArrayList<>();
+            for (int i = 0; i < Array.getLength(models); i++) {
+                Object value = Array.get(models, i);
+                if (!TAG.equals(Reflect.field(value, "e"))) kept.add(value);
+            }
+            if (kept.size() == Array.getLength(models)) return;
+            Object result = Array.newInstance(models.getClass().getComponentType(), kept.size());
+            for (int i = 0; i < kept.size(); i++) Array.set(result, i, kept.get(i));
+            Reflect.set(toolbar, "g", result);
+            return;
+        }
         Context c = (Context) Reflect.field(toolbar, "a");
         Class<?> model = models.getClass().getComponentType();
         if (model == null) model = Class.forName(OneUi9WidgetEditor.MENU_ITEM, false, loader);

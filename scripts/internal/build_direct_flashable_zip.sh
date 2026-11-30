@@ -416,11 +416,10 @@ fi
 LOG "- Creating zip"
 EVAL "rm -f \"$TMP_DIR/rom.zip\"" || exit 1
 # For S23U TWRP compatible
-EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=1 -mmt=$(nproc) \"$TMP_DIR/rom.zip\" -r * -x!rom.zip -x!*.new.dat.br -xr!*.bak -xr!*.bak.*" || exit 1
-# Brotli streams do not deflate further (~0.2%); store them to skip a full pass.
-if compgen -G "$TMP_DIR/*.new.dat.br" > /dev/null; then
-    EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=0 \"$TMP_DIR/rom.zip\" ./*.new.dat.br" || exit 1
-fi
+# Keep every entry deflated. Storing the .br payloads makes system.new.dat.br a
+# >4 GiB STORED ZIP64 entry and makes signapk move all small entries past 9 GB;
+# that layout broke the SHA-256 preflight on sideload (2026-11-30).
+EVAL "cd \"$TMP_DIR\" && 7z a -tzip -mx=1 -mmt=$(nproc) \"$TMP_DIR/rom.zip\" -r * -x!rom.zip -xr!*.bak -xr!*.bak.*" || exit 1
 
 if ! $DEBUG || $ROM_IS_OFFICIAL; then
     LOG "- Signing zip"

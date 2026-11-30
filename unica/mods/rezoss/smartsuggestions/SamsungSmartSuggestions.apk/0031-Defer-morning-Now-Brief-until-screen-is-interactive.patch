@@ -1,0 +1,29 @@
+Subject: [PATCH] Defer-morning-Now-Brief-until-screen-is-interactive (One UI 9.5, no debug info)
+
+--- a/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl.smali
+@@ -1050,6 +1050,24 @@
+ 
+     if-nez p1, :cond_1
+ 
++    iget-object p1, p0, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl;->context:Landroid/content/Context;
++
++    const-string v2, "power"
++
++    invoke-virtual {p1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Landroid/os/PowerManager;
++
++    if-eqz p1, :goto_0
++
++    invoke-virtual {p1}, Landroid/os/PowerManager;->isInteractive()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_1
++
+     :goto_0
+     if-eqz v0, :cond_4
+ 
