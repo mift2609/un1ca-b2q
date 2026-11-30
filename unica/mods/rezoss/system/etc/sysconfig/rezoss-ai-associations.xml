@@ -30,4 +30,6 @@
     <allow-association target="com.samsung.android.aioskernelservice" allowed="com.android.providers.downloads" />
     <!-- Photo Editor uses the private, signature-checked video provider. -->
     <allow-association target="io.mesalabs.rezoss.qwen" allowed="com.sec.android.mimage.photoretouching" />
+    <!-- Gallery Zoom enhancer fallback (content://io.mesalabs.rezoss.qwen.image). -->
+    <allow-association target="io.mesalabs.rezoss.qwen" allowed="com.sec.android.gallery3d" />
 </config>

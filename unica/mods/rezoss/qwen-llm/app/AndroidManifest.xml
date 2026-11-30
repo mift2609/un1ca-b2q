@@ -33,6 +33,7 @@
         </activity>
         <provider android:name=".ModelProvider" android:authorities="io.mesalabs.rezoss.qwen.models" android:exported="true" android:permission="io.mesalabs.rezoss.permission.V73_MODELS" />
         <provider android:name=".VideoProvider" android:authorities="io.mesalabs.rezoss.qwen.video" android:exported="true" android:grantUriPermissions="false" android:permission="io.mesalabs.rezoss.permission.VIDEO_API" />
+        <provider android:name=".ImageProvider" android:authorities="io.mesalabs.rezoss.qwen.image" android:exported="true" android:grantUriPermissions="false" />
         <provider android:name=".ApiProvider" android:authorities="io.mesalabs.rezoss.qwen.api"
             android:exported="true" android:grantUriPermissions="false"
             android:permission="io.mesalabs.rezoss.permission.QWEN_API" />

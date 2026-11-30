@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.mesalabs.spatialcore" android:versionCode="950601300" android:versionName="9.5.06.1-rezoss-lab8">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="Spatial Core (UN1CA lab)" android:allowBackup="false"
+        android:extractNativeLibs="true" android:debuggable="true" android:largeHeap="true">
+        <!-- FastRPC client for the bundled HTP V73 stub (vendor public library). -->
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+        <service android:name="com.samsung.android.spatialaiprovider.SpatialAiService" android:exported="true" />
+        <!-- Lab-only scene dump for the offline renderer (debuggable build). -->
+        <activity android:name="io.mesalabs.spatialcore.DebugActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+</manifest>

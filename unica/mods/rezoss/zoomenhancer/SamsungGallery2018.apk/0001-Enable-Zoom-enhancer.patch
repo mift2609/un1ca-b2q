@@ -1,0 +1,22 @@
+--- a/smali/com/samsung/android/gallery/support/utils/Features$238.smali
++++ b/smali/com/samsung/android/gallery/support/utils/Features$238.smali
+@@ -42,7 +42,7 @@
+ .method public getEnabling()Z
+     .locals 0
+ 
+-    const/4 p0, 0x0
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method
+--- a/smali/com/samsung/android/gallery/support/utils/Features$239.smali
++++ b/smali/com/samsung/android/gallery/support/utils/Features$239.smali
+@@ -42,7 +42,7 @@
+ .method public getEnabling()Z
+     .locals 0
+ 
+-    const/4 p0, 0x0
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method

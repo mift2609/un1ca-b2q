@@ -46,6 +46,7 @@ __pycache__/
 *.codex
 
 # Full APKs stored as 50 MiB split chunks for GitHub.
+unica/mods/rezoss/zoomenhancer/payload/system/priv-app/PhotoRemasterService/PhotoRemasterService.apk
 prebuilts/samsung/dm3qxxx/system/app/SamsungSans/SamsungSans.apk
 prebuilts/samsung/m3qxxx/system/app/SketchBook/SketchBook.apk
 prebuilts/samsung/m3qxxx/system/priv-app/AODService_v80/AODService_v80.apk

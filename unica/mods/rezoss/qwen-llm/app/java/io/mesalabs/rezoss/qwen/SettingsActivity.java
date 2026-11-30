@@ -25,7 +25,7 @@ public final class SettingsActivity extends Activity {
     private final ExecutorService storage=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private LinearLayout page;
-    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState,videoRoute,videoKey,videoProvider,videoEndpoint,videoModel;
+    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState,videoRoute,videoKey,videoProvider,videoEndpoint,videoModel,zoomRoute,zoomModel;
     private String endpoint,model;
     private boolean dark;
     private String localModelName(){
@@ -82,6 +82,11 @@ public final class SettingsActivity extends Activity {
         row(video,"Remove video API key",()->new AlertDialog.Builder(this).setMessage("Remove the video key and use Samsung only?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{VideoSettingsStore.clear(this);main.post(this::refresh);})).show());
         note("Gallery tries Samsung first. When video API fallback is enabled, a Samsung failure sends the selected photos and a visual preset description or custom prompt to the selected provider. Gallery duration, orientation and resolution are preserved. Provider API billing is separate from subscription credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
         note("API presets use ROM-authored visual descriptions; results may differ from Samsung's previews. There is one generation attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
+        TextView zoomTitle=new TextView(this);zoomTitle.setText("Zoom enhancer");zoomTitle.setTextSize(21);zoomTitle.setTextColor(text());zoomTitle.setPadding(dp(12),dp(12),dp(12),dp(12));page.addView(zoomTitle);
+        LinearLayout zoom=card(transparent);
+        zoomRoute=row(zoom,"",this::chooseZoom);
+        zoomModel=row(zoom,"",this::editZoomModel);
+        note("Gallery tries Samsung's Zoom enhancer first. When API fallback is enabled, a Samsung failure sends that one photo (resized to at most 3072 px) to the image model of the provider saved under Video Generator (Google Gemini or OpenRouter), using that key. The result is AI-generated and may differ from the real scene. Provider API billing applies per photo; there is no automatic retry.");
         setContentView(scroll);refresh();
     }
     private int text(){return dark?Color.WHITE:0xff111111;}
@@ -121,12 +126,27 @@ public final class SettingsActivity extends Activity {
         setRow(videoEndpoint,"API endpoint\n"+VideoSettingsStore.endpoint(this));
         setRow(videoModel,"API model\n"+VideoSettingsStore.model(this));
         setRow(videoKey,"Save video configuration / key\n"+(VideoSettingsStore.hasKey(this)?"Key saved; never displayed":"No video API key saved"));
+        setRow(zoomRoute,"Zoom enhancer backend\n"+(ImageSettingsStore.enabled(this)?"Samsung first → "+ImageSettingsStore.label(this)+" on failure":"Samsung only")
+                +(ImageSettingsStore.available(this)?"":"\nNeeds a Google or OpenRouter key under Video Generator"));
+        setRow(zoomModel,"Image model\n"+ImageSettingsStore.model(this));
         setRow(keyState,"Save API configuration / key\n"+(ApiSettingsStore.hasSavedKey(this)?"Key saved; never displayed":"No API key saved"));
     }
     private void chooseVideo(){
         new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure"},(d,i)->{
             if(i==0){storage.execute(()->{try{VideoSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save video settings.");}});return;}
             new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and a visual preset description or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
+        }).show();
+    }
+    private void chooseZoom(){
+        new AlertDialog.Builder(this).setTitle("Zoom enhancer").setItems(new String[]{"Samsung only","Samsung first, API image model on failure"},(d,i)->{
+            if(i==0){storage.execute(()->{try{ImageSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save zoom settings.");}});return;}
+            new AlertDialog.Builder(this).setTitle("Enable Zoom enhancer API fallback?").setMessage("After Samsung fails, the selected photo will be sent to "+ImageSettingsStore.label(this)+" ("+ImageSettingsStore.model(this)+") using the key saved under Video Generator. Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{ImageSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a Google or OpenRouter key under Video Generator first.");}})).show();
+        }).show();
+    }
+    private void editZoomModel(){
+        EditText field=new EditText(this);field.setSingleLine(true);field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);field.setText(ImageSettingsStore.model(this));
+        new AlertDialog.Builder(this).setTitle("Image model ID").setMessage("Blank restores "+ImageSettingsStore.DEFAULT_MODEL+". OpenRouter adds google/ when no vendor is given.").setView(field).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{
+            String m=field.getText().toString();storage.execute(()->{try{ImageSettingsStore.saveModel(this,m);main.post(this::refresh);}catch(Exception e){error(e instanceof IllegalArgumentException?e.getMessage():"Could not save model.");}});
         }).show();
     }
     private void configureVideo(){
