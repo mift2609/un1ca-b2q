@@ -1417,8 +1417,174 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$0.smali b/smali_cl
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$0.smali
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,44 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$confirmApply$6"
++    proto = "(Landroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$confirmApply$6$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali
+@@ -0,0 +1,38 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Lio/mesalabs/unica/pif/PifActivity$Job;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$devices$12"
++    proto = "()Ljava/lang/Object;"
++.end annotation
++
++
++# direct methods
++.method public synthetic constructor <init>()V
++    .registers 1
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()Ljava/lang/Object;
++    .registers 2
++
++    .line 0
++    invoke-static {}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$12()Ljava/lang/Object;
++
++    move-result-object v0
++
++    return-object v0
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali
+@@ -0,0 +1,66 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$10;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$devices$15"
++    proto = "(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++.field public final synthetic f$1:Ljava/util/List;
++
++.field public final synthetic f$2:Ljava/util/List;
++
++.field public final synthetic f$3:[I
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
++    .registers 5
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$1:Ljava/util/List;
++
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$2:Ljava/util/List;
++
++    iput-object p4, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$3:[I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 9
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$1:Ljava/util/List;
++
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$2:Ljava/util/List;
++
++    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$3:[I
++
++    move-object v4, p1
++
++    move v5, p2
++
++    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$15$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$11;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -1429,7 +1595,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$toggle$3"
++    method = "lambda$toggle$5"
 +    proto = "(Ljava/lang/String;Landroid/widget/CompoundButton;Z)V"
 +.end annotation
 +
@@ -1447,9 +1613,9 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$1:Ljava/lang/String;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$1:Ljava/lang/String;
 +
 +    return-void
 +.end method
@@ -1460,71 +1626,83 @@ new file mode 100644
 +    .registers 5
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$0;->f$1:Ljava/lang/String;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$1:Ljava/lang/String;
 +
-+    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$toggle$3$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/widget/CompoundButton;Z)V
++    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$toggle$5$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/widget/CompoundButton;Z)V
 +
 +    return-void
 +.end method
 
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali
 new file mode 100644
 --- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$1.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$1;
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali
+@@ -0,0 +1,56 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$12;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Ljava/lang/Runnable;
++.implements Landroid/content/DialogInterface$OnShowListener;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$toggle$4"
-+    proto = "(Landroid/widget/Switch;)V"
++    method = "lambda$edit$8"
++    proto = "(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V"
 +.end annotation
 +
 +
 +# instance fields
-+.field public final synthetic f$0:Landroid/widget/Switch;
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++.field public final synthetic f$1:Landroid/app/AlertDialog;
++
++.field public final synthetic f$2:Landroid/widget/EditText;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Landroid/widget/Switch;)V
-+    .registers 2
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Landroid/app/AlertDialog;Landroid/widget/EditText;)V
++    .registers 4
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$1;->f$0:Landroid/widget/Switch;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$1:Landroid/app/AlertDialog;
++
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$2:Landroid/widget/EditText;
 +
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final run()V
-+    .registers 2
++.method public final onShow(Landroid/content/DialogInterface;)V
++    .registers 5
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$1;->f$0:Landroid/widget/Switch;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$toggle$4(Landroid/widget/Switch;)V
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$1:Landroid/app/AlertDialog;
++
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$2:Landroid/widget/EditText;
++
++    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$edit$8$io-mesalabs-unica-pif-PifActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V
 +
 +    return-void
 +.end method
 
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali
 new file mode 100644
 --- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$10.smali
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali
 @@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$10;
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$13;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -1551,7 +1729,7 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$13;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
 +    return-void
 +.end method
@@ -1562,19 +1740,19 @@ new file mode 100644
 +    .registers 4
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$10;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$13;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
 +    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$onCreate$0$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
 +
 +    return-void
 +.end method
 
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali
 new file mode 100644
 --- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$11.smali
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali
 @@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$11;
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$14;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -1601,7 +1779,7 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
 +    return-void
 +.end method
@@ -1612,181 +1790,9 @@ new file mode 100644
 +    .registers 3
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$11;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$onCreate$1$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$12.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$12;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Landroid/content/DialogInterface$OnClickListener;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$8"
-+    proto = "(Landroid/content/DialogInterface;I)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final onClick(Landroid/content/DialogInterface;I)V
-+    .registers 4
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$12;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$8$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$13.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$13;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Landroid/content/DialogInterface$OnClickListener;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$devices$17"
-+    proto = "([ILandroid/content/DialogInterface;I)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:[I
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>([I)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$13;->f$0:[I
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final onClick(Landroid/content/DialogInterface;I)V
-+    .registers 4
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$13;->f$0:[I
-+
-+    invoke-static {v0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$17([ILandroid/content/DialogInterface;I)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$14.smali
-@@ -0,0 +1,66 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$14;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Landroid/content/DialogInterface$OnClickListener;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$devices$18"
-+    proto = "(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+.field public final synthetic f$1:Ljava/util/List;
-+
-+.field public final synthetic f$2:Ljava/util/List;
-+
-+.field public final synthetic f$3:[I
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
-+    .registers 5
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$1:Ljava/util/List;
-+
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$2:Ljava/util/List;
-+
-+    iput-object p4, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$3:[I
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final onClick(Landroid/content/DialogInterface;I)V
-+    .registers 9
-+
-+    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$1:Ljava/util/List;
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$2:Ljava/util/List;
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity$14;->f$3:[I
-+
-+    move-object v4, p1
-+
-+    move v5, p2
-+
-+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$18$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$onCreate$1$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;)V
 +
 +    return-void
 +.end method
@@ -1795,7 +1801,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$15.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$15.smali
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,50 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$15;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1807,35 +1813,27 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$devices$19"
-+    proto = "(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V"
++    method = "lambda$restore$23"
++    proto = "(Ljava/lang/String;Landroid/content/DialogInterface;I)V"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+.field public final synthetic f$1:Ljava/util/List;
-+
-+.field public final synthetic f$2:Ljava/util/List;
-+
-+.field public final synthetic f$3:[I
++.field public final synthetic f$1:Ljava/lang/String;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
-+    .registers 5
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
++    .registers 3
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$1:Ljava/util/List;
-+
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$2:Ljava/util/List;
-+
-+    iput-object p4, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$3:[I
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$1:Ljava/lang/String;
 +
 +    return-void
 +.end method
@@ -1843,22 +1841,14 @@ new file mode 100644
 +
 +# virtual methods
 +.method public final onClick(Landroid/content/DialogInterface;I)V
-+    .registers 9
++    .registers 5
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$1:Ljava/util/List;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$1:Ljava/lang/String;
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$2:Ljava/util/List;
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity$15;->f$3:[I
-+
-+    move-object v4, p1
-+
-+    move v5, p2
-+
-+    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$19$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
++    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$23$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
 +
 +    return-void
 +.end method
@@ -1879,7 +1869,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$edit$11"
++    method = "lambda$edit$7"
 +    proto = "(Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V"
 +.end annotation
 +
@@ -1920,7 +1910,7 @@ new file mode 100644
 +
 +    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$16;->f$2:Landroid/app/AlertDialog;
 +
-+    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$edit$11$io-mesalabs-unica-pif-PifActivity(Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
++    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$edit$7$io-mesalabs-unica-pif-PifActivity(Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
 +
 +    return-void
 +.end method
@@ -1929,54 +1919,48 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$17.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$17.smali
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,44 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$17;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Landroid/content/DialogInterface$OnClickListener;
++.implements Ljava/lang/Runnable;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$restore$27"
-+    proto = "(Ljava/lang/String;Landroid/content/DialogInterface;I)V"
++    method = "devices"
++    proto = "()V"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+.field public final synthetic f$1:Ljava/lang/String;
-+
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
-+    .registers 3
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    .registers 2
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$17;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$17;->f$1:Ljava/lang/String;
-+
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final onClick(Landroid/content/DialogInterface;I)V
-+    .registers 5
++.method public final run()V
++    .registers 2
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$17;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$17;->f$1:Ljava/lang/String;
-+
-+    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$27$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
++    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$YXEGHpYaK4LEHW5QTAzo_gRgdX8(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    return-void
 +.end method
@@ -1985,44 +1969,50 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$18.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$18.smali
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,44 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$18;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Landroid/view/View$OnApplyWindowInsetsListener;
++.implements Ljava/lang/Runnable;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$5"
-+    proto = "(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;"
++    method = "edit"
++    proto = "()V"
 +.end annotation
 +
 +
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++
 +# direct methods
-+.method public synthetic constructor <init>()V
-+    .registers 1
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    .registers 2
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$18;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-+    .registers 3
++.method public final run()V
++    .registers 2
 +
 +    .line 0
-+    invoke-static {p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$5(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$18;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    move-result-object p1
++    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$k5ydEBQ4tGd-i9yi_VA89V66T_Y(Lio/mesalabs/unica/pif/PifActivity;)V
 +
-+    return-object p1
++    return-void
 +.end method
 
 diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$19.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$19.smali
@@ -2041,7 +2031,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$6"
++    method = "lambda$draw$2"
 +    proto = "()V"
 +.end annotation
 +
@@ -2070,7 +2060,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$19;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$6$io-mesalabs-unica-pif-PifActivity()V
++    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$2$io-mesalabs-unica-pif-PifActivity()V
 +
 +    return-void
 +.end method
@@ -2079,44 +2069,50 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$2.smali b/smali_cl
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$2.smali
-@@ -0,0 +1,38 @@
+@@ -0,0 +1,44 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$2;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Lio/mesalabs/unica/pif/PifActivity$Job;
++.implements Lio/mesalabs/unica/pif/PifActivity$Done;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
 +    method = "lambda$devices$16"
-+    proto = "()Ljava/lang/Object;"
++    proto = "(Ljava/lang/Object;)V"
 +.end annotation
 +
 +
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++
 +# direct methods
-+.method public synthetic constructor <init>()V
-+    .registers 1
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    .registers 2
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$2;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final run()Ljava/lang/Object;
-+    .registers 2
++.method public final run(Ljava/lang/Object;)V
++    .registers 3
 +
 +    .line 0
-+    invoke-static {}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$16()Ljava/lang/Object;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$2;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    move-result-object v0
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$16$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +
-+    return-object v0
++    return-void
 +.end method
 
 diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$20.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$20.smali
@@ -2135,7 +2131,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "devices"
++    method = "lambda$draw$3"
 +    proto = "()V"
 +.end annotation
 +
@@ -2164,7 +2160,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$20;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$YXEGHpYaK4LEHW5QTAzo_gRgdX8(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$3$io-mesalabs-unica-pif-PifActivity()V
 +
 +    return-void
 +.end method
@@ -2185,7 +2181,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "edit"
++    method = "confirmApply"
 +    proto = "()V"
 +.end annotation
 +
@@ -2214,7 +2210,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$21;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$k5ydEBQ4tGd-i9yi_VA89V66T_Y(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$3_1SjtwKWd-uPaXecm_Sfdx5e44(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    return-void
 +.end method
@@ -2235,7 +2231,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$7"
++    method = "restore"
 +    proto = "()V"
 +.end annotation
 +
@@ -2264,7 +2260,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$22;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$7$io-mesalabs-unica-pif-PifActivity()V
++    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$ZWrJ3haTzwhrvYjNj1Wp2aTI-oQ(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    return-void
 +.end method
@@ -2285,7 +2281,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$9"
++    method = "lambda$draw$4"
 +    proto = "()V"
 +.end annotation
 +
@@ -2314,7 +2310,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$23;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$9$io-mesalabs-unica-pif-PifActivity()V
++    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$4$io-mesalabs-unica-pif-PifActivity()V
 +
 +    return-void
 +.end method
@@ -2323,50 +2319,64 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$24.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$24.smali
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,58 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$24;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Ljava/lang/Runnable;
++.implements Lio/mesalabs/unica/pif/PifActivity$Job;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "restore"
-+    proto = "()V"
++    method = "lambda$apply$19"
++    proto = "(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
++.field public final synthetic f$1:Ljava/util/Map;
++
++.field public final synthetic f$2:Ljava/lang/String;
++
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+    .registers 2
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/Map;Ljava/lang/String;)V
++    .registers 4
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$1:Ljava/util/Map;
++
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$2:Ljava/lang/String;
++
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final run()V
-+    .registers 2
++.method public final run()Ljava/lang/Object;
++    .registers 4
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/PifActivity;->$r8$lambda$ZWrJ3haTzwhrvYjNj1Wp2aTI-oQ(Lio/mesalabs/unica/pif/PifActivity;)V
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$1:Ljava/util/Map;
 +
-+    return-void
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$24;->f$2:Ljava/lang/String;
++
++    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$apply$19$io-mesalabs-unica-pif-PifActivity(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    return-object v0
 +.end method
 
 diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$25.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$25.smali
@@ -2379,14 +2389,14 @@ new file mode 100644
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Ljava/lang/Runnable;
++.implements Lio/mesalabs/unica/pif/PifActivity$Done;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$draw$10"
-+    proto = "()V"
++    method = "lambda$apply$20"
++    proto = "(Ljava/lang/Object;)V"
 +.end annotation
 +
 +
@@ -2408,13 +2418,13 @@ new file mode 100644
 +
 +
 +# virtual methods
-+.method public final run()V
-+    .registers 2
++.method public final run(Ljava/lang/Object;)V
++    .registers 3
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$25;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-virtual {v0}, Lio/mesalabs/unica/pif/PifActivity;->lambda$draw$10$io-mesalabs-unica-pif-PifActivity()V
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$apply$20$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +
 +    return-void
 +.end method
@@ -2423,7 +2433,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$26.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$26.smali
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,52 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$26;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -2435,31 +2445,27 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$apply$23"
-+    proto = "(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;"
++    method = "lambda$restore$21"
++    proto = "(Ljava/lang/String;)Ljava/lang/Object;"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+.field public final synthetic f$1:Ljava/util/Map;
-+
-+.field public final synthetic f$2:Ljava/lang/String;
++.field public final synthetic f$1:Ljava/lang/String;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/Map;Ljava/lang/String;)V
-+    .registers 4
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
++    .registers 3
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$1:Ljava/util/Map;
-+
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$2:Ljava/lang/String;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$1:Ljava/lang/String;
 +
 +    return-void
 +.end method
@@ -2467,16 +2473,14 @@ new file mode 100644
 +
 +# virtual methods
 +.method public final run()Ljava/lang/Object;
-+    .registers 4
++    .registers 3
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$1:Ljava/util/Map;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$1:Ljava/lang/String;
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$26;->f$2:Ljava/lang/String;
-+
-+    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$apply$23$io-mesalabs-unica-pif-PifActivity(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$21$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v0
 +
@@ -2499,7 +2503,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$apply$24"
++    method = "lambda$restore$22"
 +    proto = "(Ljava/lang/Object;)V"
 +.end annotation
 +
@@ -2528,125 +2532,7 @@ new file mode 100644
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$27;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$apply$24$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$28.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$28.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$28.smali
-@@ -0,0 +1,56 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$28;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$background$13"
-+    proto = "(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+.field public final synthetic f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
-+
-+.field public final synthetic f$2:Ljava/lang/Object;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
-+    .registers 4
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
-+
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$2:Ljava/lang/Object;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 4
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$28;->f$2:Ljava/lang/Object;
-+
-+    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$13$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$29.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$29.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$29.smali
-@@ -0,0 +1,50 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$29;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Ljava/lang/Runnable;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$background$14"
-+    proto = "(Ljava/lang/Exception;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+.field public final synthetic f$1:Ljava/lang/Exception;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/Exception;)V
-+    .registers 3
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$29;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$29;->f$1:Ljava/lang/Exception;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()V
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$29;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$29;->f$1:Ljava/lang/Exception;
-+
-+    invoke-virtual {v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$14$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Exception;)V
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$22$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +
 +    return-void
 +.end method
@@ -2655,108 +2541,8 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$3.smali b/smali_cl
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$3.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$3;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Lio/mesalabs/unica/pif/PifActivity$Done;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$devices$20"
-+    proto = "(Ljava/lang/Object;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run(Ljava/lang/Object;)V
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$20$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$30.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$30.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$30.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$30;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Landroid/view/View$OnClickListener;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$clickable$2"
-+    proto = "(Ljava/lang/Runnable;Landroid/view/View;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Ljava/lang/Runnable;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Ljava/lang/Runnable;)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$30;->f$0:Ljava/lang/Runnable;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final onClick(Landroid/view/View;)V
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$30;->f$0:Ljava/lang/Runnable;
-+
-+    invoke-static {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$clickable$2(Ljava/lang/Runnable;Landroid/view/View;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali
 @@ -0,0 +1,58 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$4;
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$3;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -2767,7 +2553,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$fetchSelected$21"
++    method = "lambda$fetchSelected$17"
 +    proto = "(ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/Object;"
 +.end annotation
 +
@@ -2787,11 +2573,11 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-boolean p1, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$0:Z
++    iput-boolean p1, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$0:Z
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$1:Ljava/lang/String;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$1:Ljava/lang/String;
 +
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$2:Ljava/lang/String;
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$2:Ljava/lang/String;
 +
 +    return-void
 +.end method
@@ -2802,25 +2588,25 @@ new file mode 100644
 +    .registers 4
 +
 +    .line 0
-+    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$0:Z
++    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$0:Z
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$1:Ljava/lang/String;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$1:Ljava/lang/String;
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$2:Ljava/lang/String;
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$3;->f$2:Ljava/lang/String;
 +
-+    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$fetchSelected$21(ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$fetchSelected$17(ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v0
 +
 +    return-object v0
 +.end method
 
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali
 new file mode 100644
 --- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$4.smali
 @@ -0,0 +1,56 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$5;
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$4;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -2831,7 +2617,7 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$fetchSelected$22"
++    method = "lambda$fetchSelected$18"
 +    proto = "(Ljava/lang/String;ZLjava/lang/Object;)V"
 +.end annotation
 +
@@ -2851,11 +2637,11 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$1:Ljava/lang/String;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$1:Ljava/lang/String;
 +
-+    iput-boolean p3, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$2:Z
++    iput-boolean p3, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$2:Z
 +
 +    return-void
 +.end method
@@ -2866,131 +2652,23 @@ new file mode 100644
 +    .registers 5
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$1:Ljava/lang/String;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$1:Ljava/lang/String;
 +
-+    iget-boolean v2, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$2:Z
++    iget-boolean v2, p0, Lio/mesalabs/unica/pif/PifActivity$4;->f$2:Z
 +
-+    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$fetchSelected$22$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;ZLjava/lang/Object;)V
-+
-+    return-void
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali
-@@ -0,0 +1,52 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$6;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Lio/mesalabs/unica/pif/PifActivity$Job;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$restore$25"
-+    proto = "(Ljava/lang/String;)Ljava/lang/Object;"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+.field public final synthetic f$1:Ljava/lang/String;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
-+    .registers 3
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$1:Ljava/lang/String;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run()Ljava/lang/Object;
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$1:Ljava/lang/String;
-+
-+    invoke-virtual {v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$25$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;)Ljava/lang/Object;
-+
-+    move-result-object v0
-+
-+    return-object v0
-+.end method
-
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali
-new file mode 100644
---- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali
-@@ -0,0 +1,44 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$7;
-+.super Ljava/lang/Object;
-+.source "D8$$SyntheticClass"
-+
-+# interfaces
-+.implements Lio/mesalabs/unica/pif/PifActivity$Done;
-+
-+
-+# annotations
-+.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
-+    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$restore$26"
-+    proto = "(Ljava/lang/Object;)V"
-+.end annotation
-+
-+
-+# instance fields
-+.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+
-+# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+    .registers 2
-+
-+    .line 0
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-+
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    return-void
-+.end method
-+
-+
-+# virtual methods
-+.method public final run(Ljava/lang/Object;)V
-+    .registers 3
-+
-+    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$0:Lio/mesalabs/unica/pif/PifActivity;
-+
-+    invoke-virtual {v0, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$restore$26$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
++    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$fetchSelected$18$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;ZLjava/lang/Object;)V
 +
 +    return-void
 +.end method
 
-diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali
 new file mode 100644
 --- /dev/null
-+++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$5.smali
 @@ -0,0 +1,56 @@
-+.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$8;
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$5;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -3001,7 +2679,125 @@ new file mode 100644
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$background$15"
++    method = "lambda$background$9"
++    proto = "(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++.field public final synthetic f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
++
++.field public final synthetic f$2:Ljava/lang/Object;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
++    .registers 4
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
++
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$2:Ljava/lang/Object;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$1:Lio/mesalabs/unica/pif/PifActivity$Done;
++
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$5;->f$2:Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$9$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$6.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$6;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$background$10"
++    proto = "(Ljava/lang/Exception;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++.field public final synthetic f$1:Ljava/lang/Exception;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/Exception;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$1:Ljava/lang/Exception;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$6;->f$1:Ljava/lang/Exception;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$10$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Exception;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$7.smali
+@@ -0,0 +1,56 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$7;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Ljava/lang/Runnable;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$background$11"
 +    proto = "(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V"
 +.end annotation
 +
@@ -3021,11 +2817,11 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$1:Lio/mesalabs/unica/pif/PifActivity$Job;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$1:Lio/mesalabs/unica/pif/PifActivity$Job;
 +
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$2:Lio/mesalabs/unica/pif/PifActivity$Done;
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$2:Lio/mesalabs/unica/pif/PifActivity$Done;
 +
 +    return-void
 +.end method
@@ -3036,13 +2832,63 @@ new file mode 100644
 +    .registers 4
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$0:Lio/mesalabs/unica/pif/PifActivity;
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$1:Lio/mesalabs/unica/pif/PifActivity$Job;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$1:Lio/mesalabs/unica/pif/PifActivity$Job;
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$2:Lio/mesalabs/unica/pif/PifActivity$Done;
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$7;->f$2:Lio/mesalabs/unica/pif/PifActivity$Done;
 +
-+    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$15$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
++    invoke-virtual {v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$background$11$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali b/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$8.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$8;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/pif/PifActivity;"
++    method = "lambda$devices$13"
++    proto = "([ILandroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:[I
++
++
++# direct methods
++.method public synthetic constructor <init>([I)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$0:[I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$8;->f$0:[I
++
++    invoke-static {v0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$13([ILandroid/content/DialogInterface;I)V
 +
 +    return-void
 +.end method
@@ -3051,60 +2897,70 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity$9.smali b/smali_cl
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity$9.smali
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,66 @@
 +.class public final synthetic Lio/mesalabs/unica/pif/PifActivity$9;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Landroid/content/DialogInterface$OnShowListener;
++.implements Landroid/content/DialogInterface$OnClickListener;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/pif/PifActivity;"
-+    method = "lambda$edit$12"
-+    proto = "(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V"
++    method = "lambda$devices$14"
++    proto = "(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+.field public final synthetic f$1:Landroid/app/AlertDialog;
++.field public final synthetic f$1:Ljava/util/List;
 +
-+.field public final synthetic f$2:Landroid/widget/EditText;
++.field public final synthetic f$2:Ljava/util/List;
++
++.field public final synthetic f$3:[I
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Landroid/app/AlertDialog;Landroid/widget/EditText;)V
-+    .registers 4
++.method public synthetic constructor <init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
++    .registers 5
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$1:Landroid/app/AlertDialog;
++    iput-object p2, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$1:Ljava/util/List;
 +
-+    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$2:Landroid/widget/EditText;
++    iput-object p3, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$2:Ljava/util/List;
++
++    iput-object p4, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$3:[I
 +
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final onShow(Landroid/content/DialogInterface;)V
-+    .registers 5
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 9
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$0:Lio/mesalabs/unica/pif/PifActivity;
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$1:Landroid/app/AlertDialog;
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$1:Ljava/util/List;
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$2:Landroid/widget/EditText;
++    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$2:Ljava/util/List;
 +
-+    invoke-virtual {v0, v1, v2, p1}, Lio/mesalabs/unica/pif/PifActivity;->lambda$edit$12$io-mesalabs-unica-pif-PifActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V
++    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity$9;->f$3:[I
++
++    move-object v4, p1
++
++    move v5, p2
++
++    invoke-virtual/range {v0 .. v5}, Lio/mesalabs/unica/pif/PifActivity;->lambda$devices$14$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
 +
 +    return-void
 +.end method
@@ -3173,7 +3029,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/pif/PifActivity.smali b/smali_clas
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/pif/PifActivity.smali
-@@ -0,0 +1,4086 @@
+@@ -0,0 +1,3451 @@
 +.class public final Lio/mesalabs/unica/pif/PifActivity;
 +.super Landroid/app/Activity;
 +.source "PifActivity.java"
@@ -3191,20 +3047,6 @@ new file mode 100644
 +# instance fields
 +.field private busy:Z
 +
-+.field private card:Landroid/widget/LinearLayout;
-+
-+.field private final cards:Ljava/util/List;
-+    .annotation system Ldalvik/annotation/Signature;
-+        value = {
-+            "Ljava/util/List<",
-+            "Landroid/view/View;",
-+            ">;"
-+        }
-+    .end annotation
-+.end field
-+
-+.field private content:Landroid/widget/LinearLayout;
-+
 +.field private draft:Ljava/util/LinkedHashMap;
 +    .annotation system Ldalvik/annotation/Signature;
 +        value = {
@@ -3216,6 +3058,8 @@ new file mode 100644
 +    .end annotation
 +.end field
 +
++.field private m:Lio/mesalabs/unica/m3e/M3;
++
 +.field private source:Ljava/lang/String;
 +
 +.field private status:Ljava/lang/String;
@@ -3224,6 +3068,14 @@ new file mode 100644
 +
 +
 +# direct methods
++.method public static synthetic $r8$lambda$3_1SjtwKWd-uPaXecm_Sfdx5e44(Lio/mesalabs/unica/pif/PifActivity;)V
++    .registers 1
++
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->confirmApply()V
++
++    return-void
++.end method
++
 +.method public static synthetic $r8$lambda$YXEGHpYaK4LEHW5QTAzo_gRgdX8(Lio/mesalabs/unica/pif/PifActivity;)V
 +    .registers 1
 +
@@ -3251,78 +3103,26 @@ new file mode 100644
 +.method public constructor <init>()V
 +    .registers 2
 +
-+    .line 16
++    .line 17
 +    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 +
-+    .line 17
++    .line 18
 +    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
 +
 +    move-result-object v0
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
-+    .line 18
-+    new-instance v0, Ljava/util/ArrayList;
-+
-+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-+
-+    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->cards:Ljava/util/List;
-+
-+    .line 22
++    .line 21
 +    const-string v0, "Changes are drafts until Save and apply. Applying restarts Play services and Play Store."
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
 +
-+    .line 23
++    .line 22
 +    const-string v0, "Custom"
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
-+    return-void
-+.end method
-+
-+.method private action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-+    .registers 6
-+
-+    .line 99
-+    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+
-+    move-result-object p1
-+
-+    const/16 p2, 0x1c
-+
-+    const/4 v0, 0x1
-+
-+    const-string v1, "\u203a"
-+
-+    invoke-direct {p0, v1, p2, v0}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+
-+    move-result-object p2
-+
-+    const/4 v0, 0x2
-+
-+    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setImportantForAccessibility(I)V
-+
-+    .line 100
-+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v1, -0x2
-+
-+    invoke-direct {v0, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v1, 0x10
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
-+
-+    invoke-virtual {p1, p2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    invoke-direct {p0, p1, p3}, Lio/mesalabs/unica/pif/PifActivity;->clickable(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
-+
-+    .line 101
 +    return-void
 +.end method
 +
@@ -3338,32 +3138,32 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 212
++    .line 170
 +    new-instance v0, Ljava/util/LinkedHashMap;
 +
 +    invoke-direct {v0, p1}, Ljava/util/LinkedHashMap;-><init>(Ljava/util/Map;)V
 +
 +    iget-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
-+    .line 213
-+    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$26;
++    .line 171
++    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$24;
 +
-+    invoke-direct {v1, p0, v0, p1}, Lio/mesalabs/unica/pif/PifActivity$26;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/Map;Ljava/lang/String;)V
++    invoke-direct {v1, p0, v0, p1}, Lio/mesalabs/unica/pif/PifActivity$24;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/Map;Ljava/lang/String;)V
 +
-+    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$27;
++    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$25;
 +
-+    invoke-direct {p1, p0}, Lio/mesalabs/unica/pif/PifActivity$27;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/pif/PifActivity$25;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    invoke-direct {p0, v1, p1}, Lio/mesalabs/unica/pif/PifActivity;->background(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +
-+    .line 224
++    .line 182
 +    return-void
 +.end method
 +
 +.method private background(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +    .registers 5
 +
-+    .line 175
++    .line 133
 +    const/4 v0, 0x1
 +
 +    iput-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
@@ -3372,105 +3172,89 @@ new file mode 100644
 +
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
-+    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$8;
++    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$7;
 +
-+    invoke-direct {v1, p0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity$8;-><init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
++    invoke-direct {v1, p0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity$7;-><init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +
 +    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
 +
-+    .line 176
++    .line 134
 +    return-void
 +.end method
 +
-+.method private clickable(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
-+    .registers 7
++.method private confirmApply()V
++    .registers 4
 +
-+    .line 94
-+    new-instance v0, Landroid/util/TypedValue;
++    .line 120
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
 +
-+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
++    move-result v0
 +
-+    .line 95
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getTheme()Landroid/content/res/Resources$Theme;
++    if-nez v0, :cond_e
 +
-+    move-result-object v1
++    const-string v0, "Native PIF backend unavailable"
 +
-+    const v2, 0x101030e
++    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
 +
-+    const/4 v3, 0x1
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
 +
-+    invoke-virtual {v1, v2, v0, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_1c
-+
-+    iget v1, v0, Landroid/util/TypedValue;->resourceId:I
-+
-+    if-eqz v1, :cond_1c
-+
-+    iget v0, v0, Landroid/util/TypedValue;->resourceId:I
-+
-+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
-+
-+    .line 96
-+    :cond_1c
-+    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
-+
-+    xor-int/2addr v0, v3
-+
-+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setEnabled(Z)V
-+
-+    invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->setFocusable(Z)V
-+
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$30;
-+
-+    invoke-direct {v0, p2}, Lio/mesalabs/unica/pif/PifActivity$30;-><init>(Ljava/lang/Runnable;)V
-+
-+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-+
-+    iget-boolean p2, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
-+
-+    if-eqz p2, :cond_37
-+
-+    const p2, 0x3ee66666    # 0.45f
-+
-+    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setAlpha(F)V
-+
-+    .line 97
-+    :cond_37
 +    return-void
-+.end method
 +
-+.method private color(Ljava/lang/String;I)I
-+    .registers 6
++    .line 121
++    :cond_e
++    :try_start_e
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    .line 164
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getResources()Landroid/content/res/Resources;
++    invoke-static {v0}, Lio/mesalabs/unica/pif/Profile;->validate(Ljava/util/Map;)V
++
++    new-instance v0, Landroid/app/AlertDialog$Builder;
++
++    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++
++    const-string v1, "Apply PIF profile?"
++
++    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object v0
 +
-+    const-string v1, "color"
++    const-string v1, "This replaces the configured profile and restarts Play services and Play Store. A rollback snapshot will be saved. Integrity results are not guaranteed."
 +
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getPackageName()Ljava/lang/String;
++    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 +
-+    move-result-object v2
++    move-result-object v0
 +
-+    invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++    const-string v1, "Apply"
 +
-+    move-result p1
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$0;
 +
-+    if-nez p1, :cond_11
++    invoke-direct {v2, p0}, Lio/mesalabs/unica/pif/PifActivity$0;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
-+    goto :goto_15
++    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 +
-+    :cond_11
-+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->getColor(I)I
++    move-result-object v0
 +
-+    move-result p2
++    const-string v1, "Cancel"
 +
-+    :goto_15
-+    return p2
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
++    :try_end_39
++    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_39} :catch_3a
++
++    goto :goto_3e
++
++    :catch_3a
++    move-exception v0
++
++    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->error(Ljava/lang/Exception;)V
++
++    .line 122
++    :goto_3e
++    return-void
 +.end method
 +
 +.method private current()Ljava/util/LinkedHashMap;
@@ -3491,12 +3275,12 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 32
++    .line 31
 +    new-instance v0, Ljava/util/LinkedHashMap;
 +
 +    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 +
-+    .line 33
++    .line 32
 +    sget-object v1, Lio/mesalabs/unica/pif/Profile;->KEYS:Ljava/util/LinkedHashMap;
 +
 +    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
@@ -3520,10 +3304,10 @@ new file mode 100644
 +
 +    check-cast v2, Ljava/lang/String;
 +
-+    .line 34
++    .line 33
 +    nop
 +
-+    .line 35
++    .line 34
 +    const-string v3, "FINGERPRINT"
 +
 +    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -3539,7 +3323,7 @@ new file mode 100644
 +    :cond_27
 +    const-string v3, "null"
 +
-+    .line 36
++    .line 35
 +    :goto_29
 +    const-string v4, "SECURITY_PATCH"
 +
@@ -3551,7 +3335,7 @@ new file mode 100644
 +
 +    const-string v3, "2026-10-05"
 +
-+    .line 37
++    .line 36
 +    :cond_33
 +    const-string v4, "DEVICE_INITIAL_SDK_INT"
 +
@@ -3563,7 +3347,7 @@ new file mode 100644
 +
 +    const-string v3, "32"
 +
-+    .line 38
++    .line 37
 +    :cond_3d
 +    invoke-static {v2}, Lio/mesalabs/unica/pif/Profile;->flag(Ljava/lang/String;)Z
 +
@@ -3588,7 +3372,7 @@ new file mode 100644
 +    :cond_50
 +    move-object v3, v5
 +
-+    .line 39
++    .line 38
 +    :cond_51
 +    :goto_51
 +    new-instance v4, Ljava/lang/StringBuilder;
@@ -3621,7 +3405,7 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    .line 40
++    .line 39
 +    invoke-static {v2}, Lio/mesalabs/unica/pif/Profile;->flag(Ljava/lang/String;)Z
 +
 +    move-result v4
@@ -3658,14 +3442,14 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    .line 41
++    .line 40
 +    :cond_8c
 +    invoke-virtual {v0, v2, v3}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 42
++    .line 41
 +    goto/16 :goto_f
 +
-+    .line 43
++    .line 42
 +    :cond_91
 +    return-object v0
 +.end method
@@ -3673,25 +3457,25 @@ new file mode 100644
 +.method private devices()V
 +    .registers 3
 +
-+    .line 178
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$2;
++    .line 136
++    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$1;
 +
-+    invoke-direct {v0}, Lio/mesalabs/unica/pif/PifActivity$2;-><init>()V
++    invoke-direct {v0}, Lio/mesalabs/unica/pif/PifActivity$1;-><init>()V
 +
-+    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$3;
++    new-instance v1, Lio/mesalabs/unica/pif/PifActivity$2;
 +
-+    invoke-direct {v1, p0}, Lio/mesalabs/unica/pif/PifActivity$3;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-direct {v1, p0}, Lio/mesalabs/unica/pif/PifActivity$2;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->background(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +
-+    .line 190
++    .line 148
 +    return-void
 +.end method
 +
 +.method private dp(I)I
 +    .registers 3
 +
-+    .line 24
++    .line 23
 +    int-to-float p1, p1
 +
 +    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getResources()Landroid/content/res/Resources;
@@ -3713,593 +3497,855 @@ new file mode 100644
 +    return p1
 +.end method
 +
-+.method private draw()V
-+    .registers 11
++.method private drafted()Z
++    .registers 4
 +
-+    .line 115
-+    const-string v0, "true"
++    .line 63
++    const/4 v0, 0x1
 +
-+    const-string v1, "null"
++    :try_start_1
++    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->isFinishing()Z
++    invoke-static {v1}, Lio/mesalabs/unica/pif/Profile;->format(Ljava/util/Map;)Ljava/lang/String;
 +
-+    move-result v2
++    move-result-object v1
 +
-+    if-nez v2, :cond_233
-+
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->isDestroyed()Z
-+
-+    move-result v2
-+
-+    if-eqz v2, :cond_12
-+
-+    goto/16 :goto_233
-+
-+    .line 116
-+    :cond_12
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity;->cards:Ljava/util/List;
-+
-+    invoke-interface {v2}, Ljava/util/List;->clear()V
-+
-+    new-instance v2, Landroid/widget/ScrollView;
-+
-+    invoke-direct {v2, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
-+
-+    new-instance v3, Landroid/widget/LinearLayout;
-+
-+    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-+
-+    iput-object v3, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    const/4 v4, 0x1
-+
-+    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    const/16 v5, 0xc
-+
-+    invoke-direct {p0, v5}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v6
-+
-+    invoke-direct {p0, v5}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v7
-+
-+    invoke-direct {p0, v5}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v5
-+
-+    const/16 v8, 0x18
-+
-+    invoke-direct {p0, v8}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v9
-+
-+    invoke-virtual {v3, v6, v7, v5, v9}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
-+
-+    invoke-virtual {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->setContentView(Landroid/view/View;)V
-+
-+    .line 117
-+    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$18;
-+
-+    invoke-direct {v3}, Lio/mesalabs/unica/pif/PifActivity$18;-><init>()V
-+
-+    invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
-+
-+    .line 118
-+    const/16 v2, 0x20
-+
-+    const/4 v3, 0x0
-+
-+    const-string v5, "Play Integrity Fix"
-+
-+    invoke-direct {p0, v5, v2, v3}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+
-+    move-result-object v2
-+
-+    const/4 v3, 0x0
-+
-+    invoke-virtual {v2, v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
-+
-+    .line 119
-+    invoke-direct {p0, v8}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    const/16 v4, 0x1c
-+
-+    invoke-direct {p0, v4}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v6
-+
-+    invoke-direct {p0, v8}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v7
-+
-+    invoke-direct {p0, v4}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v4
-+
-+    invoke-virtual {v2, v3, v6, v7, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    iget-object v3, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-+
-+    .line 120
-+    const-string v2, "Current profile"
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
-+
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
-+
-+    .line 122
-+    :try_start_81
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
 +
 +    move-result-object v2
 +
-+    .line 123
-+    const-string v3, "FINGERPRINT"
++    invoke-static {v2}, Lio/mesalabs/unica/pif/Profile;->format(Ljava/util/Map;)Ljava/lang/String;
 +
-+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    move-result-object v2
 +
-+    move-result-object v3
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    check-cast v3, Ljava/lang/String;
++    move-result v1
++    :try_end_13
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_13} :catch_15
 +
-+    const-string v4, "[/:]"
++    xor-int/2addr v0, v1
 +
-+    const/4 v6, -0x1
++    return v0
 +
-+    invoke-virtual {v3, v4, v6}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
++    :catch_15
++    move-exception v1
 +
-+    move-result-object v3
++    return v0
++.end method
 +
-+    .line 124
-+    const-string v4, "DEVICE"
++.method private draw()V
++    .registers 17
 +
-+    invoke-interface {v2, v4}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    .line 65
++    move-object/from16 v1, p0
++
++    const-string v0, "true"
++
++    const-string v2, "null"
++
++    const-string v3, "ROM default"
++
++    invoke-virtual {v1}, Lio/mesalabs/unica/pif/PifActivity;->isFinishing()Z
++
++    move-result v4
++
++    if-nez v4, :cond_2c7
++
++    invoke-virtual {v1}, Lio/mesalabs/unica/pif/PifActivity;->isDestroyed()Z
++
++    move-result v4
++
++    if-eqz v4, :cond_16
++
++    goto/16 :goto_2c7
++
++    .line 66
++    :cond_16
++    invoke-direct {v1}, Lio/mesalabs/unica/pif/PifActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
 +    move-result-object v4
 +
-+    check-cast v4, Ljava/lang/String;
++    const-string v5, "Play Integrity Fix"
 +
-+    const-string v6, "MODEL"
++    const/4 v6, 0x0
 +
-+    invoke-interface {v2, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v4, v5, v6}, Lio/mesalabs/unica/m3e/M3;->scaffold(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
++
++    move-result-object v5
++
++    .line 68
++    iget v6, v4, Lio/mesalabs/unica/m3e/M3;->pc:I
++
++    const/high16 v7, 0x42000000    # 32.0f
++
++    invoke-virtual {v4, v6, v7}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
 +
 +    move-result-object v6
 +
-+    check-cast v6, Ljava/lang/String;
++    invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 125
-+    invoke-virtual {v4, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    .line 69
++    const-string v7, "Profile unavailable"
++
++    .line 71
++    const/16 v8, 0x8
++
++    const/4 v9, 0x2
++
++    const/4 v10, 0x1
++
++    const/4 v11, 0x0
++
++    :try_start_33
++    invoke-direct {v1}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
++
++    move-result-object v12
++
++    .line 72
++    const-string v13, "FINGERPRINT"
++
++    invoke-interface {v12, v13}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v13
++
++    check-cast v13, Ljava/lang/String;
++
++    const-string v14, "[/:]"
++
++    const/4 v15, -0x1
++
++    invoke-virtual {v13, v14, v15}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
++
++    move-result-object v13
++
++    .line 73
++    const-string v14, "DEVICE"
++
++    invoke-interface {v12, v14}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v14
++
++    check-cast v14, Ljava/lang/String;
++
++    const-string v15, "MODEL"
++
++    invoke-interface {v12, v15}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v15
++
++    check-cast v15, Ljava/lang/String;
++    :try_end_56
++    .catch Ljava/lang/Exception; {:try_start_33 .. :try_end_56} :catch_e2
++
++    .line 74
++    :try_start_56
++    invoke-virtual {v14, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result v7
 +
-+    const/4 v8, 0x2
++    if-nez v7, :cond_62
 +
-+    const/16 v9, 0x8
-+
-+    if-nez v7, :cond_b3
-+
-+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
++    invoke-virtual {v14}, Ljava/lang/String;->isEmpty()Z
 +
 +    move-result v7
 +
-+    if-eqz v7, :cond_cb
++    if-eqz v7, :cond_7a
 +
-+    :cond_b3
-+    array-length v7, v3
++    :cond_62
++    array-length v7, v13
 +
-+    if-ne v7, v9, :cond_cb
++    if-ne v7, v8, :cond_7a
 +
-+    new-instance v4, Ljava/lang/StringBuilder;
++    new-instance v7, Ljava/lang/StringBuilder;
 +
-+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
++    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    aget-object v7, v3, v8
++    aget-object v14, v13, v9
 +
-+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    move-result-object v4
++    move-result-object v7
 +
-+    const-string v7, " (automatic)"
++    const-string v14, " (automatic)"
 +
-+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    move-result-object v4
++    move-result-object v7
 +
-+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +
-+    move-result-object v4
++    move-result-object v14
 +
-+    .line 126
-+    :cond_cb
-+    invoke-virtual {v6, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    .line 75
++    :cond_7a
++    invoke-virtual {v15, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result v1
++    move-result v2
 +
-+    if-nez v1, :cond_d7
++    if-nez v2, :cond_89
 +
-+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
++    invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
 +
-+    move-result v1
++    move-result v2
 +
-+    if-eqz v1, :cond_ea
++    if-eqz v2, :cond_87
++
++    goto :goto_89
++
++    :cond_87
++    move-object v7, v15
++
++    goto :goto_9c
++
++    :cond_89
++    :goto_89
++    array-length v2, v13
++
++    if-ne v2, v8, :cond_99
++
++    aget-object v2, v13, v9
++
++    const-string v7, "bluejay"
++
++    invoke-virtual {v2, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_99
++
++    const-string v2, "Pixel 6a (automatic)"
++
++    goto :goto_9b
++
++    :cond_99
++    const-string v2, "Not overridden"
++    :try_end_9b
++    .catch Ljava/lang/Exception; {:try_start_56 .. :try_end_9b} :catch_de
++
++    :goto_9b
++    move-object v7, v2
++
++    .line 76
++    :goto_9c
++    :try_start_9c
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    const-string v13, " \u00b7 patch "
++
++    invoke-virtual {v2, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    const-string v13, "SECURITY_PATCH"
++
++    invoke-interface {v12, v13}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v12
++
++    check-cast v12, Ljava/lang/String;
++
++    invoke-virtual {v2, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v2
++
++    .line 77
++    const-string v12, "persist.sys.unica.pif"
++
++    invoke-static {v12, v0}, Lio/mesalabs/unica/pif/PifActivity;->property(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v12
++
++    invoke-virtual {v0, v12}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v12
++    :try_end_c5
++    .catch Ljava/lang/Exception; {:try_start_9c .. :try_end_c5} :catch_e2
++
++    :try_start_c5
++    const-string v0, "persist.sys.pif.version"
++
++    invoke-static {v0, v3}, Lio/mesalabs/unica/pif/PifActivity;->property(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v13
++    :try_end_cb
++    .catch Ljava/lang/Exception; {:try_start_c5 .. :try_end_cb} :catch_dc
++
++    .line 78
++    :try_start_cb
++    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v0
++    :try_end_cf
++    .catch Ljava/lang/Exception; {:try_start_cb .. :try_end_cf} :catch_d9
++
++    if-eqz v0, :cond_d2
++
++    goto :goto_d3
++
++    :cond_d2
++    move-object v3, v13
++
++    .line 79
++    :goto_d3
++    if-eqz v12, :cond_d7
++
++    move v0, v11
++
++    goto :goto_d8
 +
 +    :cond_d7
-+    array-length v1, v3
++    move v0, v9
 +
-+    if-ne v1, v9, :cond_e7
-+
-+    aget-object v1, v3, v8
-+
-+    const-string v3, "bluejay"
-+
-+    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_e7
-+
-+    const-string v1, "Pixel 6a (automatic)"
-+
++    .line 80
++    :goto_d8
 +    goto :goto_e9
 +
-+    :cond_e7
-+    const-string v1, "Not overridden"
-+
-+    :goto_e9
-+    move-object v6, v1
-+
-+    .line 127
-+    :cond_ea
-+    new-instance v1, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v3, "Device: "
-+
-+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    const-string v3, "\nSecurity patch: "
-+
-+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    const-string v3, "SECURITY_PATCH"
-+
-+    invoke-interface {v2, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    move-result-object v2
-+
-+    check-cast v2, Ljava/lang/String;
-+
-+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v1
-+
-+    invoke-direct {p0, v6, v1}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+
-+    .line 128
-+    new-instance v1, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v2, "persist.sys.unica.pif"
-+
-+    invoke-static {v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->property(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_126
-+
-+    const-string v0, "On"
-+
-+    goto :goto_128
-+
-+    :cond_126
-+    const-string v0, "Off"
-+
-+    :goto_128
-+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v0
-+
-+    const-string v1, " \u00b7 "
-+
-+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v0
-+
-+    const-string v1, "persist.sys.pif.version"
-+
-+    const-string v2, "ROM default"
-+
-+    invoke-static {v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->property(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v0
-+
-+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    invoke-direct {p0, v5, v0}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+    :try_end_145
-+    .catch Ljava/lang/Exception; {:try_start_81 .. :try_end_145} :catch_146
-+
-+    .line 129
-+    goto :goto_150
-+
-+    :catch_146
++    :catch_d9
 +    move-exception v0
 +
-+    const-string v1, "Profile unavailable"
++    move-object v3, v13
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->message(Ljava/lang/Exception;)Ljava/lang/String;
++    goto :goto_e4
++
++    :catch_dc
++    move-exception v0
++
++    goto :goto_e4
++
++    :catch_de
++    move-exception v0
++
++    move v12, v10
++
++    move-object v7, v15
++
++    goto :goto_e4
++
++    :catch_e2
++    move-exception v0
++
++    move v12, v10
++
++    :goto_e4
++    invoke-direct {v1, v0}, Lio/mesalabs/unica/pif/PifActivity;->message(Ljava/lang/Exception;)Ljava/lang/String;
++
++    move-result-object v2
++
++    move v0, v10
++
++    .line 81
++    :goto_e9
++    new-instance v13, Landroid/widget/LinearLayout;
++
++    invoke-direct {v13, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++
++    invoke-virtual {v13, v10}, Landroid/widget/LinearLayout;->setOrientation(I)V
++
++    .line 82
++    const/high16 v14, 0x41500000    # 13.0f
++
++    iget v15, v4, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    const-string v8, "Current profile"
++
++    invoke-virtual {v4, v8, v14, v15, v11}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v8
++
++    invoke-virtual {v13, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 83
++    const/high16 v8, 0x41b00000    # 22.0f
++
++    iget v14, v4, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    invoke-virtual {v4, v7, v8, v14, v10}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v7
++
++    invoke-virtual {v13, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 84
++    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
++
++    move-result v7
++
++    const/high16 v8, 0x41600000    # 14.0f
++
++    if-nez v7, :cond_11a
++
++    iget v7, v4, Lio/mesalabs/unica/m3e/M3;->onPc:I
++
++    invoke-virtual {v4, v2, v8, v7, v11}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    invoke-virtual {v13, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 85
++    :cond_11a
++    new-array v2, v9, [Landroid/view/View;
++
++    const/high16 v7, 0x42500000    # 52.0f
++
++    invoke-virtual {v4, v0, v7}, Lio/mesalabs/unica/m3e/M3;->badge(IF)Landroid/widget/FrameLayout;
 +
 +    move-result-object v0
 +
-+    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
++    aput-object v0, v2, v11
 +
-+    .line 130
-+    :goto_150
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$19;
++    aput-object v13, v2, v10
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$19;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    const/16 v0, 0x10
 +
-+    const-string v1, "View current configuration"
++    invoke-virtual {v4, v0, v2}, Lio/mesalabs/unica/m3e/M3;->line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
 +
-+    const-string v2, "Fingerprint and configured properties"
++    move-result-object v2
 +
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 131
-+    const-string v0, "Configured values are shown here. Automatic identity fields follow the fingerprint. Activation and Integrity results require device testing."
++    .line 86
++    invoke-virtual {v13}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->footnote(Ljava/lang/String;)V
++    move-result-object v2
 +
-+    .line 132
-+    const-string v0, "Pixel profile"
++    check-cast v2, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
++    const/high16 v7, 0x3f800000    # 1.0f
 +
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
++    iput v7, v2, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 +
-+    .line 133
-+    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++    invoke-virtual {v13}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 +
-+    if-eqz v0, :cond_170
++    move-result-object v2
 +
-+    const-string v0, "Working\u2026"
++    iput v11, v2, Landroid/view/ViewGroup$LayoutParams;->width:I
 +
-+    goto :goto_172
++    .line 87
++    new-array v2, v9, [Landroid/view/View;
 +
-+    :cond_170
-+    const-string v0, "Choose Pixel device"
++    if-eqz v12, :cond_146
 +
-+    :goto_172
-+    new-instance v1, Ljava/lang/StringBuilder;
++    const-string v7, "PIF on"
 +
-+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++    goto :goto_148
 +
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
++    :cond_146
++    const-string v7, "PIF off"
 +
-+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :goto_148
++    const/4 v12, 0x5
 +
-+    move-result-object v1
++    invoke-virtual {v4, v7, v12}, Lio/mesalabs/unica/m3e/M3;->chip(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    const-string v2, "\nFetch using Autopif or GitHub"
++    move-result-object v7
 +
-+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    aput-object v7, v2, v11
 +
-+    move-result-object v1
++    new-instance v7, Ljava/lang/StringBuilder;
 +
-+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    move-result-object v1
++    const-string v13, "Source \u00b7 "
 +
-+    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$20;
++    invoke-virtual {v7, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    invoke-direct {v2, p0}, Lio/mesalabs/unica/pif/PifActivity$20;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    move-result-object v7
 +
-+    invoke-direct {p0, v0, v1, v2}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    invoke-virtual {v7, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    .line 134
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$21;
++    move-result-object v3
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$21;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +
-+    const-string v1, "Edit PIF properties"
++    move-result-object v3
 +
-+    const-string v2, "Add or change supported profile values"
++    invoke-virtual {v4, v3, v12}, Lio/mesalabs/unica/m3e/M3;->chip(Ljava/lang/String;I)Landroid/widget/TextView;
 +
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    move-result-object v3
 +
-+    .line 135
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
++    aput-object v3, v2, v10
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->footnote(Ljava/lang/String;)V
++    const/16 v3, 0x8
 +
-+    .line 136
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
++    invoke-virtual {v4, v3, v2}, Lio/mesalabs/unica/m3e/M3;->line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
++
++    move-result-object v2
++
++    invoke-virtual {v4, v6, v2, v0}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 88
++    iget-boolean v2, v1, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++
++    if-eqz v2, :cond_178
++
++    const-string v2, "Working\u2026"
++
++    goto :goto_17a
++
++    :cond_178
++    const-string v2, "Choose Pixel device"
++
++    :goto_17a
++    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$17;
++
++    invoke-direct {v3, v1}, Lio/mesalabs/unica/pif/PifActivity$17;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++
++    invoke-virtual {v4, v2, v11, v11, v3}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    .line 89
++    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$18;
++
++    invoke-direct {v3, v1}, Lio/mesalabs/unica/pif/PifActivity$18;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++
++    const-string v7, "Edit values"
++
++    const/4 v13, 0x6
++
++    invoke-virtual {v4, v7, v13, v11, v3}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v3
++
++    .line 90
++    iget-boolean v7, v1, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++
++    if-eqz v7, :cond_19f
++
++    invoke-virtual {v2, v11}, Landroid/widget/TextView;->setEnabled(Z)V
++
++    invoke-virtual {v3, v11}, Landroid/widget/TextView;->setEnabled(Z)V
++
++    const v7, 0x3ee66666    # 0.45f
++
++    invoke-virtual {v3, v7}, Landroid/widget/TextView;->setAlpha(F)V
++
++    .line 91
++    :cond_19f
++    new-array v7, v9, [F
++
++    fill-array-data v7, :array_2c8
++
++    new-array v13, v9, [Landroid/widget/TextView;
++
++    aput-object v2, v13, v11
++
++    aput-object v3, v13, v10
++
++    invoke-virtual {v4, v7, v13}, Lio/mesalabs/unica/m3e/M3;->buttonGroup([F[Landroid/widget/TextView;)Landroid/widget/LinearLayout;
++
++    move-result-object v2
++
++    invoke-virtual {v4, v6, v2, v0}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 93
++    invoke-direct {v1}, Lio/mesalabs/unica/pif/PifActivity;->drafted()Z
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_1ab
++    if-eqz v0, :cond_260
++
++    .line 94
++    iget v0, v4, Lio/mesalabs/unica/m3e/M3;->tc:I
++
++    const/high16 v2, 0x41e00000    # 28.0f
++
++    invoke-virtual {v4, v0, v2}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object v0
++
++    const/16 v2, 0xc
++
++    invoke-virtual {v4, v5, v0, v2}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 95
++    new-array v3, v9, [Landroid/view/View;
++
++    iget v6, v4, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    const/high16 v7, 0x41c00000    # 24.0f
++
++    const-string v13, "doc"
++
++    invoke-virtual {v4, v13, v6, v7}, Lio/mesalabs/unica/m3e/M3;->iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++
++    move-result-object v6
++
++    aput-object v6, v3, v11
++
++    new-instance v6, Ljava/lang/StringBuilder;
++
++    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v7, "Draft: "
++
++    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    iget-object v7, v1, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
++
++    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    const-string v7, " \u00b7 not applied"
++
++    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v6
++
++    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v6
++
++    const/high16 v7, 0x41800000    # 16.0f
++
++    iget v13, v4, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    invoke-virtual {v4, v6, v7, v13, v10}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v6
++
++    aput-object v6, v3, v10
++
++    invoke-virtual {v4, v2, v3}, Lio/mesalabs/unica/m3e/M3;->line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
++
++    move-result-object v2
++
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 96
++    const-string v2, "Applying restarts Play services and Play Store and saves a rollback."
++
++    iget v3, v4, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    invoke-virtual {v4, v2, v8, v3, v11}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    const/high16 v3, 0x42100000    # 36.0f
++
++    invoke-virtual {v4, v3}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v3
++
++    const/high16 v6, 0x40800000    # 4.0f
++
++    invoke-virtual {v4, v6}, Lio/mesalabs/unica/m3e/M3;->dp(F)I
++
++    move-result v6
++
++    invoke-virtual {v2, v3, v6, v11, v11}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 97
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$19;
++
++    invoke-direct {v2, v1}, Lio/mesalabs/unica/pif/PifActivity$19;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++
++    const-string v3, "View draft"
++
++    const/4 v6, 0x3
++
++    invoke-virtual {v4, v3, v6, v11, v2}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    iget v3, v4, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 98
++    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$20;
++
++    invoke-direct {v3, v1}, Lio/mesalabs/unica/pif/PifActivity$20;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++
++    const-string v7, "Discard"
++
++    invoke-virtual {v4, v7, v6, v11, v3}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v3
++
++    iget v6, v4, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 99
++    new-array v6, v9, [Landroid/view/View;
++
++    aput-object v2, v6, v11
++
++    aput-object v3, v6, v10
++
++    const/4 v2, 0x4
++
++    invoke-virtual {v4, v2, v6}, Lio/mesalabs/unica/m3e/M3;->line(I[Landroid/view/View;)Landroid/widget/LinearLayout;
++
++    move-result-object v2
++
++    const/16 v3, 0x8
++
++    invoke-virtual {v4, v0, v2, v3}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 100
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$21;
++
++    invoke-direct {v2, v1}, Lio/mesalabs/unica/pif/PifActivity$21;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++
++    const-string v3, "Save and apply"
++
++    invoke-virtual {v4, v3, v12, v10, v2}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    iget-boolean v3, v1, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++
++    if-eqz v3, :cond_25b
++
++    invoke-virtual {v2, v11}, Landroid/widget/TextView;->setEnabled(Z)V
++
++    .line 101
++    :cond_25b
++    const/16 v3, 0x8
++
++    invoke-virtual {v4, v0, v2, v3}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 103
++    :cond_260
++    iget-object v0, v1, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
++
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
++
++    .line 104
++    invoke-direct {v1}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
++
++    move-result v0
++
++    if-nez v0, :cond_270
 +
 +    const-string v0, "Native configuration controls require the dm3q SDK 37 PIF backend."
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->footnote(Ljava/lang/String;)V
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    .line 137
-+    :cond_1ab
++    .line 105
++    :cond_270
 +    const-string v0, "Spoof configuration"
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->header(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
++    invoke-virtual {v4, v5}, Lio/mesalabs/unica/m3e/M3;->group(Landroid/view/ViewGroup;)Lio/mesalabs/unica/m3e/M3$Group;
 +
-+    .line 138
-+    const-string v0, "Override the device identity used by Play services"
++    move-result-object v0
 +
-+    const-string v1, "spoofBuild"
++    .line 106
++    const-string v2, "Change the device identity Play services sees"
 +
-+    const-string v2, "Spoof Build"
++    const-string v3, "spoofBuild"
 +
-+    invoke-direct {p0, v2, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    const-string v6, "Spoof Build"
 +
-+    .line 139
-+    const-string v0, "Also override Play Store identity; requires Spoof Build"
++    invoke-direct {v1, v0, v6, v2, v3}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    const-string v1, "spoofVendingBuild"
++    .line 107
++    const-string v2, "Needs Spoof Build"
 +
-+    const-string v2, "Spoof Build \u00b7 Play Store"
++    const-string v3, "spoofVendingBuild"
 +
-+    invoke-direct {p0, v2, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    const-string v6, "Also for Play Store"
 +
-+    .line 140
-+    const-string v0, "Override native properties in Play services"
++    invoke-direct {v1, v0, v6, v2, v3}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    const-string v1, "spoofProps"
++    .line 108
++    const-string v2, "Change native properties in Play services"
 +
-+    const-string v2, "Spoof Props"
++    const-string v3, "spoofProps"
 +
-+    invoke-direct {p0, v2, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    const-string v6, "Spoof Props"
 +
-+    .line 141
++    invoke-direct {v1, v0, v6, v2, v3}, Lio/mesalabs/unica/pif/PifActivity;->toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 109
 +    const-string v0, "Play Store is excluded while its switch is off."
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->footnote(Ljava/lang/String;)V
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    .line 142
-+    const-string v0, "Additional options"
++    .line 110
++    const-string v0, "History"
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->header(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
++    invoke-virtual {v4, v5}, Lio/mesalabs/unica/m3e/M3;->group(Landroid/view/ViewGroup;)Lio/mesalabs/unica/m3e/M3$Group;
 +
-+    .line 143
-+    const-string v0, "Spoof Provider"
++    move-result-object v0
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->unavailable(Ljava/lang/String;)V
++    .line 111
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$22;
 +
-+    const-string v0, "Spoof Signature"
++    invoke-direct {v2, v1}, Lio/mesalabs/unica/pif/PifActivity$22;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->unavailable(Ljava/lang/String;)V
++    const-string v3, "Restore previous profile"
 +
-+    const-string v0, "Spoof SDK \u00b7 Play Store"
++    const-string v6, "The profile saved before the last apply"
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->unavailable(Ljava/lang/String;)V
++    invoke-virtual {v4, v0, v3, v6, v2}, Lio/mesalabs/unica/m3e/M3;->action(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Lio/mesalabs/unica/m3e/M3$Row;
 +
-+    .line 144
-+    const-string v0, "These options are unavailable in the ROM PIF backend. Existing keybox handling is preserved."
++    move-result-object v2
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->footnote(Ljava/lang/String;)V
++    iget-boolean v3, v1, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
 +
-+    .line 145
-+    const-string v0, "Apply profile"
++    xor-int/2addr v3, v10
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
++    invoke-virtual {v2, v3}, Lio/mesalabs/unica/m3e/M3$Row;->enabled(Z)Lio/mesalabs/unica/m3e/M3$Row;
 +
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
++    .line 112
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$23;
 +
-+    .line 146
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$22;
++    invoke-direct {v2, v1}, Lio/mesalabs/unica/pif/PifActivity$23;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$22;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    const-string v1, "View current configuration"
 +
-+    const-string v1, "View draft"
++    const-string v3, "Fingerprint and configured values"
 +
-+    const-string v2, "Review your changes before applying"
++    invoke-virtual {v4, v0, v1, v3, v2}, Lio/mesalabs/unica/m3e/M3;->action(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Lio/mesalabs/unica/m3e/M3$Row;
 +
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
++    .line 113
++    const-string v0, "Provider, Signature and SDK spoofing aren\'t available in the ROM backend. Keybox handling is unchanged."
 +
-+    .line 147
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$23;
++    invoke-virtual {v4, v5, v0}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$23;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+
-+    const-string v1, "Save and apply"
-+
-+    const-string v2, "Restart Play services and Play Store"
-+
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-+
-+    .line 148
-+    const-string v0, "Restore and refresh"
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->section(Ljava/lang/String;)V
-+
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->group()V
-+
-+    .line 149
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$24;
-+
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$24;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+
-+    const-string v1, "Restore previous configuration"
-+
-+    const-string v2, "Return to the profile saved before the last apply"
-+
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-+
-+    .line 150
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$25;
-+
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$25;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+
-+    const-string v1, "Discard draft / refresh"
-+
-+    const-string v2, "Reload the current configured properties"
-+
-+    invoke-direct {p0, v1, v2, v0}, Lio/mesalabs/unica/pif/PifActivity;->action(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)V
-+
-+    .line 151
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->style()V
-+
-+    .line 152
++    .line 114
 +    return-void
 +
-+    .line 115
-+    :cond_233
-+    :goto_233
++    .line 65
++    :cond_2c7
++    :goto_2c7
 +    return-void
++
++    :array_2c8
++    .array-data 4
++        0x3fa66666    # 1.3f
++        0x3f800000    # 1.0f
++    .end array-data
 +.end method
 +
 +.method private edit()V
 +    .registers 6
 +
-+    .line 167
++    .line 125
 +    new-instance v0, Landroid/widget/EditText;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
@@ -4354,14 +4400,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setInputType(I)V
 +
-+    .line 168
++    .line 126
 +    new-instance v1, Landroid/widget/ScrollView;
 +
 +    invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 +
 +    invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 +
-+    .line 169
++    .line 127
 +    new-instance v2, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -4400,23 +4446,23 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 170
-+    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$9;
++    .line 128
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$12;
 +
-+    invoke-direct {v2, p0, v1, v0}, Lio/mesalabs/unica/pif/PifActivity$9;-><init>(Lio/mesalabs/unica/pif/PifActivity;Landroid/app/AlertDialog;Landroid/widget/EditText;)V
++    invoke-direct {v2, p0, v1, v0}, Lio/mesalabs/unica/pif/PifActivity$12;-><init>(Lio/mesalabs/unica/pif/PifActivity;Landroid/app/AlertDialog;Landroid/widget/EditText;)V
 +
 +    invoke-virtual {v1, v2}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
 +
 +    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 +
-+    .line 171
++    .line 129
 +    return-void
 +.end method
 +
 +.method private error(Ljava/lang/Exception;)V
 +    .registers 4
 +
-+    .line 60
++    .line 59
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4460,7 +4506,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 192
++    .line 150
 +    if-nez p3, :cond_13
 +
 +    new-instance p3, Ljava/security/SecureRandom;
@@ -4479,7 +4525,7 @@ new file mode 100644
 +
 +    add-int/lit8 p3, p3, 0x1
 +
-+    .line 193
++    .line 151
 +    :cond_13
 +    invoke-interface {p1, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
@@ -4493,158 +4539,42 @@ new file mode 100644
 +
 +    check-cast p2, Ljava/lang/String;
 +
-+    .line 194
-+    new-instance p3, Lio/mesalabs/unica/pif/PifActivity$4;
++    .line 152
++    new-instance p3, Lio/mesalabs/unica/pif/PifActivity$3;
 +
-+    invoke-direct {p3, p4, p1, p2}, Lio/mesalabs/unica/pif/PifActivity$4;-><init>(ZLjava/lang/String;Ljava/lang/String;)V
++    invoke-direct {p3, p4, p1, p2}, Lio/mesalabs/unica/pif/PifActivity$3;-><init>(ZLjava/lang/String;Ljava/lang/String;)V
 +
-+    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$5;
++    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$4;
 +
-+    invoke-direct {p2, p0, p1, p4}, Lio/mesalabs/unica/pif/PifActivity$5;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;Z)V
++    invoke-direct {p2, p0, p1, p4}, Lio/mesalabs/unica/pif/PifActivity$4;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;Z)V
 +
 +    invoke-direct {p0, p3, p2}, Lio/mesalabs/unica/pif/PifActivity;->background(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +
-+    .line 202
++    .line 160
 +    return-void
 +.end method
 +
-+.method private footnote(Ljava/lang/String;)V
-+    .registers 6
++.method private kit()Lio/mesalabs/unica/m3e/M3;
++    .registers 2
 +
-+    .line 71
-+    const/16 v0, 0xe
++    .line 61
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
-+    const/4 v1, 0x1
++    if-nez v0, :cond_b
 +
-+    invoke-direct {p0, p1, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
++    new-instance v0, Lio/mesalabs/unica/m3e/M3;
 +
-+    move-result-object p1
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/m3e/M3;-><init>(Landroid/app/Activity;)V
 +
-+    const/16 v0, 0x18
++    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v0
-+
-+    const/4 v3, 0x0
-+
-+    invoke-virtual {p1, v1, v3, v2, v0}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-+
-+    .line 72
-+    return-void
-+.end method
-+
-+.method private group()V
-+    .registers 4
-+
-+    .line 74
-+    new-instance v0, Landroid/widget/LinearLayout;
-+
-+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-+
-+    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    const/4 v1, 0x1
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
-+
-+    .line 75
-+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v1, -0x1
-+
-+    const/4 v2, -0x2
-+
-+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v1, 0xc
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-+
-+    .line 76
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->cards:Ljava/util/List;
-+
-+    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-+
-+    .line 77
-+    return-void
-+.end method
-+
-+.method private label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+    .registers 5
-+
-+    .line 63
-+    new-instance v0, Landroid/widget/TextView;
-+
-+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-+
-+    int-to-float p1, p2
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
-+
-+    .line 64
-+    if-eqz p3, :cond_12
-+
-+    const p1, 0x1010038
-+
-+    goto :goto_15
-+
-+    :cond_12
-+    const p1, 0x1010036
-+
-+    :goto_15
-+    invoke-direct {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->themeColor(I)I
-+
-+    move-result p1
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
-+
-+    .line 65
-+    const/4 p1, 0x1
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBreakStrategy(I)V
++    :cond_b
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
 +    return-object v0
 +.end method
 +
-+.method static synthetic lambda$clickable$2(Ljava/lang/Runnable;Landroid/view/View;)V
-+    .registers 2
-+
-+    .line 96
-+    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
-+
-+    return-void
-+.end method
-+
-+.method static synthetic lambda$devices$16()Ljava/lang/Object;
++.method static synthetic lambda$devices$12()Ljava/lang/Object;
 +    .registers 2
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -4652,7 +4582,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 178
++    .line 136
 +    new-instance v0, Lorg/json/JSONArray;
 +
 +    const-string v1, "device_list.json"
@@ -4666,10 +4596,10 @@ new file mode 100644
 +    return-object v0
 +.end method
 +
-+.method static synthetic lambda$devices$17([ILandroid/content/DialogInterface;I)V
++.method static synthetic lambda$devices$13([ILandroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 185
++    .line 143
 +    const/4 p1, 0x0
 +
 +    aput p2, p0, p1
@@ -4677,32 +4607,7 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$draw$5(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
-+    .registers 6
-+
-+    .line 117
-+    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
-+
-+    move-result v0
-+
-+    invoke-virtual {p1, v0}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
-+
-+    move-result-object v0
-+
-+    iget v1, v0, Landroid/graphics/Insets;->left:I
-+
-+    iget v2, v0, Landroid/graphics/Insets;->top:I
-+
-+    iget v3, v0, Landroid/graphics/Insets;->right:I
-+
-+    iget v0, v0, Landroid/graphics/Insets;->bottom:I
-+
-+    invoke-virtual {p0, v1, v2, v3, v0}, Landroid/view/View;->setPadding(IIII)V
-+
-+    return-object p1
-+.end method
-+
-+.method static synthetic lambda$fetchSelected$21(ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++.method static synthetic lambda$fetchSelected$17(ZLjava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 +    .registers 4
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -4710,7 +4615,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 194
++    .line 152
 +    if-eqz p0, :cond_7
 +
 +    invoke-static {p1, p2}, Lio/mesalabs/unica/pif/AutoPif;->fetch(Ljava/lang/String;Ljava/lang/String;)Lio/mesalabs/unica/pif/AutoPif$Result;
@@ -4764,25 +4669,10 @@ new file mode 100644
 +    return-object p0
 +.end method
 +
-+.method static synthetic lambda$toggle$4(Landroid/widget/Switch;)V
-+    .registers 2
-+
-+    .line 108
-+    invoke-virtual {p0}, Landroid/widget/Switch;->isChecked()Z
-+
-+    move-result v0
-+
-+    xor-int/lit8 v0, v0, 0x1
-+
-+    invoke-virtual {p0, v0}, Landroid/widget/Switch;->setChecked(Z)V
-+
-+    return-void
-+.end method
-+
 +.method private message(Ljava/lang/Exception;)Ljava/lang/String;
 +    .registers 3
 +
-+    .line 59
++    .line 58
 +    nop
 +
 +    :goto_1
@@ -4828,7 +4718,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 26
++    .line 25
 +    const-string v0, "android.os.SemSystemProperties"
 +
 +    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -4880,7 +4770,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 29
++    .line 28
 +    const-string v0, "android.os.SemSystemProperties"
 +
 +    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -4917,14 +4807,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    .line 30
++    .line 29
 +    return-void
 +.end method
 +
 +.method private restart()Ljava/lang/String;
 +    .registers 6
 +
-+    .line 226
++    .line 184
 +    :try_start_0
 +    const-string v0, "io.mesalabs.unica.settings.pif.PIFUtils"
 +
@@ -4962,7 +4852,7 @@ new file mode 100644
 +
 +    return-object v0
 +
-+    .line 227
++    .line 185
 +    :catch_1f
 +    move-exception v0
 +
@@ -5000,7 +4890,7 @@ new file mode 100644
 +.method private restore()V
 +    .registers 5
 +
-+    .line 230
++    .line 188
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->getPreferences(I)Landroid/content/SharedPreferences;
@@ -5025,7 +4915,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 231
++    .line 189
 +    :cond_16
 +    new-instance v1, Landroid/app/AlertDialog$Builder;
 +
@@ -5049,9 +4939,9 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$17;
++    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$15;
 +
-+    invoke-direct {v2, p0, v0}, Lio/mesalabs/unica/pif/PifActivity$17;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
++    invoke-direct {v2, p0, v0}, Lio/mesalabs/unica/pif/PifActivity$15;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
 +
 +    const-string v0, "Restore"
 +
@@ -5059,252 +4949,17 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 236
++    .line 194
 +    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 237
-+    return-void
-+.end method
-+
-+.method private row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+    .registers 9
-+
-+    .line 84
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->separator()V
-+
-+    new-instance v0, Landroid/widget/LinearLayout;
-+
-+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-+
-+    const/16 v1, 0x10
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
-+
-+    .line 85
-+    const/16 v1, 0x18
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    const/16 v3, 0x12
-+
-+    invoke-direct {p0, v3}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v4
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    invoke-direct {p0, v3}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-virtual {v0, v2, v4, v1, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-+
-+    const/16 v1, 0x4c
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
-+
-+    .line 86
-+    new-instance v1, Landroid/widget/LinearLayout;
-+
-+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-+
-+    const/4 v2, 0x1
-+
-+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
-+
-+    .line 87
-+    const/16 v3, 0x14
-+
-+    const/4 v4, 0x0
-+
-+    invoke-direct {p0, p1, v3, v4}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+
-+    move-result-object p1
-+
-+    invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-+
-+    .line 88
-+    const/4 p1, -0x1
-+
-+    const/4 v3, -0x2
-+
-+    if-eqz p2, :cond_5f
-+
-+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
-+
-+    move-result v5
-+
-+    if-nez v5, :cond_5f
-+
-+    .line 89
-+    const/16 v5, 0xe
-+
-+    invoke-direct {p0, p2, v5, v2}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+
-+    move-result-object p2
-+
-+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    invoke-direct {v2, p1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/4 v5, 0x5
-+
-+    invoke-direct {p0, v5}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v5
-+
-+    iput v5, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-+
-+    invoke-virtual {v1, p2, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 91
-+    :cond_5f
-+    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/high16 v2, 0x3f800000    # 1.0f
-+
-+    invoke-direct {p2, v4, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-+
-+    invoke-virtual {v0, v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    iget-object p2, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    invoke-direct {v1, p1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    invoke-virtual {p2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    return-object v0
-+.end method
-+
-+.method private section(Ljava/lang/String;)V
-+    .registers 6
-+
-+    .line 68
-+    const/16 v0, 0xe
-+
-+    const/4 v1, 0x1
-+
-+    invoke-direct {p0, p1, v0, v1}, Lio/mesalabs/unica/pif/PifActivity;->label(Ljava/lang/String;IZ)Landroid/widget/TextView;
-+
-+    move-result-object p1
-+
-+    const/16 v0, 0x18
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    const/16 v2, 0x8
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v0
-+
-+    const/16 v3, 0xa
-+
-+    invoke-direct {p0, v3}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-virtual {p1, v1, v2, v0, v3}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-+
-+    .line 69
-+    return-void
-+.end method
-+
-+.method private separator()V
-+    .registers 5
-+
-+    .line 79
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_9
-+
-+    return-void
-+
-+    .line 80
-+    :cond_9
-+    new-instance v0, Landroid/view/View;
-+
-+    invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-+
-+    const v1, 0x1010036
-+
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/pif/PifActivity;->themeColor(I)I
-+
-+    move-result v1
-+
-+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-+
-+    const v1, 0x3db851ec    # 0.09f
-+
-+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
-+
-+    .line 81
-+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v2, 0x1
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
-+
-+    move-result v2
-+
-+    const/4 v3, -0x1
-+
-+    invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v2, 0x18
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/pif/PifActivity;->card:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 82
++    .line 195
 +    return-void
 +.end method
 +
 +.method private showText(Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 7
 +
-+    .line 165
++    .line 123
 +    new-instance v0, Landroid/widget/TextView;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
@@ -5376,17 +5031,17 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 204
++    .line 162
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 +
-+    .line 205
++    .line 163
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
 +
 +    move-result-object v1
 +
-+    .line 206
++    .line 164
 +    sget-object v2, Lio/mesalabs/unica/pif/Profile;->KEYS:Ljava/util/LinkedHashMap;
 +
 +    invoke-virtual {v2}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
@@ -5444,7 +5099,7 @@ new file mode 100644
 +
 +    goto :goto_13
 +
-+    .line 207
++    .line 165
 +    :cond_42
 +    const-string v1, ""
 +
@@ -5456,285 +5111,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 +
-+    .line 208
++    .line 166
 +    return-object v0
-+.end method
-+
-+.method private style()V
-+    .registers 14
-+
-+    .line 154
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getResources()Landroid/content/res/Resources;
-+
-+    move-result-object v0
-+
-+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-+
-+    move-result-object v0
-+
-+    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
-+
-+    and-int/lit8 v0, v0, 0x30
-+
-+    const/4 v1, 0x1
-+
-+    const/4 v2, 0x0
-+
-+    const/16 v3, 0x20
-+
-+    if-ne v0, v3, :cond_14
-+
-+    move v0, v1
-+
-+    goto :goto_15
-+
-+    :cond_14
-+    move v0, v2
-+
-+    .line 155
-+    :goto_15
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v4
-+
-+    const-string v5, "unica_settings_bg_transparency_enabled"
-+
-+    invoke-static {v4, v5, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
-+    move-result v4
-+
-+    if-eqz v4, :cond_23
-+
-+    move v4, v1
-+
-+    goto :goto_24
-+
-+    :cond_23
-+    move v4, v2
-+
-+    .line 156
-+    :goto_24
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v5
-+
-+    const-string v6, "unica_settings_bg_transparency_level"
-+
-+    const/16 v7, 0x46
-+
-+    invoke-static {v5, v6, v7}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
-+    move-result v5
-+
-+    const/16 v6, 0x64
-+
-+    invoke-static {v6, v5}, Ljava/lang/Math;->min(II)I
-+
-+    move-result v5
-+
-+    invoke-static {v7, v5}, Ljava/lang/Math;->max(II)I
-+
-+    move-result v5
-+
-+    .line 157
-+    new-instance v7, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v8, "sesl_background_color_"
-+
-+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v7
-+
-+    const-string v8, "dark"
-+
-+    const-string v9, "light"
-+
-+    if-eqz v0, :cond_4d
-+
-+    move-object v10, v8
-+
-+    goto :goto_4e
-+
-+    :cond_4d
-+    move-object v10, v9
-+
-+    :goto_4e
-+    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v7
-+
-+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v7
-+
-+    const/4 v10, -0x1
-+
-+    if-eqz v0, :cond_5d
-+
-+    const v11, -0xe8e8e6
-+
-+    goto :goto_5e
-+
-+    :cond_5d
-+    move v11, v10
-+
-+    :goto_5e
-+    invoke-direct {p0, v7, v11}, Lio/mesalabs/unica/pif/PifActivity;->color(Ljava/lang/String;I)I
-+
-+    move-result v7
-+
-+    .line 158
-+    new-instance v11, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v12, "sesl_round_and_bgcolor_"
-+
-+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v11
-+
-+    if-eqz v0, :cond_70
-+
-+    goto :goto_71
-+
-+    :cond_70
-+    move-object v8, v9
-+
-+    :goto_71
-+    invoke-virtual {v11, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v8
-+
-+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v8
-+
-+    if-eqz v0, :cond_7e
-+
-+    const/high16 v0, -0x1000000
-+
-+    goto :goto_81
-+
-+    :cond_7e
-+    const v0, -0xd0d0e
-+
-+    :goto_81
-+    invoke-direct {p0, v8, v0}, Lio/mesalabs/unica/pif/PifActivity;->color(Ljava/lang/String;I)I
-+
-+    move-result v0
-+
-+    .line 159
-+    const/high16 v8, 0x100000
-+
-+    if-eqz v4, :cond_9e
-+
-+    const v0, 0xffffff
-+
-+    and-int/2addr v0, v7
-+
-+    mul-int/lit16 v5, v5, 0xff
-+
-+    div-int/2addr v5, v6
-+
-+    rsub-int v5, v5, 0xff
-+
-+    shl-int/lit8 v5, v5, 0x18
-+
-+    or-int v7, v0, v5
-+
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v0
-+
-+    invoke-virtual {v0, v8}, Landroid/view/Window;->addFlags(I)V
-+
-+    goto :goto_a6
-+
-+    :cond_9e
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v2
-+
-+    invoke-virtual {v2, v8}, Landroid/view/Window;->clearFlags(I)V
-+
-+    move v2, v0
-+
-+    .line 160
-+    :goto_a6
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v0
-+
-+    if-eqz v4, :cond_ad
-+
-+    const/4 v10, -0x3
-+
-+    :cond_ad
-+    invoke-virtual {v0, v10}, Landroid/view/Window;->setFormat(I)V
-+
-+    .line 161
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v0
-+
-+    new-instance v4, Landroid/graphics/drawable/ColorDrawable;
-+
-+    invoke-direct {v4, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-+
-+    invoke-virtual {v0, v4}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-+
-+    .line 162
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->cards:Ljava/util/List;
-+
-+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-+
-+    move-result-object v0
-+
-+    :goto_c2
-+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-+
-+    move-result v2
-+
-+    if-eqz v2, :cond_e5
-+
-+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-+
-+    move-result-object v2
-+
-+    check-cast v2, Landroid/view/View;
-+
-+    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
-+
-+    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-+
-+    invoke-virtual {v4, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-+
-+    invoke-direct {p0, v3}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v5
-+
-+    int-to-float v5, v5
-+
-+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-+
-+    invoke-virtual {v2, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-+
-+    invoke-virtual {v2, v1}, Landroid/view/View;->setClipToOutline(Z)V
-+
-+    goto :goto_c2
-+
-+    .line 163
-+    :cond_e5
-+    return-void
 +.end method
 +
 +.method private supported()Z
 +    .registers 3
 +
-+    .line 45
++    .line 44
 +    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 +
 +    const/16 v1, 0x25
@@ -5764,200 +5148,90 @@ new file mode 100644
 +    return v0
 +.end method
 +
-+.method private themeColor(I)I
-+    .registers 4
++.method private toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 15
 +
-+    .line 61
-+    filled-new-array {p1}, [I
++    .line 116
++    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
 +
-+    move-result-object p1
-+
-+    invoke-virtual {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->obtainStyledAttributes([I)Landroid/content/res/TypedArray;
-+
-+    move-result-object p1
-+
-+    const/4 v0, 0x0
-+
-+    const v1, -0x7f7f80
-+
-+    invoke-virtual {p1, v0, v1}, Landroid/content/res/TypedArray;->getColor(II)I
-+
-+    move-result v0
-+
-+    invoke-virtual {p1}, Landroid/content/res/TypedArray;->recycle()V
-+
-+    return v0
-+.end method
-+
-+.method private toggle(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-+    .registers 8
-+
-+    .line 103
-+    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+
-+    move-result-object p2
-+
-+    new-instance v0, Landroid/widget/Switch;
-+
-+    invoke-direct {v0, p0}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
-+
-+    const/4 v1, 0x0
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setShowText(Z)V
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
-+
-+    .line 104
-+    iget-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
-+
-+    invoke-virtual {p1, p3}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    move-result-object p1
-+
-+    const-string v2, "true"
-+
-+    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result p1
-+
-+    const/4 v2, 0x1
-+
-+    if-nez p1, :cond_30
-+
-+    iget-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
-+
-+    invoke-virtual {p1, p3}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-+
-+    move-result-object p1
-+
-+    const-string v3, "1"
-+
-+    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result p1
-+
-+    if-eqz p1, :cond_2e
-+
-+    goto :goto_30
-+
-+    :cond_2e
-+    move p1, v1
-+
-+    goto :goto_31
-+
-+    :cond_30
-+    :goto_30
-+    move p1, v2
-+
-+    :goto_31
-+    invoke-virtual {v0, p1}, Landroid/widget/Switch;->setChecked(Z)V
-+
-+    .line 105
-+    iget-boolean p1, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
-+
-+    if-nez p1, :cond_3f
-+
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
-+
-+    move-result p1
-+
-+    if-eqz p1, :cond_3f
-+
-+    move v1, v2
-+
-+    :cond_3f
-+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setEnabled(Z)V
-+
-+    .line 106
-+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v2, -0x2
-+
-+    invoke-direct {p1, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v2, 0x14
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    invoke-virtual {p1, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
-+
-+    invoke-virtual {p2, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 107
-+    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$0;
-+
-+    invoke-direct {p1, p0, p3}, Lio/mesalabs/unica/pif/PifActivity$0;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
-+
-+    .line 108
-+    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$1;
-+
-+    invoke-direct {p1, v0}, Lio/mesalabs/unica/pif/PifActivity$1;-><init>(Landroid/widget/Switch;)V
-+
-+    invoke-direct {p0, p2, p1}, Lio/mesalabs/unica/pif/PifActivity;->clickable(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
-+
-+    invoke-virtual {p2, v1}, Landroid/widget/LinearLayout;->setEnabled(Z)V
-+
-+    if-nez v1, :cond_6f
-+
-+    const p1, 0x3ee66666    # 0.45f
-+
-+    invoke-virtual {p2, p1}, Landroid/widget/LinearLayout;->setAlpha(F)V
-+
-+    .line 109
-+    :cond_6f
-+    return-void
-+.end method
-+
-+.method private unavailable(Ljava/lang/String;)V
-+    .registers 5
-+
-+    .line 111
-+    const-string v0, "Unavailable in this ROM backend"
-+
-+    invoke-direct {p0, p1, v0}, Lio/mesalabs/unica/pif/PifActivity;->row(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
-+
-+    move-result-object v0
-+
-+    new-instance v1, Landroid/widget/Switch;
-+
-+    invoke-direct {v1, p0}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
++    const/4 v1, 0x1
 +
 +    const/4 v2, 0x0
 +
-+    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setShowText(Z)V
++    if-nez v0, :cond_e
 +
-+    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setChecked(Z)V
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
 +
-+    invoke-virtual {v1, v2}, Landroid/widget/Switch;->setEnabled(Z)V
++    move-result v0
 +
-+    invoke-virtual {v1, p1}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
++    if-eqz v0, :cond_e
 +
-+    .line 112
-+    new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
++    move v8, v1
 +
-+    const/4 v2, -0x2
++    goto :goto_f
 +
-+    invoke-direct {p1, v2, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++    :cond_e
++    move v8, v2
 +
-+    const/16 v2, 0x14
++    .line 117
++    :goto_f
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/pif/PifActivity;->dp(I)I
++    move-result-object v3
 +
-+    move-result v2
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    invoke-virtual {p1, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
++    invoke-virtual {v0, p4}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    invoke-virtual {v0, v1, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++    move-result-object v0
 +
-+    const p1, 0x3ee66666    # 0.45f
++    const-string v4, "true"
 +
-+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setAlpha(F)V
++    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    .line 113
++    move-result v0
++
++    if-nez v0, :cond_32
++
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
++
++    invoke-virtual {v0, p4}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    const-string v4, "1"
++
++    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_30
++
++    goto :goto_32
++
++    :cond_30
++    move v7, v2
++
++    goto :goto_33
++
++    :cond_32
++    :goto_32
++    move v7, v1
++
++    :goto_33
++    new-instance v9, Lio/mesalabs/unica/pif/PifActivity$11;
++
++    invoke-direct {v9, p0, p4}, Lio/mesalabs/unica/pif/PifActivity$11;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
++
++    move-object v4, p1
++
++    move-object v5, p2
++
++    move-object v6, p3
++
++    invoke-virtual/range {v3 .. v9}, Lio/mesalabs/unica/m3e/M3;->toggle(Lio/mesalabs/unica/m3e/M3$Group;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZZLandroid/widget/CompoundButton$OnCheckedChangeListener;)Landroid/widget/Switch;
++
++    .line 118
 +    return-void
 +.end method
 +
@@ -5969,7 +5243,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 210
++    .line 168
 +    invoke-virtual {p1}, Lorg/json/JSONObject;->keys()Ljava/util/Iterator;
 +
 +    move-result-object v0
@@ -6038,7 +5312,7 @@ new file mode 100644
 +
 +
 +# virtual methods
-+.method synthetic lambda$apply$23$io-mesalabs-unica-pif-PifActivity(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;
++.method synthetic lambda$apply$19$io-mesalabs-unica-pif-PifActivity(Ljava/util/Map;Ljava/lang/String;)Ljava/lang/Object;
 +    .registers 11
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6046,7 +5320,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 214
++    .line 172
 +    invoke-static {p1}, Lio/mesalabs/unica/pif/Profile;->validate(Ljava/util/Map;)V
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->snapshot()Lorg/json/JSONObject;
@@ -6061,7 +5335,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 215
++    .line 173
 +    const/4 v3, 0x0
 +
 +    invoke-virtual {p0, v3}, Lio/mesalabs/unica/pif/PifActivity;->getPreferences(I)Landroid/content/SharedPreferences;
@@ -6088,13 +5362,13 @@ new file mode 100644
 +
 +    if-eqz v4, :cond_91
 +
-+    .line 217
++    .line 175
 +    :try_start_28
 +    const-string v4, "false"
 +
 +    invoke-static {v2, v4}, Lio/mesalabs/unica/pif/PifActivity;->propertySet(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 218
++    .line 176
 +    sget-object v4, Lio/mesalabs/unica/pif/Profile;->KEYS:Ljava/util/LinkedHashMap;
 +
 +    invoke-virtual {v4}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
@@ -6156,7 +5430,7 @@ new file mode 100644
 +
 +    goto :goto_37
 +
-+    .line 219
++    .line 177
 +    :cond_6a
 +    const-string p1, "persist.sys.pif.version"
 +
@@ -6175,22 +5449,22 @@ new file mode 100644
 +    :cond_78
 +    invoke-static {p1, p2}, Lio/mesalabs/unica/pif/PifActivity;->propertySet(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 220
++    .line 178
 +    invoke-static {v2, v1}, Lio/mesalabs/unica/pif/PifActivity;->propertySet(Ljava/lang/String;Ljava/lang/String;)V
 +    :try_end_7e
 +    .catch Ljava/lang/Exception; {:try_start_28 .. :try_end_7e} :catch_84
 +
-+    .line 221
++    .line 179
 +    nop
 +
-+    .line 222
++    .line 180
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->restart()Ljava/lang/String;
 +
 +    move-result-object p1
 +
 +    return-object p1
 +
-+    .line 221
++    .line 179
 +    :catch_84
 +    move-exception p1
 +
@@ -6210,7 +5484,7 @@ new file mode 100644
 +
 +    throw p1
 +
-+    .line 215
++    .line 173
 +    :cond_91
 +    new-instance p1, Ljava/lang/IllegalStateException;
 +
@@ -6221,7 +5495,7 @@ new file mode 100644
 +    throw p1
 +.end method
 +
-+.method synthetic lambda$apply$24$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
++.method synthetic lambda$apply$20$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +    .registers 3
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6229,7 +5503,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 223
++    .line 181
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
 +
 +    move-result-object v0
@@ -6249,10 +5523,62 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$background$13$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
++.method synthetic lambda$background$10$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Exception;)V
++    .registers 3
++
++    .line 133
++    const/4 v0, 0x0
++
++    iput-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++
++    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->isDestroyed()Z
++
++    move-result v0
++
++    if-nez v0, :cond_c
++
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->error(Ljava/lang/Exception;)V
++
++    :cond_c
++    return-void
++.end method
++
++.method synthetic lambda$background$11$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +    .registers 4
 +
-+    .line 175
++    .line 133
++    :try_start_0
++    invoke-interface {p1}, Lio/mesalabs/unica/pif/PifActivity$Job;->run()Ljava/lang/Object;
++
++    move-result-object p1
++
++    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$5;
++
++    invoke-direct {v0, p0, p2, p1}, Lio/mesalabs/unica/pif/PifActivity$5;-><init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
++
++    invoke-virtual {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++    :try_end_c
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_c} :catch_d
++
++    goto :goto_16
++
++    :catch_d
++    move-exception p1
++
++    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$6;
++
++    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/pif/PifActivity$6;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/Exception;)V
++
++    invoke-virtual {p0, p2}, Lio/mesalabs/unica/pif/PifActivity;->runOnUiThread(Ljava/lang/Runnable;)V
++
++    :goto_16
++    return-void
++.end method
++
++.method synthetic lambda$background$9$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
++    .registers 4
++
++    .line 133
 +    const/4 v0, 0x0
 +
 +    iput-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
@@ -6282,62 +5608,21 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$background$14$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Exception;)V
++.method synthetic lambda$confirmApply$6$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 175
-+    const/4 v0, 0x0
++    .line 121
++    iget-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    iput-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->apply(Ljava/util/Map;)V
 +
-+    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->isDestroyed()Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_c
-+
-+    invoke-direct {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->error(Ljava/lang/Exception;)V
-+
-+    :cond_c
 +    return-void
 +.end method
 +
-+.method synthetic lambda$background$15$io-mesalabs-unica-pif-PifActivity(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
-+    .registers 4
-+
-+    .line 175
-+    :try_start_0
-+    invoke-interface {p1}, Lio/mesalabs/unica/pif/PifActivity$Job;->run()Ljava/lang/Object;
-+
-+    move-result-object p1
-+
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$28;
-+
-+    invoke-direct {v0, p0, p2, p1}, Lio/mesalabs/unica/pif/PifActivity$28;-><init>(Lio/mesalabs/unica/pif/PifActivity;Lio/mesalabs/unica/pif/PifActivity$Done;Ljava/lang/Object;)V
-+
-+    invoke-virtual {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-+    :try_end_c
-+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_c} :catch_d
-+
-+    goto :goto_16
-+
-+    :catch_d
-+    move-exception p1
-+
-+    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$29;
-+
-+    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/pif/PifActivity$29;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/Exception;)V
-+
-+    invoke-virtual {p0, p2}, Lio/mesalabs/unica/pif/PifActivity;->runOnUiThread(Ljava/lang/Runnable;)V
-+
-+    :goto_16
-+    return-void
-+.end method
-+
-+.method synthetic lambda$devices$18$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
++.method synthetic lambda$devices$14$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
 +    .registers 6
 +
-+    .line 187
++    .line 145
 +    const/4 p4, 0x0
 +
 +    aget p3, p3, p4
@@ -6349,10 +5634,10 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$devices$19$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
++.method synthetic lambda$devices$15$io-mesalabs-unica-pif-PifActivity(Ljava/util/List;Ljava/util/List;[ILandroid/content/DialogInterface;I)V
 +    .registers 6
 +
-+    .line 188
++    .line 146
 +    const/4 p4, 0x0
 +
 +    aget p3, p3, p4
@@ -6362,7 +5647,7 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$devices$20$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
++.method synthetic lambda$devices$16$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +    .registers 9
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6370,7 +5655,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 179
++    .line 137
 +    check-cast p1, Lorg/json/JSONArray;
 +
 +    new-instance v0, Ljava/util/ArrayList;
@@ -6381,7 +5666,7 @@ new file mode 100644
 +
 +    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 180
++    .line 138
 +    const-string v2, "Random"
 +
 +    invoke-interface {v0, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -6390,7 +5675,7 @@ new file mode 100644
 +
 +    invoke-interface {v1, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 +
-+    .line 181
++    .line 139
 +    const/4 v2, 0x0
 +
 +    move v3, v2
@@ -6447,7 +5732,7 @@ new file mode 100644
 +
 +    goto :goto_18
 +
-+    .line 182
++    .line 140
 +    :cond_48
 +    invoke-interface {v1}, Ljava/util/List;->size()I
 +
@@ -6457,14 +5742,14 @@ new file mode 100644
 +
 +    if-lt p1, v3, :cond_93
 +
-+    .line 183
++    .line 141
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
 +
 +    filled-new-array {v2}, [I
 +
 +    move-result-object p1
 +
-+    .line 184
++    .line 142
 +    new-instance v3, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -6477,22 +5762,22 @@ new file mode 100644
 +
 +    new-array v4, v2, [Ljava/lang/String;
 +
-+    .line 185
++    .line 143
 +    invoke-interface {v0, v4}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 +
 +    move-result-object v4
 +
 +    check-cast v4, [Ljava/lang/CharSequence;
 +
-+    new-instance v5, Lio/mesalabs/unica/pif/PifActivity$13;
++    new-instance v5, Lio/mesalabs/unica/pif/PifActivity$8;
 +
-+    invoke-direct {v5, p1}, Lio/mesalabs/unica/pif/PifActivity$13;-><init>([I)V
++    invoke-direct {v5, p1}, Lio/mesalabs/unica/pif/PifActivity$8;-><init>([I)V
 +
 +    invoke-virtual {v3, v4, v2, v5}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object v2
 +
-+    .line 186
++    .line 144
 +    const-string v3, "Cancel"
 +
 +    const/4 v4, 0x0
@@ -6501,22 +5786,22 @@ new file mode 100644
 +
 +    move-result-object v2
 +
-+    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$14;
++    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$9;
 +
-+    invoke-direct {v3, p0, v0, v1, p1}, Lio/mesalabs/unica/pif/PifActivity$14;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
++    invoke-direct {v3, p0, v0, v1, p1}, Lio/mesalabs/unica/pif/PifActivity$9;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
 +
-+    .line 187
++    .line 145
 +    const-string v4, "Autopif"
 +
 +    invoke-virtual {v2, v4, v3}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object v2
 +
-+    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$15;
++    new-instance v3, Lio/mesalabs/unica/pif/PifActivity$10;
 +
-+    invoke-direct {v3, p0, v0, v1, p1}, Lio/mesalabs/unica/pif/PifActivity$15;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
++    invoke-direct {v3, p0, v0, v1, p1}, Lio/mesalabs/unica/pif/PifActivity$10;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/util/List;Ljava/util/List;[I)V
 +
-+    .line 188
++    .line 146
 +    const-string p1, "GitHub"
 +
 +    invoke-virtual {v2, p1, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -6525,10 +5810,10 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 189
++    .line 147
 +    return-void
 +
-+    .line 182
++    .line 140
 +    :cond_93
 +    new-instance p1, Ljava/lang/IllegalArgumentException;
 +
@@ -6539,10 +5824,27 @@ new file mode 100644
 +    throw p1
 +.end method
 +
-+.method synthetic lambda$draw$10$io-mesalabs-unica-pif-PifActivity()V
++.method synthetic lambda$draw$2$io-mesalabs-unica-pif-PifActivity()V
++    .registers 3
++
++    .line 97
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
++
++    invoke-static {v0}, Lio/mesalabs/unica/pif/Profile;->format(Ljava/util/Map;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "Draft properties"
++
++    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/pif/PifActivity;->showText(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method synthetic lambda$draw$3$io-mesalabs-unica-pif-PifActivity()V
 +    .registers 2
 +
-+    .line 150
++    .line 98
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
 +
@@ -6554,7 +5856,7 @@ new file mode 100644
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
-+    const-string v0, "Draft refreshed from configured properties."
++    const-string v0, "Draft discarded."
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
 +
@@ -6573,10 +5875,10 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$draw$6$io-mesalabs-unica-pif-PifActivity()V
++.method synthetic lambda$draw$4$io-mesalabs-unica-pif-PifActivity()V
 +    .registers 3
 +
-+    .line 130
++    .line 112
 +    :try_start_0
 +    const-string v0, "Current configured properties"
 +
@@ -6603,111 +5905,10 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$draw$7$io-mesalabs-unica-pif-PifActivity()V
-+    .registers 3
-+
-+    .line 146
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
-+
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/Profile;->format(Ljava/util/Map;)Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    const-string v1, "Draft properties"
-+
-+    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/pif/PifActivity;->showText(Ljava/lang/String;Ljava/lang/String;)V
-+
-+    return-void
-+.end method
-+
-+.method synthetic lambda$draw$8$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
-+    .registers 3
-+
-+    .line 147
-+    iget-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
-+
-+    invoke-direct {p0, p1}, Lio/mesalabs/unica/pif/PifActivity;->apply(Ljava/util/Map;)V
-+
-+    return-void
-+.end method
-+
-+.method synthetic lambda$draw$9$io-mesalabs-unica-pif-PifActivity()V
-+    .registers 4
-+
-+    .line 147
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->supported()Z
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_e
-+
-+    const-string v0, "Native PIF backend unavailable"
-+
-+    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
-+
-+    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
-+
-+    return-void
-+
-+    :cond_e
-+    :try_start_e
-+    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
-+
-+    invoke-static {v0}, Lio/mesalabs/unica/pif/Profile;->validate(Ljava/util/Map;)V
-+
-+    new-instance v0, Landroid/app/AlertDialog$Builder;
-+
-+    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-+
-+    const-string v1, "Apply PIF profile?"
-+
-+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-+
-+    move-result-object v0
-+
-+    const-string v1, "This replaces the configured profile and restarts Play services and Play Store. A rollback snapshot will be saved. Integrity results are not guaranteed."
-+
-+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-+
-+    move-result-object v0
-+
-+    const-string v1, "Apply"
-+
-+    new-instance v2, Lio/mesalabs/unica/pif/PifActivity$12;
-+
-+    invoke-direct {v2, p0}, Lio/mesalabs/unica/pif/PifActivity$12;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
-+
-+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-+
-+    move-result-object v0
-+
-+    const-string v1, "Cancel"
-+
-+    const/4 v2, 0x0
-+
-+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-+
-+    move-result-object v0
-+
-+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
-+    :try_end_39
-+    .catch Ljava/lang/Exception; {:try_start_e .. :try_end_39} :catch_3a
-+
-+    goto :goto_3e
-+
-+    :catch_3a
-+    move-exception v0
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->error(Ljava/lang/Exception;)V
-+
-+    :goto_3e
-+    return-void
-+.end method
-+
-+.method synthetic lambda$edit$11$io-mesalabs-unica-pif-PifActivity(Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
++.method synthetic lambda$edit$7$io-mesalabs-unica-pif-PifActivity(Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 5
 +
-+    .line 170
++    .line 128
 +    :try_start_0
 +    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 +
@@ -6760,10 +5961,10 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$edit$12$io-mesalabs-unica-pif-PifActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V
++.method synthetic lambda$edit$8$io-mesalabs-unica-pif-PifActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;Landroid/content/DialogInterface;)V
 +    .registers 5
 +
-+    .line 170
++    .line 128
 +    const/4 p3, -0x1
 +
 +    invoke-virtual {p1, p3}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -6779,7 +5980,7 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$fetchSelected$22$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;ZLjava/lang/Object;)V
++.method synthetic lambda$fetchSelected$18$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;ZLjava/lang/Object;)V
 +    .registers 6
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6787,10 +5988,10 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 195
++    .line 153
 +    check-cast p3, Lio/mesalabs/unica/pif/AutoPif$Result;
 +
-+    .line 196
++    .line 154
 +    iget-object v0, p3, Lio/mesalabs/unica/pif/AutoPif$Result;->profile:Ljava/util/Map;
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
@@ -6801,7 +6002,7 @@ new file mode 100644
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    .line 197
++    .line 155
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -6830,7 +6031,7 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
-+    .line 198
++    .line 156
 +    if-eqz p2, :cond_2b
 +
 +    const-string p1, "Autopif fetched live Google Canary data into draft."
@@ -6843,7 +6044,7 @@ new file mode 100644
 +    :goto_2d
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
 +
-+    .line 199
++    .line 157
 +    iget-boolean p1, p3, Lio/mesalabs/unica/pif/AutoPif$Result;->inferredPatch:Z
 +
 +    if-eqz p1, :cond_4a
@@ -6870,7 +6071,7 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->status:Ljava/lang/String;
 +
-+    .line 200
++    .line 158
 +    :cond_4a
 +    new-instance p1, Ljava/lang/StringBuilder;
 +
@@ -6896,14 +6097,14 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
 +
-+    .line 201
++    .line 159
 +    return-void
 +.end method
 +
 +.method synthetic lambda$onCreate$0$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 53
++    .line 52
 +    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->finish()V
 +
 +    return-void
@@ -6912,13 +6113,13 @@ new file mode 100644
 +.method synthetic lambda$onCreate$1$io-mesalabs-unica-pif-PifActivity(Landroid/content/DialogInterface;)V
 +    .registers 2
 +
-+    .line 53
++    .line 52
 +    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->finish()V
 +
 +    return-void
 +.end method
 +
-+.method synthetic lambda$restore$25$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;)Ljava/lang/Object;
++.method synthetic lambda$restore$21$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;)Ljava/lang/Object;
 +    .registers 6
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6926,7 +6127,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 232
++    .line 190
 +    new-instance v0, Lorg/json/JSONObject;
 +
 +    invoke-direct {v0, p1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
@@ -6943,7 +6144,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 233
++    .line 191
 +    :try_start_11
 +    const-string v3, "false"
 +
@@ -6955,17 +6156,17 @@ new file mode 100644
 +    :try_end_1c
 +    .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_1c} :catch_22
 +
-+    .line 234
++    .line 192
 +    nop
 +
-+    .line 235
++    .line 193
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->restart()Ljava/lang/String;
 +
 +    move-result-object p1
 +
 +    return-object p1
 +
-+    .line 234
++    .line 192
 +    :catch_22
 +    move-exception v0
 +
@@ -6986,7 +6187,7 @@ new file mode 100644
 +    throw p1
 +.end method
 +
-+.method synthetic lambda$restore$26$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
++.method synthetic lambda$restore$22$io-mesalabs-unica-pif-PifActivity(Ljava/lang/Object;)V
 +    .registers 3
 +    .annotation system Ldalvik/annotation/Throws;
 +        value = {
@@ -6994,7 +6195,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 236
++    .line 194
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
 +
 +    move-result-object v0
@@ -7014,27 +6215,27 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method synthetic lambda$restore$27$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
++.method synthetic lambda$restore$23$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
 +    .registers 4
 +
-+    .line 231
-+    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$6;
++    .line 189
++    new-instance p2, Lio/mesalabs/unica/pif/PifActivity$26;
 +
-+    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/pif/PifActivity$6;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
++    invoke-direct {p2, p0, p1}, Lio/mesalabs/unica/pif/PifActivity$26;-><init>(Lio/mesalabs/unica/pif/PifActivity;Ljava/lang/String;)V
 +
-+    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$7;
++    new-instance p1, Lio/mesalabs/unica/pif/PifActivity$27;
 +
-+    invoke-direct {p1, p0}, Lio/mesalabs/unica/pif/PifActivity$7;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/pif/PifActivity$27;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    invoke-direct {p0, p2, p1}, Lio/mesalabs/unica/pif/PifActivity;->background(Lio/mesalabs/unica/pif/PifActivity$Job;Lio/mesalabs/unica/pif/PifActivity$Done;)V
 +
 +    return-void
 +.end method
 +
-+.method synthetic lambda$toggle$3$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/widget/CompoundButton;Z)V
++.method synthetic lambda$toggle$5$io-mesalabs-unica-pif-PifActivity(Ljava/lang/String;Landroid/widget/CompoundButton;Z)V
 +    .registers 4
 +
-+    .line 107
++    .line 117
 +    iget-object p2, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
 +    invoke-static {p3}, Ljava/lang/Boolean;->toString(Z)Ljava/lang/String;
@@ -7047,13 +6248,15 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
++    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
++
 +    return-void
 +.end method
 +
 +.method public onBackPressed()V
 +    .registers 3
 +
-+    .line 58
++    .line 57
 +    iget-boolean v0, p0, Lio/mesalabs/unica/pif/PifActivity;->busy:Z
 +
 +    if-eqz v0, :cond_f
@@ -7079,14 +6282,14 @@ new file mode 100644
 +.method public onCreate(Landroid/os/Bundle;)V
 +    .registers 4
 +
-+    .line 47
++    .line 46
 +    invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 +
 +    const-string v0, "Play Integrity Fix"
 +
 +    invoke-virtual {p0, v0}, Lio/mesalabs/unica/pif/PifActivity;->setTitle(Ljava/lang/CharSequence;)V
 +
-+    .line 48
++    .line 47
 +    invoke-virtual {p0}, Lio/mesalabs/unica/pif/PifActivity;->getActionBar()Landroid/app/ActionBar;
 +
 +    move-result-object v0
@@ -7101,7 +6304,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V
 +
-+    .line 50
++    .line 49
 +    :cond_16
 +    :try_start_16
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->current()Ljava/util/LinkedHashMap;
@@ -7110,7 +6313,7 @@ new file mode 100644
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;
 +
-+    .line 51
++    .line 50
 +    if-eqz p1, :cond_3b
 +
 +    const-string v0, "draft"
@@ -7143,13 +6346,13 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/pif/PifActivity;->source:Ljava/lang/String;
 +
-+    .line 52
++    .line 51
 +    :cond_3b
 +    invoke-direct {p0}, Lio/mesalabs/unica/pif/PifActivity;->draw()V
 +    :try_end_3e
 +    .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_3e} :catch_3f
 +
-+    .line 53
++    .line 52
 +    goto :goto_64
 +
 +    :catch_3f
@@ -7167,9 +6370,9 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$10;
++    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$13;
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$10;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$13;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    const-string v1, "Close"
 +
@@ -7177,9 +6380,9 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$11;
++    new-instance v0, Lio/mesalabs/unica/pif/PifActivity$14;
 +
-+    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$11;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/pif/PifActivity$14;-><init>(Lio/mesalabs/unica/pif/PifActivity;)V
 +
 +    invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)Landroid/app/AlertDialog$Builder;
 +
@@ -7187,7 +6390,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 54
++    .line 53
 +    :goto_64
 +    return-void
 +.end method
@@ -7195,7 +6398,7 @@ new file mode 100644
 +.method protected onDestroy()V
 +    .registers 2
 +
-+    .line 56
++    .line 55
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
 +    invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdown()V
@@ -7208,7 +6411,7 @@ new file mode 100644
 +.method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
 +    .registers 4
 +
-+    .line 57
++    .line 56
 +    invoke-interface {p1}, Landroid/view/MenuItem;->getItemId()I
 +
 +    move-result v0
@@ -7231,10 +6434,28 @@ new file mode 100644
 +    return p1
 +.end method
 +
++.method protected onResume()V
++    .registers 2
++
++    .line 62
++    invoke-super {p0}, Landroid/app/Activity;->onResume()V
++
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    if-eqz v0, :cond_c
++
++    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    invoke-virtual {v0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
++
++    :cond_c
++    return-void
++.end method
++
 +.method protected onSaveInstanceState(Landroid/os/Bundle;)V
 +    .registers 4
 +
-+    .line 55
++    .line 54
 +    invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 +
 +    iget-object v0, p0, Lio/mesalabs/unica/pif/PifActivity;->draft:Ljava/util/LinkedHashMap;

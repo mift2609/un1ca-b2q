@@ -4,7 +4,8 @@
     <SecPreferenceCategory android:key="unica_dash_adv_installs" android:title="@string/unica_dash_cat_installs" />
     <SecSwitchPreference android:title="@string/unica_allow_downgrade_title" android:key="unica_allow_downgrade" settings:controller="io.mesalabs.unica.settings.pm.AppDowngradePreferenceController" />
     <SecSwitchPreference android:title="@string/unica_allow_sdkbypass_title" android:key="unica_allow_sdkbypass" settings:controller="io.mesalabs.unica.settings.pm.AppTargetSDKBypassPreferenceController" />
-    <SecPreferenceCategory android:key="unica_dash_adv_care" android:title="@string/unica_dash_cat_care" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/unica_m3_care" android:selectable="false" android:key="unica_dash_adv_care" />
     <SecSwitchPreference android:title="@string/unica_design_signature_verification_title" android:key="unica_disable_signature_verification" settings:controller="io.mesalabs.unica.settings.pm.SignatureVerificationPreferenceController" />
     <SeslPreferenceCaption android:title="@string/unica_dash_sigver_caption" android:key="unica_sigver_caption" />
     <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />

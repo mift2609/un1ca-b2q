@@ -1201,7 +1201,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/Dash.smali b/smali_class
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/Dash.smali
-@@ -0,0 +1,741 @@
+@@ -0,0 +1,1000 @@
 +.class public final Lio/mesalabs/unica/dashboard/Dash;
 +.super Ljava/lang/Object;
 +.source "Dash.java"
@@ -1247,29 +1247,288 @@ new file mode 100644
 +.method static background(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 104
++    .line 123
 +    const-string v0, "drawable"
 +
 +    invoke-static {p1, v0, p2}, Lio/mesalabs/unica/dashboard/Dash;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 +
 +    move-result p1
 +
-+    .line 105
++    .line 124
 +    if-eqz p0, :cond_d
 +
 +    if-eqz p1, :cond_d
 +
 +    invoke-virtual {p0, p1}, Landroid/view/View;->setBackgroundResource(I)V
 +
-+    .line 106
++    .line 125
 +    :cond_d
++    return-void
++.end method
++
++.method static badge(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 8
++
++    .line 100
++    if-nez p0, :cond_3
++
++    return-void
++
++    .line 101
++    :cond_3
++    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    .line 102
++    const-string v1, "unica_dash_st_ok"
++
++    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    const-string v3, "unica_dash_st_info"
++
++    const-string v4, "unica_dash_st_bad"
++
++    if-eqz v2, :cond_16
++
++    const-string v2, "okc"
++
++    goto :goto_2a
++
++    :cond_16
++    invoke-virtual {v4, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_1f
++
++    const-string v2, "ec"
++
++    goto :goto_2a
++
++    .line 103
++    :cond_1f
++    invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_28
++
++    const-string v2, "pc"
++
++    goto :goto_2a
++
++    :cond_28
++    const-string v2, "s_top"
++
++    .line 104
++    :goto_2a
++    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_33
++
++    const-string p2, "check"
++
++    goto :goto_47
++
++    :cond_33
++    invoke-virtual {v4, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_3c
++
++    const-string p2, "alert"
++
++    goto :goto_47
++
++    .line 105
++    :cond_3c
++    invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result p2
++
++    if-eqz p2, :cond_45
++
++    const-string p2, "download"
++
++    goto :goto_47
++
++    :cond_45
++    const-string p2, "dash"
++
++    .line 106
++    :goto_47
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v3, "_badge"
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {p0, v1}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v1
++
++    .line 107
++    instance-of v3, v1, Landroid/widget/ImageView;
++
++    if-eqz v3, :cond_85
++
++    .line 108
++    check-cast v1, Landroid/widget/ImageView;
++
++    new-instance v3, Ljava/lang/StringBuilder;
++
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v4, "unica_m3_"
++
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v3
++
++    const v4, -0x1d1d17
++
++    invoke-static {v0, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->color(Landroid/content/Context;Ljava/lang/String;I)I
++
++    move-result v3
++
++    invoke-static {v3}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
++
++    move-result-object v3
++
++    invoke-virtual {v1, v3}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 109
++    :cond_85
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    const-string v1, "_badge_icon"
++
++    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {p0, p1}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object p0
++
++    .line 110
++    instance-of p1, p0, Landroid/widget/ImageView;
++
++    if-eqz p1, :cond_e4
++
++    .line 111
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "ic_unica_m3_"
++
++    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    const-string p2, "drawable"
++
++    invoke-static {v0, p2, p1}, Lio/mesalabs/unica/dashboard/Dash;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result p1
++
++    .line 112
++    if-eqz p1, :cond_c1
++
++    move-object p2, p0
++
++    check-cast p2, Landroid/widget/ImageView;
++
++    invoke-virtual {p2, p1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    .line 113
++    :cond_c1
++    check-cast p0, Landroid/widget/ImageView;
++
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string p2, "unica_m3_on_"
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    const p2, -0xbbb8b2
++
++    invoke-static {v0, p1, p2}, Lio/mesalabs/unica/dashboard/Dash;->color(Landroid/content/Context;Ljava/lang/String;I)I
++
++    move-result p1
++
++    invoke-static {p1}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
++
++    move-result-object p1
++
++    invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 115
++    :cond_e4
 +    return-void
 +.end method
 +
 +.method private static bootMinute()J
 +    .registers 4
 +
-+    .line 152
++    .line 171
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
 +    move-result-wide v0
@@ -1290,7 +1549,7 @@ new file mode 100644
 +.method static clearRestart(Landroid/content/Context;)V
 +    .registers 2
 +
-+    .line 165
++    .line 184
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object p0
@@ -1307,7 +1566,7 @@ new file mode 100644
 +
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 166
++    .line 185
 +    return-void
 +.end method
 +
@@ -1407,7 +1666,7 @@ new file mode 100644
 +.method static installed(Landroid/content/Context;Ljava/lang/String;)Z
 +    .registers 3
 +
-+    .line 119
++    .line 138
 +    const/4 v0, 0x0
 +
 +    :try_start_1
@@ -1419,23 +1678,23 @@ new file mode 100644
 +    :try_end_8
 +    .catchall {:try_start_1 .. :try_end_8} :catchall_a
 +
-+    .line 120
++    .line 139
 +    const/4 p0, 0x1
 +
 +    return p0
 +
-+    .line 121
++    .line 140
 +    :catchall_a
 +    move-exception p0
 +
-+    .line 122
++    .line 141
 +    return v0
 +.end method
 +
 +.method static synthetic lambda$trackRebootDialog$0(Landroid/content/Context;Landroid/content/DialogInterface;)V
 +    .registers 2
 +
-+    .line 146
++    .line 165
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->markRestart(Landroid/content/Context;)V
 +
 +    return-void
@@ -1444,7 +1703,7 @@ new file mode 100644
 +.method static markRestart(Landroid/content/Context;)V
 +    .registers 4
 +
-+    .line 156
++    .line 175
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object p0
@@ -1465,24 +1724,24 @@ new file mode 100644
 +
 +    invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 +
-+    .line 157
++    .line 176
 +    return-void
 +.end method
 +
 +.method static onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +    .registers 3
 +
-+    .line 99
++    .line 118
 +    invoke-static {p0, p1}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 +
 +    move-result-object p0
 +
-+    .line 100
++    .line 119
 +    if-eqz p0, :cond_9
 +
 +    invoke-virtual {p0, p2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 101
++    .line 120
 +    :cond_9
 +    return-void
 +.end method
@@ -1490,7 +1749,7 @@ new file mode 100644
 +.method static open(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 110
++    .line 129
 +    :try_start_0
 +    new-instance v0, Landroid/content/Intent;
 +
@@ -1500,7 +1759,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 111
++    .line 130
 +    instance-of p2, p0, Landroid/app/Activity;
 +
 +    if-nez p2, :cond_12
@@ -1509,20 +1768,20 @@ new file mode 100644
 +
 +    invoke-virtual {p1, p2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 +
-+    .line 112
++    .line 131
 +    :cond_12
 +    invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 +    :try_end_15
 +    .catchall {:try_start_0 .. :try_end_15} :catchall_16
 +
-+    .line 114
++    .line 133
 +    goto :goto_17
 +
-+    .line 113
++    .line 132
 +    :catchall_16
 +    move-exception p0
 +
-+    .line 115
++    .line 134
 +    :goto_17
 +    return-void
 +.end method
@@ -1530,7 +1789,7 @@ new file mode 100644
 +.method static openKeybox(Landroid/content/Context;)V
 +    .registers 3
 +
-+    .line 128
++    .line 147
 +    const-string v0, "io.mesalabs.unica.teesettings"
 +
 +    invoke-static {p0, v0}, Lio/mesalabs/unica/dashboard/Dash;->installed(Landroid/content/Context;Ljava/lang/String;)Z
@@ -1545,7 +1804,7 @@ new file mode 100644
 +
 +    goto :goto_15
 +
-+    .line 129
++    .line 148
 +    :cond_e
 +    const-string v0, "com.android.settings"
 +
@@ -1553,7 +1812,7 @@ new file mode 100644
 +
 +    invoke-static {p0, v0, v1}, Lio/mesalabs/unica/dashboard/Dash;->open(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 130
++    .line 149
 +    :goto_15
 +    return-void
 +.end method
@@ -1666,7 +1925,7 @@ new file mode 100644
 +.method static restartPending(Landroid/content/Context;)Z
 +    .registers 6
 +
-+    .line 160
++    .line 179
 +    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 +
 +    move-result-object p0
@@ -1679,7 +1938,7 @@ new file mode 100644
 +
 +    move-result-wide v3
 +
-+    .line 161
++    .line 180
 +    cmp-long p0, v3, v1
 +
 +    if-eqz p0, :cond_21
@@ -1835,12 +2094,12 @@ new file mode 100644
 +.method static time(Landroid/content/Context;J)Ljava/lang/String;
 +    .registers 4
 +
-+    .line 133
++    .line 152
 +    new-instance v0, Ljava/util/Date;
 +
 +    invoke-direct {v0, p1, p2}, Ljava/util/Date;-><init>(J)V
 +
-+    .line 134
++    .line 153
 +    invoke-static {p1, p2}, Landroid/text/format/DateUtils;->isToday(J)Z
 +
 +    move-result p1
@@ -1857,7 +2116,7 @@ new file mode 100644
 +
 +    goto :goto_1c
 +
-+    .line 135
++    .line 154
 +    :cond_14
 +    invoke-static {p0}, Landroid/text/format/DateFormat;->getDateFormat(Landroid/content/Context;)Ljava/text/DateFormat;
 +
@@ -1867,7 +2126,7 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    .line 134
++    .line 153
 +    :goto_1c
 +    return-object p0
 +.end method
@@ -1875,19 +2134,19 @@ new file mode 100644
 +.method public static trackRebootDialog(Landroid/app/Dialog;)V
 +    .registers 3
 +
-+    .line 143
++    .line 162
 +    if-nez p0, :cond_3
 +
 +    return-void
 +
-+    .line 145
++    .line 164
 +    :cond_3
 +    :try_start_3
 +    invoke-virtual {p0}, Landroid/app/Dialog;->getContext()Landroid/content/Context;
 +
 +    move-result-object v0
 +
-+    .line 146
++    .line 165
 +    new-instance v1, Lio/mesalabs/unica/dashboard/Dash$0;
 +
 +    invoke-direct {v1, v0}, Lio/mesalabs/unica/dashboard/Dash$0;-><init>(Landroid/content/Context;)V
@@ -1896,14 +2155,14 @@ new file mode 100644
 +    :try_end_f
 +    .catchall {:try_start_3 .. :try_end_f} :catchall_10
 +
-+    .line 148
++    .line 167
 +    goto :goto_11
 +
-+    .line 147
++    .line 166
 +    :catchall_10
 +    move-exception p0
 +
-+    .line 149
++    .line 168
 +    :goto_11
 +    return-void
 +.end method
@@ -2573,7 +2832,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/KeyboxCardController.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/KeyboxCardController.smali
-@@ -0,0 +1,232 @@
+@@ -0,0 +1,241 @@
 +.class public final Lio/mesalabs/unica/dashboard/KeyboxCardController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "KeyboxCardController.java"
@@ -2622,7 +2881,7 @@ new file mode 100644
 +.end method
 +
 +.method private bind()V
-+    .registers 7
++    .registers 8
 +
 +    .line 51
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
@@ -2650,22 +2909,31 @@ new file mode 100644
 +
 +    const/4 v4, 0x2
 +
-+    aget-object v4, v0, v4
++    aget-object v5, v0, v4
 +
-+    const-string v5, "unica_dash_kb_name"
++    const-string v6, "unica_dash_kb_name"
 +
-+    invoke-static {v2, v5, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
++    invoke-static {v2, v6, v3, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
 +
 +    .line 54
 +    iget-object v2, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
 +
 +    const-string v3, "unica_dash_kb_long"
 +
-+    aget-object v0, v0, v1
++    aget-object v1, v0, v1
 +
-+    invoke-static {v2, v3, v0}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++    invoke-static {v2, v3, v1}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
 +    .line 55
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/KeyboxCardController;->root:Landroid/view/View;
++
++    const-string v2, "unica_dash_kb"
++
++    aget-object v0, v0, v4
++
++    invoke-static {v1, v2, v0}, Lio/mesalabs/unica/dashboard/Dash;->badge(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 56
 +    return-void
 +.end method
 +
@@ -2811,7 +3079,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/PifProfileController.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/PifProfileController.smali
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,112 @@
 +.class public final Lio/mesalabs/unica/dashboard/PifProfileController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "PifProfileController.java"
@@ -2837,7 +3105,7 @@ new file mode 100644
 +.end method
 +
 +.method private bind()V
-+    .registers 7
++    .registers 8
 +
 +    .line 29
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/PifProfileController;->root:Landroid/view/View;
@@ -2865,22 +3133,31 @@ new file mode 100644
 +
 +    const/4 v4, 0x2
 +
-+    aget-object v4, v0, v4
++    aget-object v5, v0, v4
 +
-+    const-string v5, "unica_dash_pf_value"
++    const-string v6, "unica_dash_pf_value"
 +
-+    invoke-static {v2, v5, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
++    invoke-static {v2, v6, v3, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
 +
 +    .line 32
 +    iget-object v2, p0, Lio/mesalabs/unica/dashboard/PifProfileController;->root:Landroid/view/View;
 +
 +    const-string v3, "unica_dash_pf_note"
 +
-+    aget-object v0, v0, v1
++    aget-object v1, v0, v1
 +
-+    invoke-static {v2, v3, v0}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++    invoke-static {v2, v3, v1}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
 +    .line 33
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/PifProfileController;->root:Landroid/view/View;
++
++    const-string v2, "unica_dash_pf"
++
++    aget-object v0, v0, v4
++
++    invoke-static {v1, v2, v0}, Lio/mesalabs/unica/dashboard/Dash;->badge(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 34
 +    return-void
 +.end method
 +
@@ -2920,8 +3197,320 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$0
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$0.smali
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,56 @@
 +.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$0;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$replace$7"
++    proto = "(Ljava/util/List;ILandroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++.field public final synthetic f$1:Ljava/util/List;
++
++.field public final synthetic f$2:I
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;I)V
++    .registers 4
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iput-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$1:Ljava/util/List;
++
++    iput p3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$2:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 6
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$1:Ljava/util/List;
++
++    iget v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$2:I
++
++    invoke-virtual {v0, v1, v2, p1, p2}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$replace$7$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;ILandroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$1.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$1.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$1.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$1;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$edit$3"
++    proto = "(Landroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$1;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$1;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    invoke-virtual {v0, p1, p2}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$edit$3$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$2.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$2.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$2.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$2;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$edit$4"
++    proto = "(Ljava/util/List;Landroid/content/DialogInterface;I)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++.field public final synthetic f$1:Ljava/util/List;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iput-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;->f$1:Ljava/util/List;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .registers 5
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;->f$1:Ljava/util/List;
++
++    invoke-virtual {v0, v1, p1, p2}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$edit$4$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;Landroid/content/DialogInterface;I)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$3.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$3.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$3.smali
+@@ -0,0 +1,62 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$3;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnShowListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$edit$6"
++    proto = "(Landroid/app/AlertDialog;Ljava/util/List;Ljava/util/List;Landroid/content/DialogInterface;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++.field public final synthetic f$1:Landroid/app/AlertDialog;
++
++.field public final synthetic f$2:Ljava/util/List;
++
++.field public final synthetic f$3:Ljava/util/List;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Landroid/app/AlertDialog;Ljava/util/List;Ljava/util/List;)V
++    .registers 5
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iput-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$1:Landroid/app/AlertDialog;
++
++    iput-object p3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$2:Ljava/util/List;
++
++    iput-object p4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$3:Ljava/util/List;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onShow(Landroid/content/DialogInterface;)V
++    .registers 6
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$1:Landroid/app/AlertDialog;
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$2:Ljava/util/List;
++
++    iget-object v3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;->f$3:Ljava/util/List;
++
++    invoke-virtual {v0, v1, v2, v3, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$edit$6$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/app/AlertDialog;Ljava/util/List;Ljava/util/List;Landroid/content/DialogInterface;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$4.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$4.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$4.smali
+@@ -0,0 +1,70 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$4;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/widget/AdapterView$OnItemClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$edit$5"
++    proto = "(Ljava/util/List;Landroid/widget/ListView;Ljava/util/List;Landroid/widget/AdapterView;Landroid/view/View;IJ)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++.field public final synthetic f$1:Ljava/util/List;
++
++.field public final synthetic f$2:Landroid/widget/ListView;
++
++.field public final synthetic f$3:Ljava/util/List;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;Landroid/widget/ListView;Ljava/util/List;)V
++    .registers 5
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iput-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$1:Ljava/util/List;
++
++    iput-object p3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$2:Landroid/widget/ListView;
++
++    iput-object p4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$3:Ljava/util/List;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onItemClick(Landroid/widget/AdapterView;Landroid/view/View;IJ)V
++    .registers 15
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$1:Ljava/util/List;
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$2:Landroid/widget/ListView;
++
++    iget-object v3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;->f$3:Ljava/util/List;
++
++    move-object v4, p1
++
++    move-object v5, p2
++
++    move v6, p3
++
++    move-wide v7, p4
++
++    invoke-virtual/range {v0 .. v8}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$edit$5$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;Landroid/widget/ListView;Ljava/util/List;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$5.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$5.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$5.smali
+@@ -0,0 +1,50 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$5;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
@@ -2950,9 +3539,9 @@ new file mode 100644
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
 +
-+    iput p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$1:I
++    iput p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;->f$1:I
 +
 +    return-void
 +.end method
@@ -2963,11 +3552,119 @@ new file mode 100644
 +    .registers 4
 +
 +    .line 0
-+    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
 +
-+    iget v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;->f$1:I
++    iget v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;->f$1:I
 +
 +    invoke-virtual {v0, v1, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$displayPreference$0$io-mesalabs-unica-dashboard-QuickTogglesController(ILandroid/view/View;)V
++
++    return-void
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$6.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$6.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$6.smali
+@@ -0,0 +1,52 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$6;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnLongClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$displayPreference$1"
++    proto = "(ILandroid/view/View;)Z"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++.field public final synthetic f$1:I
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;I)V
++    .registers 3
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iput p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;->f$1:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onLongClick(Landroid/view/View;)Z
++    .registers 4
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    iget v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;->f$1:I
++
++    invoke-virtual {v0, v1, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$displayPreference$1$io-mesalabs-unica-dashboard-QuickTogglesController(ILandroid/view/View;)Z
++
++    move-result p1
++
++    return p1
++.end method
+
+diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$7.smali b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$7.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController$7.smali
+@@ -0,0 +1,44 @@
++.class public final synthetic Lio/mesalabs/unica/dashboard/QuickTogglesController$7;
++.super Ljava/lang/Object;
++.source "D8$$SyntheticClass"
++
++# interfaces
++.implements Landroid/view/View$OnClickListener;
++
++
++# annotations
++.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
++    holder = "Lio/mesalabs/unica/dashboard/QuickTogglesController;"
++    method = "lambda$displayPreference$2"
++    proto = "(Landroid/view/View;)V"
++.end annotation
++
++
++# instance fields
++.field public final synthetic f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++
++# direct methods
++.method public synthetic constructor <init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;)V
++    .registers 2
++
++    .line 0
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$7;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/view/View;)V
++    .registers 3
++
++    .line 0
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController$7;->f$0:Lio/mesalabs/unica/dashboard/QuickTogglesController;
++
++    invoke-virtual {v0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->lambda$displayPreference$2$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/view/View;)V
 +
 +    return-void
 +.end method
@@ -2976,7 +3673,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController.s
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/QuickTogglesController.smali
-@@ -0,0 +1,929 @@
+@@ -0,0 +1,2212 @@
 +.class public final Lio/mesalabs/unica/dashboard/QuickTogglesController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "QuickTogglesController.java"
@@ -2987,71 +3684,49 @@ new file mode 100644
 +
 +
 +# static fields
-+.field private static final TAG:Ljava/lang/String; = "UnicaDashboard"
++.field private static final CATALOG:[[Ljava/lang/String;
 +
-+.field private static final TOGGLES:[[Ljava/lang/String;
++.field private static final DEFAULT:Ljava/lang/String; = "blur,refresh,viper,games"
++
++.field private static final PREF:Ljava/lang/String; = "quick_toggles"
++
++.field private static final SLOTS:I = 0x4
++
++.field private static final TAG:Ljava/lang/String; = "UnicaDashboard"
 +
 +.field private static final VIPER:Landroid/net/Uri;
 +
 +
 +# instance fields
-+.field private final controllers:[Ljava/lang/Object;
++.field private final chosen:Ljava/util/List;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/List<",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++.end field
++
++.field private final controllers:Ljava/util/Map;
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "Ljava/util/Map<",
++            "Ljava/lang/String;",
++            "Ljava/lang/Object;",
++            ">;"
++        }
++    .end annotation
++.end field
 +
 +.field private root:Landroid/view/View;
 +
 +
 +# direct methods
 +.method static constructor <clinit>()V
-+    .registers 6
++    .registers 18
 +
-+    .line 21
-+    const-string v0, "io.mesalabs.unica.settings.ui.LiveBlurPreferenceController"
-+
-+    const-string v1, "unica_native_blur"
-+
-+    const-string v2, "blur"
-+
-+    filled-new-array {v2, v0, v1}, [Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    const-string v1, "io.mesalabs.unica.settings.ui.ForceMaxRefreshRatePreferenceController"
-+
-+    const-string v2, "unica_max_refresh_rate"
-+
-+    const-string v3, "refresh"
-+
-+    filled-new-array {v3, v1, v2}, [Ljava/lang/String;
-+
-+    move-result-object v1
-+
-+    const-string v2, "io.mesalabs.unica.viper.ViperPreferenceController"
-+
-+    const-string v3, "unica_viper_enabled"
-+
-+    const-string v4, "viper"
-+
-+    filled-new-array {v4, v2, v3}, [Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    const-string v3, "io.mesalabs.unica.settings.extra.GamesPropsPreferenceController"
-+
-+    const-string v4, "unica_games_spoof"
-+
-+    const-string v5, "games"
-+
-+    filled-new-array {v5, v3, v4}, [Ljava/lang/String;
-+
-+    move-result-object v3
-+
-+    filled-new-array {v0, v1, v2, v3}, [[Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    sput-object v0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
-+
-+    .line 27
++    .line 34
 +    const-string v0, "content://com.llsl.viper4android.unica"
 +
 +    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
@@ -3060,32 +3735,226 @@ new file mode 100644
 +
 +    sput-object v0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->VIPER:Landroid/net/Uri;
 +
++    .line 42
++    const-string v0, "unica_dash_toggle_blur"
++
++    const-string v1, "ic_unica_dash_blur"
++
++    const-string v2, "blur"
++
++    const-string v3, "io.mesalabs.unica.settings.ui.LiveBlurPreferenceController"
++
++    const-string v4, "unica_native_blur"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v5
++
++    const-string v0, "unica_dash_toggle_refresh"
++
++    const-string v1, "ic_unica_dash_hz"
++
++    const-string v2, "refresh"
++
++    const-string v3, "io.mesalabs.unica.settings.ui.ForceMaxRefreshRatePreferenceController"
++
++    const-string v4, "unica_max_refresh_rate"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v6
++
++    const-string v0, "unica_dash_toggle_viper"
++
++    const-string v1, "ic_unica_dash_viper"
++
++    const-string v2, "viper"
++
++    const-string v3, "io.mesalabs.unica.viper.ViperPreferenceController"
++
++    const-string v4, "unica_viper_enabled"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v7
++
++    const-string v0, "unica_dash_toggle_games"
++
++    const-string v1, "ic_unica_dash_games"
++
++    const-string v2, "games"
++
++    const-string v3, "io.mesalabs.unica.settings.extra.GamesPropsPreferenceController"
++
++    const-string v4, "unica_games_spoof"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v8
++
++    const-string v0, "unica_dash_toggle_vulkan"
++
++    const-string v1, "ic_unica_dash_gpu"
++
++    const-string v2, "vulkan"
++
++    const-string v3, "io.mesalabs.unica.settings.ui.VulkanPreferenceController"
++
++    const-string v4, "unica_vulkan"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v9
++
++    const-string v0, "unica_dash_toggle_boot_sound"
++
++    const-string v1, "ic_unica_dash_power"
++
++    const-string v2, "boot_sound"
++
++    const-string v3, "io.mesalabs.unica.settings.ui.BootSoundPreferenceController"
++
++    const-string v4, "unica_boot_sound"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v10
++
++    const-string v0, "unica_dash_toggle_portrom"
++
++    const-string v1, "ic_unica_dash_music"
++
++    const-string v2, "portrom"
++
++    const-string v3, "io.mesalabs.unica.portrom.PortRomAudioPreferenceController"
++
++    const-string v4, "unica_portrom_audio"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v11
++
++    const-string v0, "unica_dash_toggle_secure_ss"
++
++    const-string v1, "ic_unica_dash_lock"
++
++    const-string v2, "secure_ss"
++
++    const-string v3, "io.mesalabs.unica.settings.wm.SecureScreenshotPreferenceController"
++
++    const-string v4, "unica_secure_ss"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v12
++
++    const-string v0, "unica_dash_toggle_ss_detection"
++
++    const-string v1, "ic_unica_dash_eye"
++
++    const-string v2, "ss_detection"
++
++    const-string v3, "io.mesalabs.unica.settings.wm.CaptureDetectionPreferenceController"
++
++    const-string v4, "unica_ss_detection"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v13
++
++    const-string v0, "unica_dash_toggle_mock_location"
++
++    const-string v1, "ic_unica_dash_location"
++
++    const-string v2, "mock_location"
++
++    const-string v3, "io.mesalabs.unica.settings.extra.MockLocationPreferenceController"
++
++    const-string v4, "unica_mock_location"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v14
++
++    const-string v0, "unica_dash_toggle_store_spoof"
++
++    const-string v1, "ic_unica_dash_store"
++
++    const-string v2, "store_spoof"
++
++    const-string v3, "io.mesalabs.unica.settings.extra.GalaxyStoreSpoofPreferenceController"
++
++    const-string v4, "unica_galaxy_store_spoof"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v15
++
++    const-string v0, "unica_dash_toggle_gphotos"
++
++    const-string v1, "ic_unica_dash_photo"
++
++    const-string v2, "gphotos"
++
++    const-string v3, "io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController"
++
++    const-string v4, "unica_gphotos"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v16
++
++    const-string v0, "unica_dash_toggle_now_nudge"
++
++    const-string v1, "ic_unica_dash_spark"
++
++    const-string v2, "now_nudge"
++
++    const-string v3, "io.mesalabs.unica.settings.extra.NowNudgeExperimentalPreferenceController"
++
++    const-string v4, "unica_now_nudge_experimental"
++
++    filled-new-array {v2, v3, v4, v0, v1}, [Ljava/lang/String;
++
++    move-result-object v17
++
++    filled-new-array/range {v5 .. v17}, [[Ljava/lang/String;
++
++    move-result-object v0
++
++    sput-object v0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->CATALOG:[[Ljava/lang/String;
++
 +    return-void
 +.end method
 +
 +.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 3
 +
-+    .line 32
++    .line 63
 +    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/dashboard/DashController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 28
-+    sget-object p1, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    .line 58
++    new-instance p1, Ljava/util/HashMap;
 +
-+    array-length p1, p1
++    invoke-direct {p1}, Ljava/util/HashMap;-><init>()V
 +
-+    new-array p1, p1, [Ljava/lang/Object;
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:Ljava/util/Map;
 +
-+    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:[Ljava/lang/Object;
++    .line 59
++    new-instance p1, Ljava/util/ArrayList;
 +
-+    .line 33
++    invoke-direct {p1}, Ljava/util/ArrayList;-><init>()V
++
++    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    .line 64
 +    return-void
 +.end method
 +
 +.method private available(Ljava/lang/Object;)Z
-+    .registers 9
++    .registers 8
 +
-+    .line 59
++    .line 224
 +    const-string v0, "UnicaDashboard"
 +
 +    const/4 v1, 0x0
@@ -3094,11 +3963,11 @@ new file mode 100644
 +
 +    return v1
 +
-+    .line 60
++    .line 225
 +    :cond_6
 +    nop
 +
-+    .line 62
++    .line 227
 +    const/4 v2, 0x1
 +
 +    :try_start_8
@@ -3128,27 +3997,27 @@ new file mode 100644
 +    :try_end_20
 +    .catchall {:try_start_8 .. :try_end_20} :catchall_27
 +
-+    .line 63
++    .line 228
 +    if-eqz v3, :cond_26
 +
 +    if-ne v3, v2, :cond_25
 +
 +    goto :goto_26
 +
-+    .line 66
++    .line 231
 +    :cond_25
 +    goto :goto_4d
 +
-+    .line 63
++    .line 228
 +    :cond_26
 +    :goto_26
 +    return v2
 +
-+    .line 64
++    .line 229
 +    :catchall_27
 +    move-exception v3
 +
-+    .line 65
++    .line 230
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -3185,7 +4054,7 @@ new file mode 100644
 +
 +    const/4 v3, -0x1
 +
-+    .line 69
++    .line 234
 +    :goto_4d
 +    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
@@ -3195,11 +4064,11 @@ new file mode 100644
 +
 +    move-result-object v4
 +
-+    sget-object v5, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    const-string v5, "viper"
 +
-+    const/4 v6, 0x2
++    invoke-static {v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->entry(Ljava/lang/String;)[Ljava/lang/String;
 +
-+    aget-object v5, v5, v6
++    move-result-object v5
 +
 +    aget-object v5, v5, v2
 +
@@ -3207,18 +4076,18 @@ new file mode 100644
 +
 +    move-result v4
 +
-+    if-eqz v4, :cond_69
++    if-eqz v4, :cond_6a
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->viperReachable()Z
 +
 +    move-result v4
 +
-+    if-eqz v4, :cond_69
++    if-eqz v4, :cond_6a
 +
 +    return v2
 +
-+    .line 70
-+    :cond_69
++    .line 235
++    :cond_6a
 +    new-instance v2, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3251,264 +4120,391 @@ new file mode 100644
 +
 +    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 71
++    .line 236
 +    return v1
 +.end method
 +
 +.method private bind()V
-+    .registers 11
++    .registers 12
 +
-+    .line 104
++    .line 273
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 105
++    .line 274
 +    :cond_5
 +    const/4 v0, 0x0
 +
 +    move v1, v0
 +
 +    :goto_7
-+    sget-object v2, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    const/4 v2, 0x4
 +
-+    array-length v2, v2
++    if-ge v1, v2, :cond_120
 +
-+    if-ge v1, v2, :cond_ce
++    .line 275
++    new-instance v3, Ljava/lang/StringBuilder;
 +
-+    .line 106
-+    new-instance v2, Ljava/lang/StringBuilder;
++    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++    const-string v4, "unica_dash_t"
 +
-+    const-string v3, "unica_dash_t_"
-+
-+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v2
-+
-+    sget-object v3, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
-+
-+    aget-object v3, v3, v1
-+
-+    aget-object v3, v3, v0
-+
-+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v2
-+
-+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v2
-+
-+    .line 107
-+    iget-object v3, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
-+
-+    invoke-static {v3, v2}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v3
 +
-+    .line 108
-+    if-nez v3, :cond_2f
++    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 +
-+    goto/16 :goto_ca
++    move-result-object v3
 +
-+    .line 109
-+    :cond_2f
-+    iget-object v4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:[Ljava/lang/Object;
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +
-+    aget-object v4, v4, v1
++    move-result-object v3
 +
-+    invoke-direct {p0, v4}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->available(Ljava/lang/Object;)Z
++    .line 276
++    iget-object v4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
 +
-+    move-result v4
++    invoke-static {v4, v3}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 +
-+    .line 110
-+    if-eqz v4, :cond_45
++    move-result-object v4
 +
-+    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:[Ljava/lang/Object;
++    .line 277
++    if-nez v4, :cond_27
 +
-+    aget-object v5, v5, v1
++    goto/16 :goto_11c
 +
-+    invoke-static {v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->checked(Ljava/lang/Object;)Z
++    .line 278
++    :cond_27
++    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v5}, Ljava/util/List;->size()I
 +
 +    move-result v5
 +
-+    if-eqz v5, :cond_45
++    if-lt v1, v5, :cond_34
 +
-+    const/4 v5, 0x1
++    .line 279
++    invoke-virtual {v4, v2}, Landroid/view/View;->setVisibility(I)V
 +
-+    goto :goto_46
++    .line 280
++    goto/16 :goto_11c
 +
-+    :cond_45
-+    move v5, v0
++    .line 282
++    :cond_34
++    invoke-virtual {v4, v0}, Landroid/view/View;->setVisibility(I)V
 +
-+    .line 111
-+    :goto_46
-+    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++    .line 283
++    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
 +
-+    if-eqz v5, :cond_4d
++    invoke-interface {v5, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
-+    const-string v7, "unica_dash_bg_toggle_on"
++    move-result-object v5
 +
-+    goto :goto_4f
++    check-cast v5, Ljava/lang/String;
 +
-+    :cond_4d
-+    const-string v7, "unica_dash_bg_toggle_off"
++    invoke-static {v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->entry(Ljava/lang/String;)[Ljava/lang/String;
 +
-+    :goto_4f
-+    invoke-static {v3, v6, v7}, Lio/mesalabs/unica/dashboard/Dash;->background(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
++    move-result-object v5
 +
-+    .line 112
-+    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++    .line 284
++    aget-object v6, v5, v0
 +
-+    new-instance v7, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v7
-+
-+    const-string v8, "_icon"
-+
-+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v7
-+
-+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v7
-+
-+    invoke-static {v6, v7}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controller(Ljava/lang/String;)Ljava/lang/Object;
 +
 +    move-result-object v6
 +
-+    .line 113
-+    instance-of v7, v6, Landroid/widget/ImageView;
++    .line 285
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->available(Ljava/lang/Object;)Z
 +
-+    if-eqz v7, :cond_7b
++    move-result v7
 +
-+    iget-object v7, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++    .line 286
++    if-eqz v7, :cond_57
 +
-+    if-eqz v5, :cond_76
++    invoke-static {v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->checked(Ljava/lang/Object;)Z
 +
-+    const-string v8, "unica_dash_circle_on"
++    move-result v6
 +
-+    goto :goto_78
++    if-eqz v6, :cond_57
 +
-+    :cond_76
-+    const-string v8, "unica_dash_circle_off"
++    const/4 v6, 0x1
 +
-+    :goto_78
-+    invoke-static {v6, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->background(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
++    goto :goto_58
 +
-+    .line 114
-+    :cond_7b
-+    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++    :cond_57
++    move v6, v0
 +
-+    new-instance v7, Ljava/lang/StringBuilder;
++    .line 287
++    :goto_58
++    iget-object v8, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
 +
-+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
++    if-eqz v6, :cond_5f
 +
-+    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const-string v9, "unica_dash_bg_toggle_on"
++
++    goto :goto_61
++
++    :cond_5f
++    const-string v9, "unica_dash_bg_toggle_off"
++
++    :goto_61
++    invoke-static {v4, v8, v9}, Lio/mesalabs/unica/dashboard/Dash;->background(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
++
++    .line 288
++    iget-object v8, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++
++    new-instance v9, Ljava/lang/StringBuilder;
++
++    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v9, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v9
++
++    const-string v10, "_icon"
++
++    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v9
++
++    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v9
++
++    invoke-static {v8, v9}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v8
++
++    .line 289
++    instance-of v9, v8, Landroid/widget/ImageView;
++
++    if-eqz v9, :cond_b6
++
++    .line 290
++    iget-object v9, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v10, "drawable"
++
++    aget-object v2, v5, v2
++
++    invoke-static {v9, v10, v2}, Lio/mesalabs/unica/dashboard/Dash;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v2
++
++    .line 291
++    if-eqz v2, :cond_93
++
++    move-object v9, v8
++
++    check-cast v9, Landroid/widget/ImageView;
++
++    invoke-virtual {v9, v2}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    .line 292
++    :cond_93
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    if-eqz v6, :cond_9a
++
++    const-string v9, "unica_dash_circle_on"
++
++    goto :goto_9c
++
++    :cond_9a
++    const-string v9, "unica_dash_circle_off"
++
++    :goto_9c
++    invoke-static {v8, v2, v9}, Lio/mesalabs/unica/dashboard/Dash;->background(Landroid/view/View;Landroid/content/Context;Ljava/lang/String;)V
++
++    .line 293
++    check-cast v8, Landroid/widget/ImageView;
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    .line 294
++    if-eqz v6, :cond_a8
++
++    const-string v9, "unica_dash_icon_on_fg"
++
++    goto :goto_aa
++
++    :cond_a8
++    const-string v9, "unica_dash_icon_off_fg"
++
++    :goto_aa
++    const/4 v10, -0x1
++
++    invoke-static {v2, v9, v10}, Lio/mesalabs/unica/dashboard/Dash;->color(Landroid/content/Context;Ljava/lang/String;I)I
++
++    move-result v2
++
++    .line 293
++    invoke-static {v2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
 +
 +    move-result-object v2
 +
-+    const-string v7, "_state"
++    invoke-virtual {v8, v2}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 +
-+    invoke-virtual {v2, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    .line 296
++    :cond_b6
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
 +
-+    move-result-object v2
++    new-instance v8, Ljava/lang/StringBuilder;
 +
-+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    move-result-object v2
++    invoke-virtual {v8, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    if-nez v4, :cond_9f
++    move-result-object v8
++
++    const-string v9, "_title"
++
++    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v8
++
++    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v8
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->label([Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v5
++
++    invoke-static {v2, v8, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++
++    .line 297
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++
++    new-instance v5, Ljava/lang/StringBuilder;
++
++    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    const-string v5, "_state"
++
++    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v3
++
++    if-nez v7, :cond_f6
 +
 +    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
 +
-+    const-string v7, "Unavailable"
++    const-string v6, "Unavailable"
 +
 +    new-array v8, v0, [Ljava/lang/Object;
 +
 +    const-string v9, "unica_dash_unavailable"
 +
-+    invoke-static {v5, v9, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++    invoke-static {v5, v9, v6, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v5
 +
-+    goto :goto_ba
++    goto :goto_10f
 +
-+    .line 115
-+    :cond_9f
-+    if-eqz v5, :cond_ae
-+
++    .line 298
++    :cond_f6
 +    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
 +
-+    const-string v7, "On"
++    if-eqz v6, :cond_105
++
++    const-string v6, "On"
 +
 +    new-array v8, v0, [Ljava/lang/Object;
 +
 +    const-string v9, "unica_dash_on"
 +
-+    invoke-static {v5, v9, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++    invoke-static {v5, v9, v6, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v5
 +
-+    goto :goto_ba
++    goto :goto_10f
 +
-+    :cond_ae
-+    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
-+
-+    const-string v7, "Off"
++    :cond_105
++    const-string v6, "Off"
 +
 +    new-array v8, v0, [Ljava/lang/Object;
 +
 +    const-string v9, "unica_dash_off"
 +
-+    invoke-static {v5, v9, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++    invoke-static {v5, v9, v6, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 +
 +    move-result-object v5
 +
-+    .line 114
-+    :goto_ba
-+    invoke-static {v6, v2, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++    .line 297
++    :goto_10f
++    invoke-static {v2, v3, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 116
-+    invoke-virtual {v3, v4}, Landroid/view/View;->setEnabled(Z)V
-+
-+    .line 117
-+    if-eqz v4, :cond_c5
++    .line 299
++    if-eqz v7, :cond_117
 +
 +    const/high16 v2, 0x3f800000    # 1.0f
 +
-+    goto :goto_c7
++    goto :goto_119
 +
-+    :cond_c5
++    :cond_117
 +    const/high16 v2, 0x3f000000    # 0.5f
 +
-+    :goto_c7
-+    invoke-virtual {v3, v2}, Landroid/view/View;->setAlpha(F)V
++    :goto_119
++    invoke-virtual {v4, v2}, Landroid/view/View;->setAlpha(F)V
 +
-+    .line 105
-+    :goto_ca
++    .line 274
++    :goto_11c
 +    add-int/lit8 v1, v1, 0x1
 +
 +    goto/16 :goto_7
 +
-+    .line 119
-+    :cond_ce
++    .line 302
++    :cond_120
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++
++    const-string v2, "unica_dash_trow1"
++
++    invoke-static {v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
++
++    move-result-object v1
++
++    .line 303
++    if-eqz v1, :cond_139
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v2}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    const/4 v3, 0x2
++
++    if-le v2, v3, :cond_134
++
++    goto :goto_136
++
++    :cond_134
++    const/16 v0, 0x8
++
++    :goto_136
++    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
++
++    .line 304
++    :cond_139
 +    return-void
 +.end method
 +
 +.method private static checked(Ljava/lang/Object;)Z
 +    .registers 5
 +
-+    .line 86
++    .line 251
 +    const/4 v0, 0x0
 +
 +    :try_start_1
@@ -3540,156 +4536,915 @@ new file mode 100644
 +
 +    return p0
 +
-+    .line 87
++    .line 252
 +    :catchall_1a
 +    move-exception p0
 +
-+    .line 88
++    .line 253
 +    return v0
 +.end method
 +
-+.method private create(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
-+    .registers 6
++.method private controller(Ljava/lang/String;)Ljava/lang/Object;
++    .registers 9
 +
-+    .line 52
-+    :try_start_0
-+    invoke-static {p1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++    .line 208
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:Ljava/util/Map;
++
++    invoke-interface {v0, p1}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_f
++
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:Ljava/util/Map;
++
++    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    move-result-object p1
 +
-+    const/4 v0, 0x2
++    return-object p1
 +
-+    new-array v0, v0, [Ljava/lang/Class;
++    .line 209
++    :cond_f
++    invoke-static {p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->entry(Ljava/lang/String;)[Ljava/lang/String;
 +
-+    const-class v1, Landroid/content/Context;
++    move-result-object v0
++
++    .line 210
++    nop
++
++    .line 211
++    if-eqz v0, :cond_5d
++
++    .line 213
++    const/4 v1, 0x1
++
++    :try_start_17
++    aget-object v2, v0, v1
++
++    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v2
++
++    const/4 v3, 0x2
++
++    new-array v4, v3, [Ljava/lang/Class;
++
++    const-class v5, Landroid/content/Context;
++
++    const/4 v6, 0x0
++
++    aput-object v5, v4, v6
++
++    const-class v5, Ljava/lang/String;
++
++    aput-object v5, v4, v1
++
++    invoke-virtual {v2, v4}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    aget-object v0, v0, v3
++
++    filled-new-array {v2, v0}, [Ljava/lang/Object;
++
++    move-result-object v0
++
++    .line 214
++    invoke-virtual {v1, v0}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++    :try_end_39
++    .catchall {:try_start_17 .. :try_end_39} :catchall_3a
++
++    .line 217
++    goto :goto_5e
++
++    .line 215
++    :catchall_3a
++    move-exception v0
++
++    .line 216
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Quick toggle "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v2, " unavailable: "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "UnicaDashboard"
++
++    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 219
++    :cond_5d
++    const/4 v0, 0x0
++
++    :goto_5e
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:Ljava/util/Map;
++
++    invoke-interface {v1, p1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
++
++    .line 220
++    return-object v0
++.end method
++
++.method private edit()V
++    .registers 11
++
++    .line 121
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->offered()Ljava/util/List;
++
++    move-result-object v0
++
++    .line 122
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v1
++
++    new-array v1, v1, [Ljava/lang/CharSequence;
++
++    .line 123
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    new-array v2, v2, [Z
++
++    .line 124
++    new-instance v3, Ljava/util/ArrayList;
++
++    iget-object v4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-direct {v3, v4}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
++
++    .line 125
++    const/4 v4, 0x0
++
++    move v5, v4
++
++    :goto_19
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v6
++
++    if-ge v5, v6, :cond_3c
++
++    .line 126
++    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, [Ljava/lang/String;
++
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->label([Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v6
++
++    aput-object v6, v1, v5
++
++    .line 127
++    invoke-interface {v0, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v6
++
++    check-cast v6, [Ljava/lang/String;
++
++    aget-object v6, v6, v4
++
++    invoke-interface {v3, v6}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v6
++
++    aput-boolean v6, v2, v5
++
++    .line 125
++    add-int/lit8 v5, v5, 0x1
++
++    goto :goto_19
++
++    .line 130
++    :cond_3c
++    :try_start_3c
++    new-instance v5, Landroid/app/AlertDialog$Builder;
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    invoke-direct {v5, v6}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v7, "unica_dash_toggles_pick"
++
++    const-string v8, "Choose up to 4 quick toggles"
++
++    new-array v9, v4, [Ljava/lang/Object;
++
++    .line 131
++    invoke-static {v6, v7, v8, v9}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v6
++
++    invoke-virtual {v5, v6}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v5
++
++    .line 132
++    const/4 v6, 0x0
++
++    invoke-virtual {v5, v1, v2, v6}, Landroid/app/AlertDialog$Builder;->setMultiChoiceItems([Ljava/lang/CharSequence;[ZLandroid/content/DialogInterface$OnMultiChoiceClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v5, "unica_dash_cancel"
++
++    const-string v7, "Cancel"
++
++    new-array v8, v4, [Ljava/lang/Object;
++
++    .line 133
++    invoke-static {v2, v5, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2, v6}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v5, "unica_dash_toggles_reset"
++
++    const-string v6, "Reset"
++
++    new-array v7, v4, [Ljava/lang/Object;
++
++    .line 134
++    invoke-static {v2, v5, v6, v7}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    new-instance v5, Lio/mesalabs/unica/dashboard/QuickTogglesController$1;
++
++    invoke-direct {v5, p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController$1;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;)V
++
++    invoke-virtual {v1, v2, v5}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v5, "unica_dash_done"
++
++    const-string v6, "Done"
++
++    new-array v4, v4, [Ljava/lang/Object;
++
++    .line 139
++    invoke-static {v2, v5, v6, v4}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v2
++
++    new-instance v4, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;
++
++    invoke-direct {v4, p0, v3}, Lio/mesalabs/unica/dashboard/QuickTogglesController$2;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;)V
++
++    invoke-virtual {v1, v2, v4}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v1
++
++    .line 148
++    invoke-virtual {v1}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
++
++    move-result-object v1
++
++    .line 149
++    new-instance v2, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;
++
++    invoke-direct {v2, p0, v1, v0, v3}, Lio/mesalabs/unica/dashboard/QuickTogglesController$3;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Landroid/app/AlertDialog;Ljava/util/List;Ljava/util/List;)V
++
++    invoke-virtual {v1, v2}, Landroid/app/AlertDialog;->setOnShowListener(Landroid/content/DialogInterface$OnShowListener;)V
++
++    .line 165
++    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
++    :try_end_a1
++    .catchall {:try_start_3c .. :try_end_a1} :catchall_a2
++
++    .line 168
++    goto :goto_aa
++
++    .line 166
++    :catchall_a2
++    move-exception v0
++
++    .line 167
++    const-string v1, "UnicaDashboard"
++
++    const-string v2, "Quick toggle picker failed"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    .line 169
++    :goto_aa
++    return-void
++.end method
++
++.method private static entry(Ljava/lang/String;)[Ljava/lang/String;
++    .registers 7
++
++    .line 91
++    sget-object v0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->CATALOG:[[Ljava/lang/String;
++
++    array-length v1, v0
 +
 +    const/4 v2, 0x0
 +
-+    aput-object v1, v0, v2
++    move v3, v2
 +
-+    const-class v1, Ljava/lang/String;
++    :goto_5
++    if-ge v3, v1, :cond_15
 +
-+    const/4 v2, 0x1
++    aget-object v4, v0, v3
 +
-+    aput-object v1, v0, v2
++    aget-object v5, v4, v2
 +
-+    invoke-virtual {p1, v0}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
++    invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_12
++
++    return-object v4
++
++    :cond_12
++    add-int/lit8 v3, v3, 0x1
++
++    goto :goto_5
++
++    .line 92
++    :cond_15
++    const/4 p0, 0x0
++
++    return-object p0
++.end method
++
++.method private label([Ljava/lang/String;)Ljava/lang/String;
++    .registers 5
++
++    .line 109
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const/4 v1, 0x3
++
++    aget-object v1, p1, v1
++
++    const/4 v2, 0x0
++
++    aget-object p1, p1, v2
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    invoke-static {v0, v1, p1, v2}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p1
++
++    return-object p1
++.end method
++
++.method private load()V
++    .registers 9
++
++    .line 96
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->clear()V
++
++    .line 97
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    const-string v1, "quick_toggles"
++
++    const-string v2, "blur,refresh,viper,games"
++
++    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    .line 98
++    if-nez v0, :cond_16
++
++    move-object v0, v2
++
++    :cond_16
++    const-string v1, ","
++
++    invoke-static {v0, v1}, Landroid/text/TextUtils;->split(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v0
++
++    array-length v3, v0
++
++    const/4 v4, 0x0
++
++    :goto_1e
++    if-ge v4, v3, :cond_41
++
++    aget-object v5, v0, v4
++
++    .line 99
++    invoke-static {v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->entry(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v6
++
++    if-eqz v6, :cond_3e
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v6, v5}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_3e
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v6}, Ljava/util/List;->size()I
++
++    move-result v6
++
++    const/4 v7, 0x4
++
++    if-ge v6, v7, :cond_3e
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v6, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 98
++    :cond_3e
++    add-int/lit8 v4, v4, 0x1
++
++    goto :goto_1e
++
++    .line 100
++    :cond_41
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_56
++
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-static {v2, v1}, Landroid/text/TextUtils;->split(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {v1}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object v1
++
++    invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
++
++    .line 101
++    :cond_56
++    return-void
++.end method
++
++.method private offered()Ljava/util/List;
++    .registers 9
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "()",
++            "Ljava/util/List<",
++            "[",
++            "Ljava/lang/String;",
++            ">;"
++        }
++    .end annotation
++
++    .line 114
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++
++    .line 115
++    sget-object v1, Lio/mesalabs/unica/dashboard/QuickTogglesController;->CATALOG:[[Ljava/lang/String;
++
++    array-length v2, v1
++
++    const/4 v3, 0x0
++
++    move v4, v3
++
++    :goto_a
++    if-ge v4, v2, :cond_2a
++
++    aget-object v5, v1, v4
++
++    .line 116
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    aget-object v7, v5, v3
++
++    invoke-interface {v6, v7}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v6
++
++    if-nez v6, :cond_24
++
++    aget-object v6, v5, v3
++
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controller(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v6
++
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->available(Ljava/lang/Object;)Z
++
++    move-result v6
++
++    if-eqz v6, :cond_27
++
++    :cond_24
++    invoke-interface {v0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    .line 115
++    :cond_27
++    add-int/lit8 v4, v4, 0x1
++
++    goto :goto_a
++
++    .line 117
++    :cond_2a
++    return-object v0
++.end method
++
++.method private replace(I)V
++    .registers 11
++
++    .line 172
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v0
++
++    if-lt p1, v0, :cond_c
++
++    .line 173
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->edit()V
++
++    .line 174
++    return-void
++
++    .line 176
++    :cond_c
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->offered()Ljava/util/List;
++
++    move-result-object v0
++
++    .line 177
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v1
++
++    new-array v1, v1, [Ljava/lang/CharSequence;
++
++    .line 178
++    nop
++
++    .line 179
++    const/4 v2, 0x0
++
++    const/4 v3, -0x1
++
++    move v4, v2
++
++    :goto_1a
++    invoke-interface {v0}, Ljava/util/List;->size()I
++
++    move-result v5
++
++    if-ge v4, v5, :cond_44
++
++    .line 180
++    invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v5
++
++    check-cast v5, [Ljava/lang/String;
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->label([Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v5
++
++    aput-object v5, v1, v4
++
++    .line 181
++    invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v5
++
++    check-cast v5, [Ljava/lang/String;
++
++    aget-object v5, v5, v2
++
++    iget-object v6, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v6, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v6
++
++    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v5
++
++    if-eqz v5, :cond_41
++
++    move v3, v4
++
++    .line 179
++    :cond_41
++    add-int/lit8 v4, v4, 0x1
++
++    goto :goto_1a
++
++    .line 184
++    :cond_44
++    :try_start_44
++    new-instance v4, Landroid/app/AlertDialog$Builder;
++
++    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    invoke-direct {v4, v5}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++
++    iget-object v5, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const-string v6, "unica_dash_toggles_replace"
++
++    const-string v7, "Replace this toggle"
++
++    new-array v8, v2, [Ljava/lang/Object;
++
++    .line 185
++    invoke-static {v5, v6, v7, v8}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v5
++
++    invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v4
++
++    new-instance v5, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;
++
++    invoke-direct {v5, p0, v0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;I)V
++
++    .line 186
++    invoke-virtual {v4, v1, v3, v5}, Landroid/app/AlertDialog$Builder;->setSingleChoiceItems([Ljava/lang/CharSequence;ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object p1
 +
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
 +
-+    filled-new-array {v0, p2}, [Ljava/lang/Object;
++    const-string v1, "unica_dash_cancel"
 +
-+    move-result-object p2
++    const-string v3, "Cancel"
 +
-+    invoke-virtual {p1, p2}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++    new-array v2, v2, [Ljava/lang/Object;
++
++    .line 194
++    invoke-static {v0, v1, v3, v2}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {p1, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 +
 +    move-result-object p1
-+    :try_end_1f
-+    .catchall {:try_start_0 .. :try_end_1f} :catchall_20
 +
-+    return-object p1
++    .line 195
++    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
++    :try_end_78
++    .catchall {:try_start_44 .. :try_end_78} :catchall_79
 +
-+    .line 53
-+    :catchall_20
++    .line 198
++    goto :goto_81
++
++    .line 196
++    :catchall_79
 +    move-exception p1
 +
-+    .line 54
-+    const/4 p1, 0x0
++    .line 197
++    const-string v0, "UnicaDashboard"
 +
-+    return-object p1
++    const-string v1, "Quick toggle replace failed"
++
++    invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    .line 199
++    :goto_81
++    return-void
++.end method
++
++.method private save()V
++    .registers 4
++
++    .line 104
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v0
++
++    const-string v1, ","
++
++    iget-object v2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-static {v1, v2}, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;Ljava/lang/Iterable;)Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "quick_toggles"
++
++    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
++
++    .line 105
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->bind()V
++
++    .line 106
++    return-void
++.end method
++
++.method private toast(Ljava/lang/String;Ljava/lang/String;)V
++    .registers 7
++
++    .line 202
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->context:Landroid/content/Context;
++
++    const/4 v2, 0x0
++
++    new-array v3, v2, [Ljava/lang/Object;
++
++    invoke-static {v1, p1, p2, v3}, Lio/mesalabs/unica/dashboard/Dash;->str(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {v0, p1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
++
++    .line 203
++    return-void
 +.end method
 +
 +.method private toggle(I)V
 +    .registers 9
 +
-+    .line 93
-+    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:[Ljava/lang/Object;
++    .line 258
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
 +
-+    aget-object v0, v0, p1
++    invoke-interface {v0}, Ljava/util/List;->size()I
 +
-+    .line 94
++    move-result v0
++
++    if-lt p1, v0, :cond_9
++
++    return-void
++
++    .line 259
++    :cond_9
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Ljava/lang/String;
++
++    .line 260
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controller(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    .line 261
 +    invoke-direct {p0, v0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->available(Ljava/lang/Object;)Z
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_b
++    if-nez v1, :cond_1c
 +
 +    return-void
 +
-+    .line 96
-+    :cond_b
-+    const/4 v1, 0x0
-+
-+    :try_start_c
++    .line 263
++    :cond_1c
++    :try_start_1c
 +    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 +
-+    move-result-object v2
++    move-result-object v1
 +
-+    const-string v3, "setChecked"
++    const-string v2, "setChecked"
 +
-+    const/4 v4, 0x1
++    const/4 v3, 0x1
 +
-+    new-array v5, v4, [Ljava/lang/Class;
++    new-array v4, v3, [Ljava/lang/Class;
 +
-+    sget-object v6, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++    sget-object v5, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 +
-+    aput-object v6, v5, v1
++    const/4 v6, 0x0
 +
-+    invoke-virtual {v2, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++    aput-object v5, v4, v6
 +
-+    move-result-object v2
++    invoke-virtual {v1, v2, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->checked(Ljava/lang/Object;)Z
 +
-+    move-result v3
++    move-result v2
 +
-+    if-nez v3, :cond_24
++    if-nez v2, :cond_35
 +
-+    goto :goto_25
++    goto :goto_36
 +
-+    :cond_24
-+    move v4, v1
++    :cond_35
++    move v3, v6
 +
-+    :goto_25
-+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-+
-+    move-result-object v3
-+
-+    filled-new-array {v3}, [Ljava/lang/Object;
-+
-+    move-result-object v3
-+
-+    invoke-virtual {v2, v0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-+    :try_end_30
-+    .catchall {:try_start_c .. :try_end_30} :catchall_31
-+
-+    .line 99
-+    goto :goto_56
-+
-+    .line 97
-+    :catchall_31
-+    move-exception v0
-+
-+    .line 98
-+    new-instance v2, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v3, "Quick toggle "
-+
-+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :goto_36
++    invoke-static {v3}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 +
 +    move-result-object v2
 +
-+    sget-object v3, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    filled-new-array {v2}, [Ljava/lang/Object;
 +
-+    aget-object p1, v3, p1
++    move-result-object v2
 +
-+    aget-object p1, p1, v1
++    invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_41
++    .catchall {:try_start_1c .. :try_end_41} :catchall_42
 +
-+    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    .line 266
++    goto :goto_61
++
++    .line 264
++    :catchall_42
++    move-exception v0
++
++    .line 265
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v2, "Quick toggle "
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object p1
 +
@@ -3707,18 +5462,18 @@ new file mode 100644
 +
 +    invoke-static {v1, p1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 +
-+    .line 100
-+    :goto_56
++    .line 267
++    :goto_61
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->bind()V
 +
-+    .line 101
++    .line 268
 +    return-void
 +.end method
 +
 +.method private viperReachable()Z
 +    .registers 6
 +
-+    .line 76
++    .line 241
 +    const/4 v0, 0x0
 +
 +    :try_start_1
@@ -3738,7 +5493,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 77
++    .line 242
 +    if-eqz v1, :cond_1b
 +
 +    const-string v2, "enabled"
@@ -3756,11 +5511,11 @@ new file mode 100644
 +    :cond_1b
 +    return v0
 +
-+    .line 78
++    .line 243
 +    :catchall_1c
 +    move-exception v1
 +
-+    .line 79
++    .line 244
 +    new-instance v2, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3783,127 +5538,352 @@ new file mode 100644
 +
 +    invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    .line 80
++    .line 245
 +    return v0
 +.end method
 +
 +
 +# virtual methods
 +.method public displayPreference(Landroidx/preference/PreferenceScreen;)V
-+    .registers 7
++    .registers 5
 +
-+    .line 36
++    .line 67
 +    invoke-super {p0, p1}, Lio/mesalabs/unica/dashboard/DashController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
 +
-+    .line 37
++    .line 68
 +    invoke-virtual {p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root(Landroidx/preference/PreferenceScreen;)Landroid/view/View;
 +
 +    move-result-object p1
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
 +
-+    .line 38
++    .line 69
 +    const/4 p1, 0x0
 +
-+    move v0, p1
++    .line 79
++    :goto_a
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
 +
-+    :goto_b
-+    sget-object v1, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    .line 69
++    const/4 v1, 0x4
 +
-+    array-length v1, v1
++    if-ge p1, v1, :cond_3d
 +
-+    if-ge v0, v1, :cond_4d
-+
-+    .line 39
-+    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->controllers:[Ljava/lang/Object;
-+
-+    sget-object v2, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
-+
-+    aget-object v2, v2, v0
-+
-+    const/4 v3, 0x1
-+
-+    aget-object v2, v2, v3
-+
-+    sget-object v3, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
-+
-+    aget-object v3, v3, v0
-+
-+    const/4 v4, 0x2
-+
-+    aget-object v3, v3, v4
-+
-+    invoke-direct {p0, v2, v3}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->create(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
-+
-+    move-result-object v2
-+
-+    aput-object v2, v1, v0
-+
-+    .line 40
++    .line 70
 +    nop
 +
-+    .line 41
-+    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->root:Landroid/view/View;
++    .line 71
++    new-instance v1, Ljava/lang/StringBuilder;
 +
-+    new-instance v2, Ljava/lang/StringBuilder;
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++    const-string v2, "unica_dash_t"
 +
-+    const-string v3, "unica_dash_t_"
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    move-result-object v1
 +
-+    move-result-object v2
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 +
-+    sget-object v3, Lio/mesalabs/unica/dashboard/QuickTogglesController;->TOGGLES:[[Ljava/lang/String;
++    move-result-object v1
 +
-+    aget-object v3, v3, v0
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 +
-+    aget-object v3, v3, p1
++    move-result-object v1
 +
-+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-static {v0, v1}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 +
-+    move-result-object v2
++    move-result-object v0
 +
-+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    .line 72
++    if-nez v0, :cond_2a
 +
-+    move-result-object v2
++    goto :goto_3a
 +
-+    new-instance v3, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;
++    .line 73
++    :cond_2a
++    new-instance v1, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;
 +
-+    invoke-direct {v3, p0, v0}, Lio/mesalabs/unica/dashboard/QuickTogglesController$0;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;I)V
++    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController$5;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;I)V
 +
-+    invoke-static {v1, v2, v3}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 38
-+    add-int/lit8 v0, v0, 0x1
++    .line 74
++    new-instance v1, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;
 +
-+    goto :goto_b
++    invoke-direct {v1, p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController$6;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;I)V
 +
-+    .line 43
-+    :cond_4d
++    invoke-virtual {v0, v1}, Landroid/view/View;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
++
++    .line 69
++    :goto_3a
++    add-int/lit8 p1, p1, 0x1
++
++    goto :goto_a
++
++    .line 79
++    :cond_3d
++    new-instance p1, Lio/mesalabs/unica/dashboard/QuickTogglesController$7;
++
++    invoke-direct {p1, p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController$7;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;)V
++
++    const-string v1, "unica_dash_t_edit"
++
++    invoke-static {v0, v1, p1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
++
++    .line 80
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->load()V
++
++    .line 81
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->bind()V
 +
-+    .line 44
++    .line 82
 +    return-void
 +.end method
 +
 +.method synthetic lambda$displayPreference$0$io-mesalabs-unica-dashboard-QuickTogglesController(ILandroid/view/View;)V
 +    .registers 3
 +
-+    .line 41
++    .line 73
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->toggle(I)V
 +
++    return-void
++.end method
++
++.method synthetic lambda$displayPreference$1$io-mesalabs-unica-dashboard-QuickTogglesController(ILandroid/view/View;)Z
++    .registers 3
++
++    .line 75
++    invoke-direct {p0, p1}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->replace(I)V
++
++    .line 76
++    const/4 p1, 0x1
++
++    return p1
++.end method
++
++.method synthetic lambda$displayPreference$2$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/view/View;)V
++    .registers 2
++
++    .line 79
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->edit()V
++
++    return-void
++.end method
++
++.method synthetic lambda$edit$3$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 135
++    iget-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {p1}, Ljava/util/List;->clear()V
++
++    .line 136
++    iget-object p1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    const-string p2, "blur,refresh,viper,games"
++
++    const-string v0, ","
++
++    invoke-static {p2, v0}, Landroid/text/TextUtils;->split(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object p2
++
++    invoke-static {p2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
++
++    move-result-object p2
++
++    invoke-interface {p1, p2}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
++
++    .line 137
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->save()V
++
++    .line 138
++    return-void
++.end method
++
++.method synthetic lambda$edit$4$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;Landroid/content/DialogInterface;I)V
++    .registers 4
++
++    .line 140
++    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
++
++    move-result p2
++
++    if-eqz p2, :cond_e
++
++    .line 141
++    const-string p1, "unica_dash_toggles_min"
++
++    const-string p2, "Pick at least one"
++
++    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->toast(Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 142
++    return-void
++
++    .line 144
++    :cond_e
++    iget-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {p2}, Ljava/util/List;->clear()V
++
++    .line 145
++    iget-object p2, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {p2, p1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
++
++    .line 146
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->save()V
++
++    .line 147
++    return-void
++.end method
++
++.method synthetic lambda$edit$5$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;Landroid/widget/ListView;Ljava/util/List;Landroid/widget/AdapterView;Landroid/view/View;IJ)V
++    .registers 9
++
++    .line 152
++    invoke-interface {p1, p6}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, [Ljava/lang/String;
++
++    const/4 p4, 0x0
++
++    aget-object p1, p1, p4
++
++    .line 153
++    invoke-virtual {p2, p6}, Landroid/widget/ListView;->isItemChecked(I)Z
++
++    move-result p5
++
++    if-eqz p5, :cond_2b
++
++    .line 154
++    invoke-interface {p3}, Ljava/util/List;->size()I
++
++    move-result p5
++
++    const/4 p7, 0x4
++
++    if-lt p5, p7, :cond_21
++
++    .line 155
++    invoke-virtual {p2, p6, p4}, Landroid/widget/ListView;->setItemChecked(IZ)V
++
++    .line 156
++    const-string p1, "unica_dash_toggles_max"
++
++    const-string p2, "You can pick up to 4"
++
++    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->toast(Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 157
++    return-void
++
++    .line 159
++    :cond_21
++    invoke-interface {p3, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result p2
++
++    if-nez p2, :cond_2e
++
++    invoke-interface {p3, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
++
++    goto :goto_2e
++
++    .line 161
++    :cond_2b
++    invoke-interface {p3, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
++
++    .line 163
++    :cond_2e
++    :goto_2e
++    return-void
++.end method
++
++.method synthetic lambda$edit$6$io-mesalabs-unica-dashboard-QuickTogglesController(Landroid/app/AlertDialog;Ljava/util/List;Ljava/util/List;Landroid/content/DialogInterface;)V
++    .registers 5
++
++    .line 150
++    invoke-virtual {p1}, Landroid/app/AlertDialog;->getListView()Landroid/widget/ListView;
++
++    move-result-object p1
++
++    .line 151
++    new-instance p4, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;
++
++    invoke-direct {p4, p0, p2, p1, p3}, Lio/mesalabs/unica/dashboard/QuickTogglesController$4;-><init>(Lio/mesalabs/unica/dashboard/QuickTogglesController;Ljava/util/List;Landroid/widget/ListView;Ljava/util/List;)V
++
++    invoke-virtual {p1, p4}, Landroid/widget/ListView;->setOnItemClickListener(Landroid/widget/AdapterView$OnItemClickListener;)V
++
++    .line 164
++    return-void
++.end method
++
++.method synthetic lambda$replace$7$io-mesalabs-unica-dashboard-QuickTogglesController(Ljava/util/List;ILandroid/content/DialogInterface;I)V
++    .registers 7
++
++    .line 187
++    invoke-interface {p1, p4}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, [Ljava/lang/String;
++
++    const/4 p4, 0x0
++
++    aget-object p1, p1, p4
++
++    .line 188
++    iget-object p4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {p4, p1}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
++
++    move-result p4
++
++    .line 189
++    if-ltz p4, :cond_1e
++
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/lang/String;
++
++    invoke-interface {v0, p4, v1}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
++
++    .line 190
++    :cond_1e
++    iget-object p4, p0, Lio/mesalabs/unica/dashboard/QuickTogglesController;->chosen:Ljava/util/List;
++
++    invoke-interface {p4, p2, p1}, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
++
++    .line 191
++    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->save()V
++
++    .line 192
++    invoke-interface {p3}, Landroid/content/DialogInterface;->dismiss()V
++
++    .line 193
 +    return-void
 +.end method
 +
 +.method public onStart()V
 +    .registers 1
 +
-+    .line 47
++    .line 85
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/QuickTogglesController;->bind()V
 +
-+    .line 48
++    .line 86
 +    return-void
 +.end method
 
@@ -5733,7 +7713,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/dashboard/StatusCardController.smali
-@@ -0,0 +1,781 @@
+@@ -0,0 +1,922 @@
 +.class public final Lio/mesalabs/unica/dashboard/StatusCardController;
 +.super Lio/mesalabs/unica/dashboard/DashController;
 +.source "StatusCardController.java"
@@ -5769,10 +7749,10 @@ new file mode 100644
 +.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
 +    .registers 3
 +
-+    .line 26
++    .line 28
 +    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/dashboard/DashController;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    .line 22
++    .line 24
 +    new-instance p1, Landroid/os/Handler;
 +
 +    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -5783,21 +7763,21 @@ new file mode 100644
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->main:Landroid/os/Handler;
 +
-+    .line 27
++    .line 29
 +    return-void
 +.end method
 +
 +.method private bind()V
 +    .registers 5
 +
-+    .line 75
++    .line 77
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 77
++    .line 79
 +    :cond_5
 +    :try_start_5
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
@@ -5828,7 +7808,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 78
++    .line 80
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_rom"
@@ -5843,7 +7823,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 79
++    .line 81
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_device"
@@ -5878,7 +7858,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v1, v2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 80
++    .line 82
 +    const-string v0, "pif"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5891,19 +7871,19 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 81
++    .line 83
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0, v2}, Lio/mesalabs/unica/dashboard/Status;->keybox(Landroid/content/Context;Z)[Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    .line 82
++    .line 84
 +    const-string v1, "kb"
 +
 +    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 83
++    .line 85
 +    const-string v0, "ota"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5914,7 +7894,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 84
++    .line 86
 +    const-string v0, "mod"
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5925,7 +7905,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/dashboard/StatusCardController;->tile(Ljava/lang/String;[Ljava/lang/String;)V
 +
-+    .line 85
++    .line 87
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    const-string v1, "unica_dash_download"
@@ -5934,7 +7914,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 86
++    .line 88
 +    if-eqz v0, :cond_9b
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
@@ -5955,22 +7935,22 @@ new file mode 100644
 +    :try_end_9b
 +    .catchall {:try_start_5 .. :try_end_9b} :catchall_9c
 +
-+    .line 89
++    .line 91
 +    :cond_9b
 +    goto :goto_a4
 +
-+    .line 87
++    .line 89
 +    :catchall_9c
 +    move-exception v0
 +
-+    .line 88
++    .line 90
 +    const-string v1, "UnicaDashboard"
 +
 +    const-string v2, "Status card update failed"
 +
 +    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 +
-+    .line 90
++    .line 92
 +    :goto_a4
 +    return-void
 +.end method
@@ -5978,7 +7958,7 @@ new file mode 100644
 +.method private deviceName()Ljava/lang/String;
 +    .registers 3
 +
-+    .line 108
++    .line 119
 +    :try_start_0
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -5992,7 +7972,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 109
++    .line 120
 +    if-eqz v0, :cond_15
 +
 +    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
@@ -6005,15 +7985,15 @@ new file mode 100644
 +
 +    return-object v0
 +
-+    .line 111
++    .line 122
 +    :cond_15
 +    goto :goto_17
 +
-+    .line 110
++    .line 121
 +    :catchall_16
 +    move-exception v0
 +
-+    .line 112
++    .line 123
 +    :goto_17
 +    sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;
 +
@@ -6023,7 +8003,7 @@ new file mode 100644
 +.method private static oneUi()Ljava/lang/String;
 +    .registers 3
 +
-+    .line 99
++    .line 110
 +    :try_start_0
 +    const-string v0, "ro.build.version.oneui"
 +
@@ -6037,7 +8017,7 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    .line 100
++    .line 111
 +    if-lez v0, :cond_32
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -6078,15 +8058,15 @@ new file mode 100644
 +
 +    return-object v0
 +
-+    .line 102
++    .line 113
 +    :cond_32
 +    goto :goto_34
 +
-+    .line 101
++    .line 112
 +    :catch_33
 +    move-exception v0
 +
-+    .line 103
++    .line 114
 +    :goto_34
 +    const-string v0, "ONE UI"
 +
@@ -6094,9 +8074,9 @@ new file mode 100644
 +.end method
 +
 +.method private tile(Ljava/lang/String;[Ljava/lang/String;)V
-+    .registers 8
++    .registers 9
 +
-+    .line 93
++    .line 95
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -6129,11 +8109,42 @@ new file mode 100644
 +
 +    const/4 v4, 0x2
 +
-+    aget-object v4, p2, v4
++    aget-object v5, p2, v4
 +
-+    invoke-static {v0, v1, v3, v4}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
++    invoke-static {v0, v1, v3, v5}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/String;)V
 +
-+    .line 94
++    .line 96
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
++
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    const-string v3, "_note"
++
++    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    const/4 v3, 0x1
++
++    aget-object v3, p2, v3
++
++    invoke-static {v0, v1, v3}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++
++    .line 98
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -6148,7 +8159,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    const-string v1, "_note"
++    const-string v1, "_icon"
 +
 +    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
@@ -6158,27 +8169,137 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    const/4 v1, 0x1
++    invoke-static {v0, p1}, Lio/mesalabs/unica/dashboard/Dash;->view(Landroid/view/View;Ljava/lang/String;)Landroid/view/View;
 +
-+    aget-object p2, p2, v1
++    move-result-object p1
 +
-+    invoke-static {v0, p1, p2}, Lio/mesalabs/unica/dashboard/Dash;->text(Landroid/view/View;Ljava/lang/String;Ljava/lang/CharSequence;)V
++    .line 99
++    instance-of v0, p1, Landroid/widget/ImageView;
 +
-+    .line 95
++    if-eqz v0, :cond_c4
++
++    .line 100
++    const-string v0, "unica_dash_st_ok"
++
++    aget-object v1, p2, v4
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_71
++
++    const-string v0, "check"
++
++    goto :goto_8d
++
++    :cond_71
++    const-string v0, "unica_dash_st_bad"
++
++    aget-object v1, p2, v4
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_7e
++
++    const-string v0, "alert"
++
++    goto :goto_8d
++
++    .line 101
++    :cond_7e
++    const-string v0, "unica_dash_st_info"
++
++    aget-object v1, p2, v4
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_8b
++
++    const-string v0, "download"
++
++    goto :goto_8d
++
++    :cond_8b
++    const-string v0, "dash"
++
++    .line 102
++    :goto_8d
++    iget-object v1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
++
++    new-instance v2, Ljava/lang/StringBuilder;
++
++    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v3, "ic_unica_m3_"
++
++    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v2
++
++    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v2, "drawable"
++
++    invoke-static {v1, v2, v0}, Lio/mesalabs/unica/dashboard/Dash;->res(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    .line 103
++    if-eqz v0, :cond_b0
++
++    move-object v1, p1
++
++    check-cast v1, Landroid/widget/ImageView;
++
++    invoke-virtual {v1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    .line 104
++    :cond_b0
++    check-cast p1, Landroid/widget/ImageView;
++
++    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
++
++    aget-object p2, p2, v4
++
++    const v1, -0x7f7f80
++
++    invoke-static {v0, p2, v1}, Lio/mesalabs/unica/dashboard/Dash;->color(Landroid/content/Context;Ljava/lang/String;I)I
++
++    move-result p2
++
++    invoke-static {p2}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
++
++    move-result-object p2
++
++    invoke-virtual {p1, p2}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
++
++    .line 106
++    :cond_c4
 +    return-void
 +.end method
 +
 +.method private wire()V
 +    .registers 4
 +
-+    .line 55
++    .line 57
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    if-nez v0, :cond_5
 +
 +    return-void
 +
-+    .line 56
++    .line 58
 +    :cond_5
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
@@ -6190,7 +8311,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 57
++    .line 59
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$2;
@@ -6201,7 +8322,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 58
++    .line 60
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$3;
@@ -6212,7 +8333,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 59
++    .line 61
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$4;
@@ -6223,7 +8344,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 60
++    .line 62
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$5;
@@ -6234,7 +8355,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 62
++    .line 64
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$6;
@@ -6245,7 +8366,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 67
++    .line 69
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
 +    new-instance v1, Lio/mesalabs/unica/dashboard/StatusCardController$7;
@@ -6256,7 +8377,7 @@ new file mode 100644
 +
 +    invoke-static {v0, v2, v1}, Lio/mesalabs/unica/dashboard/Dash;->onClick(Landroid/view/View;Ljava/lang/String;Landroid/view/View$OnClickListener;)V
 +
-+    .line 72
++    .line 74
 +    return-void
 +.end method
 +
@@ -6265,28 +8386,28 @@ new file mode 100644
 +.method public displayPreference(Landroidx/preference/PreferenceScreen;)V
 +    .registers 6
 +
-+    .line 30
++    .line 32
 +    invoke-super {p0, p1}, Lio/mesalabs/unica/dashboard/DashController;->displayPreference(Landroidx/preference/PreferenceScreen;)V
 +
-+    .line 31
++    .line 33
 +    invoke-virtual {p0, p1}, Lio/mesalabs/unica/dashboard/StatusCardController;->root(Landroidx/preference/PreferenceScreen;)Landroid/view/View;
 +
 +    move-result-object p1
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->root:Landroid/view/View;
 +
-+    .line 32
++    .line 34
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->wire()V
 +
-+    .line 33
++    .line 35
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 34
++    .line 36
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/dashboard/DashboardJob;->schedule(Landroid/content/Context;)V
 +
-+    .line 35
++    .line 37
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -6301,7 +8422,7 @@ new file mode 100644
 +
 +    move-result-wide v0
 +
-+    .line 36
++    .line 38
 +    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 +
 +    move-result-wide v2
@@ -6326,13 +8447,13 @@ new file mode 100644
 +
 +    goto :goto_3e
 +
-+    .line 37
++    .line 39
 +    :cond_39
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/dashboard/Checks;->keyboxIfUnchecked(Landroid/content/Context;)V
 +
-+    .line 38
++    .line 40
 +    :goto_3e
 +    return-void
 +.end method
@@ -6340,7 +8461,7 @@ new file mode 100644
 +.method synthetic lambda$wire$0$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 56
++    .line 58
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6355,7 +8476,7 @@ new file mode 100644
 +.method synthetic lambda$wire$1$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 57
++    .line 59
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/dashboard/Dash;->openKeybox(Landroid/content/Context;)V
@@ -6366,7 +8487,7 @@ new file mode 100644
 +.method synthetic lambda$wire$2$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 58
++    .line 60
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6381,7 +8502,7 @@ new file mode 100644
 +.method synthetic lambda$wire$3$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 59
++    .line 61
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6396,7 +8517,7 @@ new file mode 100644
 +.method synthetic lambda$wire$4$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 60
++    .line 62
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    const-string v0, "com.android.settings"
@@ -6411,14 +8532,14 @@ new file mode 100644
 +.method synthetic lambda$wire$5$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 63
++    .line 65
 +    sget-boolean p1, Lio/mesalabs/unica/dashboard/Checks;->keyboxChecking:Z
 +
 +    if-eqz p1, :cond_5
 +
 +    return-void
 +
-+    .line 64
++    .line 66
 +    :cond_5
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -6428,24 +8549,24 @@ new file mode 100644
 +
 +    invoke-static {p1, v0, v1}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
 +
-+    .line 65
++    .line 67
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 66
++    .line 68
 +    return-void
 +.end method
 +
 +.method synthetic lambda$wire$6$io-mesalabs-unica-dashboard-StatusCardController(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 68
++    .line 70
 +    sget-boolean p1, Lio/mesalabs/unica/dashboard/Checks;->otaChecking:Z
 +
 +    if-eqz p1, :cond_5
 +
 +    return-void
 +
-+    .line 69
++    .line 71
 +    :cond_5
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
@@ -6453,17 +8574,17 @@ new file mode 100644
 +
 +    invoke-static {p1, v0, v0}, Lio/mesalabs/unica/dashboard/Checks;->runAsync(Landroid/content/Context;ZZ)V
 +
-+    .line 70
++    .line 72
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 71
++    .line 73
 +    return-void
 +.end method
 +
 +.method public onSharedPreferenceChanged(Landroid/content/SharedPreferences;Ljava/lang/String;)V
 +    .registers 3
 +
-+    .line 51
++    .line 53
 +    iget-object p1, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->main:Landroid/os/Handler;
 +
 +    new-instance p2, Lio/mesalabs/unica/dashboard/StatusCardController$0;
@@ -6472,14 +8593,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1, p2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 52
++    .line 54
 +    return-void
 +.end method
 +
 +.method public onStart()V
 +    .registers 2
 +
-+    .line 41
++    .line 43
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -6488,22 +8609,22 @@ new file mode 100644
 +
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->registerOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
-+    .line 42
++    .line 44
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Checks;->keyboxIfUnchecked(Landroid/content/Context;)V
 +
-+    .line 43
++    .line 45
 +    invoke-direct {p0}, Lio/mesalabs/unica/dashboard/StatusCardController;->bind()V
 +
-+    .line 44
++    .line 46
 +    return-void
 +.end method
 +
 +.method public onStop()V
 +    .registers 2
 +
-+    .line 47
++    .line 49
 +    iget-object v0, p0, Lio/mesalabs/unica/dashboard/StatusCardController;->context:Landroid/content/Context;
 +
 +    invoke-static {v0}, Lio/mesalabs/unica/dashboard/Dash;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -6512,7 +8633,7 @@ new file mode 100644
 +
 +    invoke-interface {v0, p0}, Landroid/content/SharedPreferences;->unregisterOnSharedPreferenceChangeListener(Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener;)V
 +
-+    .line 48
++    .line 50
 +    return-void
 +.end method
 

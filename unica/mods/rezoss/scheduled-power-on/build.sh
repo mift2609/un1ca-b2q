@@ -14,7 +14,9 @@ WORK=$(mktemp -d /tmp/rezoss-poweron-build.XXXXXX)
 [[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 echo "Build workspace: $WORK"
 mkdir -p "$WORK/classes" "$WORK/dex" "$WORK/lib/arm64-v8a"
-mapfile -t SOURCES < <(find "$ROOT/java" -type f -name '*.java' | sort)
+# The UN1CA M3E kit is compiled into this separate APK (it is not part of SecSettings here).
+KIT_RES="$ROOT/../../settings/SecSettings.apk/res/drawable"
+mapfile -t SOURCES < <(find "$ROOT/java" "$ROOT/../../settings/m3e/java" -type f -name '*.java' | sort)
 javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options \
     -cp "$SDK/platforms/android-37.0/android.jar" -d "$WORK/classes" "${SOURCES[@]}"
 jar cf "$WORK/classes.jar" -C "$WORK/classes" .
@@ -24,8 +26,10 @@ jar cf "$WORK/classes.jar" -C "$WORK/classes" .
     -static-libstdc++ -Wl,-z,relro,-z,now,-z,max-page-size=16384,--strip-all \
     "$ROOT/native/poweron.cpp" -o "$WORK/lib/arm64-v8a/librezoss_poweron.so"
 "$TOOLS/aapt2" compile --dir "$ROOT/res" -o "$WORK/resources.zip"
+mkdir -p "$WORK/kitres"
+"$TOOLS/aapt2" compile -o "$WORK/kitres" "$KIT_RES"/ic_unica_m3_*.xml "$KIT_RES"/unica_m3_*.xml
 "$TOOLS/aapt2" link --manifest "$ROOT/AndroidManifest.xml" \
-    -I "$SDK/platforms/android-37.0/android.jar" -o "$WORK/unsigned.apk" "$WORK/resources.zip"
+    -I "$SDK/platforms/android-37.0/android.jar" -o "$WORK/unsigned.apk" "$WORK/resources.zip" "$WORK"/kitres/*.flat
 cp "$WORK/dex/classes.dex" "$WORK/classes.dex"
 (cd "$WORK"; zip -q -0 unsigned.apk classes.dex lib/arm64-v8a/librezoss_poweron.so)
 "$TOOLS/zipalign" -P 16 -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"

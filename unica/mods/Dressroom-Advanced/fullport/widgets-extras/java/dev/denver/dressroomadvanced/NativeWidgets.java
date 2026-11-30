@@ -29,6 +29,11 @@ public final class NativeWidgets {
         DressroomModule m=owner();
         if(m.editorWidgets!=null)m.editorWidgets.previewScreen(type);
     }
+    /** Preview mediator registered/switched screens; resolves the effective screen itself. */
+    public static void previewMediator(Object mediator) {
+        DressroomModule m=owner();
+        if(m.editorWidgets!=null)m.editorWidgets.previewMediator(mediator);
+    }
     public static void create(Object item) {
         DressroomModule m=owner();if(m.editorWidgets!=null)try{m.editorWidgets.nativeCreate(item);}catch(Exception e){m.report("Widget preview",e);}
     }

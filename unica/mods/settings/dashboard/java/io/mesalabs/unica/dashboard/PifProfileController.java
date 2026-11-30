@@ -30,5 +30,6 @@ public final class PifProfileController extends DashController implements Lifecy
         String[] state = Status.pif(context, true);
         Dash.text(root, "unica_dash_pf_value", state[0], state[2]);
         Dash.text(root, "unica_dash_pf_note", state[1]);
+        Dash.badge(root, "unica_dash_pf", state[2]);
     }
 }

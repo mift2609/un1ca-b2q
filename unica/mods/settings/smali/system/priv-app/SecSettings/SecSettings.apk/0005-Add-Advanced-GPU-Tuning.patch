@@ -135,7 +135,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 189
++    .line 170
 +    iput-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity$1;->this$0:Lio/mesalabs/unica/gpu/GpuActivity;
 +
 +    invoke-direct {p0, p2, p3, p4}, Landroid/widget/ArrayAdapter;-><init>(Landroid/content/Context;I[Ljava/lang/Object;)V
@@ -148,7 +148,7 @@ new file mode 100644
 +.method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
 +    .registers 5
 +
-+    .line 189
++    .line 170
 +    invoke-super {p0, p1, p2, p3}, Landroid/widget/ArrayAdapter;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
 +
 +    move-result-object p2
@@ -2026,48 +2026,54 @@ diff --git a/smali_classes4/io/mesalabs/unica/gpu/GpuActivity$39.smali b/smali_c
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/gpu/GpuActivity$39.smali
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,50 @@
 +.class public final synthetic Lio/mesalabs/unica/gpu/GpuActivity$39;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
 +
 +# interfaces
-+.implements Landroid/view/View$OnClickListener;
++.implements Ljava/lang/Runnable;
 +
 +
 +# annotations
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/unica/gpu/GpuActivity;"
 +    method = "lambda$draw$38"
-+    proto = "(Landroid/view/View;)V"
++    proto = "(Z)V"
 +.end annotation
 +
 +
 +# instance fields
 +.field public final synthetic f$0:Lio/mesalabs/unica/gpu/GpuActivity;
 +
++.field public final synthetic f$1:Z
++
 +
 +# direct methods
-+.method public synthetic constructor <init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
-+    .registers 2
++.method public synthetic constructor <init>(Lio/mesalabs/unica/gpu/GpuActivity;Z)V
++    .registers 3
 +
 +    .line 0
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity$39;->f$0:Lio/mesalabs/unica/gpu/GpuActivity;
 +
++    iput-boolean p2, p0, Lio/mesalabs/unica/gpu/GpuActivity$39;->f$1:Z
++
 +    return-void
 +.end method
 +
 +
 +# virtual methods
-+.method public final onClick(Landroid/view/View;)V
++.method public final run()V
 +    .registers 3
 +
 +    .line 0
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity$39;->f$0:Lio/mesalabs/unica/gpu/GpuActivity;
 +
-+    invoke-virtual {v0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->lambda$draw$38$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
++    iget-boolean v1, p0, Lio/mesalabs/unica/gpu/GpuActivity$39;->f$1:Z
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->lambda$draw$38$io-mesalabs-unica-gpu-GpuActivity(Z)V
 +
 +    return-void
 +.end method
@@ -3072,7 +3078,7 @@ diff --git a/smali_classes4/io/mesalabs/unica/gpu/GpuActivity.smali b/smali_clas
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes4/io/mesalabs/unica/gpu/GpuActivity.smali
-@@ -0,0 +1,8742 @@
+@@ -0,0 +1,8506 @@
 +.class public final Lio/mesalabs/unica/gpu/GpuActivity;
 +.super Landroid/app/Activity;
 +.source "GpuActivity.java"
@@ -3093,25 +3099,19 @@ new file mode 100644
 +# instance fields
 +.field private busy:Z
 +
-+.field private final cards:Ljava/util/List;
-+    .annotation system Ldalvik/annotation/Signature;
-+        value = {
-+            "Ljava/util/List<",
-+            "Landroid/widget/LinearLayout;",
-+            ">;"
-+        }
-+    .end annotation
-+.end field
-+
 +.field private content:Landroid/widget/LinearLayout;
 +
 +.field private documentQueued:Z
 +
 +.field private draft:Lio/mesalabs/unica/gpu/GpuProfile;
 +
++.field private grp:Lio/mesalabs/unica/m3e/M3$Group;
++
 +.field private hasDraft:Z
 +
 +.field private invalidSavedProfile:Z
++
++.field private m:Lio/mesalabs/unica/m3e/M3;
 +
 +.field private message:Ljava/lang/String;
 +
@@ -3132,7 +3132,7 @@ new file mode 100644
 +.method static constructor <clinit>()V
 +    .registers 26
 +
-+    .line 43
++    .line 44
 +    const/16 v0, 0x19
 +
 +    new-array v0, v0, [I
@@ -3141,7 +3141,7 @@ new file mode 100644
 +
 +    sput-object v0, Lio/mesalabs/unica/gpu/GpuActivity;->LEVELS:[I
 +
-+    .line 44
++    .line 45
 +    const-string v24, "SUPER_TURBO"
 +
 +    const-string v25, "SUPER_TURBO_NO_CPR"
@@ -3233,27 +3233,20 @@ new file mode 100644
 +.method public constructor <init>()V
 +    .registers 2
 +
-+    .line 18
++    .line 19
 +    invoke-direct {p0}, Landroid/app/Activity;-><init>()V
 +
-+    .line 45
++    .line 46
 +    invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
 +
 +    move-result-object v0
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
-+    .line 49
++    .line 50
 +    const-string v0, ""
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->promptedImage:Ljava/lang/String;
-+
-+    .line 50
-+    new-instance v0, Ljava/util/ArrayList;
-+
-+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-+
-+    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->cards:Ljava/util/List;
 +
 +    .line 55
 +    const-string v0, "Checking firmware compatibility\u2026"
@@ -3266,7 +3259,7 @@ new file mode 100644
 +.method static synthetic access$000()[I
 +    .registers 1
 +
-+    .line 18
++    .line 19
 +    sget-object v0, Lio/mesalabs/unica/gpu/GpuActivity;->LEVELS:[I
 +
 +    return-object v0
@@ -3275,7 +3268,7 @@ new file mode 100644
 +.method static synthetic access$100(Lio/mesalabs/unica/gpu/GpuActivity;)I
 +    .registers 1
 +
-+    .line 18
++    .line 19
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->warningColor()I
 +
 +    move-result p0
@@ -3286,7 +3279,7 @@ new file mode 100644
 +.method static synthetic access$200(Lio/mesalabs/unica/gpu/GpuActivity;II)I
 +    .registers 3
 +
-+    .line 18
++    .line 19
 +    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/gpu/GpuActivity;->themeColor(II)I
 +
 +    move-result p0
@@ -3297,7 +3290,7 @@ new file mode 100644
 +.method static synthetic access$300(Lio/mesalabs/unica/gpu/GpuActivity;I)I
 +    .registers 2
 +
-+    .line 18
++    .line 19
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
 +    move-result p0
@@ -3308,7 +3301,7 @@ new file mode 100644
 +.method private addLevel()V
 +    .registers 9
 +
-+    .line 198
++    .line 179
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -3408,7 +3401,7 @@ new file mode 100644
 +.method private alert(Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 238
++    .line 223
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -3437,7 +3430,7 @@ new file mode 100644
 +.method private apply()V
 +    .registers 8
 +
-+    .line 246
++    .line 231
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -3477,7 +3470,7 @@ new file mode 100644
 +
 +    if-nez v3, :cond_5e
 +
-+    .line 247
++    .line 232
 +    new-instance v3, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -3534,10 +3527,10 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 248
++    .line 233
 +    goto :goto_70
 +
-+    .line 246
++    .line 231
 +    :cond_5e
 +    new-instance v0, Ljava/lang/IllegalArgumentException;
 +
@@ -3549,7 +3542,7 @@ new file mode 100644
 +    :try_end_66
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_66} :catch_66
 +
-+    .line 248
++    .line 233
 +    :catch_66
 +    move-exception v0
 +
@@ -3561,285 +3554,28 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/gpu/GpuActivity;->alert(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 249
++    .line 234
 +    :goto_70
 +    return-void
 +.end method
 +
 +.method private applyBackground()V
-+    .registers 12
-+
-+    .line 69
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getResources()Landroid/content/res/Resources;
-+
-+    move-result-object v0
-+
-+    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
-+
-+    move-result-object v0
-+
-+    iget v0, v0, Landroid/content/res/Configuration;->uiMode:I
-+
-+    and-int/lit8 v0, v0, 0x30
-+
-+    const/16 v1, 0x20
-+
-+    const/4 v2, 0x1
-+
-+    const/4 v3, 0x0
-+
-+    if-ne v0, v1, :cond_14
-+
-+    move v0, v2
-+
-+    goto :goto_15
-+
-+    :cond_14
-+    move v0, v3
++    .registers 2
 +
 +    .line 70
-+    :goto_15
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v1
-+
-+    const-string v4, "unica_settings_bg_transparency_enabled"
-+
-+    invoke-static {v1, v4, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_22
-+
-+    goto :goto_23
-+
-+    :cond_22
-+    move v2, v3
-+
-+    .line 71
-+    :goto_23
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v1
-+
-+    const-string v4, "unica_settings_bg_transparency_level"
-+
-+    const/16 v5, 0x46
-+
-+    invoke-static {v1, v4, v5}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
-+    move-result v1
-+
-+    const/16 v4, 0x64
-+
-+    invoke-static {v4, v1}, Ljava/lang/Math;->min(II)I
-+
-+    move-result v1
-+
-+    invoke-static {v5, v1}, Ljava/lang/Math;->max(II)I
-+
-+    move-result v1
-+
-+    .line 72
-+    new-instance v5, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v6, "sesl_background_color_"
-+
-+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v5
-+
-+    const-string v6, "dark"
-+
-+    const-string v7, "light"
-+
-+    if-eqz v0, :cond_4c
-+
-+    move-object v8, v6
-+
-+    goto :goto_4d
-+
-+    :cond_4c
-+    move-object v8, v7
-+
-+    :goto_4d
-+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v5
-+
-+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v5
-+
-+    const/4 v8, -0x1
-+
-+    if-eqz v0, :cond_5c
-+
-+    const v9, -0xe8e8e6
-+
-+    goto :goto_5d
-+
-+    :cond_5c
-+    move v9, v8
-+
-+    :goto_5d
-+    invoke-direct {p0, v5, v9}, Lio/mesalabs/unica/gpu/GpuActivity;->romColor(Ljava/lang/String;I)I
-+
-+    move-result v5
-+
-+    .line 73
-+    new-instance v9, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
-+
-+    const-string v10, "sesl_round_and_bgcolor_"
-+
-+    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v9
-+
-+    if-eqz v0, :cond_6f
-+
-+    goto :goto_70
-+
-+    :cond_6f
-+    move-object v6, v7
-+
-+    :goto_70
-+    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-+
-+    move-result-object v6
-+
-+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object v6
-+
-+    if-eqz v0, :cond_7d
-+
-+    const/high16 v0, -0x1000000
-+
-+    goto :goto_80
-+
-+    :cond_7d
-+    const v0, -0xd0d0e
-+
-+    :goto_80
-+    invoke-direct {p0, v6, v0}, Lio/mesalabs/unica/gpu/GpuActivity;->romColor(Ljava/lang/String;I)I
-+
-+    move-result v0
-+
-+    .line 74
-+    const/high16 v6, 0x100000
-+
-+    if-eqz v2, :cond_9d
-+
-+    const v0, 0xffffff
-+
-+    and-int/2addr v0, v5
-+
-+    mul-int/lit16 v1, v1, 0xff
-+
-+    div-int/2addr v1, v4
-+
-+    rsub-int v1, v1, 0xff
-+
-+    shl-int/lit8 v1, v1, 0x18
-+
-+    or-int v5, v0, v1
-+
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getWindow()Landroid/view/Window;
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
 +    move-result-object v0
 +
-+    invoke-virtual {v0, v6}, Landroid/view/Window;->addFlags(I)V
++    invoke-virtual {v0}, Lio/mesalabs/unica/m3e/M3;->applyWindow()V
 +
-+    goto :goto_a5
-+
-+    .line 75
-+    :cond_9d
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v1, v6}, Landroid/view/Window;->clearFlags(I)V
-+
-+    move v3, v0
-+
-+    .line 76
-+    :goto_a5
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v0
-+
-+    if-eqz v2, :cond_ac
-+
-+    const/4 v8, -0x3
-+
-+    :cond_ac
-+    invoke-virtual {v0, v8}, Landroid/view/Window;->setFormat(I)V
-+
-+    .line 77
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getWindow()Landroid/view/Window;
-+
-+    move-result-object v0
-+
-+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
-+
-+    invoke-direct {v1, v3}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
-+
-+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-+
-+    .line 78
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->cards:Ljava/util/List;
-+
-+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-+
-+    move-result-object v0
-+
-+    :goto_c1
-+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_e3
-+
-+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-+
-+    move-result-object v1
-+
-+    check-cast v1, Landroid/widget/LinearLayout;
-+
-+    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
-+
-+    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-+
-+    invoke-virtual {v2, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-+
-+    const/16 v3, 0x1c
-+
-+    invoke-direct {p0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    int-to-float v3, v3
-+
-+    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-+
-+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-+
-+    goto :goto_c1
-+
-+    .line 79
-+    :cond_e3
 +    return-void
 +.end method
 +
 +.method private applyReview(Lio/mesalabs/unica/gpu/GpuProfile;Lio/mesalabs/unica/gpu/GpuProfile;)Ljava/lang/CharSequence;
 +    .registers 23
 +
-+    .line 240
++    .line 225
 +    move-object/from16 v0, p0
 +
 +    new-instance v1, Landroid/text/SpannableStringBuilder;
@@ -3848,7 +3584,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, v2}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
 +
-+    .line 241
++    .line 226
 +    const/4 v3, 0x0
 +
 +    :goto_a
@@ -3970,7 +3706,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v8}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 +
-+    .line 242
++    .line 227
 +    const/4 v8, 0x0
 +
 +    :goto_82
@@ -4440,7 +4176,7 @@ new file mode 100644
 +
 +    goto/16 :goto_82
 +
-+    .line 241
++    .line 226
 +    :cond_23d
 +    move-object v7, v1
 +
@@ -4454,7 +4190,7 @@ new file mode 100644
 +
 +    goto/16 :goto_a
 +
-+    .line 243
++    .line 228
 +    :cond_245
 +    move-object v7, v1
 +
@@ -4478,7 +4214,7 @@ new file mode 100644
 +.method private bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +    .registers 3
 +
-+    .line 130
++    .line 111
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->draft:Lio/mesalabs/unica/gpu/GpuProfile;
 +
 +    iget-object v0, v0, Lio/mesalabs/unica/gpu/GpuProfile;->tables:[Lio/mesalabs/unica/gpu/GpuProfile$Bin;
@@ -4493,7 +4229,7 @@ new file mode 100644
 +.method private button(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)V
 +    .registers 10
 +
-+    .line 109
++    .line 90
 +    const/4 v2, 0x0
 +
 +    const/4 v4, 0x1
@@ -4512,51 +4248,38 @@ new file mode 100644
 +.end method
 +
 +.method private card()V
-+    .registers 6
++    .registers 3
 +
-+    .line 87
-+    new-instance v0, Landroid/widget/LinearLayout;
++    .line 76
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
-+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    move-result-object v0
++
++    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v0, v1}, Lio/mesalabs/unica/m3e/M3;->group(Landroid/view/ViewGroup;)Lio/mesalabs/unica/m3e/M3$Group;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->grp:Lio/mesalabs/unica/m3e/M3$Group;
++
++    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->grp:Lio/mesalabs/unica/m3e/M3$Group;
++
++    iget-object v0, v0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
 +
 +    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
 +
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
++    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->grp:Lio/mesalabs/unica/m3e/M3$Group;
 +
-+    const/4 v1, 0x1
++    iget-object v0, v0, Lio/mesalabs/unica/m3e/M3$Group;->box:Landroid/widget/LinearLayout;
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
++    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 +
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
++    move-result-object v0
 +
-+    const/4 v2, 0x4
++    check-cast v0, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    const/4 v4, 0x0
-+
-+    invoke-virtual {v0, v4, v3, v4, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipToOutline(Z)V
-+
-+    .line 88
-+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v1, -0x1
-+
-+    const/4 v2, -0x2
-+
-+    invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v1, 0x14
++    const/4 v1, 0x4
 +
 +    invoke-direct {p0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
@@ -4564,26 +4287,13 @@ new file mode 100644
 +
 +    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 +
-+    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->cards:Ljava/util/List;
-+
-+    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
-+
-+    invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-+
-+    .line 89
 +    return-void
 +.end method
 +
 +.method private chooseProfile(I)V
 +    .registers 5
 +
-+    .line 142
++    .line 123
 +    new-instance v0, Landroid/content/Intent;
 +
 +    const/16 v1, 0x34
@@ -4616,7 +4326,7 @@ new file mode 100644
 +    :goto_1a
 +    invoke-virtual {v0, v2}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 +
-+    .line 143
++    .line 124
 +    if-ne p1, v1, :cond_26
 +
 +    const-string v1, "android.intent.extra.TITLE"
@@ -4625,7 +4335,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 +
-+    .line 144
++    .line 125
 +    :cond_26
 +    :try_start_26
 +    invoke-virtual {p0, v0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->startActivityForResult(Landroid/content/Intent;I)V
@@ -4645,7 +4355,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->alert(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 145
++    .line 126
 +    :goto_34
 +    return-void
 +.end method
@@ -4653,7 +4363,7 @@ new file mode 100644
 +.method private createBackup()V
 +    .registers 8
 +
-+    .line 147
++    .line 128
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v0
@@ -4662,7 +4372,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 148
++    .line 129
 +    :cond_7
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -4680,7 +4390,7 @@ new file mode 100644
 +
 +    if-eqz v0, :cond_4c
 +
-+    .line 149
++    .line 130
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->hash()Ljava/lang/String;
 +
 +    move-result-object v0
@@ -4699,7 +4409,7 @@ new file mode 100644
 +
 +    move-result-object v4
 +
-+    .line 150
++    .line 131
 +    new-instance v5, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v5, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -4732,7 +4442,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 151
++    .line 132
 +    goto :goto_9a
 +
 +    :cond_4c
@@ -4746,7 +4456,7 @@ new file mode 100644
 +
 +    if-eqz v0, :cond_91
 +
-+    .line 152
++    .line 133
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->hash()Ljava/lang/String;
 +
 +    move-result-object v0
@@ -4757,7 +4467,7 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    .line 153
++    .line 134
 +    new-instance v4, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v4, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -4806,7 +4516,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 154
++    .line 135
 +    goto :goto_9a
 +
 +    :cond_91
@@ -4818,7 +4528,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->run(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 155
++    .line 136
 +    :goto_9a
 +    return-void
 +.end method
@@ -4826,7 +4536,7 @@ new file mode 100644
 +.method private customVoltage(I)V
 +    .registers 7
 +
-+    .line 186
++    .line 167
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
 +    move-result-object v0
@@ -4917,9 +4627,9 @@ new file mode 100644
 +.end method
 +
 +.method private description(Ljava/lang/String;Ljava/lang/CharSequence;)V
-+    .registers 9
++    .registers 10
 +
-+    .line 91
++    .line 78
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -4928,13 +4638,13 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    const/16 v2, 0x18
++    const/16 v2, 0x14
 +
 +    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
 +    move-result v3
 +
-+    const/16 v4, 0x10
++    const/16 v4, 0xe
 +
 +    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
@@ -4946,35 +4656,31 @@ new file mode 100644
 +
 +    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
-+    move-result v4
++    move-result v6
 +
-+    invoke-virtual {v0, v3, v5, v2, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++    invoke-virtual {v0, v3, v5, v2, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 92
-+    const/16 v2, 0x14
-+
-+    const/4 v3, 0x0
-+
-+    invoke-direct {p0, p1, v2, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
-+
-+    move-result-object p1
-+
-+    const-string v2, "sans-serif-medium"
-+
-+    invoke-static {v2, v3}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
++    .line 79
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
 +    move-result-object v2
 +
-+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++    iget-object v3, p0, Lio/mesalabs/unica/gpu/GpuActivity;->m:Lio/mesalabs/unica/m3e/M3;
++
++    iget v3, v3, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v5, 0x41880000    # 17.0f
++
++    invoke-virtual {v2, p1, v5, v3, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
 +
 +    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 93
-+    if-eqz p2, :cond_4c
++    .line 80
++    if-eqz p2, :cond_48
 +
-+    const/16 p1, 0xe
-+
-+    invoke-direct {p0, p2, p1, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
++    invoke-direct {p0, p2, v4, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
 +
 +    move-result-object p1
 +
@@ -4996,19 +4702,19 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    :cond_4c
-+    iget-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
++    :cond_48
++    iget-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->grp:Lio/mesalabs/unica/m3e/M3$Group;
 +
-+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    invoke-virtual {p1, v0}, Lio/mesalabs/unica/m3e/M3$Group;->add(Landroid/view/View;)Landroid/view/View;
 +
-+    .line 94
++    .line 81
 +    return-void
 +.end method
 +
 +.method private dialogBody()Landroid/widget/LinearLayout;
 +    .registers 6
 +
-+    .line 183
++    .line 164
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -5042,78 +4748,6 @@ new file mode 100644
 +    return-object v0
 +.end method
 +
-+.method private divider()V
-+    .registers 6
-+
-+    .line 96
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
-+
-+    move-result v0
-+
-+    if-nez v0, :cond_9
-+
-+    return-void
-+
-+    :cond_9
-+    new-instance v0, Landroid/view/View;
-+
-+    invoke-direct {v0, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-+
-+    const v1, 0x1010038
-+
-+    const v2, -0x777778
-+
-+    invoke-direct {p0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->themeColor(II)I
-+
-+    move-result v1
-+
-+    const v2, 0xffffff
-+
-+    and-int/2addr v1, v2
-+
-+    const/high16 v2, 0x26000000
-+
-+    or-int/2addr v1, v2
-+
-+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
-+
-+    .line 97
-+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/4 v2, 0x1
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    const/4 v3, -0x1
-+
-+    invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/16 v2, 0x18
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    const/4 v4, 0x0
-+
-+    invoke-virtual {v1, v3, v4, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
-+
-+    iget-object v2, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 98
-+    return-void
-+.end method
-+
 +.method private dp(I)I
 +    .registers 3
 +
@@ -5140,9 +4774,9 @@ new file mode 100644
 +.end method
 +
 +.method private draw()V
-+    .registers 19
++    .registers 21
 +
-+    .line 200
++    .line 181
 +    move-object/from16 v0, p0
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->scroller:Landroid/widget/ScrollView;
@@ -5167,17 +4801,13 @@ new file mode 100644
 +    :goto_10
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->syncDraft()V
 +
-+    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->cards:Ljava/util/List;
-+
-+    invoke-interface {v1}, Ljava/util/List;->clear()V
-+
 +    const-string v1, "Advanced GPU tuning"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->settingsRoot(Ljava/lang/String;)Landroid/widget/LinearLayout;
 +
 +    move-result-object v1
 +
-+    .line 201
++    .line 182
 +    new-instance v8, Landroid/widget/ScrollView;
 +
 +    invoke-direct {v8, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
@@ -5202,69 +4832,226 @@ new file mode 100644
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
 +
-+    const/16 v10, 0xc
++    const/16 v3, 0xc
 +
-+    invoke-direct {v0, v10}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-direct {v0, v10}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
 +    move-result v4
 +
-+    invoke-direct {v0, v10}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    const/4 v5, 0x4
 +
-+    move-result v5
++    invoke-direct {v0, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
-+    const/16 v11, 0x18
++    move-result v10
 +
-+    invoke-direct {v0, v11}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v11
++
++    const/16 v12, 0x1c
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
 +    move-result v12
 +
-+    invoke-virtual {v2, v3, v4, v5, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++    invoke-virtual {v2, v4, v10, v11, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
 +
 +    invoke-virtual {v8, v2}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 +
-+    .line 202
++    .line 183
 +    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    const/4 v3, -0x1
++    const/4 v4, -0x1
 +
-+    const/high16 v4, 0x3f800000    # 1.0f
++    const/high16 v10, 0x3f800000    # 1.0f
 +
-+    invoke-direct {v2, v3, v6, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++    invoke-direct {v2, v4, v6, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 +
 +    invoke-virtual {v1, v8, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
 +    invoke-virtual {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->setContentView(Landroid/view/View;)V
 +
-+    .line 203
-+    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
++    .line 184
++    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
-+    const-string v1, "KonaBess"
++    move-result-object v11
 +
-+    const-string v2, "GPU frequency and voltage tuning for S23 Ultra."
++    const-string v1, "KonaBess \u00b7 GPU frequency and voltage tuning for S23 Ultra."
 +
-+    invoke-direct {v0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
++    iget v2, v11, Lio/mesalabs/unica/m3e/M3;->onVar:I
 +
-+    .line 204
-+    const-string v1, "Battery Saving conflict"
++    const/high16 v4, 0x41800000    # 16.0f
 +
-+    const-string v2, "Applying GPU tuning first stops AutoRestrict45 and restores its managed settings. Failed restoration blocks Apply. To enable Battery Saving again, restore the original GPU image and reboot. Saved app choices and GPU drafts are retained."
++    invoke-virtual {v11, v1, v4, v2, v6}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
 +
-+    invoke-direct {v0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
++    move-result-object v1
 +
-+    .line 205
-+    const-string v1, "Trial changes"
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
++    move-result v2
++
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v3
++
++    const/16 v12, 0x10
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-virtual {v1, v2, v6, v3, v13}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 185
++    iget v1, v11, Lio/mesalabs/unica/m3e/M3;->tc:I
++
++    const/high16 v2, 0x41c00000    # 24.0f
++
++    invoke-virtual {v11, v1, v2}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object v1
++
++    const/16 v3, 0x12
++
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v14
++
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v15
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v10
++
++    invoke-virtual {v1, v13, v14, v15, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    const-string v10, "Battery Saving conflict"
++
++    iget v13, v11, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    invoke-virtual {v11, v10, v4, v13, v9}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v10
++
++    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 186
++    const-string v10, "Applying GPU tuning first stops AutoRestrict45 and restores its managed settings. Failed restoration blocks Apply. To enable Battery Saving again, restore the original GPU image and reboot. Saved app choices and GPU drafts are retained."
++
++    iget v13, v11, Lio/mesalabs/unica/m3e/M3;->onTc:I
++
++    const/high16 v14, 0x41600000    # 14.0f
++
++    invoke-virtual {v11, v10, v14, v13, v6}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v10
++
++    invoke-direct {v0, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-virtual {v10, v6, v13, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    invoke-virtual {v1, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    iget-object v10, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v10, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 187
++    iget v1, v11, Lio/mesalabs/unica/m3e/M3;->ec:I
++
++    invoke-virtual {v11, v1, v2}, Lio/mesalabs/unica/m3e/M3;->card(IF)Landroid/widget/LinearLayout;
++
++    move-result-object v1
++
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v2
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v10
++
++    invoke-direct {v0, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v3
++
++    invoke-direct {v0, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v13
++
++    invoke-virtual {v1, v2, v10, v3, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++
++    const-string v2, "Trial changes"
++
++    iget v3, v11, Lio/mesalabs/unica/m3e/M3;->onEc:I
++
++    invoke-virtual {v11, v2, v4, v3, v9}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    iget v3, v11, Lio/mesalabs/unica/m3e/M3;->onEc:I
++
++    const/high16 v4, 0x41900000    # 18.0f
++
++    const-string v10, "alert"
++
++    invoke-virtual {v11, v10, v3, v4}, Lio/mesalabs/unica/m3e/M3;->icon(Ljava/lang/String;IF)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v3
++
++    const/16 v4, 0x8
++
++    if-eqz v3, :cond_ff
++
++    const/4 v10, 0x0
++
++    invoke-virtual {v2, v3, v10, v10, v10}, Landroid/widget/TextView;->setCompoundDrawablesRelativeWithIntrinsicBounds(Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
++
++    invoke-direct {v0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v3
++
++    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setCompoundDrawablePadding(I)V
++
++    :cond_ff
++    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 188
 +    const-string v2, "Changes take effect after reboot. Unsuitable values can cause freezes or prevent booting. Keep your recovery rollback available."
 +
-+    invoke-direct {v0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
++    iget v3, v11, Lio/mesalabs/unica/m3e/M3;->onEc:I
 +
-+    .line 206
++    invoke-virtual {v11, v2, v14, v3, v6}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    invoke-direct {v0, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v3
++
++    invoke-virtual {v2, v6, v3, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    invoke-virtual {v11, v2, v1, v4}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 189
 +    const-string v1, "Device status"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->section(Ljava/lang/String;)V
@@ -5273,21 +5060,21 @@ new file mode 100644
 +
 +    iget-boolean v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->busy:Z
 +
-+    if-eqz v1, :cond_8b
++    if-eqz v1, :cond_128
 +
 +    const-string v1, "Working\u2026"
 +
-+    goto :goto_8d
++    goto :goto_12a
 +
-+    :cond_8b
++    :cond_128
 +    const-string v1, "GPU image"
 +
-+    :goto_8d
++    :goto_12a
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->message:Ljava/lang/String;
 +
 +    invoke-direct {v0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 207
++    .line 190
 +    new-instance v1, Lio/mesalabs/unica/gpu/GpuActivity$32;
 +
 +    invoke-direct {v1, v0}, Lio/mesalabs/unica/gpu/GpuActivity$32;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5296,33 +5083,33 @@ new file mode 100644
 +
 +    invoke-direct {v0, v2, v9, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->button(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)V
 +
-+    .line 208
++    .line 191
 +    const-string v1, "Tuning profile"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->section(Ljava/lang/String;)V
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
-+    .line 209
++    .line 192
 +    iget-boolean v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->hasDraft:Z
 +
-+    if-eqz v1, :cond_ad
++    if-eqz v1, :cond_14a
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->draft:Lio/mesalabs/unica/gpu/GpuProfile;
 +
 +    iget-object v1, v1, Lio/mesalabs/unica/gpu/GpuProfile;->name:Ljava/lang/String;
 +
-+    goto :goto_af
++    goto :goto_14c
 +
-+    :cond_ad
++    :cond_14a
 +    const-string v1, "No saved profile"
 +
-+    :goto_af
++    :goto_14c
 +    const-string v2, "Values are saved automatically and retained across ROM updates that preserve Settings data. Imported values are never applied automatically."
 +
 +    invoke-direct {v0, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 210
++    .line 193
 +    iget-boolean v3, v0, Lio/mesalabs/unica/gpu/GpuActivity;->hasDraft:Z
 +
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$43;
@@ -5337,7 +5124,7 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 211
++    .line 194
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$44;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$44;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5350,7 +5137,7 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 212
++    .line 195
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v3
@@ -5365,23 +5152,23 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 213
++    .line 196
 +    const-string v1, "Recovery rollback"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->section(Ljava/lang/String;)V
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
-+    .line 214
++    .line 197
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    const-string v2, "canRestart"
 +
 +    const-string v3, "staleBackup"
 +
-+    const-string v12, "renewing"
++    const-string v10, "renewing"
 +
-+    if-eqz v1, :cond_fd
++    if-eqz v1, :cond_19a
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5389,33 +5176,33 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_fd
++    if-eqz v1, :cond_19a
 +
 +    const-string v1, "Restart backup for current ROM"
 +
-+    goto :goto_11d
++    goto :goto_1ba
 +
-+    :cond_fd
++    :cond_19a
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    if-eqz v1, :cond_10c
++    if-eqz v1, :cond_1a9
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    invoke-virtual {v1, v12}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v1, v10}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_10c
++    if-eqz v1, :cond_1a9
 +
 +    const-string v1, "Resume backup refresh"
 +
-+    goto :goto_11d
++    goto :goto_1ba
 +
-+    :cond_10c
++    :cond_1a9
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    if-eqz v1, :cond_11b
++    if-eqz v1, :cond_1b8
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5423,21 +5210,21 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_11b
++    if-eqz v1, :cond_1b8
 +
 +    const-string v1, "Create backup for current ROM"
 +
-+    goto :goto_11d
++    goto :goto_1ba
 +
-+    :cond_11b
++    :cond_1b8
 +    const-string v1, "Create or verify original backup"
 +
-+    :goto_11d
++    :goto_1ba
 +    iget-object v4, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    const-string v13, "backup"
 +
-+    if-eqz v4, :cond_12e
++    if-eqz v4, :cond_1cb
 +
 +    iget-object v4, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5445,16 +5232,16 @@ new file mode 100644
 +
 +    move-result v4
 +
-+    if-eqz v4, :cond_12e
++    if-eqz v4, :cond_1cb
 +
 +    const-string v4, "Verify old rollback in /data, free its cache space and back up this ROM; profile stays saved"
 +
-+    goto :goto_13f
++    goto :goto_1dc
 +
-+    :cond_12e
++    :cond_1cb
 +    iget-object v4, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    if-eqz v4, :cond_13d
++    if-eqz v4, :cond_1da
 +
 +    iget-object v4, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5462,23 +5249,23 @@ new file mode 100644
 +
 +    move-result v4
 +
-+    if-eqz v4, :cond_13d
++    if-eqz v4, :cond_1da
 +
 +    const-string v4, "Original image saved"
 +
-+    goto :goto_13f
++    goto :goto_1dc
 +
-+    :cond_13d
++    :cond_1da
 +    const-string v4, "Save the original before making changes"
 +
-+    :goto_13f
++    :goto_1dc
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v5
 +
 +    const-string v14, "interrupted"
 +
-+    if-eqz v5, :cond_185
++    if-eqz v5, :cond_222
 +
 +    iget-object v5, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5486,7 +5273,7 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_183
++    if-nez v2, :cond_220
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5496,7 +5283,7 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_183
++    if-nez v2, :cond_220
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5504,15 +5291,15 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_185
++    if-nez v2, :cond_222
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v2, v10}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_185
++    if-nez v2, :cond_222
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5520,7 +5307,7 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_185
++    if-nez v2, :cond_222
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5528,7 +5315,7 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-eqz v2, :cond_183
++    if-eqz v2, :cond_220
 +
 +    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5538,17 +5325,17 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-eqz v2, :cond_185
++    if-eqz v2, :cond_222
 +
-+    :cond_183
++    :cond_220
 +    move v3, v9
 +
-+    goto :goto_186
++    goto :goto_223
 +
-+    :cond_185
++    :cond_222
 +    move v3, v6
 +
-+    :goto_186
++    :goto_223
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$46;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$46;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5559,12 +5346,12 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 215
++    .line 198
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    const-string v15, "exported"
 +
-+    if-eqz v1, :cond_1a1
++    if-eqz v1, :cond_23e
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5572,16 +5359,16 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_1a1
++    if-eqz v1, :cond_23e
 +
 +    const-string v1, "Saved copy verified"
 +
-+    goto :goto_1a3
++    goto :goto_240
 +
-+    :cond_1a1
++    :cond_23e
 +    const-string v1, "Required before Apply \u00b7 choose PC or USB storage"
 +
-+    :goto_1a3
++    :goto_240
 +    move-object v2, v1
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
@@ -5590,7 +5377,7 @@ new file mode 100644
 +
 +    const-string v3, "canRestore"
 +
-+    if-eqz v1, :cond_1cf
++    if-eqz v1, :cond_26c
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5598,7 +5385,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_1cf
++    if-eqz v1, :cond_26c
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5606,7 +5393,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_1cf
++    if-eqz v1, :cond_26c
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5614,28 +5401,28 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_1cf
++    if-nez v1, :cond_26c
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    invoke-virtual {v1, v12}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v1, v10}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_1cf
++    if-nez v1, :cond_26c
 +
 +    move-object v1, v3
 +
 +    move v3, v9
 +
-+    goto :goto_1d1
++    goto :goto_26e
 +
-+    :cond_1cf
++    :cond_26c
 +    move-object v1, v3
 +
 +    move v3, v6
 +
-+    :goto_1d1
++    :goto_26e
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$47;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$47;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5650,7 +5437,7 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 216
++    .line 199
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$48;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$48;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5663,14 +5450,14 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 217
++    .line 200
 +    const-string v1, "GPU tables"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->section(Ljava/lang/String;)V
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
-+    .line 218
++    .line 201
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$49;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$49;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -5681,12 +5468,12 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 219
++    .line 202
 +    iget-boolean v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->hasDraft:Z
 +
-+    if-eqz v1, :cond_41d
++    if-eqz v1, :cond_4bf
 +
-+    .line 220
++    .line 203
 +    new-instance v1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -5751,11 +5538,11 @@ new file mode 100644
 +
 +    const/4 v4, 0x0
 +
-+    move-object/from16 v6, v16
++    move-object/from16 v12, v16
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 221
++    .line 204
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
 +    move-result-object v1
@@ -5800,7 +5587,7 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 222
++    .line 205
 +    const-string v1, "Red values are outside stock or change bus/ACD behavior. They may map to different corners, freeze the GPU or prevent booting. Request 1 is experimental and is not 1 mV."
 +
 +    invoke-direct {v0, v1, v9}, Lio/mesalabs/unica/gpu/GpuActivity;->riskText(Ljava/lang/String;Z)Ljava/lang/CharSequence;
@@ -5811,10 +5598,10 @@ new file mode 100644
 +
 +    invoke-direct {v0, v2, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->description(Ljava/lang/String;Ljava/lang/CharSequence;)V
 +
-+    .line 223
-+    const/4 v1, 0x0
++    .line 206
++    move v1, v6
 +
-+    :goto_281
++    :goto_31e
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
 +    move-result-object v2
@@ -5825,7 +5612,7 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    if-ge v1, v2, :cond_3ed
++    if-ge v1, v2, :cond_48d
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
@@ -5843,7 +5630,7 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    if-eqz v3, :cond_2b1
++    if-eqz v3, :cond_34e
 +
 +    iget-object v3, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -5851,29 +5638,29 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_2b1
++    if-nez v3, :cond_34e
 +
 +    iget-object v3, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    invoke-virtual {v3, v12}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v3, v10}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v3
 +
-+    if-nez v3, :cond_2b1
++    if-nez v3, :cond_34e
 +
 +    move v3, v9
 +
-+    goto :goto_2b2
++    goto :goto_34f
 +
-+    :cond_2b1
-+    const/4 v3, 0x0
++    :cond_34e
++    move v3, v6
 +
-+    :goto_2b2
++    :goto_34f
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {v4, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v4
 +
@@ -5901,16 +5688,16 @@ new file mode 100644
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
-+    .line 224
++    .line 207
 +    new-instance v4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    move/from16 v16, v9
++    move/from16 v17, v7
 +
-+    iget-wide v9, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
++    iget-wide v6, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
 +
-+    invoke-direct {v0, v9, v10}, Lio/mesalabs/unica/gpu/GpuActivity;->mhz(J)Ljava/lang/String;
++    invoke-direct {v0, v6, v7}, Lio/mesalabs/unica/gpu/GpuActivity;->mhz(J)Ljava/lang/String;
 +
 +    move-result-object v5
 +
@@ -5926,26 +5713,26 @@ new file mode 100644
 +
 +    iget v5, v0, Lio/mesalabs/unica/gpu/GpuActivity;->selectedTable:I
 +
-+    iget-wide v9, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
++    iget-wide v6, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
 +
-+    invoke-static {v5, v9, v10}, Lio/mesalabs/unica/gpu/GpuProfile;->stockFrequency(IJ)Z
++    invoke-static {v5, v6, v7}, Lio/mesalabs/unica/gpu/GpuProfile;->stockFrequency(IJ)Z
 +
 +    move-result v5
 +
-+    const-string v9, ""
++    const-string v6, ""
 +
-+    const-string v10, " \u00b7 outside stock"
++    const-string v7, " \u00b7 outside stock"
 +
-+    if-eqz v5, :cond_2fc
++    if-eqz v5, :cond_399
 +
-+    move-object v5, v9
++    move-object v5, v6
 +
-+    goto :goto_2fd
++    goto :goto_39a
 +
-+    :cond_2fc
-+    move-object v5, v10
++    :cond_399
++    move-object v5, v7
 +
-+    :goto_2fd
++    :goto_39a
 +    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v4
@@ -5956,11 +5743,13 @@ new file mode 100644
 +
 +    iget v5, v0, Lio/mesalabs/unica/gpu/GpuActivity;->selectedTable:I
 +
-+    move-object/from16 v17, v12
++    move/from16 v18, v9
 +
-+    iget-wide v11, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
++    move-object/from16 v19, v10
 +
-+    invoke-static {v5, v11, v12}, Lio/mesalabs/unica/gpu/GpuProfile;->stockFrequency(IJ)Z
++    iget-wide v9, v2, Lio/mesalabs/unica/gpu/GpuProfile$Row;->frequency:J
++
++    invoke-static {v5, v9, v10}, Lio/mesalabs/unica/gpu/GpuProfile;->stockFrequency(IJ)Z
 +
 +    move-result v5
 +
@@ -5974,11 +5763,11 @@ new file mode 100644
 +
 +    invoke-direct {v5, v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity$34;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
 +
-+    move v11, v1
++    move v9, v1
 +
 +    const-string v1, "GPU frequency"
 +
-+    move-object v12, v2
++    move-object v10, v2
 +
 +    move-object v2, v4
 +
@@ -5986,12 +5775,12 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 225
++    .line 208
 +    new-instance v1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    iget v2, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
++    iget v2, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
 +
 +    invoke-direct {v0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->levelName(I)Ljava/lang/String;
 +
@@ -6001,18 +5790,18 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    iget v2, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
++    iget v2, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
 +
 +    invoke-static {v2}, Lio/mesalabs/unica/gpu/GpuProfile;->outsideStock(I)Z
 +
 +    move-result v2
 +
-+    if-eqz v2, :cond_33b
++    if-eqz v2, :cond_3da
 +
-+    move-object v9, v10
++    move-object v6, v7
 +
-+    :cond_33b
-+    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    :cond_3da
++    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v1
 +
@@ -6020,7 +5809,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    iget v2, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
++    iget v2, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->voltage:I
 +
 +    invoke-static {v2}, Lio/mesalabs/unica/gpu/GpuProfile;->outsideStock(I)Z
 +
@@ -6032,7 +5821,7 @@ new file mode 100644
 +
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$35;
 +
-+    invoke-direct {v5, v0, v11}, Lio/mesalabs/unica/gpu/GpuActivity$35;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
++    invoke-direct {v5, v0, v9}, Lio/mesalabs/unica/gpu/GpuActivity$35;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
 +
 +    const-string v1, "Voltage request"
 +
@@ -6040,7 +5829,7 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 226
++    .line 209
 +    new-instance v1, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -6051,7 +5840,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    iget-wide v4, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->minimum:J
++    iget-wide v4, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->minimum:J
 +
 +    invoke-virtual {v1, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 +
@@ -6063,17 +5852,19 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    iget-wide v4, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->bus:J
++    iget-wide v4, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->bus:J
 +
 +    invoke-virtual {v1, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 +
 +    move-result-object v1
 +
++    const-string v2, " / "
++
 +    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v1
 +
-+    iget-wide v4, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->maximum:J
++    iget-wide v4, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->maximum:J
 +
 +    invoke-virtual {v1, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 +
@@ -6085,13 +5876,13 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    iget-boolean v2, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->hasAcd:Z
++    iget-boolean v2, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->hasAcd:Z
 +
-+    if-eqz v2, :cond_39c
++    if-eqz v2, :cond_43d
 +
 +    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 +
-+    iget-wide v4, v12, Lio/mesalabs/unica/gpu/GpuProfile$Row;->acd:J
++    iget-wide v4, v10, Lio/mesalabs/unica/gpu/GpuProfile$Row;->acd:J
 +
 +    invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 +
@@ -6107,12 +5898,12 @@ new file mode 100644
 +
 +    move-result-object v2
 +
-+    goto :goto_39e
++    goto :goto_43f
 +
-+    :cond_39c
++    :cond_43d
 +    const-string v2, "none"
 +
-+    :goto_39e
++    :goto_43f
 +    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object v1
@@ -6123,7 +5914,7 @@ new file mode 100644
 +
 +    iget v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->selectedTable:I
 +
-+    invoke-direct {v0, v2, v11, v12}, Lio/mesalabs/unica/gpu/GpuActivity;->warning(IILio/mesalabs/unica/gpu/GpuProfile$Row;)Ljava/lang/String;
++    invoke-direct {v0, v2, v9, v10}, Lio/mesalabs/unica/gpu/GpuActivity;->warning(IILio/mesalabs/unica/gpu/GpuProfile$Row;)Ljava/lang/String;
 +
 +    move-result-object v2
 +
@@ -6139,7 +5930,7 @@ new file mode 100644
 +
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$36;
 +
-+    invoke-direct {v5, v0, v11}, Lio/mesalabs/unica/gpu/GpuActivity$36;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
++    invoke-direct {v5, v0, v9}, Lio/mesalabs/unica/gpu/GpuActivity$36;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
 +
 +    const-string v1, "Bus and ACD"
 +
@@ -6147,8 +5938,8 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 227
-+    if-eqz v3, :cond_3d3
++    .line 210
++    if-eqz v3, :cond_474
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
@@ -6162,19 +5953,19 @@ new file mode 100644
 +
 +    const/4 v2, 0x2
 +
-+    if-le v1, v2, :cond_3d3
++    if-le v1, v2, :cond_474
 +
-+    move/from16 v3, v16
++    move/from16 v3, v18
 +
-+    goto :goto_3d4
++    goto :goto_475
 +
-+    :cond_3d3
++    :cond_474
 +    const/4 v3, 0x0
 +
-+    :goto_3d4
++    :goto_475
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$37;
 +
-+    invoke-direct {v5, v0, v11}, Lio/mesalabs/unica/gpu/GpuActivity$37;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
++    invoke-direct {v5, v0, v9}, Lio/mesalabs/unica/gpu/GpuActivity$37;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;I)V
 +
 +    const-string v1, "Remove power level"
 +
@@ -6184,24 +5975,26 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 223
-+    add-int/lit8 v1, v11, 0x1
++    .line 206
++    add-int/lit8 v1, v9, 0x1
 +
-+    move/from16 v9, v16
++    move/from16 v7, v17
 +
-+    move-object/from16 v12, v17
++    move/from16 v9, v18
 +
-+    const/16 v10, 0xc
++    move-object/from16 v10, v19
 +
-+    const/16 v11, 0x18
++    const/4 v6, 0x0
 +
-+    goto/16 :goto_281
++    goto/16 :goto_31e
 +
-+    .line 229
-+    :cond_3ed
-+    move/from16 v16, v9
++    .line 212
++    :cond_48d
++    move/from16 v17, v7
 +
-+    move-object/from16 v17, v12
++    move/from16 v18, v9
++
++    move-object/from16 v19, v10
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
@@ -6209,7 +6002,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_40f
++    if-eqz v1, :cond_4b1
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6217,29 +6010,29 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_40f
++    if-nez v1, :cond_4b1
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
-+    move-object/from16 v6, v17
++    move-object/from16 v6, v19
 +
 +    invoke-virtual {v1, v6}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_411
++    if-nez v1, :cond_4b3
 +
-+    move/from16 v1, v16
++    move/from16 v1, v18
 +
-+    goto :goto_412
++    goto :goto_4b4
 +
-+    :cond_40f
-+    move-object/from16 v6, v17
++    :cond_4b1
++    move-object/from16 v6, v19
 +
-+    :cond_411
++    :cond_4b3
 +    const/4 v1, 0x0
 +
-+    :goto_412
++    :goto_4b4
 +    new-instance v2, Lio/mesalabs/unica/gpu/GpuActivity$38;
 +
 +    invoke-direct {v2, v0}, Lio/mesalabs/unica/gpu/GpuActivity$38;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -6248,27 +6041,27 @@ new file mode 100644
 +
 +    invoke-direct {v0, v3, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->button(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)V
 +
-+    goto :goto_420
++    goto :goto_4c4
 +
-+    .line 219
-+    :cond_41d
-+    move/from16 v16, v9
++    .line 202
++    :cond_4bf
++    move/from16 v17, v7
 +
-+    move-object v6, v12
++    move/from16 v18, v9
 +
-+    .line 231
-+    :goto_420
-+    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
++    move-object v6, v10
 +
++    .line 214
++    :goto_4c4
 +    iget-boolean v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->hasDraft:Z
 +
-+    if-eqz v1, :cond_448
++    if-eqz v1, :cond_4e9
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_448
++    if-eqz v1, :cond_4e9
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6276,7 +6069,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_448
++    if-eqz v1, :cond_4e9
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6284,7 +6077,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_448
++    if-eqz v1, :cond_4e9
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6292,37 +6085,74 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_448
++    if-nez v1, :cond_4e9
 +
-+    move/from16 v1, v16
++    move/from16 v1, v18
 +
-+    goto :goto_449
++    goto :goto_4ea
 +
-+    :cond_448
++    :cond_4e9
 +    const/4 v1, 0x0
 +
-+    :goto_449
++    .line 215
++    :goto_4ea
 +    new-instance v2, Lio/mesalabs/unica/gpu/GpuActivity$39;
 +
-+    invoke-direct {v2, v0}, Lio/mesalabs/unica/gpu/GpuActivity$39;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
++    invoke-direct {v2, v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity$39;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;Z)V
 +
 +    const-string v3, "Apply GPU table"
 +
-+    invoke-direct {v0, v3, v1, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->button(Ljava/lang/String;ZLandroid/view/View$OnClickListener;)V
++    move/from16 v7, v18
 +
-+    .line 232
++    const/4 v9, 0x0
++
++    invoke-virtual {v11, v3, v9, v7, v2}, Lio/mesalabs/unica/m3e/M3;->button(Ljava/lang/String;IZLjava/lang/Runnable;)Landroid/widget/TextView;
++
++    move-result-object v2
++
++    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setEnabled(Z)V
++
++    if-eqz v1, :cond_500
++
++    const/high16 v10, 0x3f800000    # 1.0f
++
++    goto :goto_503
++
++    :cond_500
++    const v10, 0x3ee66666    # 0.45f
++
++    :goto_503
++    invoke-virtual {v2, v10}, Landroid/widget/TextView;->setAlpha(F)V
++
++    iget-object v3, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    const/16 v4, 0x10
++
++    invoke-virtual {v11, v3, v2, v4}, Lio/mesalabs/unica/m3e/M3;->stack(Landroid/view/ViewGroup;Landroid/view/View;I)Landroid/view/View;
++
++    .line 216
++    if-nez v1, :cond_516
++
++    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
++
++    const-string v2, "Apply needs a saved draft, a verified rollback ZIP and a compatible image."
++
++    invoke-virtual {v11, v1, v2}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
++
++    .line 217
++    :cond_516
 +    const-string v1, "Restore and restart"
 +
 +    invoke-direct {v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->section(Ljava/lang/String;)V
 +
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->card()V
 +
-+    .line 233
++    .line 218
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_46c
++    if-eqz v1, :cond_52e
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6330,16 +6160,16 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_46c
++    if-eqz v1, :cond_52e
 +
-+    move/from16 v3, v16
++    move v3, v7
 +
-+    goto :goto_46d
++    goto :goto_52f
 +
-+    :cond_46c
-+    const/4 v3, 0x0
++    :cond_52e
++    move v3, v9
 +
-+    :goto_46d
++    :goto_52f
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$40;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$40;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -6352,12 +6182,12 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 234
++    .line 219
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_493
++    if-eqz v1, :cond_554
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6365,7 +6195,7 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_493
++    if-nez v1, :cond_554
 +
 +    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
@@ -6373,16 +6203,16 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_493
++    if-nez v1, :cond_554
 +
-+    move/from16 v3, v16
++    move v3, v7
 +
-+    goto :goto_494
++    goto :goto_555
 +
-+    :cond_493
-+    const/4 v3, 0x0
++    :cond_554
++    move v3, v9
 +
-+    :goto_494
++    :goto_555
 +    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$41;
 +
 +    invoke-direct {v5, v0}, Lio/mesalabs/unica/gpu/GpuActivity$41;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
@@ -6395,60 +6225,32 @@ new file mode 100644
 +
 +    invoke-direct/range {v0 .. v5}, Lio/mesalabs/unica/gpu/GpuActivity;->row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
 +
-+    .line 235
-+    const-string v1, "Inspired by libxzr/KonaBess. Both Samsung GPU tables, within the inspected FDT space. Nothing applies or reboots automatically."
++    .line 220
++    iget-object v1, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
 +
-+    move/from16 v3, v16
++    const-string v2, "Inspired by libxzr/KonaBess. Both Samsung GPU tables, within the inspected FDT space. Nothing applies or reboots automatically."
 +
-+    const/16 v2, 0xc
++    invoke-virtual {v11, v1, v2}, Lio/mesalabs/unica/m3e/M3;->note(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
-+    invoke-direct {v0, v1, v2, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
-+
-+    move-result-object v1
-+
-+    const/16 v2, 0x18
-+
-+    invoke-direct {v0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    const/16 v4, 0x8
-+
-+    invoke-direct {v0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v5
-+
-+    invoke-direct {v0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    invoke-direct {v0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v4
-+
-+    invoke-virtual {v1, v3, v5, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    iget-object v2, v0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-+
-+    .line 236
++    .line 221
 +    invoke-direct {v0}, Lio/mesalabs/unica/gpu/GpuActivity;->applyBackground()V
 +
 +    new-instance v0, Lio/mesalabs/unica/gpu/GpuActivity$42;
 +
-+    invoke-direct {v0, v8, v7}, Lio/mesalabs/unica/gpu/GpuActivity$42;-><init>(Landroid/widget/ScrollView;I)V
++    move/from16 v1, v17
++
++    invoke-direct {v0, v8, v1}, Lio/mesalabs/unica/gpu/GpuActivity$42;-><init>(Landroid/widget/ScrollView;I)V
 +
 +    invoke-virtual {v8, v0}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 +
-+    .line 237
++    .line 222
 +    return-void
 +.end method
 +
 +.method private editBus(I)V
 +    .registers 12
 +
-+    .line 193
++    .line 174
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
 +    move-result-object v0
@@ -6623,7 +6425,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 +
-+    .line 194
++    .line 175
 +    new-instance v1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -6680,14 +6482,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Landroid/app/AlertDialog;->show()V
 +
-+    .line 195
++    .line 176
 +    return-void
 +.end method
 +
 +.method private editFrequency(I)V
 +    .registers 7
 +
-+    .line 178
++    .line 159
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v0
@@ -6721,7 +6523,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 179
++    .line 160
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->dialogBody()Landroid/widget/LinearLayout;
 +
 +    move-result-object v2
@@ -6750,7 +6552,7 @@ new file mode 100644
 +
 +    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 180
++    .line 161
 +    new-instance v1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -6799,7 +6601,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 181
++    .line 162
 +    new-instance v2, Lio/mesalabs/unica/gpu/GpuActivity$9;
 +
 +    invoke-direct {v2, p0, v1, p1, v0}, Lio/mesalabs/unica/gpu/GpuActivity$9;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;Landroid/app/AlertDialog;ILandroid/widget/EditText;)V
@@ -6808,14 +6610,14 @@ new file mode 100644
 +
 +    invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 +
-+    .line 182
++    .line 163
 +    return-void
 +.end method
 +
 +.method private editInitial(Z)V
 +    .registers 7
 +
-+    .line 196
++    .line 177
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->bin()Lio/mesalabs/unica/gpu/GpuProfile$Bin;
 +
 +    move-result-object v0
@@ -6940,7 +6742,7 @@ new file mode 100644
 +.method private editLevel(I)V
 +    .registers 6
 +
-+    .line 188
++    .line 169
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v0
@@ -7013,7 +6815,7 @@ new file mode 100644
 +
 +    goto :goto_d
 +
-+    .line 189
++    .line 170
 +    :cond_3f
 +    new-instance v1, Lio/mesalabs/unica/gpu/GpuActivity$1;
 +
@@ -7021,7 +6823,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, p0, p0, v2, v0}, Lio/mesalabs/unica/gpu/GpuActivity$1;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;Landroid/content/Context;I[Ljava/lang/String;)V
 +
-+    .line 190
++    .line 171
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -7088,14 +6890,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 191
++    .line 172
 +    return-void
 +.end method
 +
 +.method private handleDocument(ILandroid/net/Uri;)V
 +    .registers 6
 +
-+    .line 260
++    .line 245
 +    iget-boolean v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->busy:Z
 +
 +    const/4 v1, 0x1
@@ -7119,7 +6921,7 @@ new file mode 100644
 +
 +    iput-boolean v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->documentQueued:Z
 +
-+    .line 261
++    .line 246
 +    const/16 v0, 0x34
 +
 +    if-eq p1, v0, :cond_51
@@ -7137,7 +6939,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 262
++    .line 247
 +    :cond_23
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
@@ -7174,7 +6976,7 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->draw()V
 +
-+    .line 263
++    .line 248
 +    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
 +    new-instance v2, Lio/mesalabs/unica/gpu/GpuActivity$8;
@@ -7183,10 +6985,10 @@ new file mode 100644
 +
 +    invoke-interface {v1, v2}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 +
-+    .line 269
++    .line 254
 +    return-void
 +
-+    .line 261
++    .line 246
 +    :cond_51
 +    :goto_51
 +    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/gpu/GpuActivity;->profileDocument(ILandroid/net/Uri;)V
@@ -7197,7 +6999,7 @@ new file mode 100644
 +.method private hash()Ljava/lang/String;
 +    .registers 3
 +
-+    .line 111
++    .line 92
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    if-nez v0, :cond_7
@@ -7222,7 +7024,7 @@ new file mode 100644
 +.method private static hex([B)Ljava/lang/String;
 +    .registers 7
 +
-+    .line 255
++    .line 240
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -7276,7 +7078,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 128
++    .line 109
 +    sget-object v0, Landroid/os/Build;->FINGERPRINT:Ljava/lang/String;
 +
 +    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
@@ -7296,73 +7098,73 @@ new file mode 100644
 +    return-object v0
 +.end method
 +
-+.method private label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
-+    .registers 5
++.method private kit()Lio/mesalabs/unica/m3e/M3;
++    .registers 2
 +
-+    .line 81
-+    new-instance v0, Landroid/widget/TextView;
++    .line 69
++    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
-+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++    if-nez v0, :cond_b
 +
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    new-instance v0, Lio/mesalabs/unica/m3e/M3;
 +
-+    int-to-float p1, p2
++    invoke-direct {v0, p0}, Lio/mesalabs/unica/m3e/M3;-><init>(Landroid/app/Activity;)V
 +
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
++    iput-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
-+    const/4 p1, 0x1
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
-+
-+    .line 82
-+    if-eqz p3, :cond_16
-+
-+    const p1, 0x1010038
-+
-+    goto :goto_19
-+
-+    :cond_16
-+    const p1, 0x1010036
-+
-+    :goto_19
-+    if-eqz p3, :cond_1f
-+
-+    const p2, -0x666667
-+
-+    goto :goto_22
-+
-+    :cond_1f
-+    const p2, -0x111112
-+
-+    :goto_22
-+    invoke-direct {p0, p1, p2}, Lio/mesalabs/unica/gpu/GpuActivity;->themeColor(II)I
-+
-+    move-result p1
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextColor(I)V
-+
-+    .line 83
-+    const/4 p1, 0x2
-+
-+    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result p2
-+
-+    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result p1
-+
-+    const/4 p3, 0x0
-+
-+    invoke-virtual {v0, p3, p2, p3, p1}, Landroid/widget/TextView;->setPadding(IIII)V
++    :cond_b
++    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
 +    return-object v0
++.end method
++
++.method private label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
++    .registers 6
++
++    .line 72
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
++
++    move-result-object v0
++
++    const/16 v1, 0x14
++
++    if-lt p2, v1, :cond_b
++
++    const/high16 p2, 0x41880000    # 17.0f
++
++    goto :goto_c
++
++    :cond_b
++    int-to-float p2, p2
++
++    :goto_c
++    if-eqz p3, :cond_11
++
++    iget p3, v0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    goto :goto_13
++
++    :cond_11
++    iget p3, v0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    :goto_13
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, p1, p2, p3, v1}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    const/4 p2, 0x1
++
++    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
++
++    return-object p1
 +.end method
 +
 +.method static synthetic lambda$draw$43(Landroid/widget/ScrollView;I)V
 +    .registers 3
 +
-+    .line 236
++    .line 221
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0, p1}, Landroid/widget/ScrollView;->scrollTo(II)V
@@ -7373,7 +7175,7 @@ new file mode 100644
 +.method static synthetic lambda$row$2(ZLandroid/view/View$OnClickListener;Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 107
++    .line 88
 +    if-eqz p0, :cond_5
 +
 +    invoke-interface {p1, p2}, Landroid/view/View$OnClickListener;->onClick(Landroid/view/View;)V
@@ -7385,7 +7187,7 @@ new file mode 100644
 +.method static synthetic lambda$settingsRoot$0(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 +    .registers 6
 +
-+    .line 26
++    .line 27
 +    invoke-static {}, Landroid/view/WindowInsets$Type;->systemBars()I
 +
 +    move-result v0
@@ -7400,7 +7202,7 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 27
++    .line 28
 +    iget v1, v0, Landroid/graphics/Insets;->left:I
 +
 +    iget v2, v0, Landroid/graphics/Insets;->top:I
@@ -7417,7 +7219,7 @@ new file mode 100644
 +.method private levelName(I)Ljava/lang/String;
 +    .registers 4
 +
-+    .line 113
++    .line 94
 +    const/4 v0, 0x0
 +
 +    :goto_1
@@ -7484,7 +7286,7 @@ new file mode 100644
 +.method private loadSavedProfile()V
 +    .registers 4
 +
-+    .line 124
++    .line 105
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profileStore()Landroid/content/SharedPreferences;
 +
 +    move-result-object v0
@@ -7501,7 +7303,7 @@ new file mode 100644
 +
 +    return-void
 +
-+    .line 125
++    .line 106
 +    :cond_e
 +    :try_start_e
 +    sget-object v1, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -7555,7 +7357,7 @@ new file mode 100644
 +
 +    invoke-direct {p0, v1, v0}, Lio/mesalabs/unica/gpu/GpuActivity;->alert(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    .line 126
++    .line 107
 +    :goto_3d
 +    return-void
 +.end method
@@ -7563,7 +7365,7 @@ new file mode 100644
 +.method private mhz(J)Ljava/lang/String;
 +    .registers 3
 +
-+    .line 112
++    .line 93
 +    invoke-static {p1, p2}, Ljava/math/BigDecimal;->valueOf(J)Ljava/math/BigDecimal;
 +
 +    move-result-object p1
@@ -7588,7 +7390,7 @@ new file mode 100644
 +.method private numberInput(Ljava/lang/String;Z)Landroid/widget/EditText;
 +    .registers 9
 +
-+    .line 184
++    .line 165
 +    new-instance v0, Landroid/widget/EditText;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
@@ -7656,7 +7458,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 117
++    .line 98
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->draft:Lio/mesalabs/unica/gpu/GpuProfile;
 +
 +    invoke-virtual {v0}, Lio/mesalabs/unica/gpu/GpuProfile;->copy()Lio/mesalabs/unica/gpu/GpuProfile;
@@ -7669,14 +7471,14 @@ new file mode 100644
 +.method private profileDocument(ILandroid/net/Uri;)V
 +    .registers 6
 +
-+    .line 160
++    .line 141
 +    iget-boolean v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->busy:Z
 +
 +    if-eqz v0, :cond_5
 +
 +    return-void
 +
-+    .line 161
++    .line 142
 +    :cond_5
 +    const/16 v0, 0x34
 +
@@ -7711,7 +7513,7 @@ new file mode 100644
 +    :cond_1d
 +    const/4 v1, 0x0
 +
-+    .line 162
++    .line 143
 +    :goto_1e
 +    const/4 v2, 0x1
 +
@@ -7731,7 +7533,7 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->draw()V
 +
-+    .line 163
++    .line 144
 +    iget-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
 +    new-instance v0, Lio/mesalabs/unica/gpu/GpuActivity$21;
@@ -7740,14 +7542,14 @@ new file mode 100644
 +
 +    invoke-interface {p1, v0}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 +
-+    .line 170
++    .line 151
 +    return-void
 +.end method
 +
 +.method private profileStore()Landroid/content/SharedPreferences;
 +    .registers 4
 +
-+    .line 116
++    .line 97
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->createDeviceProtectedStorageContext()Landroid/content/Context;
 +
 +    move-result-object v0
@@ -7766,7 +7568,7 @@ new file mode 100644
 +.method private promptBackup()V
 +    .registers 3
 +
-+    .line 157
++    .line 138
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->ready()Z
 +
 +    move-result v0
@@ -7817,10 +7619,10 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->createBackup()V
 +
-+    .line 158
++    .line 139
 +    return-void
 +
-+    .line 157
++    .line 138
 +    :cond_31
 +    :goto_31
 +    return-void
@@ -7834,7 +7636,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 172
++    .line 153
 +    if-eqz p0, :cond_2e
 +
 +    new-instance v0, Ljava/io/ByteArrayOutputStream;
@@ -7899,7 +7701,7 @@ new file mode 100644
 +.method private ready()Z
 +    .registers 2
 +
-+    .line 110
++    .line 91
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    if-eqz v0, :cond_a
@@ -7922,7 +7724,7 @@ new file mode 100644
 +.method private removeLevel(I)V
 +    .registers 5
 +
-+    .line 197
++    .line 178
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -7993,7 +7795,7 @@ new file mode 100644
 +.method private review(Lio/mesalabs/unica/gpu/GpuProfile;)Ljava/lang/CharSequence;
 +    .registers 15
 +
-+    .line 137
++    .line 118
 +    new-instance v0, Landroid/text/SpannableStringBuilder;
 +
 +    invoke-direct {v0}, Landroid/text/SpannableStringBuilder;-><init>()V
@@ -8008,7 +7810,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 +
-+    .line 138
++    .line 119
 +    const/4 v1, 0x0
 +
 +    move v3, v1
@@ -8276,7 +8078,7 @@ new file mode 100644
 +
 +    goto/16 :goto_12
 +
-+    .line 139
++    .line 120
 +    :cond_10f
 +    const-string p1, "\nExperimental values can freeze the GPU or prevent booting. Requests are not millivolts; the driver rounds to available corners. Raw request 1 is not a standard named corner. Neither stock nor red values guarantee stability. Keep the matching recovery rollback available."
 +
@@ -8292,7 +8094,7 @@ new file mode 100644
 +.method private reviewProfile(Lio/mesalabs/unica/gpu/GpuProfile;)V
 +    .registers 4
 +
-+    .line 175
++    .line 156
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -8331,14 +8133,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 176
++    .line 157
 +    return-void
 +.end method
 +
 +.method private riskText(Ljava/lang/String;Z)Ljava/lang/CharSequence;
 +    .registers 6
 +
-+    .line 115
++    .line 96
 +    new-instance v0, Landroid/text/SpannableString;
 +
 +    invoke-direct {v0, p1}, Landroid/text/SpannableString;-><init>(Ljava/lang/CharSequence;)V
@@ -8399,40 +8201,36 @@ new file mode 100644
 +.end method
 +
 +.method private row(Ljava/lang/String;Ljava/lang/CharSequence;ZZLandroid/view/View$OnClickListener;)V
-+    .registers 14
++    .registers 13
 +
-+    .line 100
-+    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->divider()V
++    .line 83
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
-+    new-instance v0, Landroid/widget/LinearLayout;
++    move-result-object v0
 +
-+    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    new-instance v1, Landroid/widget/LinearLayout;
 +
-+    const/16 v1, 0x10
++    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
++    const/16 v2, 0x10
 +
-+    const/16 v1, 0x50
++    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    const/16 v2, 0x48
 +
-+    move-result v1
++    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
++    move-result v2
 +
-+    const/16 v1, 0x18
++    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 +
-+    invoke-direct {p0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v1
-+
-+    const/16 v2, 0xe
++    const/16 v2, 0x14
 +
 +    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
 +    move-result v3
 +
-+    const/16 v4, 0x14
++    const/16 v4, 0xe
 +
 +    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
@@ -8440,103 +8238,125 @@ new file mode 100644
 +
 +    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
++    move-result v2
++
++    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
 +    move-result v6
 +
-+    invoke-virtual {v0, v1, v3, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
++    invoke-virtual {v1, v3, v5, v2, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 101
-+    new-instance v1, Landroid/widget/LinearLayout;
++    .line 84
++    new-instance v2, Landroid/widget/LinearLayout;
 +
-+    invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
++    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
 +    const/4 v3, 0x1
 +
-+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
++    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    const/4 v5, 0x0
++    if-eqz p4, :cond_3c
 +
-+    invoke-direct {p0, p1, v4, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
++    iget v5, v0, Lio/mesalabs/unica/m3e/M3;->primary:I
++
++    goto :goto_3e
++
++    :cond_3c
++    iget v5, v0, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    :goto_3e
++    const/high16 v6, 0x41880000    # 17.0f
++
++    invoke-virtual {v0, p1, v6, v5, p4}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p4
++
++    invoke-virtual {v2, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++
++    .line 85
++    const/4 p4, -0x2
++
++    if-eqz p2, :cond_5e
++
++    invoke-direct {p0, p2, v4, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
 +
 +    move-result-object v4
 +
-+    .line 102
-+    if-eqz p4, :cond_4c
++    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    const p4, 0x1010435
++    const/4 v6, -0x1
 +
-+    const v6, -0x754b08
++    invoke-direct {v5, v6, p4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    invoke-direct {p0, p4, v6}, Lio/mesalabs/unica/gpu/GpuActivity;->themeColor(II)I
++    const/4 v6, 0x2
 +
-+    move-result p4
++    invoke-direct {p0, v6}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
-+    invoke-virtual {v4, p4}, Landroid/widget/TextView;->setTextColor(I)V
++    move-result v6
 +
-+    :cond_4c
-+    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 +
-+    .line 103
-+    const/4 p4, -0x1
++    invoke-virtual {v2, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    const/4 v4, -0x2
++    .line 86
++    :cond_5e
++    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    if-eqz p2, :cond_66
-+
-+    invoke-direct {p0, p2, v2, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
-+
-+    move-result-object v2
-+
-+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    invoke-direct {v6, p4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    const/4 v7, 0x3
-+
-+    invoke-direct {p0, v7}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v7
-+
-+    iput v7, v6, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-+
-+    invoke-virtual {v1, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 104
-+    :cond_66
-+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
++    const/4 v5, 0x0
 +
 +    const/high16 v6, 0x3f800000    # 1.0f
 +
-+    invoke-direct {v2, v5, v4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
++    invoke-direct {v4, v5, p4, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 +
-+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++    invoke-virtual {v1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    iget p4, v0, Lio/mesalabs/unica/m3e/M3;->onVar:I
++
++    const/high16 v2, 0x41b00000    # 22.0f
++
++    const-string v4, "chevron"
++
++    invoke-virtual {v0, v4, p4, v2}, Lio/mesalabs/unica/m3e/M3;->iconView(Ljava/lang/String;IF)Landroid/widget/ImageView;
++
++    move-result-object p4
 +
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getResources()Landroid/content/res/Resources;
 +
-+    move-result-object v1
++    move-result-object v0
 +
-+    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
 +
-+    move-result-object v1
++    move-result-object v0
 +
-+    invoke-virtual {v1}, Landroid/content/res/Configuration;->getLayoutDirection()I
++    invoke-virtual {v0}, Landroid/content/res/Configuration;->getLayoutDirection()I
 +
-+    move-result v1
++    move-result v0
 +
-+    if-ne v1, v3, :cond_81
++    if-ne v0, v3, :cond_84
 +
-+    const-string v1, "\u2039"
++    const/high16 v0, 0x43340000    # 180.0f
 +
-+    goto :goto_83
++    goto :goto_85
 +
-+    :cond_81
-+    const-string v1, "\u203a"
++    :cond_84
++    const/4 v0, 0x0
 +
-+    :goto_83
-+    const/16 v2, 0x1a
++    :goto_85
++    invoke-virtual {p4, v0}, Landroid/widget/ImageView;->setRotation(F)V
 +
-+    invoke-direct {p0, v1, v2, v3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
++    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    move-result-object v1
++    const/16 v2, 0x16
++
++    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v4
++
++    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v2
++
++    invoke-direct {v0, v4, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
 +    const/16 v2, 0xc
 +
@@ -8544,72 +8364,45 @@ new file mode 100644
 +
 +    move-result v2
 +
-+    invoke-virtual {v1, v2, v5, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
++    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 +
-+    const/4 v2, 0x2
++    invoke-virtual {v1, p4, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setImportantForAccessibility(I)V
-+
-+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    invoke-direct {v2, v4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 105
-+    if-eqz p3, :cond_a5
++    .line 87
++    if-eqz p3, :cond_aa
 +
 +    iget-boolean p3, p0, Lio/mesalabs/unica/gpu/GpuActivity;->busy:Z
 +
-+    if-nez p3, :cond_a5
++    if-nez p3, :cond_aa
 +
-+    move v5, v3
++    goto :goto_ab
 +
-+    :cond_a5
-+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setEnabled(Z)V
++    :cond_aa
++    move v3, v5
 +
-+    if-eqz v5, :cond_ab
++    :goto_ab
++    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setEnabled(Z)V
 +
-+    goto :goto_ae
++    if-eqz v3, :cond_b1
 +
-+    :cond_ab
++    goto :goto_b4
++
++    :cond_b1
 +    const v6, 0x3ee66666    # 0.45f
 +
-+    :goto_ae
-+    invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->setAlpha(F)V
++    :goto_b4
++    invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setAlpha(F)V
 +
-+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setFocusable(Z)V
++    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 +
-+    invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setClickable(Z)V
++    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setClickable(Z)V
 +
-+    .line 106
-+    new-instance p3, Landroid/util/TypedValue;
-+
-+    invoke-direct {p3}, Landroid/util/TypedValue;-><init>()V
-+
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getTheme()Landroid/content/res/Resources$Theme;
-+
-+    move-result-object v1
-+
-+    const v2, 0x101030e
-+
-+    invoke-virtual {v1, v2, p3, v3}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-+
-+    move-result v1
-+
-+    if-eqz v1, :cond_ce
-+
-+    iget p3, p3, Landroid/util/TypedValue;->resourceId:I
-+
-+    invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setBackgroundResource(I)V
-+
-+    .line 107
-+    :cond_ce
++    .line 88
 +    new-instance p3, Lio/mesalabs/unica/gpu/GpuActivity$22;
 +
-+    invoke-direct {p3, v5, p5}, Lio/mesalabs/unica/gpu/GpuActivity$22;-><init>(ZLandroid/view/View$OnClickListener;)V
++    invoke-direct {p3, v3, p5}, Lio/mesalabs/unica/gpu/GpuActivity$22;-><init>(ZLandroid/view/View$OnClickListener;)V
 +
-+    invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    invoke-virtual {v1, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
@@ -8619,20 +8412,20 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    if-nez p2, :cond_e4
++    if-nez p2, :cond_d3
 +
 +    const-string p2, ""
 +
-+    goto :goto_f7
++    goto :goto_e6
 +
-+    :cond_e4
++    :cond_d3
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
 +
-+    const-string p5, ", "
++    const-string p4, ", "
 +
-+    invoke-virtual {p3, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object p3
 +
@@ -8644,7 +8437,7 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    :goto_f7
++    :goto_e6
 +    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
 +    move-result-object p1
@@ -8653,24 +8446,20 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
++    invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    iget-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->page:Landroid/widget/LinearLayout;
++    iget-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->grp:Lio/mesalabs/unica/m3e/M3$Group;
 +
-+    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
++    invoke-virtual {p1, v1}, Lio/mesalabs/unica/m3e/M3$Group;->add(Landroid/view/View;)Landroid/view/View;
 +
-+    invoke-direct {p2, p4, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-+
-+    invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    .line 108
++    .line 89
 +    return-void
 +.end method
 +
 +.method private run(Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 5
 +
-+    .line 250
++    .line 235
 +    iget-boolean v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->busy:Z
 +
 +    if-eqz v0, :cond_5
@@ -8710,7 +8499,7 @@ new file mode 100644
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->draw()V
 +
-+    .line 251
++    .line 236
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->worker:Ljava/util/concurrent/ExecutorService;
 +
 +    new-instance v1, Lio/mesalabs/unica/gpu/GpuActivity$31;
@@ -8719,7 +8508,7 @@ new file mode 100644
 +
 +    invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 +
-+    .line 254
++    .line 239
 +    return-void
 +.end method
 +
@@ -8731,7 +8520,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 129
++    .line 110
 +    sget-object v0, Landroid/os/Build;->FINGERPRINT:Ljava/lang/String;
 +
 +    iput-object v0, p1, Lio/mesalabs/unica/gpu/GpuProfile;->firmware:Ljava/lang/String;
@@ -8746,7 +8535,7 @@ new file mode 100644
 +.method private saveVoltage(II)V
 +    .registers 6
 +
-+    .line 185
++    .line 166
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -8792,44 +8581,16 @@ new file mode 100644
 +.end method
 +
 +.method private section(Ljava/lang/String;)V
-+    .registers 7
++    .registers 4
 +
-+    .line 85
-+    const/16 v0, 0xe
++    .line 74
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
-+    const/4 v1, 0x1
++    move-result-object v0
 +
-+    invoke-direct {p0, p1, v0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
++    iget-object v1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
 +
-+    move-result-object p1
-+
-+    const/16 v2, 0x18
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v3
-+
-+    invoke-direct {p0, v0}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v0
-+
-+    invoke-direct {p0, v2}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v2
-+
-+    const/16 v4, 0x8
-+
-+    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
-+
-+    move-result v4
-+
-+    invoke-virtual {p1, v3, v0, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
-+
-+    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->content:Landroid/widget/LinearLayout;
-+
-+    invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
++    invoke-virtual {v0, v1, p1}, Lio/mesalabs/unica/m3e/M3;->header(Landroid/view/ViewGroup;Ljava/lang/String;)Landroid/widget/TextView;
 +
 +    return-void
 +.end method
@@ -8842,7 +8603,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 119
++    .line 100
 +    invoke-virtual {p1}, Lio/mesalabs/unica/gpu/GpuProfile;->encode()[B
 +
 +    move-result-object p1
@@ -8851,7 +8612,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 120
++    .line 101
 +    if-eqz p2, :cond_32
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profileStore()Landroid/content/SharedPreferences;
@@ -8895,7 +8656,7 @@ new file mode 100644
 +
 +    throw p1
 +
-+    .line 121
++    .line 102
 +    :cond_32
 +    :goto_32
 +    iput-object p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->draft:Lio/mesalabs/unica/gpu/GpuProfile;
@@ -8908,14 +8669,14 @@ new file mode 100644
 +
 +    iput-boolean p1, p0, Lio/mesalabs/unica/gpu/GpuActivity;->invalidSavedProfile:Z
 +
-+    .line 122
++    .line 103
 +    return-void
 +.end method
 +
 +.method private settingsRoot(Ljava/lang/String;)Landroid/widget/LinearLayout;
-+    .registers 10
++    .registers 11
 +
-+    .line 22
++    .line 23
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getActionBar()Landroid/app/ActionBar;
 +
 +    move-result-object v0
@@ -8928,7 +8689,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0}, Landroid/app/ActionBar;->hide()V
 +
-+    .line 23
++    .line 24
 +    :cond_d
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getWindow()Landroid/view/Window;
 +
@@ -8938,7 +8699,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/view/Window;->setDecorFitsSystemWindows(Z)V
 +
-+    .line 24
++    .line 25
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -8947,14 +8708,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    .line 25
++    .line 26
 +    new-instance v3, Lio/mesalabs/unica/gpu/GpuActivity$0;
 +
 +    invoke-direct {v3}, Lio/mesalabs/unica/gpu/GpuActivity$0;-><init>()V
 +
 +    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
 +
-+    .line 29
++    .line 30
 +    new-instance v3, Landroid/widget/LinearLayout;
 +
 +    invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -8963,7 +8724,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 30
++    .line 31
 +    const/16 v4, 0x8
 +
 +    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
@@ -8984,11 +8745,11 @@ new file mode 100644
 +
 +    invoke-direct {p0, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
-+    move-result v5
++    move-result v8
 +
-+    invoke-virtual {v3, v4, v6, v7, v5}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
++    invoke-virtual {v3, v4, v6, v7, v8}, Landroid/widget/LinearLayout;->setPaddingRelative(IIII)V
 +
-+    const/16 v4, 0x38
++    const/16 v4, 0x40
 +
 +    invoke-direct {p0, v4}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
 +
@@ -8996,7 +8757,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 +
-+    .line 31
++    .line 32
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getResources()Landroid/content/res/Resources;
 +
 +    move-result-object v4
@@ -9019,92 +8780,98 @@ new file mode 100644
 +    const-string v4, "\u2039"
 +
 +    :goto_64
-+    const/16 v5, 0x24
++    const/16 v6, 0x24
 +
-+    invoke-direct {p0, v4, v5, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->styleText(Ljava/lang/String;IZ)Landroid/widget/TextView;
++    invoke-direct {p0, v4, v6, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->styleText(Ljava/lang/String;IZ)Landroid/widget/TextView;
 +
 +    move-result-object v4
 +
-+    .line 32
-+    const/16 v5, 0x11
++    .line 33
++    const/16 v6, 0x11
 +
-+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setGravity(I)V
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setGravity(I)V
 +
-+    const-string v5, "Navigate up"
++    const-string v6, "Navigate up"
 +
-+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 +
 +    invoke-virtual {v4, v2}, Landroid/widget/TextView;->setFocusable(Z)V
 +
-+    .line 33
-+    new-instance v5, Landroid/util/TypedValue;
-+
-+    invoke-direct {v5}, Landroid/util/TypedValue;-><init>()V
-+
 +    .line 34
-+    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getTheme()Landroid/content/res/Resources$Theme;
++    new-instance v6, Landroid/util/TypedValue;
 +
-+    move-result-object v6
-+
-+    const v7, 0x101045c
-+
-+    invoke-virtual {v6, v7, v5, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
-+
-+    move-result v6
-+
-+    if-eqz v6, :cond_92
-+
-+    iget v6, v5, Landroid/util/TypedValue;->resourceId:I
-+
-+    if-eqz v6, :cond_92
-+
-+    iget v5, v5, Landroid/util/TypedValue;->resourceId:I
-+
-+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackgroundResource(I)V
++    invoke-direct {v6}, Landroid/util/TypedValue;-><init>()V
 +
 +    .line 35
-+    :cond_92
-+    new-instance v5, Lio/mesalabs/unica/gpu/GpuActivity$2;
++    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getTheme()Landroid/content/res/Resources$Theme;
 +
-+    invoke-direct {v5, p0}, Lio/mesalabs/unica/gpu/GpuActivity$2;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
++    move-result-object v7
 +
-+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++    const v8, 0x101045c
 +
-+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-+
-+    const/16 v6, 0x30
-+
-+    invoke-direct {p0, v6}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    invoke-virtual {v7, v8, v6, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
 +
 +    move-result v7
 +
-+    invoke-direct {p0, v6}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++    if-eqz v7, :cond_92
 +
-+    move-result v6
++    iget v7, v6, Landroid/util/TypedValue;->resourceId:I
 +
-+    invoke-direct {v5, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++    if-eqz v7, :cond_92
 +
-+    invoke-virtual {v3, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++    iget v6, v6, Landroid/util/TypedValue;->resourceId:I
++
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setBackgroundResource(I)V
 +
 +    .line 36
-+    const/16 v4, 0x16
++    :cond_92
++    new-instance v6, Lio/mesalabs/unica/gpu/GpuActivity$2;
 +
-+    invoke-direct {p0, p1, v4, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->styleText(Ljava/lang/String;IZ)Landroid/widget/TextView;
++    invoke-direct {v6, p0}, Lio/mesalabs/unica/gpu/GpuActivity$2;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;)V
 +
-+    move-result-object p1
++    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    const-string v4, "sans-serif-medium"
++    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 +
-+    invoke-static {v4, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
++    const/16 v7, 0x30
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v8
++
++    invoke-direct {p0, v7}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v7
++
++    invoke-direct {v6, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v3, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    .line 37
++    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->kit()Lio/mesalabs/unica/m3e/M3;
 +
 +    move-result-object v4
 +
-+    invoke-virtual {p1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++    iget-object v6, p0, Lio/mesalabs/unica/gpu/GpuActivity;->m:Lio/mesalabs/unica/m3e/M3;
 +
-+    .line 37
-+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++    iget v6, v6, Lio/mesalabs/unica/m3e/M3;->on:I
++
++    const/high16 v7, 0x41c00000    # 24.0f
++
++    invoke-virtual {v4, p1, v7, v6, v2}, Lio/mesalabs/unica/m3e/M3;->text(Ljava/lang/CharSequence;FIZ)Landroid/widget/TextView;
++
++    move-result-object p1
++
++    invoke-direct {p0, v5}, Lio/mesalabs/unica/gpu/GpuActivity;->dp(I)I
++
++    move-result v4
++
++    invoke-virtual {p1, v4, v1, v1, v1}, Landroid/widget/TextView;->setPaddingRelative(IIII)V
 +
 +    .line 38
++    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    .line 39
 +    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/high16 v4, 0x3f800000    # 1.0f
@@ -9123,14 +8890,14 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v3, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 39
++    .line 40
 +    return-object v0
 +.end method
 +
 +.method private styleText(Ljava/lang/String;IZ)Landroid/widget/TextView;
 +    .registers 4
 +
-+    .line 20
++    .line 21
 +    invoke-direct {p0, p1, p2, p3}, Lio/mesalabs/unica/gpu/GpuActivity;->label(Ljava/lang/CharSequence;IZ)Landroid/widget/TextView;
 +
 +    move-result-object p1
@@ -9141,7 +8908,7 @@ new file mode 100644
 +.method private syncDraft()V
 +    .registers 4
 +
-+    .line 127
++    .line 108
 +    iget-object v0, p0, Lio/mesalabs/unica/gpu/GpuActivity;->state:Lorg/json/JSONObject;
 +
 +    if-eqz v0, :cond_30
@@ -9229,7 +8996,7 @@ new file mode 100644
 +.method private warning(IILio/mesalabs/unica/gpu/GpuProfile$Row;)Ljava/lang/String;
 +    .registers 9
 +
-+    .line 132
++    .line 113
 +    new-instance v0, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -9272,7 +9039,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    .line 133
++    .line 114
 +    :cond_2c
 +    :try_start_2c
 +    invoke-static {}, Lio/mesalabs/unica/gpu/GpuProfile;->stock()Lio/mesalabs/unica/gpu/GpuProfile;
@@ -9363,7 +9130,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 +
-+    .line 134
++    .line 115
 +    :cond_7d
 +    :goto_7d
 +    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -9376,7 +9143,7 @@ new file mode 100644
 +.method private warningColor()I
 +    .registers 3
 +
-+    .line 114
++    .line 95
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getResources()Landroid/content/res/Resources;
 +
 +    move-result-object v0
@@ -9409,7 +9176,7 @@ new file mode 100644
 +.method synthetic lambda$apply$44$io-mesalabs-unica-gpu-GpuActivity(Ljava/lang/String;Landroid/content/DialogInterface;I)V
 +    .registers 4
 +
-+    .line 247
++    .line 232
 +    const-string p2, "apply2"
 +
 +    invoke-direct {p0, p2, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->run(Ljava/lang/String;Ljava/lang/String;)V
@@ -9420,7 +9187,7 @@ new file mode 100644
 +.method synthetic lambda$createBackup$3$io-mesalabs-unica-gpu-GpuActivity(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/content/DialogInterface;I)V
 +    .registers 6
 +
-+    .line 150
++    .line 131
 +    new-instance p4, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p4}, Ljava/lang/StringBuilder;-><init>()V
@@ -9461,7 +9228,7 @@ new file mode 100644
 +.method synthetic lambda$createBackup$4$io-mesalabs-unica-gpu-GpuActivity(Ljava/lang/String;Ljava/lang/String;Landroid/content/DialogInterface;I)V
 +    .registers 5
 +
-+    .line 153
++    .line 134
 +    new-instance p3, Ljava/lang/StringBuilder;
 +
 +    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -9494,7 +9261,7 @@ new file mode 100644
 +.method synthetic lambda$customVoltage$10$io-mesalabs-unica-gpu-GpuActivity(Landroid/widget/EditText;ILandroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 8
 +
-+    .line 186
++    .line 167
 +    :try_start_0
 +    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 +
@@ -9554,7 +9321,7 @@ new file mode 100644
 +.method synthetic lambda$customVoltage$11$io-mesalabs-unica-gpu-GpuActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;ILandroid/content/DialogInterface;)V
 +    .registers 6
 +
-+    .line 186
++    .line 167
 +    const/4 p4, -0x1
 +
 +    invoke-virtual {p1, p4}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -9573,7 +9340,7 @@ new file mode 100644
 +.method synthetic lambda$draw$20$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 207
++    .line 190
 +    const-string p1, "status"
 +
 +    const-string v0, ""
@@ -9586,7 +9353,7 @@ new file mode 100644
 +.method synthetic lambda$draw$21$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 210
++    .line 193
 +    const/16 p1, 0x34
 +
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->chooseProfile(I)V
@@ -9597,7 +9364,7 @@ new file mode 100644
 +.method synthetic lambda$draw$22$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 211
++    .line 194
 +    const/16 p1, 0x35
 +
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->chooseProfile(I)V
@@ -9608,7 +9375,7 @@ new file mode 100644
 +.method synthetic lambda$draw$23$io-mesalabs-unica-gpu-GpuActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 212
++    .line 195
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->imageProfile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -9642,7 +9409,7 @@ new file mode 100644
 +.method synthetic lambda$draw$24$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 212
++    .line 195
 +    new-instance p1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -9685,7 +9452,7 @@ new file mode 100644
 +.method synthetic lambda$draw$25$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 214
++    .line 197
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->createBackup()V
 +
 +    return-void
@@ -9694,7 +9461,7 @@ new file mode 100644
 +.method synthetic lambda$draw$26$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 215
++    .line 198
 +    new-instance p1, Landroid/content/Intent;
 +
 +    const-string v0, "android.intent.action.CREATE_DOCUMENT"
@@ -9742,7 +9509,7 @@ new file mode 100644
 +.method synthetic lambda$draw$27$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 216
++    .line 199
 +    const-string p1, "If Android cannot start"
 +
 +    const-string v0, "Boot into OrangeFox using the device\'s recovery procedure. Mount Cache. Flash /cache/unica-gpu/rollback.zip, or flash the saved rollback ZIP from USB/PC storage. It verifies and restores the exact pre-trial vendor_boot image. Reboot manually after success. Keep a matching full ROM available if recovery restoration fails. Never use this ZIP after changing firmware."
@@ -9755,7 +9522,7 @@ new file mode 100644
 +.method synthetic lambda$draw$28$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 3
 +
-+    .line 218
++    .line 201
 +    const-string p1, "GPU tuning"
 +
 +    const-string v0, "Both tables are stored in firmware. The driver chooses the active table by chip/SKU; choosing a table here only chooses which draft to edit. Up to 15 entries per table, within the original FDT space. RPMh requests are mapped to available command-DB corners, not millivolts. Red marks values outside stock. None of these settings are a stability guarantee."
@@ -9768,7 +9535,7 @@ new file mode 100644
 +.method synthetic lambda$draw$29$io-mesalabs-unica-gpu-GpuActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 220
++    .line 203
 +    iput p2, p0, Lio/mesalabs/unica/gpu/GpuActivity;->selectedTable:I
 +
 +    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
@@ -9781,7 +9548,7 @@ new file mode 100644
 +.method synthetic lambda$draw$30$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 5
 +
-+    .line 220
++    .line 203
 +    new-instance p1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -9826,7 +9593,7 @@ new file mode 100644
 +.method synthetic lambda$draw$31$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 221
++    .line 204
 +    const/4 p1, 0x0
 +
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->editInitial(Z)V
@@ -9837,7 +9604,7 @@ new file mode 100644
 +.method synthetic lambda$draw$32$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 221
++    .line 204
 +    const/4 p1, 0x1
 +
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->editInitial(Z)V
@@ -9848,7 +9615,7 @@ new file mode 100644
 +.method synthetic lambda$draw$33$io-mesalabs-unica-gpu-GpuActivity(ILandroid/view/View;)V
 +    .registers 3
 +
-+    .line 224
++    .line 207
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->editFrequency(I)V
 +
 +    return-void
@@ -9857,7 +9624,7 @@ new file mode 100644
 +.method synthetic lambda$draw$34$io-mesalabs-unica-gpu-GpuActivity(ILandroid/view/View;)V
 +    .registers 3
 +
-+    .line 225
++    .line 208
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->editLevel(I)V
 +
 +    return-void
@@ -9866,7 +9633,7 @@ new file mode 100644
 +.method synthetic lambda$draw$35$io-mesalabs-unica-gpu-GpuActivity(ILandroid/view/View;)V
 +    .registers 3
 +
-+    .line 226
++    .line 209
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->editBus(I)V
 +
 +    return-void
@@ -9875,7 +9642,7 @@ new file mode 100644
 +.method synthetic lambda$draw$36$io-mesalabs-unica-gpu-GpuActivity(ILandroid/view/View;)V
 +    .registers 3
 +
-+    .line 227
++    .line 210
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->removeLevel(I)V
 +
 +    return-void
@@ -9884,25 +9651,28 @@ new file mode 100644
 +.method synthetic lambda$draw$37$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 229
++    .line 212
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->addLevel()V
 +
 +    return-void
 +.end method
 +
-+.method synthetic lambda$draw$38$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
++.method synthetic lambda$draw$38$io-mesalabs-unica-gpu-GpuActivity(Z)V
 +    .registers 2
 +
-+    .line 231
++    .line 215
++    if-eqz p1, :cond_5
++
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->apply()V
 +
++    :cond_5
 +    return-void
 +.end method
 +
 +.method synthetic lambda$draw$39$io-mesalabs-unica-gpu-GpuActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 233
++    .line 218
 +    const-string p1, "restore"
 +
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->hash()Ljava/lang/String;
@@ -9917,7 +9687,7 @@ new file mode 100644
 +.method synthetic lambda$draw$40$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 233
++    .line 218
 +    new-instance p1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -9960,7 +9730,7 @@ new file mode 100644
 +.method synthetic lambda$draw$41$io-mesalabs-unica-gpu-GpuActivity(Landroid/content/DialogInterface;I)V
 +    .registers 3
 +
-+    .line 234
++    .line 219
 +    const-string p1, "power"
 +
 +    invoke-virtual {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -9979,7 +9749,7 @@ new file mode 100644
 +.method synthetic lambda$draw$42$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 4
 +
-+    .line 234
++    .line 219
 +    new-instance p1, Landroid/app/AlertDialog$Builder;
 +
 +    invoke-direct {p1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -10022,7 +9792,7 @@ new file mode 100644
 +.method synthetic lambda$editBus$15$io-mesalabs-unica-gpu-GpuActivity(I[Landroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 10
 +
-+    .line 194
++    .line 175
 +    const/4 p4, 0x0
 +
 +    :try_start_1
@@ -10193,7 +9963,7 @@ new file mode 100644
 +.method synthetic lambda$editBus$16$io-mesalabs-unica-gpu-GpuActivity(Landroid/app/AlertDialog;I[Landroid/widget/EditText;Landroid/content/DialogInterface;)V
 +    .registers 6
 +
-+    .line 194
++    .line 175
 +    const/4 p4, -0x1
 +
 +    invoke-virtual {p1, p4}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -10212,7 +9982,7 @@ new file mode 100644
 +.method synthetic lambda$editFrequency$8$io-mesalabs-unica-gpu-GpuActivity(ILandroid/widget/EditText;Landroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 7
 +
-+    .line 181
++    .line 162
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -10282,7 +10052,7 @@ new file mode 100644
 +.method synthetic lambda$editFrequency$9$io-mesalabs-unica-gpu-GpuActivity(Landroid/app/AlertDialog;ILandroid/widget/EditText;Landroid/content/DialogInterface;)V
 +    .registers 6
 +
-+    .line 181
++    .line 162
 +    const/4 p4, -0x1
 +
 +    invoke-virtual {p1, p4}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -10301,7 +10071,7 @@ new file mode 100644
 +.method synthetic lambda$editInitial$17$io-mesalabs-unica-gpu-GpuActivity(Landroid/widget/EditText;ZLandroid/app/AlertDialog;Landroid/view/View;)V
 +    .registers 7
 +
-+    .line 196
++    .line 177
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -10367,7 +10137,7 @@ new file mode 100644
 +.method synthetic lambda$editInitial$18$io-mesalabs-unica-gpu-GpuActivity(Landroid/app/AlertDialog;Landroid/widget/EditText;ZLandroid/content/DialogInterface;)V
 +    .registers 6
 +
-+    .line 196
++    .line 177
 +    const/4 p4, -0x1
 +
 +    invoke-virtual {p1, p4}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
@@ -10386,7 +10156,7 @@ new file mode 100644
 +.method synthetic lambda$editLevel$12$io-mesalabs-unica-gpu-GpuActivity(IILandroid/content/DialogInterface;I)V
 +    .registers 5
 +
-+    .line 190
++    .line 171
 +    sget-object p3, Lio/mesalabs/unica/gpu/GpuActivity;->LEVELS:[I
 +
 +    aget p2, p3, p2
@@ -10399,7 +10169,7 @@ new file mode 100644
 +.method synthetic lambda$editLevel$13$io-mesalabs-unica-gpu-GpuActivity(ILandroid/content/DialogInterface;I)V
 +    .registers 6
 +
-+    .line 190
++    .line 171
 +    sget-object p2, Lio/mesalabs/unica/gpu/GpuActivity;->LEVELS:[I
 +
 +    aget p2, p2, p3
@@ -10492,7 +10262,7 @@ new file mode 100644
 +.method synthetic lambda$editLevel$14$io-mesalabs-unica-gpu-GpuActivity(ILandroid/content/DialogInterface;I)V
 +    .registers 4
 +
-+    .line 190
++    .line 171
 +    invoke-direct {p0, p1}, Lio/mesalabs/unica/gpu/GpuActivity;->customVoltage(I)V
 +
 +    return-void
@@ -10501,7 +10271,7 @@ new file mode 100644
 +.method synthetic lambda$handleDocument$47$io-mesalabs-unica-gpu-GpuActivity(ILandroid/net/Uri;)V
 +    .registers 4
 +
-+    .line 260
++    .line 245
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->isDestroyed()Z
 +
 +    move-result v0
@@ -10517,7 +10287,7 @@ new file mode 100644
 +.method synthetic lambda$handleDocument$48$io-mesalabs-unica-gpu-GpuActivity(ILandroid/net/Uri;)V
 +    .registers 4
 +
-+    .line 260
++    .line 245
 +    new-instance v0, Lio/mesalabs/unica/gpu/GpuActivity$14;
 +
 +    invoke-direct {v0, p0, p1, p2}, Lio/mesalabs/unica/gpu/GpuActivity$14;-><init>(Lio/mesalabs/unica/gpu/GpuActivity;ILandroid/net/Uri;)V
@@ -10530,7 +10300,7 @@ new file mode 100644
 +.method synthetic lambda$handleDocument$49$io-mesalabs-unica-gpu-GpuActivity(Lorg/json/JSONObject;Ljava/lang/String;)V
 +    .registers 4
 +
-+    .line 268
++    .line 253
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->isDestroyed()Z
 +
 +    move-result v0
@@ -10590,14 +10360,14 @@ new file mode 100644
 +.method synthetic lambda$handleDocument$50$io-mesalabs-unica-gpu-GpuActivity(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 23
 +
-+    .line 263
++    .line 248
 +    move-object/from16 v1, p0
 +
 +    move-object/from16 v0, p1
 +
 +    move-object/from16 v2, p2
 +
-+    .line 264
++    .line 249
 +    :try_start_6
 +    const-string v4, "SHA-256"
 +
@@ -10687,7 +10457,7 @@ new file mode 100644
 +    :try_start_4e
 +    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 +
-+    .line 265
++    .line 250
 +    invoke-virtual {v4}, Ljava/security/MessageDigest;->digest()[B
 +
 +    move-result-object v5
@@ -10704,7 +10474,7 @@ new file mode 100644
 +
 +    invoke-virtual {v4}, Ljava/security/MessageDigest;->reset()V
 +
-+    .line 266
++    .line 251
 +    invoke-virtual {v1}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v5
@@ -10758,7 +10528,7 @@ new file mode 100644
 +    :try_start_8a
 +    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
 +
-+    .line 267
++    .line 252
 +    :cond_8d
 +    cmp-long v0, v15, v10
 +
@@ -10808,14 +10578,14 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 268
++    .line 253
 +    move-object v3, v0
 +
 +    const/4 v0, 0x0
 +
 +    goto :goto_10e
 +
-+    .line 267
++    .line 252
 +    :cond_c1
 +    new-instance v0, Ljava/io/IOException;
 +
@@ -10827,7 +10597,7 @@ new file mode 100644
 +    :try_end_c9
 +    .catch Ljava/lang/Exception; {:try_start_8a .. :try_end_c9} :catch_108
 +
-+    .line 266
++    .line 251
 +    :catchall_c9
 +    move-exception v0
 +
@@ -10868,7 +10638,7 @@ new file mode 100644
 +    :goto_de
 +    throw v2
 +
-+    .line 265
++    .line 250
 +    :cond_df
 +    new-instance v0, Ljava/io/IOException;
 +
@@ -10880,7 +10650,7 @@ new file mode 100644
 +    :try_end_e7
 +    .catch Ljava/lang/Exception; {:try_start_db .. :try_end_e7} :catch_108
 +
-+    .line 264
++    .line 249
 +    :catchall_e7
 +    move-exception v0
 +
@@ -10946,7 +10716,7 @@ new file mode 100644
 +    :try_end_108
 +    .catch Ljava/lang/Exception; {:try_start_104 .. :try_end_108} :catch_108
 +
-+    .line 268
++    .line 253
 +    :catch_108
 +    move-exception v0
 +
@@ -10969,7 +10739,7 @@ new file mode 100644
 +.method synthetic lambda$profileDocument$5$io-mesalabs-unica-gpu-GpuActivity(Ljava/lang/String;Lio/mesalabs/unica/gpu/GpuProfile;)V
 +    .registers 4
 +
-+    .line 169
++    .line 150
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->isDestroyed()Z
 +
 +    move-result v0
@@ -11038,15 +10808,15 @@ new file mode 100644
 +.method synthetic lambda$profileDocument$6$io-mesalabs-unica-gpu-GpuActivity([BLandroid/net/Uri;)V
 +    .registers 6
 +
-+    .line 163
++    .line 144
 +    nop
 +
-+    .line 164
++    .line 145
 +    const/4 v0, 0x0
 +
 +    if-eqz p1, :cond_5a
 +
-+    .line 165
++    .line 146
 +    :try_start_4
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
@@ -11072,7 +10842,7 @@ new file mode 100644
 +    :try_start_15
 +    invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 +
-+    .line 166
++    .line 147
 +    :cond_18
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
@@ -11145,7 +10915,7 @@ new file mode 100644
 +    :try_end_45
 +    .catch Ljava/lang/Exception; {:try_start_41 .. :try_end_45} :catch_80
 +
-+    .line 165
++    .line 146
 +    :catchall_45
 +    move-exception p1
 +
@@ -11183,7 +10953,7 @@ new file mode 100644
 +    :goto_59
 +    throw p1
 +
-+    .line 167
++    .line 148
 +    :cond_5a
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->getContentResolver()Landroid/content/ContentResolver;
 +
@@ -11215,7 +10985,7 @@ new file mode 100644
 +
 +    goto :goto_73
 +
-+    .line 168
++    .line 149
 +    :catch_70
 +    move-exception p1
 +
@@ -11227,7 +10997,7 @@ new file mode 100644
 +    :goto_73
 +    goto :goto_87
 +
-+    .line 167
++    .line 148
 +    :catchall_74
 +    move-exception p2
 +
@@ -11252,7 +11022,7 @@ new file mode 100644
 +    :try_end_80
 +    .catch Ljava/lang/Exception; {:try_start_7c .. :try_end_80} :catch_80
 +
-+    .line 168
++    .line 149
 +    :catch_80
 +    move-exception p1
 +
@@ -11265,7 +11035,7 @@ new file mode 100644
 +
 +    move-object v0, p1
 +
-+    .line 169
++    .line 150
 +    :goto_87
 +    new-instance p1, Lio/mesalabs/unica/gpu/GpuActivity$17;
 +
@@ -11279,7 +11049,7 @@ new file mode 100644
 +.method synthetic lambda$removeLevel$19$io-mesalabs-unica-gpu-GpuActivity(ILandroid/content/DialogInterface;I)V
 +    .registers 6
 +
-+    .line 197
++    .line 178
 +    :try_start_0
 +    invoke-direct {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->profile()Lio/mesalabs/unica/gpu/GpuProfile;
 +
@@ -11377,7 +11147,7 @@ new file mode 100644
 +.method synthetic lambda$reviewProfile$7$io-mesalabs-unica-gpu-GpuActivity(Lio/mesalabs/unica/gpu/GpuProfile;Landroid/content/DialogInterface;I)V
 +    .registers 4
 +
-+    .line 175
++    .line 156
 +    const/4 p2, 0x1
 +
 +    :try_start_1
@@ -11411,7 +11181,7 @@ new file mode 100644
 +.method synthetic lambda$run$45$io-mesalabs-unica-gpu-GpuActivity(Lorg/json/JSONObject;Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 6
 +
-+    .line 252
++    .line 237
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->isDestroyed()Z
 +
 +    move-result v0
@@ -11626,7 +11396,7 @@ new file mode 100644
 +.method synthetic lambda$run$46$io-mesalabs-unica-gpu-GpuActivity(Ljava/lang/String;Ljava/lang/String;)V
 +    .registers 6
 +
-+    .line 251
++    .line 236
 +    const/4 v0, 0x0
 +
 +    :try_start_1
@@ -11651,7 +11421,7 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 252
++    .line 237
 +    :goto_e
 +    new-instance v1, Lio/mesalabs/unica/gpu/GpuActivity$6;
 +
@@ -11659,14 +11429,14 @@ new file mode 100644
 +
 +    invoke-virtual {p0, v1}, Lio/mesalabs/unica/gpu/GpuActivity;->runOnUiThread(Ljava/lang/Runnable;)V
 +
-+    .line 253
++    .line 238
 +    return-void
 +.end method
 +
 +.method synthetic lambda$settingsRoot$1$io-mesalabs-unica-gpu-GpuActivity(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 35
++    .line 36
 +    invoke-virtual {p0}, Lio/mesalabs/unica/gpu/GpuActivity;->onBackPressed()V
 +
 +    return-void
@@ -11675,7 +11445,7 @@ new file mode 100644
 +.method protected onActivityResult(IILandroid/content/Intent;)V
 +    .registers 5
 +
-+    .line 256
++    .line 241
 +    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 +
 +    const/4 v0, -0x1

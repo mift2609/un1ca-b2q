@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="24.0dp" android:paddingEnd="24.0dp" android:paddingTop="16.0dp" android:paddingBottom="16.0dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/unica_dash_keybox_loaded_in" android:textSize="13.0sp" android:textColor="?android:attr/textColorSecondary" />
-    <TextView android:id="@id/unica_dash_kb_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:textSize="15.0sp" android:textStyle="bold" android:breakStrategy="simple" />
-    <TextView android:id="@id/unica_dash_kb_long" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:textSize="13.0sp" android:textColor="?android:attr/textColorSecondary" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:orientation="horizontal">
-        <TextView android:id="@id/unica_dash_kb_change" android:layout_width="wrap_content" android:layout_height="40.0dp" android:gravity="center" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:background="@drawable/unica_dash_bg_chip" android:text="@string/unica_dash_keybox_change" android:textSize="14.0sp" android:textColor="?android:attr/textColorPrimary" android:clickable="true" android:focusable="true" />
-        <TextView android:id="@id/unica_dash_kb_check" android:layout_width="wrap_content" android:layout_height="40.0dp" android:layout_marginStart="8.0dp" android:gravity="center" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:background="@drawable/unica_dash_bg_chip" android:text="@string/unica_dash_keybox_check" android:textSize="14.0sp" android:textColor="?android:attr/textColorPrimary" android:clickable="true" android:focusable="true" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20.0dp" android:paddingEnd="20.0dp" android:paddingTop="18.0dp" android:paddingBottom="18.0dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <FrameLayout android:layout_width="52.0dp" android:layout_height="52.0dp" android:importantForAccessibility="no">
+            <ImageView android:id="@id/unica_dash_kb_badge" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/unica_m3_cookie" />
+            <ImageView android:id="@id/unica_dash_kb_badge_icon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_gravity="center" />
+        </FrameLayout>
+        <LinearLayout android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="16.0dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/unica_dash_keybox_loaded_in" android:textSize="13.0sp" android:textColor="?android:attr/textColorSecondary" />
+            <TextView android:id="@id/unica_dash_kb_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:textSize="18.0sp" android:textStyle="bold" android:breakStrategy="simple" />
+            <TextView android:id="@id/unica_dash_kb_long" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:textSize="14.0sp" android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:orientation="horizontal">
+        <TextView android:id="@id/unica_dash_kb_change" android:layout_width="0.0dp" android:layout_height="48.0dp" android:layout_weight="1.0" android:gravity="center" android:background="@drawable/unica_m3_group_start" android:text="@string/unica_dash_keybox_change" android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/unica_m3_on_sc" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@id/unica_dash_kb_check" android:layout_width="0.0dp" android:layout_height="48.0dp" android:layout_weight="1.0" android:layout_marginStart="2.0dp" android:gravity="center" android:background="@drawable/unica_m3_group_end" android:text="@string/unica_dash_keybox_check" android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/unica_m3_on_sc" android:clickable="true" android:focusable="true" />
     </LinearLayout>
 </LinearLayout>

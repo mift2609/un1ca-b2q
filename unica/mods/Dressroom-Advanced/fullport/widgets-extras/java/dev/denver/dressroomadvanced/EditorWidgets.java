@@ -744,6 +744,24 @@ final class EditorWidgets {
         }
     }
 
+    /**
+     * EditorPreviewVisibilityMediator state: current type n, or screens l[o] before any
+     * switch. A home-only editor (Change wallpapers -> Home) never switches, so n stays null.
+     */
+    void previewMediator(Object mediator) {
+        try {
+            Object current = Reflect.field(mediator, "n");
+            if (current == null) {
+                List<?> screens = (List<?>) Reflect.field(mediator, "l");
+                int index = (Integer) Reflect.field(mediator, "o");
+                if (screens != null && index >= 0 && index < screens.size()) current = screens.get(index);
+            }
+            previewScreen(current);
+        } catch (Exception e) {
+            module.report("Preview screen", e);
+        }
+    }
+
     private boolean homePreview() {
         return "HOME".equals(previewScreen);
     }

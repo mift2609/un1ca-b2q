@@ -16,10 +16,11 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import io.mesalabs.unica.m3e.M3;
 
 public final class PowerOnActivity extends Activity {
     // Match the UN1CA Settings toolbar, typography and inset cards.
-    private TextView styleText(String value,int size,boolean detail) { return text(value,size,detail?secondary:primary); }
+    private TextView styleText(String value,int size,boolean detail) { return m.text(value,size,detail?m.onVar:m.on,false); }
     private LinearLayout settingsRoot(String title) {
         if(getActionBar()!=null)getActionBar().hide();
         getWindow().setDecorFitsSystemWindows(false);
@@ -29,13 +30,13 @@ public final class PowerOnActivity extends Activity {
             v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
         });
         LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPaddingRelative(dp(8),dp(4),dp(24),dp(4));bar.setMinimumHeight(dp(56));
+        bar.setPaddingRelative(dp(8),dp(4),dp(24),dp(4));bar.setMinimumHeight(dp(64));
         TextView back=styleText(getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?"›":"‹",36,false);
         back.setGravity(Gravity.CENTER);back.setContentDescription("Navigate up");back.setFocusable(true);
         android.util.TypedValue ripple=new android.util.TypedValue();
         if(getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless,ripple,true)&&ripple.resourceId!=0)back.setBackgroundResource(ripple.resourceId);
         back.setOnClickListener(v->onBackPressed());bar.addView(back,new LinearLayout.LayoutParams(dp(48),dp(48)));
-        TextView toolbarTitle=styleText(title,22,false);toolbarTitle.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
+        TextView toolbarTitle=m.text(title,24,m.on,true);toolbarTitle.setPaddingRelative(dp(4),0,0,0);
         toolbarTitle.setAccessibilityHeading(true);
         bar.addView(toolbarTitle,new LinearLayout.LayoutParams(0,-2,1));root.addView(bar,new LinearLayout.LayoutParams(-1,-2));
         return root;
@@ -47,7 +48,6 @@ public final class PowerOnActivity extends Activity {
     private long draftOn,draftOff;
     private boolean separate,busy;
     private String message="";
-    private int primary,secondary,surface,accent;
     private interface Work { void run() throws Exception; }
     private int dp(int value) { return Math.round(value*getResources().getDisplayMetrics().density); }
     private long rounded(long seconds) { return (seconds+59)/60*60; }
@@ -79,121 +79,80 @@ public final class PowerOnActivity extends Activity {
         if (busy) { Toast.makeText(this,"Saving your schedule…",Toast.LENGTH_SHORT).show(); return; }
         super.onBackPressed();
     }
-    private int settingsColor(String name,int fallback) {
-        try {
-            Resources res=getPackageManager().getResourcesForApplication("com.android.settings");
-            int id=res.getIdentifier(name,"color","com.android.settings");
-            if(id!=0) return res.getColor(id,null);
-        } catch (Exception ignored) {}
-        return fallback;
-    }
-    private GradientDrawable shape(int color,int radius) {
-        GradientDrawable out=new GradientDrawable();out.setColor(color);out.setCornerRadius(dp(radius));return out;
-    }
-    private TextView text(String label,int size,int color) {
-        TextView view=new TextView(this);view.setText(label);view.setTextSize(size);view.setTextColor(color);view.setTextDirection(View.TEXT_DIRECTION_LOCALE);return view;
-    }
-    private void colors() {
-        boolean dark=(getResources().getConfiguration().uiMode&0x30)==0x20;
-        primary=dark?0xfff4f4f6:0xff161619; secondary=dark?0xffc0c1c7:0xff62636a;
-        android.content.res.TypedArray palette=obtainStyledAttributes(new int[]{android.R.attr.textColorPrimary,android.R.attr.textColorSecondary,android.R.attr.colorAccent});
-        primary=palette.getColor(0,primary);secondary=palette.getColor(1,secondary);accent=palette.getColor(2,primary);palette.recycle();
-        surface=settingsColor("sesl_background_color_"+(dark?"dark":"light"),dark?0xff202125:Color.WHITE);
-        int background=settingsColor("sesl_round_and_bgcolor_"+(dark?"dark":"light"),dark?Color.BLACK:0xfff2f2f5);
-        boolean transparent=Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_enabled",0)!=0;
-        if (transparent) {
-            int level=Math.max(70,Math.min(100,Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_level",70)));
-            surface=(surface&0xffffff)|((255-level*255/100)<<24); background=Color.TRANSPARENT;
-            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        } else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        getWindow().setFormat(transparent?android.graphics.PixelFormat.TRANSLUCENT:android.graphics.PixelFormat.OPAQUE);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(background));
-        getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-    }
-    private LinearLayout card() {
-        LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(24),dp(6),dp(24),dp(6));card.setBackground(shape(surface,28));card.setClipToOutline(true);
-        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.bottomMargin=dp(20);
-        content.addView(card,params);return card;
-    }
-    private void divider(LinearLayout parent) {
-        View line=new View(this);line.setBackgroundColor((secondary&0xffffff)|0x22000000);
-        parent.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
-    }
-    private void feedback(View view) {
-        android.util.TypedValue value=new android.util.TypedValue();
-        if(getTheme().resolveAttribute(android.R.attr.selectableItemBackground,value,true)&&value.resourceId!=0)view.setForeground(getDrawable(value.resourceId));
-        view.setFocusable(true);
-    }
-    private void row(LinearLayout parent,String label,String summary,Runnable action) {
-        LinearLayout row=new LinearLayout(this);row.setOrientation(LinearLayout.VERTICAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(17),0,dp(17));row.setMinimumHeight(dp(80));
-        TextView title=text(label,20,primary);row.addView(title);
-        if(summary!=null&&!summary.isEmpty()) {
-            TextView detail=text(summary,14,secondary);detail.setPadding(0,dp(5),0,0);row.addView(detail);
-        }
-        if(action!=null) { feedback(row);row.setEnabled(!busy); row.setAlpha(busy?0.5f:1f);row.setOnClickListener(v->{if(!busy)action.run();}); }
-        parent.addView(row,new LinearLayout.LayoutParams(-1,-2));
-    }
-    private void action(String label,Runnable action) {
-        TextView button=text(label,17,accent);button.setTypeface(null,Typeface.BOLD);button.setGravity(Gravity.CENTER);
-        button.setPadding(dp(12),dp(14),dp(12),dp(14));button.setMinimumHeight(dp(52));
-        button.setBackground(shape(surface,28));feedback(button);button.setEnabled(!busy);button.setAlpha(busy?0.5f:1f);
-        button.setOnClickListener(v->{if(!busy)action.run();});
-        LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.bottomMargin=dp(12);content.addView(button,params);
-    }
     private String date(long seconds) {
         return DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(new Date(seconds*1000));
     }
+    private M3 m;
+    private String clock(long seconds) { return android.text.format.DateFormat.getTimeFormat(this).format(new Date(seconds*1000)); }
+    private String day(long seconds) {
+        Calendar at=Calendar.getInstance();at.setTimeInMillis(seconds*1000);Calendar today=Calendar.getInstance();
+        int diff=(at.get(Calendar.YEAR)-today.get(Calendar.YEAR))*366+at.get(Calendar.DAY_OF_YEAR)-today.get(Calendar.DAY_OF_YEAR);
+        return diff==0?"Today":diff==1?"Tomorrow":DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(seconds*1000));
+    }
+    /** Large tappable time card: the time is the most important thing on this page. */
+    private View timeCard(String label,String icon,long seconds,Runnable action) {
+        LinearLayout card=m.card(m.row,28);card.setPadding(dp(18),dp(18),dp(18),dp(18));
+        TextView head=m.text(label,14,m.onVar,true);android.graphics.drawable.Drawable d=m.icon(icon,m.onVar,20);
+        if(d!=null){head.setCompoundDrawablesRelativeWithIntrinsicBounds(d,null,null,null);head.setCompoundDrawablePadding(dp(8));}
+        card.addView(head);
+        TextView time=m.text(clock(seconds),44,m.primary,true);time.setIncludeFontPadding(false);m.stack(card,time,8);
+        m.stack(card,m.text(day(seconds),14,m.onVar,false),4);
+        card.setBackground(m.pressable(m.row,28,false));
+        card.setContentDescription(label+", "+day(seconds)+" "+clock(seconds)+". Double tap to change.");
+        m.clickable(card,()->{if(!busy)action.run();},!busy);
+        return card;
+    }
+    private void setSeparate(boolean checked) {
+        separate=checked;
+        if(checked) {
+            long minimum=ScheduleRules.pickerMinimum(false,true,draftOff,System.currentTimeMillis()/1000);
+            draftOff=Math.max(draftOff,minimum);
+            draftOn=Math.max(draftOn,draftOff+ScheduleRules.MIN_GAP);
+        }
+        message="";draw();
+    }
     private void draw() {
         if(isDestroyed()) return;
-        colors();LinearLayout root=settingsRoot("Power Schedule");ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setClipToPadding(false);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        m=new M3(this);m.applyWindow();boolean dark=(getResources().getConfiguration().uiMode&0x30)==0x20;
+        getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        LinearLayout root=settingsRoot("Power schedule");ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setClipToPadding(false);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(12),dp(12),dp(12),dp(24));scroll.addView(content);
-
-        TextView intro=text("Choose when your phone turns off and starts again.",15,secondary);
-        intro.setPadding(dp(18),0,dp(18),dp(24));content.addView(intro);
+        content.setPadding(dp(12),dp(4),dp(12),dp(28));scroll.addView(content);
+        TextView intro=m.text("Choose when your phone turns off and starts again.",16,m.onVar,false);
+        intro.setPadding(dp(12),0,dp(12),dp(20));content.addView(intro);
         if (!Build.DEVICE.startsWith("dm3q")) {
-            row(card(),"Not available","Power scheduling is supported on S23 Ultra (dm3q).",null);setContentView(root);return;
+            M3.Group g=m.group(content);g.add(m.row("Not available","Power scheduling is supported on S23 Ultra (dm3q)."));setContentView(root);return;
         }
-        LinearLayout mode=card();LinearLayout toggleRow=new LinearLayout(this);toggleRow.setGravity(Gravity.CENTER_VERTICAL);
-        toggleRow.setPadding(0,dp(17),0,dp(17));
-        LinearLayout labels=new LinearLayout(this);labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(text("Separate power-off and power-on times",20,primary));
-        TextView hint=text("Turn off automatically at one time and start again later.",14,secondary);hint.setPadding(0,dp(6),dp(12),0);labels.addView(hint);
-        toggleRow.addView(labels,new LinearLayout.LayoutParams(0,-2,1));
-        Switch toggle=new Switch(this);toggle.setContentDescription("Separate power-off and power-on times");toggle.setChecked(separate);toggle.setEnabled(!busy);
-        toggle.setOnCheckedChangeListener((view,checked)->{
-            separate=checked;
-            if(checked) {
-                long minimum=ScheduleRules.pickerMinimum(false,true,draftOff,System.currentTimeMillis()/1000);
-                draftOff=Math.max(draftOff,minimum);
-                draftOn=Math.max(draftOn,draftOff+ScheduleRules.MIN_GAP);
-            }
-            message="";draw();
-        });toggleRow.addView(toggle);mode.addView(toggleRow);
-        LinearLayout times=card();
-        if(separate) {row(times,"Power off",date(draftOff),()->pick(false));divider(times);}
-        row(times,"Power on",date(draftOn),()->pick(true));
-        TextView note=text(separate?"Power off must be at least 5 minutes ahead. Power on must be at least 3 minutes after power off.":
-                "Power on must be at least 5 minutes ahead. Choose to shut down now or later.",14,secondary);
-        note.setPadding(dp(18),0,dp(18),dp(20));content.addView(note);
-        if(separate) action("Save power-off and power-on schedule",()->confirmPair());
-        else action("Save power-on time",()->saveChoices());
         ScheduleEngine.State state=PowerScheduler.state(this);
+        // Saved state first, so people see what will happen before they change it.
         if(state.on!=0 || !state.error.isEmpty() || !message.isEmpty()) {
-            LinearLayout status=card();String detail=message.isEmpty()?state.error:message;
+            String detail=message.isEmpty()?state.error:message;boolean problem=!state.error.isEmpty()&&message.isEmpty()||state.uncertain;
             if(detail.isEmpty()) {
                 if(state.uncertain) detail="The last change did not complete. Save a new schedule before shutting down.";
                 else if(state.on<=System.currentTimeMillis()/1000) detail="The previous one-time schedule has ended.";
                 else detail=(state.off>0?"Power off: "+date(state.off)+"\n":"")+"Power on: "+date(state.on);
             }
-            row(status,busy?"Saving…":"Saved schedule",detail,null);
+            LinearLayout status=m.card(problem?m.ec:m.okc,24);status.setPadding(dp(16),dp(14),dp(16),dp(14));int fg=problem?m.onEc:m.onOkc;
+            TextView title=m.text(busy?"Saving…":"Saved schedule",15,fg,true);android.graphics.drawable.Drawable d=m.icon(problem?"alert":"check",fg,20);
+            if(d!=null){title.setCompoundDrawablesRelativeWithIntrinsicBounds(d,null,null,null);title.setCompoundDrawablePadding(dp(10));}
+            status.addView(title);TextView body=m.text(detail,14,fg,false);body.setPaddingRelative(dp(30),dp(4),0,0);status.addView(body);
+            status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);content.addView(status);
         }
-        if(state.off>0) action("Cancel automatic power off",()->confirmCancel(false));
-        if(state.on>0 || state.uncertain) action("Cancel entire schedule",()->confirmCancel(true));
-        TextView footer=text("Your PIN is required after startup. Keep enough battery charge for the scheduled power on.",14,secondary);
-        footer.setPadding(dp(18),dp(12),dp(18),dp(18));content.addView(footer);
+        LinearLayout seg=m.segmented(new String[]{"Off and on","Power on only"},separate?0:1,i->{if(!busy&&(i==0)!=separate)setSeparate(i==0);});
+        m.stack(content,seg,16);
+        LinearLayout times=new LinearLayout(this);times.setOrientation(LinearLayout.HORIZONTAL);
+        if(separate){times.addView(timeCard("Power off","moon",draftOff,()->pick(false)),new LinearLayout.LayoutParams(0,-2,1));}
+        LinearLayout.LayoutParams onParams=new LinearLayout.LayoutParams(0,-2,1);if(separate)onParams.setMarginStart(dp(8));
+        times.addView(timeCard("Power on","sun",draftOn,()->pick(true)),onParams);
+        m.stack(content,times,12);
+        m.note(content,separate?"Power off must be at least 5 minutes ahead. Power on must be at least 3 minutes after power off, within 7 days.":
+                "Power on must be at least 5 minutes ahead. Choose to shut down now or later.");
+        TextView save=separate?m.button("Save schedule",M3.FILLED,true,"check",()->{if(!busy)confirmPair();}):m.button("Save power-on time",M3.FILLED,true,"check",()->{if(!busy)saveChoices();});
+        if(busy){save.setEnabled(false);save.setAlpha(0.45f);}
+        m.stack(content,save,16);
+        if(state.off>0) m.stack(content,m.button("Cancel automatic power off",M3.TEXT,false,()->{if(!busy)confirmCancel(false);}),8);
+        if(state.on>0 || state.uncertain) m.stack(content,m.button("Cancel entire schedule",M3.DANGER,false,()->{if(!busy)confirmCancel(true);}),8);
+        m.note(content,"Your PIN is required after startup. Keep enough battery charge for the scheduled power on.");
         setContentView(root);
     }
     private void pick(boolean powerOn) {

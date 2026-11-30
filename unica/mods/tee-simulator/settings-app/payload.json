@@ -9,8 +9,10 @@
     "unica/mods/tee-simulator/settings-app/AndroidManifest.xml": "b24fdb1fcaae3819d02549ef9f597efaa97c654ca5810417dc2977584fc051cc",
     "unica/mods/tee-simulator/settings-app/LICENSE.upstream": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "unica/mods/tee-simulator/settings-app/assets/webui/css/app.css": "ad1c3a1046d5d4257800b2baabd09a6fd1a225660eea7b2ecb61e09ac98acc62",
+    "unica/mods/tee-simulator/settings-app/assets/webui/css/m3e.css": "5a4894bea767c33aa3ab646b1249022677d67d7c96ed70de3a1bac6709748f90",
     "unica/mods/tee-simulator/settings-app/assets/webui/css/theme.css": "5deb33b629bd3273a70c3119d986fec61d93195ee41a029c97ffee3c8e30e61f",
-    "unica/mods/tee-simulator/settings-app/assets/webui/index.html": "0ff3e314fc7ea8f28c104a91a971bc987b1ec42c482b41e27f166b05e1986afc",
+    "unica/mods/tee-simulator/settings-app/assets/webui/index.html": "c7c9ad945e981724299cb2efb3f10b3a1dc63ceae568ac1142c28b6258a371c5",
+    "unica/mods/tee-simulator/settings-app/assets/webui/index.html.bak.20261130_202957": "0ff3e314fc7ea8f28c104a91a971bc987b1ec42c482b41e27f166b05e1986afc",
     "unica/mods/tee-simulator/settings-app/assets/webui/js/app.js": "5f579b640554164bbfbed71da614280ac7b67869c4d31d97102d76adb2245920",
     "unica/mods/tee-simulator/settings-app/assets/webui/js/bridge/rom.js": "2b6547e2728d791644ae8f32f87b7a8c296980ccf17f4cb63ca955690956c45e",
     "unica/mods/tee-simulator/settings-app/assets/webui/js/controllers/config-controller.js": "0a12a6b53bd3f86187e0f60d62bb98d27abb578bd4fcf3ab3176ed9970b180ce",
@@ -45,8 +47,10 @@
     "unica/mods/tee-simulator/settings-app/config/preinstalled-packages-io.mesalabs.unica.teesettings.xml": "032272c404f398d43bfdd8f18b35f953be4e1f0d8ac74f4f6a9275547b545265",
     "unica/mods/tee-simulator/settings-app/config/privapp-permissions-io.mesalabs.unica.teesettings.xml": "3ed68a736cdaf5965e5556768f983527e71d87aa4a6fdcf7dbb29f45898cd11a",
     "unica/mods/tee-simulator/settings-app/java/io/mesalabs/unica/keybox/DetailedDiagnostics.java": "7bee9401202dc4bb362dc4bed3a741c80f64b960e58ed54a25b2422479c9b9e9",
-    "unica/mods/tee-simulator/settings-app/java/io/mesalabs/unica/keybox/RomSettingsActivity.java": "83c7f3b6127d9569abb077549eaba4af5b91baaf9f2789e43aab31fd834525f7",
+    "unica/mods/tee-simulator/settings-app/java/io/mesalabs/unica/keybox/RomSettingsActivity.java": "d9c8fbe42a0610ee3543882c5aab89db59fb2e3dd3add1242f4cb80d523425eb",
+    "unica/mods/tee-simulator/settings-app/java/io/mesalabs/unica/keybox/RomSettingsActivity.java.bak.20261130_202957": "83c7f3b6127d9569abb077549eaba4af5b91baaf9f2789e43aab31fd834525f7",
     "unica/mods/tee-simulator/settings-app/java/io/mesalabs/unica/keybox/RomStore.java": "e2795d313084a0527256e3f76375d84a263c0fbda20b8163d65dc1194a0ff1fa",
+    "unica/mods/tee-simulator/settings-app/payload.json.bak.20261130_203002": "5471a0605e7ea855795e3268ed995923f6e18c2504d9817c53f6151f5551165d",
     "unica/mods/tee-simulator/settings-app/preload.py": "20c274d6bae51930b14b5781cb830b42c8b93996264f29e98d5fb92f88477f06",
     "unica/mods/tee-simulator/settings-app/route_settings.py": "2b9f17b40568ae1e9abe93e86ce2e63307c6e0e71803f5cf1700e7063476882a",
     "unica/mods/tee-simulator/settings-app/tests/RomStoreTest.java": "6ec3e30071bce18de9cade9be4e991880ad2aa171fb3e679d9c3f83ab3e317c4",
@@ -89,6 +93,6 @@
     "unica/mods/tee-simulator/settings-app/upstream/webroot/js/ui/system-view.js": "ea9298b9d546a0dfc099dd7393eef5120bcf5c09c1a5bdb758dbdf7ed765b07f",
     "unica/mods/tee-simulator/settings-app/upstream.json": "dfcb0a30c6d3616aeafc318365ff70c958ed1ee4ba554eae1f972071a06f060c"
   },
-  "apk_sha256": "39c8e6fee0c182f11797628cba85f2563797b87758acf53594464f3e9e83ed10",
+  "apk_sha256": "3d8bde8893922a96c8643e0df6e139bdefbdfd09a73d12a3d85996d3dc84f38d",
   "certificate": "aosp"
 }

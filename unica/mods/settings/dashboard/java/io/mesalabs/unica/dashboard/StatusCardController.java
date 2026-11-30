@@ -3,12 +3,14 @@ package io.mesalabs.unica.dashboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
+import android.widget.ImageView;
 import androidx.preference.PreferenceScreen;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
@@ -92,6 +94,15 @@ public final class StatusCardController extends DashController
     private void tile(String name, String[] state) {
         Dash.text(root, "unica_dash_" + name + "_value", state[0], state[2]);
         Dash.text(root, "unica_dash_" + name + "_note", state[1]);
+        // State icon next to the value, so the verdict is not colour-only.
+        View icon = Dash.view(root, "unica_dash_" + name + "_icon");
+        if (icon instanceof ImageView) {
+            String glyph = Status.OK.equals(state[2]) ? "check" : Status.BAD.equals(state[2]) ? "alert"
+                    : Status.INFO.equals(state[2]) ? "download" : "dash";
+            int id = Dash.res(context, "drawable", "ic_unica_m3_" + glyph);
+            if (id != 0) ((ImageView) icon).setImageResource(id);
+            ((ImageView) icon).setImageTintList(ColorStateList.valueOf(Dash.color(context, state[2], 0xFF808080)));
+        }
     }
 
     private static String oneUi() {

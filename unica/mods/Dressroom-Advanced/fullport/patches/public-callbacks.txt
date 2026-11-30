@@ -254,6 +254,7 @@ Ldev/denver/dressroomadvanced/NativeWidgets;->pickerTablet(Ljava/lang/Object;Lja
 Ldev/denver/dressroomadvanced/NativeWidgets;->placement(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->preview(Ljava/lang/Object;Landroid/os/Bundle;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->previewEnd(Ljava/lang/Object;Z)V
+Ldev/denver/dressroomadvanced/NativeWidgets;->previewMediator(Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->previewScreen(Ljava/lang/Object;)V
 Ldev/denver/dressroomadvanced/NativeWidgets;->profileChanged()V
 Ldev/denver/dressroomadvanced/NativeWidgets;->reflow(Ljava/lang/Object;)V

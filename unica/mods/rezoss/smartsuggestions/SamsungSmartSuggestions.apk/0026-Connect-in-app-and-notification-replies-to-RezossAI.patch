@@ -553,7 +553,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.end method
 --- /dev/null
 +++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$0.smali
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,60 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$0;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -566,29 +566,33 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/rezoss/ai/InAppReplies;"
 +    method = "lambda$rebroadcastWaiting$3"
-+    proto = "(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
++    proto = "(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
 +.end annotation
 +
 +
 +# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
++.field public final synthetic f$0:J
 +
-+.field public final synthetic f$1:Ljava/lang/String;
++.field public final synthetic f$1:Landroid/content/Context;
 +
-+.field public final synthetic f$2:Ljava/util/ArrayList;
++.field public final synthetic f$2:Ljava/lang/String;
++
++.field public final synthetic f$3:Ljava/util/ArrayList;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method public synthetic constructor <init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 6
 +
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:Landroid/content/Context;
++    iput-wide p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:J
 +
-+    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$1:Ljava/lang/String;
++    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$1:Landroid/content/Context;
 +
-+    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$2:Ljava/util/ArrayList;
++    iput-object p4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$2:Ljava/lang/String;
++
++    iput-object p5, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$3:Ljava/util/ArrayList;
 +
 +    return-void
 +.end method
@@ -596,15 +600,17 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +# virtual methods
 +.method public final run()V
-+    .registers 4
++    .registers 6
 +
-+    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:Landroid/content/Context;
++    iget-wide v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$0:J
 +
-+    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$1:Ljava/lang/String;
++    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$1:Landroid/content/Context;
 +
-+    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$2:Ljava/util/ArrayList;
++    iget-object v3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$2:Ljava/lang/String;
 +
-+    invoke-static {v0, v1, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcastWaiting$3(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    iget-object v4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$0;->f$3:Ljava/util/ArrayList;
++
++    invoke-static {v0, v1, v2, v3, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcastWaiting$3(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
 +.end method
@@ -1370,7 +1376,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.end method
 --- /dev/null
 +++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$6.smali
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,60 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$6;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1383,29 +1389,33 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/rezoss/ai/InAppReplies;"
 +    method = "lambda$rebroadcastWaiting$4"
-+    proto = "(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
++    proto = "(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
 +.end annotation
 +
 +
 +# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
++.field public final synthetic f$0:J
 +
-+.field public final synthetic f$1:Ljava/lang/String;
++.field public final synthetic f$1:Landroid/content/Context;
 +
-+.field public final synthetic f$2:Ljava/util/ArrayList;
++.field public final synthetic f$2:Ljava/lang/String;
++
++.field public final synthetic f$3:Ljava/util/ArrayList;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method public synthetic constructor <init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 6
 +
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:Landroid/content/Context;
++    iput-wide p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:J
 +
-+    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$1:Ljava/lang/String;
++    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$1:Landroid/content/Context;
 +
-+    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$2:Ljava/util/ArrayList;
++    iput-object p4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$2:Ljava/lang/String;
++
++    iput-object p5, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$3:Ljava/util/ArrayList;
 +
 +    return-void
 +.end method
@@ -1413,21 +1423,23 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +# virtual methods
 +.method public final run()V
-+    .registers 4
++    .registers 6
 +
-+    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:Landroid/content/Context;
++    iget-wide v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$0:J
 +
-+    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$1:Ljava/lang/String;
++    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$1:Landroid/content/Context;
 +
-+    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$2:Ljava/util/ArrayList;
++    iget-object v3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$2:Ljava/lang/String;
 +
-+    invoke-static {v0, v1, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcastWaiting$4(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    iget-object v4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$6;->f$3:Ljava/util/ArrayList;
++
++    invoke-static {v0, v1, v2, v3, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcastWaiting$4(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
 +.end method
 --- /dev/null
 +++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$7.smali
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,60 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$7;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1440,29 +1452,33 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/rezoss/ai/InAppReplies;"
 +    method = "lambda$rebroadcast$1"
-+    proto = "(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
++    proto = "(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
 +.end annotation
 +
 +
 +# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
++.field public final synthetic f$0:J
 +
-+.field public final synthetic f$1:Ljava/lang/String;
++.field public final synthetic f$1:Landroid/content/Context;
 +
-+.field public final synthetic f$2:Ljava/util/ArrayList;
++.field public final synthetic f$2:Ljava/lang/String;
++
++.field public final synthetic f$3:Ljava/util/ArrayList;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method public synthetic constructor <init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 6
 +
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:Landroid/content/Context;
++    iput-wide p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:J
 +
-+    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$1:Ljava/lang/String;
++    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$1:Landroid/content/Context;
 +
-+    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$2:Ljava/util/ArrayList;
++    iput-object p4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$2:Ljava/lang/String;
++
++    iput-object p5, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$3:Ljava/util/ArrayList;
 +
 +    return-void
 +.end method
@@ -1470,21 +1486,23 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +# virtual methods
 +.method public final run()V
-+    .registers 4
++    .registers 6
 +
-+    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:Landroid/content/Context;
++    iget-wide v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$0:J
 +
-+    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$1:Ljava/lang/String;
++    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$1:Landroid/content/Context;
 +
-+    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$2:Ljava/util/ArrayList;
++    iget-object v3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$2:Ljava/lang/String;
 +
-+    invoke-static {v0, v1, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcast$1(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    iget-object v4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$7;->f$3:Ljava/util/ArrayList;
++
++    invoke-static {v0, v1, v2, v3, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcast$1(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
 +.end method
 --- /dev/null
 +++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies$8.smali
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,60 @@
 +.class public final synthetic Lio/mesalabs/rezoss/ai/InAppReplies$8;
 +.super Ljava/lang/Object;
 +.source "D8$$SyntheticClass"
@@ -1497,29 +1515,33 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.annotation runtime Lcom/android/tools/r8/annotations/LambdaMethod;
 +    holder = "Lio/mesalabs/rezoss/ai/InAppReplies;"
 +    method = "lambda$rebroadcast$2"
-+    proto = "(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
++    proto = "(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V"
 +.end annotation
 +
 +
 +# instance fields
-+.field public final synthetic f$0:Landroid/content/Context;
++.field public final synthetic f$0:J
 +
-+.field public final synthetic f$1:Ljava/lang/String;
++.field public final synthetic f$1:Landroid/content/Context;
 +
-+.field public final synthetic f$2:Ljava/util/ArrayList;
++.field public final synthetic f$2:Ljava/lang/String;
++
++.field public final synthetic f$3:Ljava/util/ArrayList;
 +
 +
 +# direct methods
-+.method public synthetic constructor <init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method public synthetic constructor <init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 6
 +
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
-+    iput-object p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:Landroid/content/Context;
++    iput-wide p1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:J
 +
-+    iput-object p2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$1:Ljava/lang/String;
++    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$1:Landroid/content/Context;
 +
-+    iput-object p3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$2:Ljava/util/ArrayList;
++    iput-object p4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$2:Ljava/lang/String;
++
++    iput-object p5, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$3:Ljava/util/ArrayList;
 +
 +    return-void
 +.end method
@@ -1527,15 +1549,17 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +# virtual methods
 +.method public final run()V
-+    .registers 4
++    .registers 6
 +
-+    iget-object v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:Landroid/content/Context;
++    iget-wide v0, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$0:J
 +
-+    iget-object v1, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$1:Ljava/lang/String;
++    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$1:Landroid/content/Context;
 +
-+    iget-object v2, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$2:Ljava/util/ArrayList;
++    iget-object v3, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$2:Ljava/lang/String;
 +
-+    invoke-static {v0, v1, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcast$2(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    iget-object v4, p0, Lio/mesalabs/rezoss/ai/InAppReplies$8;->f$3:Ljava/util/ArrayList;
++
++    invoke-static {v0, v1, v2, v3, v4}, Lio/mesalabs/rezoss/ai/InAppReplies;->lambda$rebroadcast$2(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    return-void
 +.end method
@@ -1598,7 +1622,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.end method
 --- /dev/null
 +++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies.smali
-@@ -0,0 +1,2110 @@
+@@ -0,0 +1,2183 @@
 +.class public final Lio/mesalabs/rezoss/ai/InAppReplies;
 +.super Ljava/lang/Object;
 +.source "InAppReplies.java"
@@ -1614,6 +1638,8 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.field private static final WAITING_REPLY:Ljava/lang/String; = "Generating reply, please wait..."
 +
 +.field private static final WORKER:Ljava/util/concurrent/ExecutorService;
++
++.field private static broadcastToken:J
 +
 +.field private static generation:J
 +
@@ -2414,47 +2440,75 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$rebroadcast$1(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method static synthetic lambda$rebroadcast$1(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 7
 +
-+    const-string v0, "NOW_NUDGE"
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
++    cmp-long p0, v0, p0
 +
++    if-nez p0, :cond_b
++
++    const-string p0, "NOW_NUDGE"
++
++    invoke-static {p2, p3, p0, p4}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
++
++    :cond_b
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$rebroadcast$2(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 4
++.method static synthetic lambda$rebroadcast$2(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 7
 +
-+    const-string v0, "NOW_NUDGE"
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
++    cmp-long p0, v0, p0
 +
++    if-nez p0, :cond_b
++
++    const-string p0, "NOW_NUDGE"
++
++    invoke-static {p2, p3, p0, p4}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
++
++    :cond_b
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$rebroadcastWaiting$3(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 5
++.method static synthetic lambda$rebroadcastWaiting$3(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 7
 +
-+    const-string v0, "NOW_NUDGE"
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    const/4 v1, 0x1
++    cmp-long p0, v0, p0
 +
-+    invoke-static {p0, p1, v0, p2, v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
++    if-nez p0, :cond_c
 +
++    const-string p0, "NOW_NUDGE"
++
++    const/4 p1, 0x1
++
++    invoke-static {p2, p3, p0, p4, p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
++
++    :cond_c
 +    return-void
 +.end method
 +
-+.method static synthetic lambda$rebroadcastWaiting$4(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 5
++.method static synthetic lambda$rebroadcastWaiting$4(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    .registers 7
 +
-+    const-string v0, "NOW_NUDGE"
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    const/4 v1, 0x1
++    cmp-long p0, v0, p0
 +
-+    invoke-static {p0, p1, v0, p2, v1}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
++    if-nez p0, :cond_c
 +
++    const-string p0, "NOW_NUDGE"
++
++    const/4 p1, 0x1
++
++    invoke-static {p2, p3, p0, p4, p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
++
++    :cond_c
 +    return-void
 +.end method
 +
@@ -2479,7 +2533,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +.end method
 +
 +.method private static rebroadcast(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
-+    .registers 7
++    .registers 13
 +    .annotation system Ldalvik/annotation/Signature;
 +        value = {
 +            "(",
@@ -2491,69 +2545,95 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +        }
 +    .end annotation
 +
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
++
++    const-wide/16 v2, 0x1
++
++    add-long v5, v0, v2
++
++    sput-wide v5, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
++
 +    const-string v0, "NOW_NUDGE"
 +
 +    invoke-static {p0, p1, v0, p2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
 +    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
-+    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$7;
++    new-instance v4, Lio/mesalabs/rezoss/ai/InAppReplies$7;
 +
-+    invoke-direct {v1, p0, p1, p2}, Lio/mesalabs/rezoss/ai/InAppReplies$7;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    move-object v7, p0
 +
-+    const-wide/16 v2, 0x15e
++    move-object v8, p1
 +
-+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    move-object v9, p2
 +
-+    sget-object v0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
++    invoke-direct/range {v4 .. v9}, Lio/mesalabs/rezoss/ai/InAppReplies$7;-><init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    new-instance v1, Lio/mesalabs/rezoss/ai/InAppReplies$8;
++    const-wide/16 p0, 0x15e
 +
-+    invoke-direct {v1, p0, p1, p2}, Lio/mesalabs/rezoss/ai/InAppReplies$8;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    invoke-virtual {v0, v4, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
-+    const-wide/16 p0, 0x4b0
++    sget-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
-+    invoke-virtual {v0, v1, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    new-instance v4, Lio/mesalabs/rezoss/ai/InAppReplies$8;
++
++    invoke-direct/range {v4 .. v9}, Lio/mesalabs/rezoss/ai/InAppReplies$8;-><init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++
++    const-wide/16 p1, 0x4b0
++
++    invoke-virtual {p0, v4, p1, p2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
 +    return-void
 +.end method
 +
 +.method private static rebroadcastWaiting(Landroid/content/Context;Ljava/lang/String;)V
-+    .registers 7
++    .registers 9
 +
-+    new-instance v0, Ljava/util/ArrayList;
++    new-instance v5, Ljava/util/ArrayList;
 +
-+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
++    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
 +
-+    const-string v1, "Generating reply, please wait..."
++    const-string v0, "Generating reply, please wait..."
 +
-+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
++    invoke-virtual {v5, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 +
-+    const-string v1, "NOW_NUDGE"
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    const/4 v2, 0x1
++    const-wide/16 v2, 0x1
 +
-+    invoke-static {p0, p1, v1, v0, v2}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
++    add-long v1, v0, v2
 +
-+    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
++    sput-wide v1, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
 +
-+    new-instance v2, Lio/mesalabs/rezoss/ai/InAppReplies$0;
++    const-string v0, "NOW_NUDGE"
 +
-+    invoke-direct {v2, p0, p1, v0}, Lio/mesalabs/rezoss/ai/InAppReplies$0;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    const/4 v3, 0x1
 +
-+    const-wide/16 v3, 0x15e
++    invoke-static {p0, p1, v0, v5, v3}, Lio/mesalabs/rezoss/ai/InAppReplies;->send(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Z)V
 +
-+    invoke-virtual {v1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    sget-object v6, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
 +
-+    sget-object v1, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
++    new-instance v0, Lio/mesalabs/rezoss/ai/InAppReplies$0;
 +
-+    new-instance v2, Lio/mesalabs/rezoss/ai/InAppReplies$6;
++    move-object v3, p0
 +
-+    invoke-direct {v2, p0, p1, v0}, Lio/mesalabs/rezoss/ai/InAppReplies$6;-><init>(Landroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++    move-object v4, p1
 +
-+    const-wide/16 p0, 0x4b0
++    invoke-direct/range {v0 .. v5}, Lio/mesalabs/rezoss/ai/InAppReplies$0;-><init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
 +
-+    invoke-virtual {v1, v2, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    const-wide/16 p0, 0x15e
++
++    invoke-virtual {v6, v0, p0, p1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    sget-object p0, Lio/mesalabs/rezoss/ai/InAppReplies;->MAIN:Landroid/os/Handler;
++
++    new-instance v0, Lio/mesalabs/rezoss/ai/InAppReplies$6;
++
++    invoke-direct/range {v0 .. v5}, Lio/mesalabs/rezoss/ai/InAppReplies$6;-><init>(JLandroid/content/Context;Ljava/lang/String;Ljava/util/ArrayList;)V
++
++    const-wide/16 v1, 0x4b0
++
++    invoke-virtual {p0, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 +
 +    return-void
 +.end method
@@ -3080,6 +3160,23 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +        }
 +    .end annotation
 +
++    const-string v0, "EXIT"
++
++    invoke-virtual {p2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_f
++
++    sget-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
++
++    const-wide/16 v2, 0x1
++
++    add-long/2addr v0, v2
++
++    sput-wide v0, Lio/mesalabs/rezoss/ai/InAppReplies;->broadcastToken:J
++
++    :cond_f
 +    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
@@ -3090,7 +3187,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_9f
++    if-eqz v0, :cond_ae
 +
 +    const-string v1, "com.samsung.android.honeyboard/"
 +
@@ -3098,11 +3195,11 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_16
++    if-nez v0, :cond_25
 +
-+    goto/16 :goto_9f
++    goto/16 :goto_ae
 +
-+    :cond_16
++    :cond_25
 +    new-instance v0, Landroid/content/Intent;
 +
 +    new-instance v1, Ljava/lang/StringBuilder;
@@ -3141,14 +3238,14 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    if-eqz p4, :cond_46
++    if-eqz p4, :cond_55
 +
 +    const-string p1, "REZOSS_WAITING"
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    :cond_46
-+    if-eqz p3, :cond_86
++    :cond_55
++    if-eqz p3, :cond_95
 +
 +    new-instance p1, Ljava/util/ArrayList;
 +
@@ -3158,12 +3255,12 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    move-result-object p3
 +
-+    :goto_51
++    :goto_60
 +    invoke-interface {p3}, Ljava/util/Iterator;->hasNext()Z
 +
 +    move-result p4
 +
-+    if-eqz p4, :cond_81
++    if-eqz p4, :cond_90
 +
 +    invoke-interface {p3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 +
@@ -3171,7 +3268,7 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    check-cast p4, Ljava/lang/String;
 +
-+    :try_start_5d
++    :try_start_6c
 +    new-instance v2, Lorg/json/JSONObject;
 +
 +    invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
@@ -3195,12 +3292,12 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +    move-result-object p4
 +
 +    invoke-virtual {p1, p4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-+    :try_end_77
-+    .catch Lorg/json/JSONException; {:try_start_5d .. :try_end_77} :catch_78
++    :try_end_86
++    .catch Lorg/json/JSONException; {:try_start_6c .. :try_end_86} :catch_87
 +
-+    goto :goto_80
++    goto :goto_8f
 +
-+    :catch_78
++    :catch_87
 +    move-exception p4
 +
 +    const-string p4, "RezossQwen"
@@ -3209,22 +3306,22 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    invoke-static {p4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    :goto_80
-+    goto :goto_51
++    :goto_8f
++    goto :goto_60
 +
-+    :cond_81
++    :cond_90
 +    const-string p3, "SUGGESTIONS"
 +
 +    invoke-virtual {v0, p3, p1}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
 +
-+    :cond_86
++    :cond_95
 +    const-string p1, "PREPARE_SUGGESTED_REPLIES"
 +
 +    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
 +    move-result p1
 +
-+    if-eqz p1, :cond_99
++    if-eqz p1, :cond_a8
 +
 +    const-string p1, "IS_REPLY_PREPARING"
 +
@@ -3236,15 +3333,15 @@ Subject: [PATCH] Connect-in-app-and-notification-replies-to-RezossAI (One UI 9.5
 +
 +    invoke-virtual {v0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 +
-+    :cond_99
++    :cond_a8
 +    const-string p1, "com.samsung.android.permission.SUGGESTED_REPLIES"
 +
 +    invoke-virtual {p0, v0, p1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;Ljava/lang/String;)V
 +
 +    return-void
 +
-+    :cond_9f
-+    :goto_9f
++    :cond_ae
++    :goto_ae
 +    return-void
 +.end method
 +

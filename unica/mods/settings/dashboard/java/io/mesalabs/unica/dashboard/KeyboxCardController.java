@@ -52,5 +52,6 @@ public final class KeyboxCardController extends DashController
         String[] state = Status.keybox(context, true);
         Dash.text(root, "unica_dash_kb_name", state[0], state[2]);
         Dash.text(root, "unica_dash_kb_long", state[1]);
+        Dash.badge(root, "unica_dash_kb", state[2]);
     }
 }

@@ -236496,12 +236496,12 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 422
++    .line 435
 +    iput-object p1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
 +
 +    invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 +
-+    .line 420
++    .line 433
 +    new-instance p1, Landroid/graphics/Paint;
 +
 +    const/4 p2, 0x1
@@ -236510,7 +236510,7 @@ new file mode 100644
 +
 +    iput-object p1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
-+    .line 422
++    .line 435
 +    iput-boolean p3, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->on:Z
 +
 +    const/4 p1, 0x2
@@ -236525,7 +236525,7 @@ new file mode 100644
 +.method protected onDraw(Landroid/graphics/Canvas;)V
 +    .registers 8
 +
-+    .line 425
++    .line 438
 +    invoke-virtual {p0}, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->getWidth()I
 +
 +    move-result v0
@@ -236548,7 +236548,7 @@ new file mode 100644
 +
 +    sub-float/2addr v0, v2
 +
-+    .line 426
++    .line 439
 +    invoke-virtual {p0}, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->getWidth()I
 +
 +    move-result v2
@@ -236565,21 +236565,21 @@ new file mode 100644
 +
 +    div-float/2addr v4, v1
 +
-+    .line 427
++    .line 440
 +    iget-boolean v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->on:Z
 +
-+    .line 442
++    .line 455
 +    iget-object v5, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
-+    .line 427
++    .line 440
 +    if-eqz v1, :cond_99
 +
-+    .line 428
++    .line 441
 +    sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 +
 +    invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 +
-+    .line 429
++    .line 442
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    iget-object v5, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
@@ -236588,7 +236588,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v5}, Landroid/graphics/Paint;->setColor(I)V
 +
-+    .line 430
++    .line 443
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
 +
 +    const/4 v5, 0x1
@@ -236605,21 +236605,21 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v2, v4, v1, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 +
-+    .line 431
++    .line 444
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    sget-object v5, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 +
 +    invoke-virtual {v1, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 +
-+    .line 432
++    .line 445
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    const/4 v5, -0x1
 +
 +    invoke-virtual {v1, v5}, Landroid/graphics/Paint;->setColor(I)V
 +
-+    .line 433
++    .line 446
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    iget-object v5, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
@@ -236632,26 +236632,26 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 +
-+    .line 434
++    .line 447
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    sget-object v3, Landroid/graphics/Paint$Cap;->ROUND:Landroid/graphics/Paint$Cap;
 +
 +    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeCap(Landroid/graphics/Paint$Cap;)V
 +
-+    .line 435
++    .line 448
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    sget-object v3, Landroid/graphics/Paint$Join;->ROUND:Landroid/graphics/Paint$Join;
 +
 +    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 +
-+    .line 436
++    .line 449
 +    new-instance v1, Landroid/graphics/Path;
 +
 +    invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 +
-+    .line 437
++    .line 450
 +    const v3, 0x3ed70a3d    # 0.42f
 +
 +    mul-float/2addr v3, v0
@@ -236666,7 +236666,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3, v5}, Landroid/graphics/Path;->moveTo(FF)V
 +
-+    .line 438
++    .line 451
 +    const v3, 0x3da3d70a    # 0.08f
 +
 +    mul-float/2addr v3, v0
@@ -236681,7 +236681,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3, v5}, Landroid/graphics/Path;->lineTo(FF)V
 +
-+    .line 439
++    .line 452
 +    const/high16 v3, 0x3f000000    # 0.5f
 +
 +    mul-float/2addr v3, v0
@@ -236696,21 +236696,21 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2, v4}, Landroid/graphics/Path;->lineTo(FF)V
 +
-+    .line 440
++    .line 453
 +    iget-object v0, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    invoke-virtual {p1, v1, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 +
-+    .line 441
++    .line 454
 +    goto :goto_c1
 +
-+    .line 442
++    .line 455
 +    :cond_99
 +    sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 +
 +    invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 +
-+    .line 443
++    .line 456
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    iget-object v5, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
@@ -236729,7 +236729,7 @@ new file mode 100644
 +    :goto_ad
 +    invoke-virtual {v1, v5}, Landroid/graphics/Paint;->setColor(I)V
 +
-+    .line 444
++    .line 457
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    iget-object v5, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->this$0:Ldev/android/dynamicisland/settings/OneUi;
@@ -236742,12 +236742,12 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 +
-+    .line 445
++    .line 458
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->paint:Landroid/graphics/Paint;
 +
 +    invoke-virtual {p1, v2, v4, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 +
-+    .line 447
++    .line 460
 +    :goto_c1
 +    return-void
 +.end method
@@ -236755,7 +236755,7 @@ new file mode 100644
 +.method set(Z)V
 +    .registers 2
 +
-+    .line 423
++    .line 436
 +    iput-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->on:Z
 +
 +    invoke-virtual {p0}, Ldev/android/dynamicisland/settings/OneUi$RadioDot;->invalidate()V
@@ -236767,7 +236767,7 @@ diff --git a/smali_classes5/dev/android/dynamicisland/settings/OneUi.smali b/sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes5/dev/android/dynamicisland/settings/OneUi.smali
-@@ -0,0 +1,2912 @@
+@@ -0,0 +1,3175 @@
 +.class final Ldev/android/dynamicisland/settings/OneUi;
 +.super Ljava/lang/Object;
 +.source "OneUi.java"
@@ -236804,7 +236804,15 @@ new file mode 100644
 +
 +.field final good:I
 +
++.field final heroGood:I
++
++.field final heroWarn:I
++
 +.field final muted:I
++
++.field final onHeroGood:I
++
++.field final onHeroWarn:I
 +
 +.field private searchAction:Ljava/lang/Runnable;
 +
@@ -236831,15 +236839,15 @@ new file mode 100644
 +.end method
 +
 +.method constructor <init>(Landroid/content/Context;)V
-+    .registers 7
-+
-+    .line 47
-+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++    .registers 8
 +
 +    .line 48
-+    iput-object p1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    .line 49
++    iput-object p1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
++
++    .line 50
 +    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 +
 +    move-result-object v0
@@ -236852,7 +236860,7 @@ new file mode 100644
 +
 +    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->density:F
 +
-+    .line 50
++    .line 51
 +    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 +
 +    move-result-object v0
@@ -236883,237 +236891,413 @@ new file mode 100644
 +    :goto_26
 +    iput-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    .line 51
++    .line 52
 +    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    if-eqz v0, :cond_2f
++    const v1, 0x106001f
 +
-+    const/high16 v0, -0x1000000
++    const v4, 0x1060028
 +
-+    goto :goto_32
++    if-eqz v0, :cond_34
 +
-+    :cond_2f
-+    const v0, -0xc0c0a
++    move v0, v4
 +
-+    :goto_32
++    goto :goto_35
++
++    :cond_34
++    move v0, v1
++
++    :goto_35
++    iget-boolean v5, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v5, :cond_3c
++
++    const/high16 v5, -0x1000000
++
++    goto :goto_3f
++
++    :cond_3c
++    const v5, -0xc0c0a
++
++    :goto_3f
++    invoke-static {p1, v0, v5}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
 +    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->background:I
 +
-+    .line 52
-+    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v0
-+
-+    const-string v1, "unica_settings_bg_transparency_enabled"
-+
-+    invoke-static {v0, v1, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_41
-+
-+    move v3, v2
-+
 +    .line 53
-+    :cond_41
 +    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
 +
-+    const-string v1, "unica_settings_bg_transparency_level"
++    const-string v5, "unica_settings_bg_transparency_enabled"
 +
-+    const/16 v4, 0x46
-+
-+    invoke-static {v0, v1, v4}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v0, v5, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
 +
-+    const/16 v1, 0x64
++    if-eqz v0, :cond_52
 +
-+    invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
++    goto :goto_53
 +
-+    move-result v0
-+
-+    invoke-static {v4, v0}, Ljava/lang/Math;->max(II)I
-+
-+    move-result v0
++    :cond_52
++    move v2, v3
 +
 +    .line 54
-+    const/16 v4, 0xff
++    :goto_53
++    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
-+    if-eqz v3, :cond_65
++    move-result-object v0
 +
-+    sub-int/2addr v1, v0
++    const-string v3, "unica_settings_bg_transparency_level"
 +
-+    mul-int/2addr v1, v4
++    const/16 v5, 0x46
 +
-+    int-to-float v0, v1
++    invoke-static {v0, v3, v5}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
-+    const/high16 v1, 0x42c80000    # 100.0f
++    move-result v0
 +
-+    div-float/2addr v0, v1
++    const/16 v3, 0x64
++
++    invoke-static {v3, v0}, Ljava/lang/Math;->min(II)I
++
++    move-result v0
++
++    invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
++
++    move-result v0
++
++    .line 55
++    const/16 v5, 0xff
++
++    if-eqz v2, :cond_77
++
++    sub-int/2addr v3, v0
++
++    mul-int/2addr v3, v5
++
++    int-to-float v0, v3
++
++    const/high16 v2, 0x42c80000    # 100.0f
++
++    div-float/2addr v0, v2
 +
 +    invoke-static {v0}, Ljava/lang/Math;->round(F)I
 +
-+    move-result v4
-+
-+    .line 55
-+    :cond_65
-+    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
-+
-+    if-eqz v0, :cond_6d
-+
-+    const v0, 0x171719
-+
-+    goto :goto_70
-+
-+    :cond_6d
-+    const v0, 0xffffff
-+
-+    :goto_70
-+    shl-int/lit8 v1, v4, 0x18
-+
-+    or-int/2addr v0, v1
-+
-+    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->cardColor:I
++    move-result v5
 +
 +    .line 56
++    :cond_77
 +    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    if-eqz v0, :cond_7d
++    if-eqz v0, :cond_7f
 +
-+    const v0, -0x50506
++    const v0, 0x1060027
 +
-+    goto :goto_80
++    goto :goto_82
 +
-+    :cond_7d
-+    const v0, -0xeeeeec
++    :cond_7f
++    const v0, 0x106001e
 +
-+    :goto_80
-+    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
++    :goto_82
++    iget-boolean v2, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v2, :cond_8a
++
++    const v2, -0xe8e8e7
++
++    goto :goto_8b
++
++    :cond_8a
++    const/4 v2, -0x1
++
++    :goto_8b
++    invoke-static {p1, v0, v2}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    const v2, 0xffffff
++
++    and-int/2addr v0, v2
++
++    shl-int/lit8 v2, v5, 0x18
++
++    or-int/2addr v0, v2
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->cardColor:I
 +
 +    .line 57
 +    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    if-eqz v0, :cond_8a
++    if-eqz v0, :cond_a0
 +
-+    const v0, -0x65655e
++    const v0, 0x1060020
 +
-+    goto :goto_8d
++    goto :goto_a1
 +
-+    :cond_8a
-+    const v0, -0x8a8a83
++    :cond_a0
++    move v0, v4
 +
-+    :goto_8d
-+    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
++    :goto_a1
++    iget-boolean v2, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v2, :cond_a9
++
++    const v2, -0x50506
++
++    goto :goto_ac
++
++    :cond_a9
++    const v2, -0xeeeeec
++
++    :goto_ac
++    invoke-static {p1, v0, v2}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
 +
 +    .line 58
-+    new-instance v0, Landroid/util/TypedValue;
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
++    if-eqz v0, :cond_ba
++
++    const v0, 0x106002e
++
++    goto :goto_bd
++
++    :cond_ba
++    const v0, 0x1060033
++
++    :goto_bd
++    iget-boolean v2, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v2, :cond_c5
++
++    const v2, -0x65655e
++
++    goto :goto_c8
++
++    :cond_c5
++    const v2, -0x8a8a83
++
++    :goto_c8
++    invoke-static {p1, v0, v2}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    .line 59
-+    invoke-virtual {p1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    move-result-object v1
++    if-eqz v0, :cond_d6
 +
-+    const v3, 0x1010435
++    const v0, 0x106003b
 +
-+    invoke-virtual {v1, v3, v0, v2}, Landroid/content/res/Resources$Theme;->resolveAttribute(ILandroid/util/TypedValue;Z)Z
++    goto :goto_d9
++
++    :cond_d6
++    const v0, 0x106003f
++
++    :goto_d9
++    iget-boolean v2, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v2, :cond_e1
++
++    const v2, -0xa15c01
++
++    goto :goto_e4
++
++    :cond_e1
++    const v2, -0xf59301    # -1.839994E38f
++
++    :goto_e4
++    invoke-static {p1, v0, v2}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->accent:I
 +
 +    .line 60
-+    iget v1, v0, Landroid/util/TypedValue;->resourceId:I
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    if-eqz v1, :cond_a9
++    if-eqz v0, :cond_ef
 +
-+    iget v0, v0, Landroid/util/TypedValue;->resourceId:I
++    move v1, v4
 +
-+    invoke-virtual {p1, v0}, Landroid/content/Context;->getColor(I)I
++    :cond_ef
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v0, :cond_f7
++
++    const v0, -0xd9d9d6    # -2.2085E38f
++
++    goto :goto_fa
++
++    :cond_f7
++    const v0, -0x131310
++
++    :goto_fa
++    invoke-static {p1, v1, v0}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->divider:I
++
++    .line 61
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    const v1, 0x1060054
++
++    if-eqz v0, :cond_10b
++
++    const v0, 0x106005a
++
++    goto :goto_10c
++
++    :cond_10b
++    move v0, v1
++
++    :goto_10c
++    iget-boolean v2, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    const v3, -0x52703
++
++    if-eqz v2, :cond_117
++
++    const v2, -0xa8c1a4
++
++    goto :goto_118
++
++    :cond_117
++    move v2, v3
++
++    :goto_118
++    invoke-static {p1, v0, v2}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
++
++    move-result v0
++
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->heroWarn:I
++
++    .line 62
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v0, :cond_123
++
++    goto :goto_126
++
++    :cond_123
++    const v1, 0x106005c
++
++    :goto_126
++    iget-boolean v0, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz v0, :cond_12b
++
++    goto :goto_12e
++
++    :cond_12b
++    const v3, -0xd7ecd2
++
++    :goto_12e
++    invoke-static {p1, v1, v3}, Ldev/android/dynamicisland/settings/OneUi;->sys(Landroid/content/Context;II)I
 +
 +    move-result p1
 +
-+    goto :goto_ab
-+
-+    :cond_a9
-+    iget p1, v0, Landroid/util/TypedValue;->data:I
-+
-+    :goto_ab
-+    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->accent:I
-+
-+    .line 61
-+    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
-+
-+    if-eqz p1, :cond_b5
-+
-+    const p1, -0xd9d9d6    # -2.2085E38f
-+
-+    goto :goto_b8
-+
-+    :cond_b5
-+    const p1, -0x131310
-+
-+    :goto_b8
-+    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->divider:I
-+
-+    .line 62
-+    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
-+
-+    if-eqz p1, :cond_c2
-+
-+    const p1, -0xb02e75
-+
-+    goto :goto_c5
-+
-+    :cond_c2
-+    const p1, -0xe561a6
-+
-+    :goto_c5
-+    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->good:I
++    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->onHeroWarn:I
 +
 +    .line 63
 +    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
 +
-+    if-eqz p1, :cond_ce
++    const v0, -0x4e0e57
++
++    if-eqz p1, :cond_13f
++
++    const p1, -0xeaade0
++
++    goto :goto_140
++
++    :cond_13f
++    move p1, v0
++
++    :goto_140
++    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->heroGood:I
++
++    .line 64
++    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz p1, :cond_147
++
++    goto :goto_14a
++
++    :cond_147
++    const v0, -0xffddfc
++
++    :goto_14a
++    iput v0, p0, Ldev/android/dynamicisland/settings/OneUi;->onHeroGood:I
++
++    .line 65
++    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz p1, :cond_154
++
++    const p1, -0xb02e75
++
++    goto :goto_157
++
++    :cond_154
++    const p1, -0xe561a6
++
++    :goto_157
++    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->good:I
++
++    .line 66
++    iget-boolean p1, p0, Ldev/android/dynamicisland/settings/OneUi;->dark:Z
++
++    if-eqz p1, :cond_160
 +
 +    const/16 p1, -0x4bb1
 +
-+    goto :goto_d1
++    goto :goto_163
 +
-+    :cond_ce
++    :cond_160
 +    const p1, -0x268600
 +
-+    :goto_d1
++    :goto_163
 +    iput p1, p0, Ldev/android/dynamicisland/settings/OneUi;->warn:I
 +
-+    .line 64
++    .line 67
 +    return-void
 +.end method
 +
 +.method private box(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/Runnable;Z)Landroid/widget/LinearLayout;
 +    .registers 13
 +
-+    .line 237
++    .line 250
 +    invoke-direct {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->separator(Landroid/widget/LinearLayout;)V
 +
-+    .line 238
++    .line 251
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 239
++    .line 252
 +    invoke-interface {p2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 +
 +    move-result-object v1
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 +
-+    .line 240
++    .line 253
 +    const/16 v1, 0x10
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 241
++    .line 254
 +    const/16 v2, 0x16
 +
 +    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237136,7 +237320,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v2, v4, v1, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 242
++    .line 255
 +    const/16 v1, 0x40
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237145,19 +237329,19 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 +
-+    .line 243
++    .line 256
 +    new-instance v1, Landroid/widget/LinearLayout;
 +
 +    iget-object v2, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 244
++    .line 257
 +    const/4 v2, 0x1
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    .line 245
++    .line 258
 +    const/16 v2, 0x11
 +
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
@@ -237168,7 +237352,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 246
++    .line 259
 +    if-nez p3, :cond_51
 +
 +    const-string p2, ""
@@ -237183,7 +237367,7 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 247
++    .line 260
 +    const/4 p4, 0x2
 +
 +    invoke-virtual {p0, p4}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237200,15 +237384,15 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v5, v2, v4, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 248
++    .line 261
 +    invoke-virtual {p2, p4}, Landroid/widget/TextView;->setMaxLines(I)V
 +
-+    .line 249
++    .line 262
 +    sget-object p4, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 +
 +    invoke-virtual {p2, p4}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 +
-+    .line 250
++    .line 263
 +    if-eqz p3, :cond_75
 +
 +    invoke-interface {p3}, Ljava/lang/CharSequence;->length()I
@@ -237217,15 +237401,15 @@ new file mode 100644
 +
 +    if-nez p3, :cond_78
 +
-+    .line 251
++    .line 264
 +    :cond_75
 +    invoke-virtual {p2, v3}, Landroid/widget/TextView;->setVisibility(I)V
 +
-+    .line 253
++    .line 266
 +    :cond_78
 +    invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 254
++    .line 267
 +    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/high16 p3, 0x3f800000    # 1.0f
@@ -237236,10 +237420,10 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 255
++    .line 268
 +    if-eqz p6, :cond_95
 +
-+    .line 256
++    .line 269
 +    const/16 p2, 0x1a
 +
 +    iget p3, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
@@ -237250,28 +237434,28 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 257
++    .line 270
 +    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 259
++    .line 272
 +    :cond_95
 +    if-eqz p5, :cond_a6
 +
-+    .line 260
++    .line 273
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object p2
 +
 +    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 261
++    .line 274
 +    new-instance p2, Ldev/android/dynamicisland/settings/OneUi$3;
 +
 +    invoke-direct {p2, p5}, Ldev/android/dynamicisland/settings/OneUi$3;-><init>(Ljava/lang/Runnable;)V
 +
 +    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 263
++    .line 276
 +    :cond_a6
 +    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 +
@@ -237281,24 +237465,24 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 264
++    .line 277
 +    return-object v0
 +.end method
 +
 +.method static clear(Landroid/widget/LinearLayout;)V
 +    .registers 1
 +
-+    .line 349
++    .line 362
 +    invoke-virtual {p0}, Landroid/widget/LinearLayout;->removeAllViews()V
 +
-+    .line 350
++    .line 363
 +    return-void
 +.end method
 +
 +.method static synthetic lambda$backButton$3(Ljava/lang/Runnable;Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 143
++    .line 151
 +    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 +
 +    return-void
@@ -237307,7 +237491,7 @@ new file mode 100644
 +.method static synthetic lambda$box$5(Ljava/lang/Runnable;Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 261
++    .line 274
 +    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 +
 +    return-void
@@ -237316,7 +237500,7 @@ new file mode 100644
 +.method private synthetic lambda$details$2(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 +    .registers 5
 +
-+    .line 133
++    .line 141
 +    new-instance v0, Landroid/app/AlertDialog$Builder;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
@@ -237331,7 +237515,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 134
++    .line 142
 +    const p2, 0x104000a
 +
 +    const/4 v0, 0x0
@@ -237342,14 +237526,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 +
-+    .line 133
++    .line 141
 +    return-void
 +.end method
 +
 +.method static synthetic lambda$pageHeader$0(Ljava/lang/Runnable;Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 114
++    .line 122
 +    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 +
 +    return-void
@@ -237358,7 +237542,7 @@ new file mode 100644
 +.method private synthetic lambda$pageHeader$1(Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 124
++    .line 132
 +    iget-object p1, p0, Ldev/android/dynamicisland/settings/OneUi;->searchAction:Ljava/lang/Runnable;
 +
 +    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
@@ -237369,7 +237553,7 @@ new file mode 100644
 +.method static synthetic lambda$radioGroup$9([Ldev/android/dynamicisland/settings/OneUi$RadioDot;ILjava/util/function/IntConsumer;Landroid/view/View;)V
 +    .registers 7
 +
-+    .line 396
++    .line 409
 +    const/4 p3, 0x0
 +
 +    move v0, p3
@@ -237397,18 +237581,18 @@ new file mode 100644
 +
 +    goto :goto_2
 +
-+    .line 397
++    .line 410
 +    :cond_12
 +    invoke-interface {p2, p1}, Ljava/util/function/IntConsumer;->accept(I)V
 +
-+    .line 398
++    .line 411
 +    return-void
 +.end method
 +
 +.method static synthetic lambda$ruleRow$8(Ljava/util/function/Consumer;Landroid/widget/CompoundButton;Z)V
 +    .registers 3
 +
-+    .line 311
++    .line 324
 +    invoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 +
 +    move-result-object p1
@@ -237421,7 +237605,7 @@ new file mode 100644
 +.method static synthetic lambda$searchEntry$4(Ljava/lang/Runnable;Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 213
++    .line 226
 +    invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 +
 +    return-void
@@ -237430,7 +237614,7 @@ new file mode 100644
 +.method static synthetic lambda$switchRow$6(Ljava/util/List;Landroid/widget/CompoundButton;Z)V
 +    .registers 4
 +
-+    .line 281
++    .line 294
 +    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 +
 +    move-result-object p0
@@ -237456,7 +237640,7 @@ new file mode 100644
 +
 +    goto :goto_4
 +
-+    .line 282
++    .line 295
 +    :cond_18
 +    return-void
 +.end method
@@ -237464,7 +237648,7 @@ new file mode 100644
 +.method static synthetic lambda$switchRow$7(Landroid/widget/Switch;Landroid/view/View;)V
 +    .registers 2
 +
-+    .line 283
++    .line 296
 +    invoke-virtual {p0}, Landroid/widget/Switch;->toggle()V
 +
 +    return-void
@@ -237482,7 +237666,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 290
++    .line 303
 +    invoke-virtual {p0}, Landroid/widget/Switch;->getTag()Ljava/lang/Object;
 +
 +    move-result-object p0
@@ -237491,14 +237675,14 @@ new file mode 100644
 +
 +    invoke-interface {p0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 +
-+    .line 291
++    .line 304
 +    return-void
 +.end method
 +
 +.method private ripple()Landroid/graphics/drawable/RippleDrawable;
 +    .registers 5
 +
-+    .line 88
++    .line 95
 +    new-instance v0, Landroid/graphics/drawable/RippleDrawable;
 +
 +    const v1, 0x1f808080
@@ -237525,7 +237709,7 @@ new file mode 100644
 +.method static rowOf(Landroid/widget/Switch;)Landroid/view/View;
 +    .registers 1
 +
-+    .line 354
++    .line 367
 +    invoke-virtual {p0}, Landroid/widget/Switch;->getParent()Landroid/view/ViewParent;
 +
 +    move-result-object p0
@@ -237538,17 +237722,17 @@ new file mode 100644
 +.method private separator(Landroid/widget/LinearLayout;)V
 +    .registers 6
 +
-+    .line 224
++    .line 237
 +    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getChildCount()I
 +
 +    move-result v0
 +
 +    if-nez v0, :cond_7
 +
-+    .line 225
++    .line 238
 +    return-void
 +
-+    .line 227
++    .line 240
 +    :cond_7
 +    new-instance v0, Landroid/view/View;
 +
@@ -237556,12 +237740,12 @@ new file mode 100644
 +
 +    invoke-direct {v0, v1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 +
-+    .line 228
++    .line 241
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->divider:I
 +
 +    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
 +
-+    .line 229
++    .line 242
 +    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v2, 0x1
@@ -237580,7 +237764,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, v3, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    .line 230
++    .line 243
 +    const/16 v2, 0x16
 +
 +    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237589,24 +237773,24 @@ new file mode 100644
 +
 +    iput v3, v1, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 +
-+    .line 231
++    .line 244
 +    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v2
 +
 +    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 +
-+    .line 232
++    .line 245
 +    invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 233
++    .line 246
 +    return-void
 +.end method
 +
 +.method static varargs setDependentsEnabled(Z[Landroid/view/View;)V
 +    .registers 6
 +
-+    .line 464
++    .line 477
 +    array-length v0, p1
 +
 +    const/4 v1, 0x0
@@ -237616,7 +237800,7 @@ new file mode 100644
 +
 +    aget-object v2, p1, v1
 +
-+    .line 465
++    .line 478
 +    if-eqz p0, :cond_b
 +
 +    const/high16 v3, 0x3f800000    # 1.0f
@@ -237629,15 +237813,15 @@ new file mode 100644
 +    :goto_e
 +    invoke-virtual {v2, v3}, Landroid/view/View;->setAlpha(F)V
 +
-+    .line 466
++    .line 479
 +    invoke-static {v2, p0}, Ldev/android/dynamicisland/settings/OneUi;->setEnabledDeep(Landroid/view/View;Z)V
 +
-+    .line 464
++    .line 477
 +    add-int/lit8 v1, v1, 0x1
 +
 +    goto :goto_2
 +
-+    .line 468
++    .line 481
 +    :cond_17
 +    return-void
 +.end method
@@ -237645,18 +237829,18 @@ new file mode 100644
 +.method private static setEnabledDeep(Landroid/view/View;Z)V
 +    .registers 4
 +
-+    .line 471
++    .line 484
 +    invoke-virtual {p0, p1}, Landroid/view/View;->setEnabled(Z)V
 +
-+    .line 472
++    .line 485
 +    instance-of v0, p0, Landroid/view/ViewGroup;
 +
 +    if-eqz v0, :cond_1a
 +
-+    .line 473
++    .line 486
 +    check-cast p0, Landroid/view/ViewGroup;
 +
-+    .line 474
++    .line 487
 +    const/4 v0, 0x0
 +
 +    :goto_a
@@ -237666,34 +237850,53 @@ new file mode 100644
 +
 +    if-ge v0, v1, :cond_1a
 +
-+    .line 475
++    .line 488
 +    invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 +
 +    move-result-object v1
 +
 +    invoke-static {v1, p1}, Ldev/android/dynamicisland/settings/OneUi;->setEnabledDeep(Landroid/view/View;Z)V
 +
-+    .line 474
++    .line 487
 +    add-int/lit8 v0, v0, 0x1
 +
 +    goto :goto_a
 +
-+    .line 478
++    .line 491
 +    :cond_1a
 +    return-void
++.end method
++
++.method private static sys(Landroid/content/Context;II)I
++    .registers 3
++
++    .line 70
++    :try_start_0
++    invoke-virtual {p0, p1}, Landroid/content/Context;->getColor(I)I
++
++    move-result p0
++    :try_end_4
++    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_4} :catch_5
++
++    return p0
++
++    :catch_5
++    move-exception p0
++
++    return p2
 +.end method
 +
 +.method private tagPill(Ljava/lang/CharSequence;I)Landroid/widget/TextView;
 +    .registers 8
 +
-+    .line 406
++    .line 419
 +    const/16 v0, 0xc
 +
 +    invoke-virtual {p0, p1, v0, p2}, Ldev/android/dynamicisland/settings/OneUi;->text(Ljava/lang/CharSequence;II)Landroid/widget/TextView;
 +
 +    move-result-object p1
 +
-+    .line 407
++    .line 420
 +    const-string v0, "sans-serif-medium"
 +
 +    const/4 v1, 0x0
@@ -237704,7 +237907,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 +
-+    .line 408
++    .line 421
 +    const/16 v0, 0x8
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237727,7 +237930,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1, v3, v4, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 409
++    .line 422
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v0
@@ -237736,22 +237939,22 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 410
++    .line 423
 +    const/16 v0, 0x24
 +
 +    invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setAlpha(I)V
 +
-+    .line 411
++    .line 424
 +    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 412
++    .line 425
 +    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v0, -0x2
 +
 +    invoke-direct {p2, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    .line 413
++    .line 426
 +    const/16 v0, 0xa
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237760,10 +237963,10 @@ new file mode 100644
 +
 +    iput v0, p2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 +
-+    .line 414
++    .line 427
 +    invoke-virtual {p1, p2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 415
++    .line 428
 +    return-object p1
 +.end method
 +
@@ -237772,7 +237975,7 @@ new file mode 100644
 +.method actionRow(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/TextView;
 +    .registers 12
 +
-+    .line 458
++    .line 471
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    const/4 v6, 0x0
@@ -237791,7 +237994,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 459
++    .line 472
 +    const/4 p2, 0x0
 +
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -237814,7 +238017,7 @@ new file mode 100644
 +.method backButton(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/TextView;
 +    .registers 7
 +
-+    .line 139
++    .line 147
 +    const/16 v0, 0x22
 +
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
@@ -237825,29 +238028,29 @@ new file mode 100644
 +
 +    move-result-object v0
 +
-+    .line 140
++    .line 148
 +    const/16 v1, 0x11
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
 +
-+    .line 141
++    .line 149
 +    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 142
++    .line 150
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object p2
 +
 +    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 143
++    .line 151
 +    new-instance p2, Ldev/android/dynamicisland/settings/OneUi$8;
 +
 +    invoke-direct {p2, p3}, Ldev/android/dynamicisland/settings/OneUi$8;-><init>(Ljava/lang/Runnable;)V
 +
 +    invoke-virtual {v0, p2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 144
++    .line 152
 +    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/16 p3, 0x30
@@ -237862,7 +238065,7 @@ new file mode 100644
 +
 +    invoke-direct {p2, v1, p3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    .line 145
++    .line 153
 +    const/16 p3, 0x8
 +
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237871,32 +238074,32 @@ new file mode 100644
 +
 +    iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 +
-+    .line 146
++    .line 154
 +    invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 147
++    .line 155
 +    return-object v0
 +.end method
 +
 +.method card(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +    .registers 6
 +
-+    .line 195
++    .line 208
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 196
++    .line 209
 +    const/4 v1, 0x1
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    .line 197
++    .line 210
 +    iget v2, p0, Ldev/android/dynamicisland/settings/OneUi;->cardColor:I
 +
-+    const/16 v3, 0x1a
++    const/16 v3, 0x1c
 +
 +    invoke-virtual {p0, v3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
@@ -237908,10 +238111,10 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 198
++    .line 211
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClipToOutline(Z)V
 +
-+    .line 199
++    .line 212
 +    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v2, -0x1
@@ -237920,7 +238123,7 @@ new file mode 100644
 +
 +    invoke-direct {v1, v2, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    .line 200
++    .line 213
 +    const/16 v2, 0xa
 +
 +    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -237929,17 +238132,17 @@ new file mode 100644
 +
 +    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 +
-+    .line 201
++    .line 214
 +    invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 202
++    .line 215
 +    return-object v0
 +.end method
 +
 +.method category(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;)V
 +    .registers 7
 +
-+    .line 179
++    .line 191
 +    const/16 v0, 0xe
 +
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->accent:I
@@ -237948,29 +238151,36 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 180
-+    const-string v0, "sans-serif-medium"
++    .line 192
++    sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
 +
-+    const/4 v1, 0x0
++    const/16 v1, 0x258
 +
-+    invoke-static {v0, v1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;IZ)Landroid/graphics/Typeface;
 +
 +    move-result-object v0
 +
 +    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 +
-+    .line 181
++    .line 193
++    const/4 v0, 0x1
++
++    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setAccessibilityHeading(Z)V
++
++    .line 194
 +    const/16 v0, 0x16
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v0
 +
-+    const/16 v2, 0x1a
++    const/16 v1, 0x1a
 +
-+    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
++    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
-+    move-result v2
++    move-result v1
 +
 +    const/4 v3, 0x2
 +
@@ -237978,22 +238188,22 @@ new file mode 100644
 +
 +    move-result v3
 +
-+    invoke-virtual {p2, v0, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
++    invoke-virtual {p2, v0, v1, v2, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 182
++    .line 195
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 183
++    .line 196
 +    return-void
 +.end method
 +
 +.method category(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 +    .registers 7
 +
-+    .line 187
++    .line 200
 +    invoke-virtual {p0, p1, p2}, Ldev/android/dynamicisland/settings/OneUi;->category(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;)V
 +
-+    .line 188
++    .line 201
 +    if-eqz p3, :cond_2b
 +
 +    invoke-interface {p3}, Ljava/lang/CharSequence;->length()I
@@ -238004,7 +238214,7 @@ new file mode 100644
 +
 +    goto :goto_2b
 +
-+    .line 189
++    .line 202
 +    :cond_c
 +    const/16 p2, 0xd
 +
@@ -238014,7 +238224,7 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 190
++    .line 203
 +    const/16 p3, 0x16
 +
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238035,13 +238245,13 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v0, v1, p3, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 191
++    .line 204
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 192
++    .line 205
 +    return-void
 +
-+    .line 188
++    .line 201
 +    :cond_2b
 +    :goto_2b
 +    return-void
@@ -238050,12 +238260,12 @@ new file mode 100644
 +.method details(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 +    .registers 6
 +
-+    .line 131
++    .line 139
 +    invoke-virtual {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->card(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +
 +    move-result-object p1
 +
-+    .line 132
++    .line 140
 +    iget-object v0, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    sget v1, Ldev/android/dynamicisland/R$string;->ui_details:I
@@ -238090,14 +238300,14 @@ new file mode 100644
 +
 +    invoke-virtual {p0, p1, p2, v0, v1}, Ldev/android/dynamicisland/settings/OneUi;->linkRow(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/TextView;
 +
-+    .line 135
++    .line 143
 +    return-void
 +.end method
 +
 +.method dp(I)I
 +    .registers 3
 +
-+    .line 67
++    .line 74
 +    int-to-float p1, p1
 +
 +    iget v0, p0, Ldev/android/dynamicisland/settings/OneUi;->density:F
@@ -238114,12 +238324,12 @@ new file mode 100644
 +.method hero(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +    .registers 11
 +
-+    .line 152
++    .line 160
 +    invoke-virtual {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->card(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +
 +    move-result-object p1
 +
-+    .line 153
++    .line 161
 +    const/16 v0, 0x14
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238142,26 +238352,26 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 154
++    .line 162
 +    new-instance v1, Landroid/widget/LinearLayout;
 +
 +    iget-object v3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v1, v3}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 155
++    .line 163
 +    const/16 v3, 0x10
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 156
++    .line 164
 +    new-instance v3, Landroid/view/View;
 +
 +    iget-object v4, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v3, v4}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 +
-+    .line 157
++    .line 165
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    const/4 v5, 0x6
@@ -238176,7 +238386,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 158
++    .line 166
 +    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/16 v6, 0xa
@@ -238193,7 +238403,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 159
++    .line 167
 +    iget v3, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
 +
 +    const-string v4, ""
@@ -238202,7 +238412,7 @@ new file mode 100644
 +
 +    move-result-object v2
 +
-+    .line 160
++    .line 168
 +    const-string v3, "sans-serif-medium"
 +
 +    const/4 v7, 0x0
@@ -238213,14 +238423,14 @@ new file mode 100644
 +
 +    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 +
-+    .line 161
++    .line 169
 +    invoke-virtual {p0, v6}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v3
 +
 +    invoke-virtual {v2, v3, v7, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 162
++    .line 170
 +    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v6, -0x2
@@ -238231,10 +238441,10 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 163
++    .line 171
 +    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 164
++    .line 172
 +    const/16 v1, 0xd
 +
 +    iget v2, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
@@ -238243,7 +238453,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 165
++    .line 173
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v0
@@ -238254,32 +238464,32 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v0, v2, v7, v7}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 166
++    .line 174
 +    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 167
++    .line 175
 +    return-object p1
 +.end method
 +
 +.method inputRow(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZZ)Landroid/widget/EditText;
 +    .registers 12
 +
-+    .line 318
++    .line 331
 +    invoke-direct {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->separator(Landroid/widget/LinearLayout;)V
 +
-+    .line 319
++    .line 332
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 320
++    .line 333
 +    const/4 v1, 0x1
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 +
-+    .line 321
++    .line 334
 +    const/16 v1, 0x16
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238302,7 +238512,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v2, v4, v1, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 322
++    .line 335
 +    const/16 v1, 0x40
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238311,29 +238521,29 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 +
-+    .line 323
++    .line 336
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->accent:I
 +
 +    invoke-virtual {p0, p2, v3, v1}, Ldev/android/dynamicisland/settings/OneUi;->text(Ljava/lang/CharSequence;II)Landroid/widget/TextView;
 +
 +    move-result-object p2
 +
-+    .line 324
++    .line 337
 +    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 325
++    .line 338
 +    new-instance p2, Landroid/widget/EditText;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {p2, v1}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 +
-+    .line 326
++    .line 339
 +    const/4 v1, 0x0
 +
 +    invoke-virtual {p2, v1}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 327
++    .line 340
 +    const/4 v1, 0x4
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238344,33 +238554,33 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v2, v1, v2, v2}, Landroid/widget/EditText;->setPadding(IIII)V
 +
-+    .line 328
++    .line 341
 +    const/high16 v1, 0x41880000    # 17.0f
 +
 +    invoke-virtual {p2, v1}, Landroid/widget/EditText;->setTextSize(F)V
 +
-+    .line 329
++    .line 342
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
 +
 +    invoke-virtual {p2, v1}, Landroid/widget/EditText;->setTextColor(I)V
 +
-+    .line 330
++    .line 343
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    invoke-virtual {p2, v1}, Landroid/widget/EditText;->setHintTextColor(I)V
 +
-+    .line 331
++    .line 344
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 +
-+    .line 332
++    .line 345
 +    xor-int/lit8 p3, p4, 0x1
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setSingleLine(Z)V
 +
-+    .line 333
++    .line 346
 +    nop
 +
-+    .line 334
++    .line 347
 +    if-eqz p4, :cond_67
 +
 +    const/high16 v2, 0x20000
@@ -238380,32 +238590,32 @@ new file mode 100644
 +
 +    or-int/2addr p3, v2
 +
-+    .line 333
++    .line 346
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setInputType(I)V
 +
-+    .line 335
++    .line 348
 +    if-eqz p4, :cond_79
 +
-+    .line 336
++    .line 349
 +    const/4 p3, 0x2
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setMinLines(I)V
 +
-+    .line 337
++    .line 350
 +    const/16 p3, 0x30
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setGravity(I)V
 +
-+    .line 339
++    .line 352
 +    :cond_79
 +    if-eqz p5, :cond_80
 +
-+    .line 340
++    .line 353
 +    sget-object p3, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/EditText;->setTypeface(Landroid/graphics/Typeface;)V
 +
-+    .line 342
++    .line 355
 +    :cond_80
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
@@ -238417,21 +238627,21 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 343
++    .line 356
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    invoke-direct {p3, p4, p5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
 +    invoke-virtual {p1, v0, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 344
++    .line 357
 +    return-object p2
 +.end method
 +
 +.method linkRow(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/TextView;
 +    .registers 12
 +
-+    .line 452
++    .line 465
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    const/4 v6, 0x1
@@ -238450,7 +238660,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 453
++    .line 466
 +    const/4 p2, 0x0
 +
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -238473,7 +238683,7 @@ new file mode 100644
 +.method note(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;)V
 +    .registers 7
 +
-+    .line 217
++    .line 230
 +    const/16 v0, 0xd
 +
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
@@ -238482,7 +238692,7 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 218
++    .line 231
 +    const/4 v0, 0x2
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238495,7 +238705,7 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v0, v1}, Landroid/widget/TextView;->setLineSpacing(FF)V
 +
-+    .line 219
++    .line 232
 +    const/16 v0, 0x16
 +
 +    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238516,29 +238726,29 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v1, v2, v0, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 220
++    .line 233
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 221
++    .line 234
 +    return-void
 +.end method
 +
 +.method pageHeader(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/Runnable;)V
 +    .registers 12
 +
-+    .line 107
++    .line 115
 +    new-instance v0, Landroid/widget/LinearLayout;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 108
++    .line 116
 +    const/16 v1, 0x10
 +
 +    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 109
++    .line 117
 +    const/16 v1, 0xa
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238561,7 +238771,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v6, v1, v3, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 110
++    .line 118
 +    const/16 v1, 0x22
 +
 +    iget v3, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
@@ -238572,12 +238782,12 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    .line 111
++    .line 119
 +    const/16 v3, 0x11
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setGravity(I)V
 +
-+    .line 112
++    .line 120
 +    iget-object v3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    sget v5, Ldev/android/dynamicisland/R$string;->back:I
@@ -238588,21 +238798,21 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 113
++    .line 121
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object v3
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 114
++    .line 122
 +    new-instance v3, Ldev/android/dynamicisland/settings/OneUi$5;
 +
 +    invoke-direct {v3, p3}, Ldev/android/dynamicisland/settings/OneUi$5;-><init>(Ljava/lang/Runnable;)V
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 115
++    .line 123
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/16 v3, 0x30
@@ -238619,7 +238829,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, v1, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 116
++    .line 124
 +    const/16 p3, 0x17
 +
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
@@ -238628,7 +238838,7 @@ new file mode 100644
 +
 +    move-result-object p3
 +
-+    .line 117
++    .line 125
 +    const-string v1, "sans-serif-medium"
 +
 +    invoke-static {v1, v6}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -238637,14 +238847,14 @@ new file mode 100644
 +
 +    invoke-virtual {p3, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 +
-+    .line 118
++    .line 126
 +    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v1
 +
 +    invoke-virtual {p3, v1, v6, v6, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 119
++    .line 127
 +    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/high16 v2, 0x3f800000    # 1.0f
@@ -238655,7 +238865,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p3, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 120
++    .line 128
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->searchAction:Ljava/lang/Runnable;
 +
 +    if-eqz p3, :cond_ed
@@ -238678,14 +238888,14 @@ new file mode 100644
 +
 +    if-nez p2, :cond_ed
 +
-+    .line 121
++    .line 129
 +    new-instance p2, Landroid/widget/ImageView;
 +
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {p2, p3}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 +
-+    .line 122
++    .line 130
 +    const p3, 0x108004f
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setImageResource(I)V
@@ -238698,7 +238908,7 @@ new file mode 100644
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 +
-+    .line 123
++    .line 131
 +    invoke-virtual {p0, v4}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result p3
@@ -238727,7 +238937,7 @@ new file mode 100644
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setFocusable(Z)V
 +
-+    .line 124
++    .line 132
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    sget v1, Ldev/android/dynamicisland/R$string;->search_title:I
@@ -238744,7 +238954,7 @@ new file mode 100644
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 125
++    .line 133
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    invoke-virtual {p0, v3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238759,7 +238969,7 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 127
++    .line 135
 +    :cond_ed
 +    new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 +
@@ -238769,34 +238979,34 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 128
++    .line 136
 +    return-void
 +.end method
 +
 +.method radioGroup(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;[IILjava/util/function/IntConsumer;)Landroid/widget/LinearLayout;
 +    .registers 16
 +
-+    .line 371
++    .line 384
 +    invoke-virtual {p0, p1, p2, p3}, Ldev/android/dynamicisland/settings/OneUi;->category(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V
 +
-+    .line 372
++    .line 385
 +    invoke-virtual {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->card(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +
 +    move-result-object p1
 +
-+    .line 373
++    .line 386
 +    invoke-interface {p2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 +
 +    move-result-object p2
 +
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 +
-+    .line 374
++    .line 387
 +    array-length p2, p4
 +
 +    new-array p2, p2, [Ldev/android/dynamicisland/settings/OneUi$RadioDot;
 +
-+    .line 375
++    .line 388
 +    const/4 p3, 0x0
 +
 +    move v0, p3
@@ -238806,22 +239016,22 @@ new file mode 100644
 +
 +    if-ge v0, v1, :cond_e1
 +
-+    .line 376
++    .line 389
 +    invoke-direct {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->separator(Landroid/widget/LinearLayout;)V
 +
-+    .line 377
++    .line 390
 +    new-instance v1, Landroid/widget/LinearLayout;
 +
 +    iget-object v2, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v1, v2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 378
++    .line 391
 +    const/16 v2, 0x10
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 379
++    .line 392
 +    const/16 v3, 0x16
 +
 +    invoke-virtual {p0, v3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238844,7 +239054,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3, v5, v6, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 380
++    .line 393
 +    const/16 v3, 0x38
 +
 +    invoke-virtual {p0, v3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -238853,24 +239063,24 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 +
-+    .line 381
++    .line 394
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object v3
 +
 +    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 382
++    .line 395
 +    new-instance v3, Landroid/widget/LinearLayout;
 +
 +    iget-object v4, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v3, v4}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 +
-+    .line 383
++    .line 396
 +    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 384
++    .line 397
 +    aget-object v2, p4, v0
 +
 +    const/16 v4, 0x11
@@ -238883,7 +239093,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 385
++    .line 398
 +    if-nez p5, :cond_67
 +
 +    move v2, p3
@@ -238893,7 +239103,7 @@ new file mode 100644
 +    :cond_67
 +    aget v2, p5, v0
 +
-+    .line 386
++    .line 399
 +    :goto_69
 +    and-int/lit8 v4, v2, 0x1
 +
@@ -238915,7 +239125,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 387
++    .line 400
 +    :cond_7e
 +    and-int/lit8 v2, v2, 0x2
 +
@@ -238937,7 +239147,7 @@ new file mode 100644
 +
 +    invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 388
++    .line 401
 +    :cond_93
 +    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 +
@@ -238949,7 +239159,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 389
++    .line 402
 +    new-instance v2, Ldev/android/dynamicisland/settings/OneUi$RadioDot;
 +
 +    iget-object v3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
@@ -238968,10 +239178,10 @@ new file mode 100644
 +    :goto_a8
 +    invoke-direct {v2, p0, v3, v6}, Ldev/android/dynamicisland/settings/OneUi$RadioDot;-><init>(Ldev/android/dynamicisland/settings/OneUi;Landroid/content/Context;Z)V
 +
-+    .line 390
++    .line 403
 +    aput-object v2, p2, v0
 +
-+    .line 391
++    .line 404
 +    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/16 v6, 0x18
@@ -238988,7 +239198,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 392
++    .line 405
 +    if-ne v0, p6, :cond_c2
 +
 +    goto :goto_c3
@@ -238999,22 +239209,22 @@ new file mode 100644
 +    :goto_c3
 +    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setSelected(Z)V
 +
-+    .line 393
++    .line 406
 +    aget-object v2, p4, v0
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 394
++    .line 407
 +    nop
 +
-+    .line 395
++    .line 408
 +    new-instance v2, Ldev/android/dynamicisland/settings/OneUi$2;
 +
 +    invoke-direct {v2, p2, v0, p7}, Ldev/android/dynamicisland/settings/OneUi$2;-><init>([Ldev/android/dynamicisland/settings/OneUi$RadioDot;ILjava/util/function/IntConsumer;)V
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 399
++    .line 412
 +    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v3, -0x1
@@ -239023,12 +239233,12 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 375
++    .line 388
 +    add-int/lit8 v0, v0, 0x1
 +
 +    goto/16 :goto_13
 +
-+    .line 401
++    .line 414
 +    :cond_e1
 +    return-object p1
 +.end method
@@ -239036,20 +239246,20 @@ new file mode 100644
 +.method round(II)Landroid/graphics/drawable/GradientDrawable;
 +    .registers 4
 +
-+    .line 81
++    .line 88
 +    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 +
 +    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 +
-+    .line 82
++    .line 89
 +    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 +
-+    .line 83
++    .line 90
 +    int-to-float p1, p2
 +
 +    invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 +
-+    .line 84
++    .line 91
 +    return-object v0
 +.end method
 +
@@ -239071,7 +239281,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 299
++    .line 312
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    const/4 v6, 0x0
@@ -239090,19 +239300,19 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 300
++    .line 313
 +    new-instance p2, Landroid/view/View;
 +
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {p2, p3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 +
-+    .line 301
++    .line 314
 +    iget p3, p0, Ldev/android/dynamicisland/settings/OneUi;->divider:I
 +
 +    invoke-virtual {p2, p3}, Landroid/view/View;->setBackgroundColor(I)V
 +
-+    .line 302
++    .line 315
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 p6, 0x1
@@ -239125,7 +239335,7 @@ new file mode 100644
 +
 +    invoke-direct {p3, p6, v0}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
-+    .line 303
++    .line 316
 +    const/4 p6, 0x4
 +
 +    invoke-virtual {p0, p6}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239134,7 +239344,7 @@ new file mode 100644
 +
 +    iput p6, p3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 +
-+    .line 304
++    .line 317
 +    const/16 p6, 0xc
 +
 +    invoke-virtual {p0, p6}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239143,17 +239353,17 @@ new file mode 100644
 +
 +    iput p6, p3, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 +
-+    .line 305
++    .line 318
 +    invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 306
++    .line 319
 +    new-instance p2, Ldev/android/dynamicisland/settings/GalaxySwitch;
 +
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {p2, p3}, Ldev/android/dynamicisland/settings/GalaxySwitch;-><init>(Landroid/content/Context;)V
 +
-+    .line 307
++    .line 320
 +    const/16 p3, 0x30
 +
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239162,37 +239372,37 @@ new file mode 100644
 +
 +    invoke-virtual {p2, p6}, Landroid/widget/Switch;->setMinHeight(I)V
 +
-+    .line 308
++    .line 321
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result p3
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/Switch;->setMinWidth(I)V
 +
-+    .line 309
++    .line 322
 +    invoke-virtual {p2, v2}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 310
++    .line 323
 +    invoke-virtual {p2, p4}, Landroid/widget/Switch;->setChecked(Z)V
 +
-+    .line 311
++    .line 324
 +    new-instance p3, Ldev/android/dynamicisland/settings/OneUi$4;
 +
 +    invoke-direct {p3, p5}, Ldev/android/dynamicisland/settings/OneUi$4;-><init>(Ljava/util/function/Consumer;)V
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 +
-+    .line 312
++    .line 325
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 313
++    .line 326
 +    return-object p2
 +.end method
 +
 +.method searchEntry(Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
 +    .registers 8
 +
-+    .line 206
++    .line 219
 +    invoke-virtual {p0, p1}, Ldev/android/dynamicisland/settings/OneUi;->card(Landroid/widget/LinearLayout;)Landroid/widget/LinearLayout;
 +
 +    move-result-object p1
@@ -239205,7 +239415,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 +
-+    .line 207
++    .line 220
 +    const/16 v1, 0x38
 +
 +    invoke-virtual {p0, v1}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239226,14 +239436,14 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v2, v0, v1, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 +
-+    .line 208
++    .line 221
 +    new-instance v1, Landroid/widget/ImageView;
 +
 +    iget-object v2, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v1, v2}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 +
-+    .line 209
++    .line 222
 +    const v2, 0x108004f
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
@@ -239246,7 +239456,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 +
-+    .line 210
++    .line 223
 +    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/16 v3, 0x18
@@ -239263,7 +239473,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 211
++    .line 224
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    sget v2, Ldev/android/dynamicisland/R$string;->search_title:I
@@ -239290,7 +239500,7 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 212
++    .line 225
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object v0
@@ -239311,21 +239521,21 @@ new file mode 100644
 +
 +    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 213
++    .line 226
 +    new-instance v0, Ldev/android/dynamicisland/settings/OneUi$7;
 +
 +    invoke-direct {v0, p2}, Ldev/android/dynamicisland/settings/OneUi$7;-><init>(Ljava/lang/Runnable;)V
 +
 +    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 214
++    .line 227
 +    return-void
 +.end method
 +
 +.method setHero(Landroid/widget/LinearLayout;ZLjava/lang/CharSequence;Ljava/lang/CharSequence;)V
-+    .registers 8
++    .registers 9
 +
-+    .line 171
++    .line 179
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -239334,34 +239544,58 @@ new file mode 100644
 +
 +    check-cast v1, Landroid/widget/LinearLayout;
 +
-+    .line 172
-+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
++    .line 180
++    if-eqz p2, :cond_c
 +
-+    move-result-object v0
++    iget v2, p0, Ldev/android/dynamicisland/settings/OneUi;->onHeroGood:I
 +
-+    if-eqz p2, :cond_10
++    goto :goto_e
 +
-+    iget p2, p0, Ldev/android/dynamicisland/settings/OneUi;->good:I
++    :cond_c
++    iget v2, p0, Ldev/android/dynamicisland/settings/OneUi;->onHeroWarn:I
 +
-+    goto :goto_12
++    .line 181
++    :goto_e
++    if-eqz p2, :cond_13
 +
-+    :cond_10
-+    iget p2, p0, Ldev/android/dynamicisland/settings/OneUi;->warn:I
++    iget p2, p0, Ldev/android/dynamicisland/settings/OneUi;->heroGood:I
 +
-+    :goto_12
-+    const/4 v2, 0x6
++    goto :goto_15
 +
-+    invoke-virtual {p0, v2}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
++    :cond_13
++    iget p2, p0, Ldev/android/dynamicisland/settings/OneUi;->heroWarn:I
 +
-+    move-result v2
++    :goto_15
++    const/16 v3, 0x1c
 +
-+    invoke-virtual {p0, p2, v2}, Ldev/android/dynamicisland/settings/OneUi;->round(II)Landroid/graphics/drawable/GradientDrawable;
++    invoke-virtual {p0, v3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
++
++    move-result v3
++
++    invoke-virtual {p0, p2, v3}, Ldev/android/dynamicisland/settings/OneUi;->round(II)Landroid/graphics/drawable/GradientDrawable;
 +
 +    move-result-object p2
 +
-+    invoke-virtual {v0, p2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 173
++    .line 182
++    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
++
++    move-result-object p2
++
++    const/4 v0, 0x6
++
++    invoke-virtual {p0, v0}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
++
++    move-result v0
++
++    invoke-virtual {p0, v2, v0}, Ldev/android/dynamicisland/settings/OneUi;->round(II)Landroid/graphics/drawable/GradientDrawable;
++
++    move-result-object v0
++
++    invoke-virtual {p2, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
++
++    .line 183
 +    const/4 p2, 0x1
 +
 +    invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -239372,23 +239606,41 @@ new file mode 100644
 +
 +    invoke-virtual {v0, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 +
-+    .line 174
++    .line 184
++    invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
++
++    move-result-object p3
++
++    check-cast p3, Landroid/widget/TextView;
++
++    invoke-virtual {p3, v2}, Landroid/widget/TextView;->setTextColor(I)V
++
++    .line 185
++    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
++
++    move-result-object p3
++
++    check-cast p3, Landroid/widget/TextView;
++
++    invoke-virtual {p3, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    .line 186
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 +
 +    move-result-object p1
 +
 +    check-cast p1, Landroid/widget/TextView;
 +
-+    invoke-virtual {p1, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 +
-+    .line 175
++    .line 187
 +    return-void
 +.end method
 +
 +.method setSearchAction(Ljava/lang/Runnable;)V
 +    .registers 2
 +
-+    .line 45
++    .line 46
 +    iput-object p1, p0, Ldev/android/dynamicisland/settings/OneUi;->searchAction:Ljava/lang/Runnable;
 +
 +    return-void
@@ -239410,7 +239662,7 @@ new file mode 100644
 +        }
 +    .end annotation
 +
-+    .line 269
++    .line 282
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
 +
 +    const/4 v5, 0x0
@@ -239429,14 +239681,14 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 270
++    .line 283
 +    new-instance p2, Ldev/android/dynamicisland/settings/GalaxySwitch;
 +
 +    iget-object p3, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {p2, p3}, Ldev/android/dynamicisland/settings/GalaxySwitch;-><init>(Landroid/content/Context;)V
 +
-+    .line 271
++    .line 284
 +    const/16 p3, 0x30
 +
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239445,93 +239697,93 @@ new file mode 100644
 +
 +    invoke-virtual {p2, v0}, Landroid/widget/Switch;->setMinHeight(I)V
 +
-+    .line 272
++    .line 285
 +    invoke-virtual {p0, p3}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result p3
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/Switch;->setMinWidth(I)V
 +
-+    .line 273
++    .line 286
 +    invoke-virtual {p2, v2}, Landroid/widget/Switch;->setContentDescription(Ljava/lang/CharSequence;)V
 +
-+    .line 274
++    .line 287
 +    invoke-virtual {p2, p4}, Landroid/widget/Switch;->setChecked(Z)V
 +
-+    .line 275
++    .line 288
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 +
-+    .line 276
++    .line 289
 +    invoke-direct {p0}, Ldev/android/dynamicisland/settings/OneUi;->ripple()Landroid/graphics/drawable/RippleDrawable;
 +
 +    move-result-object p3
 +
 +    invoke-virtual {p1, p3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 +
-+    .line 277
++    .line 290
 +    new-instance p3, Ljava/util/ArrayList;
 +
 +    invoke-direct {p3}, Ljava/util/ArrayList;-><init>()V
 +
-+    .line 278
++    .line 291
 +    invoke-interface {p3, p5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 +
-+    .line 279
++    .line 292
 +    invoke-virtual {p2, p3}, Landroid/widget/Switch;->setTag(Ljava/lang/Object;)V
 +
-+    .line 280
++    .line 293
 +    new-instance p4, Ldev/android/dynamicisland/settings/OneUi$0;
 +
 +    invoke-direct {p4, p3}, Ldev/android/dynamicisland/settings/OneUi$0;-><init>(Ljava/util/List;)V
 +
 +    invoke-virtual {p2, p4}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 +
-+    .line 283
++    .line 296
 +    new-instance p3, Ldev/android/dynamicisland/settings/OneUi$1;
 +
 +    invoke-direct {p3, p2}, Ldev/android/dynamicisland/settings/OneUi$1;-><init>(Landroid/widget/Switch;)V
 +
 +    invoke-virtual {p1, p3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 +
-+    .line 284
++    .line 297
 +    return-object p2
 +.end method
 +
 +.method text(Ljava/lang/CharSequence;II)Landroid/widget/TextView;
 +    .registers 6
 +
-+    .line 71
++    .line 78
 +    new-instance v0, Landroid/widget/TextView;
 +
 +    iget-object v1, p0, Ldev/android/dynamicisland/settings/OneUi;->ctx:Landroid/content/Context;
 +
 +    invoke-direct {v0, v1}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 +
-+    .line 72
++    .line 79
 +    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 +
-+    .line 73
++    .line 80
 +    int-to-float p1, p2
 +
 +    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setTextSize(F)V
 +
-+    .line 74
++    .line 81
 +    invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 +
-+    .line 76
++    .line 83
 +    const/4 p1, 0x1
 +
 +    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setLineBreakWordStyle(I)V
 +
-+    .line 77
++    .line 84
 +    return-object v0
 +.end method
 +
 +.method title(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;I)V
 +    .registers 10
 +
-+    .line 93
-+    const/16 v0, 0x1c
++    .line 100
++    const/16 v0, 0x22
 +
 +    iget v1, p0, Ldev/android/dynamicisland/settings/OneUi;->textColor:I
 +
@@ -239539,12 +239791,25 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 94
++    .line 101
++    sget-object v0, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
++
++    const/16 v1, 0x2bc
++
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/graphics/Typeface;->create(Landroid/graphics/Typeface;IZ)Landroid/graphics/Typeface;
++
++    move-result-object v0
++
++    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
++
++    .line 102
 +    const/16 v0, 0x11
 +
 +    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setGravity(I)V
 +
-+    .line 95
++    .line 103
 +    invoke-virtual {p0, p4}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result p4
@@ -239555,11 +239820,9 @@ new file mode 100644
 +
 +    move-result v1
 +
-+    const/4 v2, 0x0
-+
 +    invoke-virtual {p2, v2, p4, v2, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 96
++    .line 104
 +    new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    const/4 v1, -0x1
@@ -239570,17 +239833,17 @@ new file mode 100644
 +
 +    invoke-virtual {p1, p2, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 97
-+    if-nez p3, :cond_29
++    .line 105
++    if-nez p3, :cond_34
 +
 +    const-string p2, ""
 +
-+    goto :goto_2a
++    goto :goto_35
 +
-+    :cond_29
++    :cond_34
 +    move-object p2, p3
 +
-+    :goto_2a
++    :goto_35
 +    const/16 p4, 0xe
 +
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->muted:I
@@ -239589,10 +239852,10 @@ new file mode 100644
 +
 +    move-result-object p2
 +
-+    .line 98
++    .line 106
 +    invoke-virtual {p2, v0}, Landroid/widget/TextView;->setGravity(I)V
 +
-+    .line 99
++    .line 107
 +    const/16 p4, 0x18
 +
 +    invoke-virtual {p0, p4}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
@@ -239603,46 +239866,46 @@ new file mode 100644
 +
 +    move-result p4
 +
-+    if-nez p3, :cond_44
++    if-nez p3, :cond_4f
 +
 +    const/16 v4, 0xc
 +
-+    goto :goto_46
++    goto :goto_51
 +
-+    :cond_44
++    :cond_4f
 +    const/16 v4, 0x20
 +
-+    :goto_46
++    :goto_51
 +    invoke-virtual {p0, v4}, Ldev/android/dynamicisland/settings/OneUi;->dp(I)I
 +
 +    move-result v4
 +
 +    invoke-virtual {p2, v0, v2, p4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 +
-+    .line 100
-+    if-nez p3, :cond_54
++    .line 108
++    if-nez p3, :cond_5f
 +
-+    .line 101
++    .line 109
 +    const/16 p3, 0x8
 +
 +    invoke-virtual {p2, p3}, Landroid/widget/TextView;->setVisibility(I)V
 +
-+    .line 103
-+    :cond_54
++    .line 111
++    :cond_5f
 +    new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 +
 +    invoke-direct {p3, v1, v3}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 +
 +    invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
-+    .line 104
++    .line 112
 +    return-void
 +.end method
 +
 +.method valueRow(Landroid/widget/LinearLayout;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/Runnable;)Landroid/widget/TextView;
 +    .registers 12
 +
-+    .line 359
++    .line 372
 +    iget v4, p0, Ldev/android/dynamicisland/settings/OneUi;->accent:I
 +
 +    const/4 v6, 0x0
@@ -239661,7 +239924,7 @@ new file mode 100644
 +
 +    move-result-object p1
 +
-+    .line 360
++    .line 373
 +    const/4 p2, 0x0
 +
 +    invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;

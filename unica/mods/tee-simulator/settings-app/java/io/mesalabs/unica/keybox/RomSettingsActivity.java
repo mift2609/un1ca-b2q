@@ -47,6 +47,7 @@ public final class RomSettingsActivity extends Activity {
                 }
                 if(!"GET".equals(request.getMethod())||!"https".equals(u.getScheme())||!"teesim.local".equals(u.getHost())||u.getPort()!=-1||path==null||path.contains("..")||path.contains("\\"))return blocked();
                 if(path.equals("/"))path="/index.html";
+                if(path.equals("/css/dynamic.css"))return new WebResourceResponse("text/css","UTF-8",new ByteArrayInputStream(dynamicCss().getBytes(StandardCharsets.UTF_8)));
                 try{
                     String mime=path.endsWith(".js")?"text/javascript":path.endsWith(".css")?"text/css":path.endsWith(".svg")?"image/svg+xml":path.endsWith(".html")?"text/html":"application/octet-stream";
                     java.util.Map<String,String> headers=new java.util.HashMap<>();
@@ -92,4 +93,25 @@ public final class RomSettingsActivity extends Activity {
         if(request==42){String text=exportText;exportText=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&text!=null){Uri uri=data.getData();worker.execute(()->{try(OutputStream out=getContentResolver().openOutputStream(uri)){if(out!=null)out.write(text.getBytes(StandardCharsets.UTF_8));}catch(IOException ignored){}});}}
     }
     @Override protected void onDestroy(){destroyed=true;if(picker!=null)picker.onReceiveValue(null);worker.shutdownNow();if(web!=null){web.removeJavascriptInterface("RomBridge");web.destroy();}super.onDestroy();}
+
+    /** M3 colour roles from the system (wallpaper) palette for the web UI; m3e.css holds the fallbacks. */
+    private String dynamicCss(){
+        boolean dark=(getResources().getConfiguration().uiMode&0x30)==0x20;
+        int[][] roles={
+            {android.R.color.system_accent1_600,android.R.color.system_accent1_200},{android.R.color.system_accent1_0,android.R.color.system_accent1_800},
+            {android.R.color.system_accent1_100,android.R.color.system_accent1_700},{android.R.color.system_accent1_900,android.R.color.system_accent1_100},
+            {android.R.color.system_accent2_100,android.R.color.system_accent2_700},{android.R.color.system_accent2_900,android.R.color.system_accent2_100},
+            {android.R.color.system_accent3_100,android.R.color.system_accent3_700},{android.R.color.system_accent3_900,android.R.color.system_accent3_100},
+            {android.R.color.system_neutral1_50,android.R.color.system_neutral1_900},{android.R.color.system_neutral1_10,android.R.color.system_neutral1_800},
+            {android.R.color.system_neutral1_100,android.R.color.system_neutral1_700},{android.R.color.system_neutral1_900,android.R.color.system_neutral1_100},
+            {android.R.color.system_neutral2_700,android.R.color.system_neutral2_200},{android.R.color.system_neutral2_500,android.R.color.system_neutral2_400},
+            {android.R.color.system_neutral2_200,android.R.color.system_neutral2_700}};
+        String[] names={"primary","on-primary","pc","on-pc","sc","on-sc","tc","on-tc","page","row","high","on","on-var","outline","outline-var"};
+        StringBuilder css=new StringBuilder(":root:root:root:root{");
+        for(int i=0;i<names.length;i++){
+            try{css.append("--m3-").append(names[i]).append(':').append(String.format(java.util.Locale.ROOT,"#%06x",getColor(roles[i][dark?1:0])&0xffffff)).append(';');}
+            catch(RuntimeException missing){}
+        }
+        return css.append('}').toString();
+    }
 }

@@ -95,6 +95,25 @@ public final class Dash {
         ((TextView) view).setTextColor(color(root.getContext(), colorName, 0xFF808080));
     }
 
+    /** Scalloped status badge: the shape takes the state's container colour, the icon its on-colour. */
+    static void badge(View root, String prefix, String colorName) {
+        if (root == null) return;
+        Context c = root.getContext();
+        String tone = Status.OK.equals(colorName) ? "okc" : Status.BAD.equals(colorName) ? "ec"
+                : Status.INFO.equals(colorName) ? "pc" : "s_top";
+        String glyph = Status.OK.equals(colorName) ? "check" : Status.BAD.equals(colorName) ? "alert"
+                : Status.INFO.equals(colorName) ? "download" : "dash";
+        View shape = view(root, prefix + "_badge");
+        if (shape instanceof android.widget.ImageView)
+            ((android.widget.ImageView) shape).setImageTintList(android.content.res.ColorStateList.valueOf(color(c, "unica_m3_" + tone, 0xFFE2E2E9)));
+        View icon = view(root, prefix + "_badge_icon");
+        if (icon instanceof android.widget.ImageView) {
+            int id = res(c, "drawable", "ic_unica_m3_" + glyph);
+            if (id != 0) ((android.widget.ImageView) icon).setImageResource(id);
+            ((android.widget.ImageView) icon).setImageTintList(android.content.res.ColorStateList.valueOf(color(c, "unica_m3_on_" + tone, 0xFF44474E)));
+        }
+    }
+
     static void onClick(View root, String name, View.OnClickListener listener) {
         View view = view(root, name);
         if (view != null) view.setOnClickListener(listener);

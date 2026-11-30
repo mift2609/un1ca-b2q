@@ -19,11 +19,16 @@ for key,field in [('FINGERPRINT','FINGERPRINT'),('SECURITY_PATCH','SECURITY_PATC
 pathlib.Path(sys.argv[2]).write_text('\n'.join(lines+['}']))
 PY
 mapfile -t SOURCES < <(find "$SOURCE_DIR/java" "$WORK/generated" -type f -name '*.java' | sort)
-javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d "$WORK/classes" "${SOURCES[@]}"
+# M3E kit: compile-only (shipped by patch 0020), never packaged into this patch.
+mkdir -p "$WORK/m3e"
+mapfile -t KIT < <(find "$SOURCE_DIR/../m3e/java" -type f -name '*.java' | sort)
+javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d "$WORK/m3e" "${KIT[@]}"
+javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR:$WORK/m3e" -d "$WORK/classes" "${SOURCES[@]}"
 javac -encoding UTF-8 -classpath "$WORK/classes" -d "$WORK/tests" "$SOURCE_DIR/tests/ProfileTest.java"
 java -classpath "$WORK/tests:$WORK/classes" io.mesalabs.unica.pif.ProfileTest
 jar cf "$WORK/classes.jar" -C "$WORK/classes" .
-"$D8" --min-api 35 --lib "$ANDROID_JAR" --output "$WORK/dex" "$WORK/classes.jar"
+jar cf "$WORK/m3e.jar" -C "$WORK/m3e" .
+"$D8" --min-api 35 --lib "$ANDROID_JAR" --classpath "$WORK/m3e.jar" --output "$WORK/dex" "$WORK/classes.jar"
 baksmali disassemble --api 35 "$WORK/dex/classes.dex" -o "$WORK/smali"
 smali assemble --api 35 "$WORK/smali" -o "$WORK/verified.dex"
 python3 "$SOURCE_DIR/generate-patch.py" "$WORK/smali"

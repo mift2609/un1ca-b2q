@@ -125,8 +125,14 @@ def dressroom(p):
  p.callback('v8/y','l()V',W+'->toolbar(Ljava/lang/Object;)V',['p0'],'O','before')
  # EditorPreviewVisibilityMediator.switchToPreviewScreenInner(PreviewScreenType):
  # the shared toolbar must not offer lock-only Advanced on the home preview.
- if '"EditorPreviewVisibilityMediator"' not in (p.root/p.file('p8/x')).read_text():raise ValueError('preview visibility mediator moved')
- p.callback('p8/x','l(Ll8/i;)V',W+'->previewScreen(Ljava/lang/Object;)V',['p1'],'O')
+ # A home-only editor (Change wallpapers -> Home) never switches, so also resolve the
+ # screen from the mediator state (n, else l[o]) whenever o() rebuilds the switch.
+ mediator=(p.root/p.file('p8/x')).read_text()
+ if '"EditorPreviewVisibilityMediator"' not in mediator:raise ValueError('preview visibility mediator moved')
+ for field in ('.field public n:Ll8/i;','.field public final l:Ljava/util/ArrayList;','.field public o:I'):
+  if mediator.count(field+'\n')!=1:raise ValueError(('preview mediator field moved',field))
+ p.callback('p8/x','l(Ll8/i;)V',W+'->previewMediator(Ljava/lang/Object;)V',['p0'],'O')
+ p.callback('p8/x','o()V',W+'->previewMediator(Ljava/lang/Object;)V',['p0'],'O')
  p.callback('op/m','b()Landroid/view/View;',W+'->create(Ljava/lang/Object;)V',['p0'],'O','before')
  p.callback('op/m','b()Landroid/view/View;',W+'->created(Ljava/lang/Object;Landroid/view/View;)V',['p0'],'O',returned=True)
  widget='Lcom/samsung/android/lockscreen/editor/item/domain/entity/item/widget/'

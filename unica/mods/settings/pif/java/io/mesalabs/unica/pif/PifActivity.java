@@ -11,12 +11,11 @@ import org.json.*;
 import java.io.File;
 import java.util.*;
 import java.util.concurrent.*;
+import io.mesalabs.unica.m3e.M3;
 
 /** Runs inside platform Settings. Profile application uses its existing property permissions. */
 public final class PifActivity extends Activity {
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
-    private final List<View> cards=new ArrayList<>();
-    private LinearLayout content,card;
     private LinkedHashMap<String,String> draft;
     private boolean busy;
     private String status="Changes are drafts until Save and apply. Applying restarts Play services and Play Store.";
@@ -58,110 +57,69 @@ public final class PifActivity extends Activity {
     @Override public void onBackPressed(){if(busy){Toast.makeText(this,"Wait for the profile operation to finish",Toast.LENGTH_SHORT).show();return;}super.onBackPressed();}
     private String message(Exception e){Throwable cause=e;while(cause.getCause()!=null)cause=cause.getCause();return cause.getMessage()==null?cause.toString():cause.getMessage();}
     private void error(Exception e){status="Failed: "+message(e);draw();}
-    private int themeColor(int attribute){android.content.res.TypedArray a=obtainStyledAttributes(new int[]{attribute});int color=a.getColor(0,0xff808080);a.recycle();return color;}
-    private TextView label(String value,int size,boolean secondary){
-        TextView v=new TextView(this);v.setText(value);v.setTextSize(size);
-        v.setTextColor(themeColor(secondary?android.R.attr.textColorSecondary:android.R.attr.textColorPrimary));
-        v.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_HIGH_QUALITY);return v;
-    }
-    private void section(String title){
-        TextView heading=label(title,14,true);heading.setPadding(dp(24),dp(8),dp(24),dp(10));content.addView(heading);
-    }
-    private void footnote(String value){
-        TextView v=label(value,14,true);v.setPadding(dp(24),0,dp(24),dp(24));content.addView(v);
-    }
-    private void group(){
-        card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(12);
-        content.addView(card,p);cards.add(card);
-    }
-    private void separator(){
-        if(card.getChildCount()==0)return;
-        View divider=new View(this);divider.setBackgroundColor(themeColor(android.R.attr.textColorPrimary));divider.setAlpha(0.09f);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,Math.max(1,dp(1)));p.setMarginStart(dp(24));p.setMarginEnd(dp(24));card.addView(divider,p);
-    }
-    private LinearLayout row(String title,String summary){
-        separator();LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(24),dp(18),dp(24),dp(18));row.setMinimumHeight(dp(76));
-        LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);
-        TextView name=label(title,20,false);copy.addView(name);
-        if(summary!=null&&!summary.isEmpty()){
-            TextView detail=label(summary,14,true);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(5);copy.addView(detail,p);
-        }
-        row.addView(copy,new LinearLayout.LayoutParams(0,-2,1));card.addView(row,new LinearLayout.LayoutParams(-1,-2));return row;
-    }
-    private void clickable(LinearLayout row,Runnable action){
-        android.util.TypedValue ripple=new android.util.TypedValue();
-        if(getTheme().resolveAttribute(android.R.attr.selectableItemBackground,ripple,true)&&ripple.resourceId!=0)row.setBackgroundResource(ripple.resourceId);
-        row.setEnabled(!busy);row.setFocusable(true);row.setOnClickListener(v->action.run());if(busy)row.setAlpha(0.45f);
-    }
-    private void action(String title,String summary,Runnable action){
-        LinearLayout row=row(title,summary);TextView arrow=label("›",28,true);arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,-2);p.setMarginStart(dp(16));row.addView(arrow,p);clickable(row,action);
-    }
-    private void toggle(String title,String summary,String key){
-        LinearLayout row=row(title,summary);Switch control=new Switch(this);control.setShowText(false);control.setContentDescription(title);
-        control.setChecked("true".equals(draft.get(key))||"1".equals(draft.get(key)));
-        boolean enabled=!busy&&supported();control.setEnabled(enabled);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,-2);p.setMarginStart(dp(20));row.addView(control,p);
-        control.setOnCheckedChangeListener((b,on)->{draft.put(key,Boolean.toString(on));source="Custom";});
-        clickable(row,()->control.setChecked(!control.isChecked()));row.setEnabled(enabled);if(!enabled)row.setAlpha(0.45f);
-    }
-    private void unavailable(String title){
-        LinearLayout row=row(title,"Unavailable in this ROM backend");Switch control=new Switch(this);control.setShowText(false);control.setChecked(false);control.setEnabled(false);control.setContentDescription(title);
-        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,-2);p.setMarginStart(dp(20));row.addView(control,p);row.setAlpha(0.45f);
-    }
+    private M3 m;
+    private M3 kit(){if(m==null)m=new M3(this);return m;}
+    @Override protected void onResume(){super.onResume();if(m!=null)m.applyWindow();}
+    private boolean drafted(){try{return !Profile.format(draft).equals(Profile.format(current()));}catch(Exception e){return true;}}
     private void draw(){
         if(isFinishing()||isDestroyed())return;
-        cards.clear();ScrollView scroll=new ScrollView(this);content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(12),dp(12),dp(12),dp(24));scroll.addView(content);setContentView(scroll);
-        scroll.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
-        TextView heading=label("Play Integrity Fix",32,false);heading.setTypeface(null,android.graphics.Typeface.BOLD);
-        heading.setPadding(dp(24),dp(28),dp(24),dp(28));content.addView(heading);
-        section("Current profile");group();
+        M3 k=kit();LinearLayout content=k.scaffold("Play Integrity Fix",null);
+        // Current profile: the thing people open this page to check.
+        LinearLayout hero=k.card(k.pc,32);content.addView(hero);
+        String model="Profile unavailable",note="",version="ROM default";boolean pifOn=true;int state=M3.BAD;
         try {
             Map<String,String> live=current();
             String[] identity=live.get("FINGERPRINT").split("[/:]",-1);
-            String device=live.get("DEVICE"),model=live.get("MODEL");
+            String device=live.get("DEVICE");model=live.get("MODEL");
             if((device.equals("null")||device.isEmpty())&&identity.length==8)device=identity[2]+" (automatic)";
             if(model.equals("null")||model.isEmpty())model=identity.length==8&&identity[2].equals("bluejay")?"Pixel 6a (automatic)":"Not overridden";
-            row(model,"Device: "+device+"\nSecurity patch: "+live.get("SECURITY_PATCH"));
-            row("Play Integrity Fix",("true".equals(property("persist.sys.unica.pif","true"))?"On":"Off")+" · "+property("persist.sys.pif.version","ROM default"));
-        }catch(Exception e){row("Profile unavailable",message(e));}
-        action("View current configuration","Fingerprint and configured properties",()->{try{showText("Current configured properties",Profile.format(current()));}catch(Exception e){error(e);}});
-        footnote("Configured values are shown here. Automatic identity fields follow the fingerprint. Activation and Integrity results require device testing.");
-        section("Pixel profile");group();
-        action(busy?"Working…":"Choose Pixel device",source+"\nFetch using Autopif or GitHub",this::devices);
-        action("Edit PIF properties","Add or change supported profile values",this::edit);
-        footnote(status);
-        if(!supported())footnote("Native configuration controls require the dm3q SDK 37 PIF backend.");
-        section("Spoof configuration");group();
-        toggle("Spoof Build","Override the device identity used by Play services","spoofBuild");
-        toggle("Spoof Build · Play Store","Also override Play Store identity; requires Spoof Build","spoofVendingBuild");
-        toggle("Spoof Props","Override native properties in Play services","spoofProps");
-        footnote("Play Store is excluded while its switch is off.");
-        section("Additional options");group();
-        unavailable("Spoof Provider");unavailable("Spoof Signature");unavailable("Spoof SDK · Play Store");
-        footnote("These options are unavailable in the ROM PIF backend. Existing keybox handling is preserved.");
-        section("Apply profile");group();
-        action("View draft","Review your changes before applying",()->showText("Draft properties",Profile.format(draft)));
-        action("Save and apply","Restart Play services and Play Store",()->{if(!supported()){status="Native PIF backend unavailable";draw();return;}try{Profile.validate(draft);new AlertDialog.Builder(this).setTitle("Apply PIF profile?").setMessage("This replaces the configured profile and restarts Play services and Play Store. A rollback snapshot will be saved. Integrity results are not guaranteed.").setPositiveButton("Apply",(d,w)->apply(draft)).setNegativeButton("Cancel",null).show();}catch(Exception e){error(e);}});
-        section("Restore and refresh");group();
-        action("Restore previous configuration","Return to the profile saved before the last apply",this::restore);
-        action("Discard draft / refresh","Reload the current configured properties",()->{try{draft=current();source="Current configuration";status="Draft refreshed from configured properties.";draw();}catch(Exception e){error(e);}});
-        style();
+            note=device+" · patch "+live.get("SECURITY_PATCH");
+            pifOn="true".equals(property("persist.sys.unica.pif","true"));version=property("persist.sys.pif.version","ROM default");
+            if(version.isEmpty())version="ROM default";
+            state=pifOn?M3.OK:M3.OFF;
+        }catch(Exception e){note=message(e);}
+        LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);
+        copy.addView(k.text("Current profile",13,k.onPc,false));
+        copy.addView(k.text(model,22,k.onPc,true));
+        if(!note.isEmpty())copy.addView(k.text(note,14,k.onPc,false));
+        LinearLayout top=k.line(16,k.badge(state,52),copy);hero.addView(top);
+        ((LinearLayout.LayoutParams)copy.getLayoutParams()).weight=1;copy.getLayoutParams().width=0;
+        k.stack(hero,k.line(8,k.chip(pifOn?"PIF on":"PIF off",M3.TONE_ROW),k.chip("Source · "+version,M3.TONE_ROW)),16);
+        TextView choose=k.button(busy?"Working…":"Choose Pixel device",M3.FILLED,false,this::devices);
+        TextView values=k.button("Edit values",M3.ON_CARD,false,this::edit);
+        if(busy){choose.setEnabled(false);values.setEnabled(false);values.setAlpha(0.45f);}
+        k.stack(hero,k.buttonGroup(new float[]{1.3f,1f},choose,values),16);
+        // Unapplied changes surface as a draft with the page's one primary action.
+        if(drafted()){
+            LinearLayout d=k.card(k.tc,28);k.stack(content,d,12);
+            d.addView(k.line(12,k.iconView("doc",k.onTc,24),k.text("Draft: "+source+" · not applied",16,k.onTc,true)));
+            TextView body=k.text("Applying restarts Play services and Play Store and saves a rollback.",14,k.onTc,false);body.setPadding(k.dp(36),k.dp(4),0,0);d.addView(body);
+            TextView view=k.button("View draft",M3.TEXT,false,()->showText("Draft properties",Profile.format(draft)));view.setTextColor(k.onTc);
+            TextView discard=k.button("Discard",M3.TEXT,false,()->{try{draft=current();source="Current configuration";status="Draft discarded.";draw();}catch(Exception e){error(e);}});discard.setTextColor(k.onTc);
+            k.stack(d,k.line(4,view,discard),8);
+            TextView save=k.button("Save and apply",M3.TERTIARY,true,this::confirmApply);if(busy)save.setEnabled(false);
+            k.stack(d,save,8);
+        }
+        k.note(content,status);
+        if(!supported())k.note(content,"Native configuration controls require the dm3q SDK 37 PIF backend.");
+        k.header(content,"Spoof configuration");M3.Group spoof=k.group(content);
+        toggle(spoof,"Spoof Build","Change the device identity Play services sees","spoofBuild");
+        toggle(spoof,"Also for Play Store","Needs Spoof Build","spoofVendingBuild");
+        toggle(spoof,"Spoof Props","Change native properties in Play services","spoofProps");
+        k.note(content,"Play Store is excluded while its switch is off.");
+        k.header(content,"History");M3.Group history=k.group(content);
+        k.action(history,"Restore previous profile","The profile saved before the last apply",this::restore).enabled(!busy);
+        k.action(history,"View current configuration","Fingerprint and configured values",()->{try{showText("Current configured properties",Profile.format(current()));}catch(Exception e){error(e);}});
+        k.note(content,"Provider, Signature and SDK spoofing aren't available in the ROM backend. Keybox handling is unchanged.");
     }
-    private void style(){
-        boolean dark=(getResources().getConfiguration().uiMode&0x30)==0x20;
-        boolean transparent=android.provider.Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_enabled",0)!=0;
-        int level=Math.max(70,Math.min(100,android.provider.Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_level",70)));
-        int surface=color("sesl_background_color_"+(dark?"dark":"light"),dark?0xff17171a:0xffffffff);
-        int background=color("sesl_round_and_bgcolor_"+(dark?"dark":"light"),dark?0xff000000:0xfff2f2f2);
-        if(transparent){surface=(surface&0xffffff)|((255-level*255/100)<<24);background=0;getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);}else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
-        getWindow().setFormat(transparent?android.graphics.PixelFormat.TRANSLUCENT:android.graphics.PixelFormat.OPAQUE);
-        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(background));
-        for(View v:cards){android.graphics.drawable.GradientDrawable shape=new android.graphics.drawable.GradientDrawable();shape.setColor(surface);shape.setCornerRadius(dp(32));v.setBackground(shape);v.setClipToOutline(true);}
+    private void toggle(M3.Group g,String title,String summary,String key){
+        boolean enabled=!busy&&supported();
+        kit().toggle(g,title,summary,"true".equals(draft.get(key))||"1".equals(draft.get(key)),enabled,(b,on)->{draft.put(key,Boolean.toString(on));source="Custom";draw();});
     }
-    private int color(String name,int fallback){int id=getResources().getIdentifier(name,"color",getPackageName());return id==0?fallback:getColor(id);}
+    private void confirmApply(){
+        if(!supported()){status="Native PIF backend unavailable";draw();return;}
+        try{Profile.validate(draft);new AlertDialog.Builder(this).setTitle("Apply PIF profile?").setMessage("This replaces the configured profile and restarts Play services and Play Store. A rollback snapshot will be saved. Integrity results are not guaranteed.").setPositiveButton("Apply",(d,w)->apply(draft)).setNegativeButton("Cancel",null).show();}catch(Exception e){error(e);}
+    }
     private void showText(String title,String text){TextView v=new TextView(this);v.setText(text);v.setTextIsSelectable(true);v.setPadding(dp(20),dp(12),dp(20),dp(12));ScrollView scroll=new ScrollView(this);scroll.addView(v);new AlertDialog.Builder(this).setTitle(title).setView(scroll).setPositiveButton("Close",null).show();}
     private void edit(){
         EditText editor=new EditText(this);editor.setPadding(dp(24),dp(16),dp(24),dp(16));editor.setTextSize(15);editor.setTypeface(android.graphics.Typeface.MONOSPACE);editor.setText(Profile.format(draft));editor.setGravity(Gravity.TOP);editor.setMinLines(8);editor.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
