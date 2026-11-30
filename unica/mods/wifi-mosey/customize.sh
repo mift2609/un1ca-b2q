@@ -15,16 +15,36 @@ if [[ "${REZOSS_ENABLE_WONDERTAP_TEST:-true}" == true ]]; then
         mapfile -t _wifi_zips < <(find "$SRC_DIR/unica/mods/rezoss/ksu-next" -maxdepth 1 -type f -name "common-5.15.${_wifi_ver}-*.zip" | sort)
     fi
     [[ ${#_wifi_zips[@]} == 1 ]] || { LOGE 'Expected one selected kernel ZIP'; return 1; }
+    unzip -p "${_wifi_zips[0]}" driver/manifest.json | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("default_wowlan_config") is True else 1)' \
+        || LOGW 'Kernel ZIP lacks default_wowlan_config; Wi-Fi will disconnect on every system suspend'
     _wifi_tmp="$(mktemp -d "$TMP_DIR/wifi-mosey.XXXXXX")" || return 1
     mkdir -p "$_wifi_tmp/base" "$_wifi_tmp/stage"
     ln -s "$SRC_DIR/unica/mods/rezoss/ksu-next" "$_wifi_tmp/ksu-next"
     python3 "$_WIFI_MOSEY_DIR/prepare-zip.py" --zip "${_wifi_zips[0]}" --boot "$WORK_DIR/kernel/boot.img" --base "$_WIFI_MOSEY_DIR/wondertap" --out "$_wifi_tmp/base" || return 1
     cp "$_WIFI_MOSEY_DIR/wondertap/abi.py" "$_WIFI_MOSEY_DIR/wondertap/prepare.py" "$_wifi_tmp/base/"
     python3 "$_wifi_tmp/base/prepare.py" --base "$_wifi_tmp/base" --work "$WORK_DIR" --stage "$_wifi_tmp/stage" --backup "$SRC_DIR/out/archived/wondertap-rom-stock" || return 1
-    for _wifi_file in qca_cld3_kiwi_v2.ko s23u_wonder_provider.ko wonder.ko modules.dep modules.load modules.alias modules.softdep; do
-        ADD_TO_WORK_DIR "$_wifi_tmp/stage" vendor_dlkm "lib/modules/$_wifi_file" 0 0 644 "u:object_r:vendor_file:s0" || return 1
+    # The Mosey stack only loads on the kernel it was built for (symbol CRCs).
+    # Keep the stock driver and loader metadata in lib/modules (restored from
+    # firmware on incremental builds) and ship the Mosey stack in lib/modules/mosey;
+    # vendor_modprobe.sh tries it first and falls back to stock, so custom kernels
+    # keep Wi-Fi and lose only Apple sharing. Stock 5.2.1.55D + HMT.2.0 firmware
+    # device-tested 2026-11-30.
+    python3 "$_WIFI_MOSEY_DIR/wondertap/fallback.py" --stage "$_wifi_tmp/stage" --out "$_wifi_tmp/fallback" || return 1
+    _wifi_fw="$(cut -d / -f 1-2 <<< "$TARGET_FIRMWARE")"
+    for _wifi_file in qca_cld3_kiwi_v2.ko modules.dep modules.load modules.alias modules.softdep; do
+        ADD_TO_WORK_DIR "$_wifi_fw" vendor_dlkm "lib/modules/$_wifi_file" 0 0 644 "u:object_r:vendor_file:s0" || return 1
     done
-    LOGW 'Experimental Wi-Fi drivers installed; runtime operation remains unverified'
+    for _wifi_file in s23u_wonder_provider.ko wonder.ko; do
+        if [[ -e "$WORK_DIR/vendor_dlkm/lib/modules/$_wifi_file" ]]; then
+            DELETE_FROM_WORK_DIR vendor_dlkm "lib/modules/$_wifi_file" || return 1
+        fi
+    done
+    for _wifi_file in s23u_wonder_provider.ko qca_cld3_kiwi_v2.ko wonder.ko modules.dep modules.load modules.alias modules.softdep; do
+        ADD_TO_WORK_DIR "$_wifi_tmp/fallback" vendor_dlkm "lib/modules/mosey/$_wifi_file" 0 0 644 "u:object_r:vendor_file:s0" || return 1
+    done
+    ADD_TO_WORK_DIR "$_wifi_tmp/fallback" vendor_dlkm "lib/modules/mosey" 0 0 755 "u:object_r:vendor_file:s0" || return 1
+    python3 "$_WIFI_MOSEY_DIR/wondertap/modprobe_fallback.py" "$WORK_DIR/vendor/bin/vendor_modprobe.sh" || return 1
+    LOGW 'Experimental Wi-Fi drivers installed with stock driver fallback (check: getprop vendor.wlan.driver.version)'
 elif [[ "$REZOSS_ENABLE_WONDERTAP_TEST" != false ]]; then
     LOGE 'REZOSS_ENABLE_WONDERTAP_TEST must be true or false'; return 1
 fi
@@ -113,4 +133,4 @@ else
     LOGE 'REZOSS_ENABLE_MOSEY_APPLE_SHARING must be true or false'; return 1
 fi
 unset -f _wifi_check_clamp
-unset _WIFI_MOSEY_DIR _wifi_ver _wifi_zips _wifi_tmp _wifi_file _wifi_allowlist _wifi_asset
+unset _WIFI_MOSEY_DIR _wifi_ver _wifi_zips _wifi_tmp _wifi_file _wifi_allowlist _wifi_asset _wifi_fw
