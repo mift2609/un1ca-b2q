@@ -27,7 +27,8 @@ jar cf "$WORK/classes.jar" -C "$WORK/classes" .
     "$ROOT/native/poweron.cpp" -o "$WORK/lib/arm64-v8a/librezoss_poweron.so"
 "$TOOLS/aapt2" compile --dir "$ROOT/res" -o "$WORK/resources.zip"
 mkdir -p "$WORK/kitres"
-"$TOOLS/aapt2" compile -o "$WORK/kitres" "$KIT_RES"/ic_unica_m3_*.xml "$KIT_RES"/unica_m3_*.xml
+# Only self-contained kit drawables: icons and the badge shapes (others reference SecSettings colours).
+"$TOOLS/aapt2" compile -o "$WORK/kitres" "$KIT_RES"/ic_unica_m3_*.xml "$KIT_RES"/unica_m3_cookie.xml "$KIT_RES"/unica_m3_sunny.xml
 "$TOOLS/aapt2" link --manifest "$ROOT/AndroidManifest.xml" \
     -I "$SDK/platforms/android-37.0/android.jar" -o "$WORK/unsigned.apk" "$WORK/resources.zip" "$WORK"/kitres/*.flat
 cp "$WORK/dex/classes.dex" "$WORK/classes.dex"
