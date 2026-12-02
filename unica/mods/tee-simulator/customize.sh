@@ -12,17 +12,9 @@ fi
 if [ ! -f "$SRC_DIR/unica/mods/keybox/disable" ]; then
     ABORT "Disable the old keybox mod before enabling TEE Simulator" || return 1
 fi
-if ! python3 "$MODPATH/check_sources.py"; then
-    LOG "- TEE Simulator sources changed; rebuilding backend"
-    local_teesim_build="$(mktemp -d /tmp/unica-teesim-rom-build.XXXXXX)" || return 1
-    REGISTER_TMP_CLEANUP "$local_teesim_build"
-    python3 "$MODPATH/build_backend.py" --work-dir "$local_teesim_build" || {
-        ABORT "TEE Simulator sources changed; backend rebuild failed" || return 1
-    }
-    python3 "$MODPATH/check_sources.py" || {
-        ABORT "TEE Simulator sources changed during rebuild" || return 1
-    }
-fi
+# The committed payload is the source of truth here: the CI runners have no
+# Rust/NDK toolchain, so do not rebuild when source/ drifts from source.sha256.
+# Rebuild locally with build_backend.py and commit payload/ + payload.sha256.
 if [ ! -f "$MODPATH/payload.sha256" ] || \
     ! (cd "$MODPATH/payload" && sha256sum --check --status "$MODPATH/payload.sha256"); then
     ABORT "Missing or modified TEE Simulator payload; run $MODPATH/build_backend.py" || return 1
