@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss79@users.noreply.github.com>
+Date: Wed, 15 Jul 2026 00:00:00 +0200
+Subject: [PATCH] Allow suggested replies on upgraded devices
+
+Preserve the existing suggested-replies capability override for upgraded
+devices in S23U One UI 9; field O is read by the t3() capability accessor.
+
+---
+diff --git a/smali_classes2/nj/d.smali b/smali_classes2/nj/d.smali
+--- a/smali_classes2/nj/d.smali
++++ b/smali_classes2/nj/d.smali
+@@ -1960,6 +1960,8 @@
+     move v5, v2
+
+     :goto_1f
++    const/4 v5, 0x1
++
+     sput-boolean v5, Lnj/d;->O:Z
+
+     invoke-direct {v0}, Lnj/d;->n0()Lqn/b;
+-- 
+2.43.0

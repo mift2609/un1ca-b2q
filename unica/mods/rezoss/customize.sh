@@ -63,9 +63,30 @@ ADD_TO_WORK_DIR "m3qxxx" "system" \
 # Restore the stock S23U One UI 9 packages after debloat and local overlays.
 # Samsung Messages already advertises nownudge.inappnudge.revision=1.
 LOG "- Using S23U One UI 9 sharing, keyboard and messaging apps"
-for f in "app/AllShareAware" "app/HoneyBoard" "priv-app/ShareLive" "priv-app/SamsungMessages"; do
+for f in "app/AllShareAware" "priv-app/ShareLive" "priv-app/SamsungMessages"; do
     ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/$f" 0 0 755 "u:object_r:system_file:s0"
 done
+
+# HoneyBoard: upstream's keyboard patch set (0001-0009) is made for the S918B
+# HoneyBoard (classes3 service, classes5 helpers). Take only that APK from the
+# S918B firmware when it is downloaded (SOURCE_EXTRA_FIRMWARES); otherwise keep
+# the source firmware APK with our SM-S911N-rebased 0001-0005.
+REZOSS_HONEYBOARD_FW="${REZOSS_HONEYBOARD_FW:-SM-S918B/EUX/351247571234568}"
+REZOSS_HONEYBOARD_FW_DIR="$FW_DIR/$(cut -d "/" -f 1 <<< "$REZOSS_HONEYBOARD_FW")_$(cut -d "/" -f 2 <<< "$REZOSS_HONEYBOARD_FW")"
+if [ -f "$REZOSS_HONEYBOARD_FW_DIR/system/system/app/HoneyBoard/HoneyBoard.apk" ]; then
+    LOG "- Using $(cut -d "/" -f 1 <<< "$REZOSS_HONEYBOARD_FW") HoneyBoard with the upstream keyboard patches"
+    ADD_TO_WORK_DIR "$REZOSS_HONEYBOARD_FW" "system" "system/app/HoneyBoard" 0 0 755 "u:object_r:system_file:s0" || return 1
+    REZOSS_HONEYBOARD_PATCHES="$MODPATH/honeyboard/s918b"
+else
+    LOGW "${REZOSS_HONEYBOARD_FW_DIR//$SRC_DIR\//} not found, using the source firmware HoneyBoard with the SM-S911N patches"
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/app/HoneyBoard" 0 0 755 "u:object_r:system_file:s0" || return 1
+    REZOSS_HONEYBOARD_PATCHES="$MODPATH/honeyboard/s911n"
+fi
+while IFS= read -r REZOSS_HONEYBOARD_PATCH; do
+    APPLY_PATCH "system" "system/app/HoneyBoard/HoneyBoard.apk" "$REZOSS_HONEYBOARD_PATCH" \
+        || ABORT "Failed to apply $(basename "$REZOSS_HONEYBOARD_PATCH") to HoneyBoard" || return 1
+done < <(find "$REZOSS_HONEYBOARD_PATCHES" -maxdepth 1 -type f -name "*.patch" | sort -n)
+unset REZOSS_HONEYBOARD_FW REZOSS_HONEYBOARD_FW_DIR REZOSS_HONEYBOARD_PATCHES REZOSS_HONEYBOARD_PATCH
 # Debloat also removes Messages' permission XMLs; restore them with the APK.
 # The privileged allowlist grants MANAGE_USERS for its startup user query.
 for f in \

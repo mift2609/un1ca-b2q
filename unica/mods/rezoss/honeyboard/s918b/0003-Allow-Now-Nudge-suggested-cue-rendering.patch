@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: @rezoss_reza <rezoss79@users.noreply.github.com>
+Date: Thu, 9 Jul 2026 00:00:00 +0200
+Subject: [PATCH] Allow Now Nudge suggested cue rendering
+
+Preserve the local suggested-cue accessibility bypass on S23U One UI 9.
+Leave the input-view, connection and data checks intact.
+
+---
+diff --git a/smali_classes2/lk/a.smali b/smali_classes2/lk/a.smali
+--- a/smali_classes2/lk/a.smali
++++ b/smali_classes2/lk/a.smali
+@@ -364,7 +364,7 @@
+
+     move-result v0
+
+-    if-eqz v0, :cond_3
++    goto :cond_3
+
+     const-string p1, "inaccessible mode"
+
+-- 
+2.43.0
