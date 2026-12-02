@@ -43,6 +43,9 @@ export function validateProfile(name, profile) {
       continue;
     }
 
+    if ((f.key === "patchVendor" || f.key === "patchBoot") && value === "pif") {
+      errors.push({ field: f.key, msg: "Follow PIF is only available for the system patch." });
+    }
     if (f.key === "keybox") {
       if (!value || !KEYBOX_RE.test(value)) {
         errors.push({ field: f.key, msg: "A keybox ending in .xml is required." });

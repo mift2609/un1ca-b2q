@@ -13,7 +13,7 @@ javac --release 17 -encoding UTF-8 -cp "$ANDROID_JAR" -d "$WORK/classes" @"$WORK
 jar cf "$WORK/fullport.jar" -C "$WORK/classes" .
 "$SDK/build-tools/37.0.0/d8" --min-api 36 --lib "$ANDROID_JAR" --output "$WORK/dex" "$WORK/fullport.jar"
 baksmali disassemble --api 35 "$WORK/dex/classes.dex" -o "$WORK/smali"
-for NAME in NativeWallpaper WallpaperMotionPacket WallpaperMotionChannel; do
+for NAME in NativeWallpaper WallpaperMotionPacket WallpaperMotionChannel DepthMesh TiltTracker; do
     javac --release 17 -encoding UTF-8 -cp "$ANDROID_JAR:$WORK/classes" -d "$WORK/wallpaper-classes" \
         "$ROOT/depth-wallpaper/java/dev/denver/dressroomadvanced/$NAME.java"
 done

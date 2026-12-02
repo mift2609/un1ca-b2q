@@ -1,16 +1,11 @@
-Subject: [PATCH] Opt-in bounded photo/calendar parameters after Samsung recall gating
+Subject: [PATCH] Opt-in-photo-and-calendar-parameters (One UI 9.5, no debug info)
 
-Apply after 0001-0004. Keep Samsung's provider intent/safety gate, actual
-Gallery lookup, action replacement, date resolver, encrypted intents and UI.
-Only recognized English requests use the replacement parameter extractor;
-unsupported or disabled requests retain the existing SSCO path. No register
-count change. This does not undo paradigm's incompatible MT5 native bypass.
-
---- a/smali_classes15/com/samsung/android/smartsuggestions/feature/recall/model/SscoActionParamModel.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/feature/recall/model/SscoActionParamModel.smali
-@@ -354,5 +354,14 @@
+--- a/smali_classes16/com/samsung/android/smartsuggestions/feature/recall/model/SscoActionParamModel.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/feature/recall/model/SscoActionParamModel.smali
+@@ -353,6 +353,15 @@
+     .annotation build Lorg/jetbrains/annotations/NotNull;
      .end annotation
- 
+
 +    invoke-static {p1, p2, p3}, Lio/mesalabs/rezoss/ai/NativeContextActions;->extract(Ljava/lang/String;ZLjava/lang/String;)Ljava/util/List;
 +
 +    move-result-object v0
@@ -21,5 +16,5 @@ count change. This does not undo paradigm's incompatible MT5 native bypass.
 +
 +    :rezoss_original_action_parameters
      const-string/jumbo p2, "inputText"
- 
-     invoke-static {p1, p2}, Lbl0/c;->m(Ljava/lang/Object;Ljava/lang/String;)V
+
+     invoke-static {p1, p2}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V

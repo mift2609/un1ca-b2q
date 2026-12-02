@@ -1,0 +1,634 @@
+Subject: [PATCH] Trace Now Nudge delivery stages without message content
+
+Diagnostic only; not applied by customize.sh or the automatic smali loader.
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
+@@ -383,11 +383,15 @@
+ 
+     sput-boolean p0, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->isKeyboardVisible:Z
+ 
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->keyboardVisible(Z)V
++
+     return-void
+ .end method
+ 
+ .method public static final synthetic access$startSmartReply(Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;Landroid/content/Context;Landroid/view/contentcapture/ContentCaptureSessionId;Ljava/lang/String;)V
+     .locals 0
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->handlerStart()V
+ 
+     invoke-direct {p0, p1, p2, p3}, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->startSmartReply(Landroid/content/Context;Landroid/view/contentcapture/ContentCaptureSessionId;Ljava/lang/String;)V
+ 
+@@ -2095,6 +2099,8 @@
+         }
+     .end annotation
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->handlerMessages()V
++
+     const-string/jumbo v0, "sessionId"
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V
+@@ -2218,6 +2224,8 @@
+         .end annotation
+     .end param
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->handlerEnter()V
++
+     const-string/jumbo v0, "sessionId"
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -2547,6 +2547,8 @@
+ 
+     const/4 p0, 0x0
+ 
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->sendAllowed(Z)V
++
+     return p0
+ 
+     :cond_3
+@@ -2567,6 +2569,8 @@
+     invoke-static {v1, p0}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     const/4 p0, 0x1
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->sendAllowed(Z)V
+ 
+     return p0
+ .end method
+@@ -2921,6 +2925,8 @@
+         }
+     .end annotation
+ 
++    invoke-static {p3, p4}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->payload(Ljava/util/List;Ljava/lang/String;)V
++
+     invoke-direct {p0, p3}, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->isPossibleToSendAction(Ljava/util/List;)Z
+ 
+     move-result v0
+@@ -3781,6 +3787,8 @@
+     invoke-static {p0, p4}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     invoke-virtual {p2, p3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++
++    invoke-static {p2}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->send(Landroid/content/Intent;)V
+ 
+     const-string p0, "com.samsung.android.permission.SUGGESTED_REPLIES"
+ 
+@@ -4085,6 +4093,8 @@
+             "Z)V"
+         }
+     .end annotation
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->actionBuild()V
+ 
+     move-object/from16 v1, p0
+ 
+@@ -5923,6 +5933,8 @@
+         .annotation build Lorg/jetbrains/annotations/NotNull;
+         .end annotation
+     .end param
++
++    invoke-static/range {p5 .. p7}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->ccs(ZZZ)V
+ 
+     invoke-static {p1, p2, p3, p4}, Lio/mesalabs/rezoss/ai/InAppReplies;->start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+@@ -6272,6 +6284,8 @@
+     .annotation build Lorg/jetbrains/annotations/Nullable;
+     .end annotation
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->resolverExecute()V
++
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p1
+@@ -8329,6 +8343,8 @@
+         .end annotation
+     .end param
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->resolverExit()V
++
+     invoke-static {p1, p2, p3}, Lio/mesalabs/rezoss/ai/InAppReplies;->exit(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;)V
+ 
+     const-string v0, "context"
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/RecallResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/RecallResolver.smali
+@@ -3088,6 +3088,8 @@
+     .annotation build Lorg/jetbrains/annotations/NotNull;
+     .end annotation
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->recallAction()V
++
+     const-string v0, "conversations"
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/h;->q(Ljava/lang/Object;Ljava/lang/String;)V
+@@ -3249,6 +3251,8 @@
+     invoke-static {p0, p2}, Lkotlin/jvm/internal/h;->p(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+     check-cast p0, Ljava/util/List;
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->actions(Ljava/util/List;)V
+ 
+     invoke-static {p0}, Lkotlin/Result;->constructor-impl(Ljava/lang/Object;)Ljava/lang/Object;
+ 
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/ContentCaptureService.smali
+@@ -58,6 +58,8 @@
+ .method private initializeOnConnected()V
+     .locals 8
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->captureInit()V
++
+     invoke-static {p0}, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager;->getInstance(Landroid/content/Context;)Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager;
+ 
+     move-result-object v0
+@@ -113,6 +115,8 @@
+ 
+     move-result v1
+ 
++    invoke-static {v1}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->pdi(Z)V
++
+     if-nez v1, :cond_2
+ 
+     invoke-virtual {v0}, Lcom/samsung/android/smartsuggestions/featureconfig/rune/Rune;->getSUPPORT_NOW_NUDGE()Z
+@@ -139,6 +143,8 @@
+     move-result-wide v3
+ 
+     iget-object v1, p0, Lcom/samsung/android/smartsuggestions/extservice/services/ContentCaptureService;->mScreenContentManager:Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ScreenContentManager;
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->registerHandler()V
+ 
+     sget-object v5, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->INSTANCE:Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;
+ 
+--- a/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/OdiGatewayClient.smali
++++ b/smali_classes12/com/samsung/android/app/deepsky/baseutil/pcc/OdiGatewayClient.smali
+@@ -1251,5 +1251,7 @@
+     :cond_1
+     check-cast p2, Ljava/util/List;
+ 
++    invoke-static {p2}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->odiRows(Ljava/util/List;)V
++
+     return-object p2
+ .end method
+--- /dev/null
++++ b/smali_classes3/io/mesalabs/rezoss/ai/NudgeDeliveryTrace.smali
+@@ -0,0 +1,458 @@
++.class public final Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;
++.super Ljava/lang/Object;
++.source "NudgeDeliveryTrace.java"
++
++
++# direct methods
++.method public constructor <init>()V
++    .locals 0
++
++    .line 8
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static actionBuild()V
++    .locals 1
++
++    .line 19
++    const-string v0, "build nudge actions"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static actions(Ljava/util/List;)V
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/List<",
++            "*>;)V"
++        }
++    .end annotation
++
++    .line 27
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "parsed recall actions="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    if-nez p0, :cond_0
++
++    const/4 p0, -0x1
++
++    goto :goto_0
++
++    :cond_0
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result p0
++
++    :goto_0
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static captureInit()V
++    .locals 1
++
++    .line 12
++    const-string v0, "capture init entered"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static ccs(ZZZ)V
++    .locals 2
++
++    .line 25
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "ccs flags reply/nudge/ftu="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v0, "/"
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    .line 26
++    return-void
++.end method
++
++.method private static event(Ljava/lang/String;)V
++    .locals 1
++
++    .line 10
++    :try_start_0
++    const-string v0, "RezossNudgeTrace"
++
++    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    goto :goto_0
++
++    :catchall_0
++    move-exception p0
++
++    .line 11
++    :goto_0
++    return-void
++.end method
++
++.method public static handlerEnter()V
++    .locals 1
++
++    .line 14
++    const-string v0, "handler enter chat"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static handlerMessages()V
++    .locals 1
++
++    .line 15
++    const-string v0, "handler messages"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static handlerStart()V
++    .locals 1
++
++    .line 16
++    const-string v0, "handler start reply"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static keyboardVisible(Z)V
++    .locals 2
++
++    .line 21
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "keyboard visible="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static odiRows(Ljava/util/List;)V
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/List<",
++            "*>;)V"
++        }
++    .end annotation
++
++    .line 28
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "odi rows="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    if-nez p0, :cond_0
++
++    const/4 p0, -0x1
++
++    goto :goto_0
++
++    :cond_0
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result p0
++
++    :goto_0
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static payload(Ljava/util/List;Ljava/lang/String;)V
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "(",
++            "Ljava/util/List<",
++            "*>;",
++            "Ljava/lang/String;",
++            ")V"
++        }
++    .end annotation
++
++    .line 30
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "payload count="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    if-nez p0, :cond_0
++
++    const/4 p0, -0x1
++
++    goto :goto_0
++
++    :cond_0
++    invoke-interface {p0}, Ljava/util/List;->size()I
++
++    move-result p0
++
++    :goto_0
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string v0, " target="
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    .line 31
++    return-void
++.end method
++
++.method public static pdi(Z)V
++    .locals 2
++
++    .line 22
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "pdi processing="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static recallAction()V
++    .locals 1
++
++    .line 20
++    const-string v0, "recall action entry"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static registerHandler()V
++    .locals 1
++
++    .line 13
++    const-string v0, "register legacy handler"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static resolverExecute()V
++    .locals 1
++
++    .line 17
++    const-string v0, "resolver execute"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static resolverExit()V
++    .locals 1
++
++    .line 18
++    const-string v0, "resolver exit"
++
++    invoke-static {v0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method
++
++.method public static send(Landroid/content/Intent;)V
++    .locals 2
++
++    .line 33
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "broadcast action="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {p0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    const-string v1, " target="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {p0}, Landroid/content/Intent;->getPackage()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    .line 34
++    return-void
++.end method
++
++.method public static sendAllowed(Z)V
++    .locals 2
++
++    .line 23
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "payload allowed="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NudgeDeliveryTrace;->event(Ljava/lang/String;)V
++
++    return-void
++.end method

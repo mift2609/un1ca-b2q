@@ -18,7 +18,18 @@ public final class KeyboardReplyRetention {
     private static boolean waiting;
     private static boolean typed;
 
+    /** Only validated, nonempty SUGGESTED_REPLIES reach this hook. */
+    public static void acceptedCompleted(Object data) {
+        // Drop custom ownership without invoking Samsung's reset a second time.
+        pinned = false;
+        waiting = false;
+        typed = false;
+        receiver.clear();
+        NativeReplyDismissalTrace.accepted(data);
+    }
+
     public static void start(InputMethodService ime, EditorInfo info, boolean restarting) {
+        NativeReplyDismissalTrace.start(ime);
         if (info == null) { finish(); return; }
         boolean samePackage = info.packageName != null && info.packageName.equals(packageName);
         boolean sameEditor = samePackage && info.fieldId == fieldId;
@@ -35,6 +46,7 @@ public final class KeyboardReplyRetention {
     }
 
     public static void finish() {
+        NativeReplyDismissalTrace.finish();
         ShadeReplyKeyboard.finish();
         if (pinned && !typed) {
             service.clear();
@@ -58,6 +70,7 @@ public final class KeyboardReplyRetention {
     }
 
     public static void selection(InputMethodService ime) {
+        NativeReplyDismissalTrace.selection();
         ShadeReplyKeyboard.selection();
         if (packageName == null || typed) return;
         if (hasText(ime)) {
@@ -68,6 +81,7 @@ public final class KeyboardReplyRetention {
     }
 
     public static boolean keep() {
+        NativeReplyDismissalTrace.hide();
         if (ShadeReplyKeyboard.active()) return ShadeReplyKeyboard.keep();
         InputMethodService ime = service.get();
         if (ime != null) selection(ime);
@@ -92,6 +106,16 @@ public final class KeyboardReplyRetention {
     /** True consumes only conflicting nudge events; normal keyboard behavior is untouched. */
     public static boolean consume(Object target, Intent intent, android.content.Context context) {
         if (ShadeReplyKeyboard.consume(target, intent, context)) return true;
+        if (!intent.getBooleanExtra("REZOSS_QWEN", false)
+                && NativeReplyDismissalTrace.event(intent)) {
+            // Samsung owns native preparation, failures, replacement, exit and send.
+            // Release custom ownership; let its normal handler perform the reset.
+            pinned = false;
+            waiting = false;
+            typed = false;
+            receiver.clear();
+            return false;
+        }
         InputMethodService ime = service.get();
         if (ime == null || packageName == null) return false;
         String action = intent.getAction();

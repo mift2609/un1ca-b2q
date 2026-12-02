@@ -1,34 +1,30 @@
-Subject: [PATCH] Align opt-in native reply waits with bounded V73 generation
+Subject: [PATCH] Allow-native-reply-to-complete-before-release (One UI 9.5, no debug info)
 
-Apply after 0001-0003. The original resolver releases SmartReplyer after ten
-seconds; a real device request completed after twenty seconds and was lost.
-Use 45 seconds for the inner wait and 55 for the notification wrapper while
-the native route is enabled. Keep the stock waits and register counts.
-This extends patch 0002's opt-in outer wait without replacing its original path.
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -3436,7 +3436,14 @@
 
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
-@@ -4896,4 +4896,16 @@
- 
+     if-eqz v2, :cond_1
+
 +    invoke-static {v8}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
-+
 +    move-result v3
-+
 +    if-eqz v3, :rezoss_stock_reply_wait
-+
 +    const-wide/16 v6, 0x2d
-+
 +    goto :rezoss_reply_wait_ready
-+
 +    :rezoss_stock_reply_wait
      const-wide/16 v6, 0xa
- 
 +    :rezoss_reply_wait_ready
+
      sget-object v3, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
---- a/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/NowNudgeConversationActionsHandler.smali
-+++ b/smali_classes15/com/samsung/android/smartsuggestions/service/smartreply/NowNudgeConversationActionsHandler.smali
-@@ -1311,3 +1311,3 @@
- 
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/NowNudgeConversationActionsHandler.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/NowNudgeConversationActionsHandler.smali
+@@ -1313,7 +1313,7 @@
+     invoke-static {v1}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
+     move-result v1
+     if-eqz v1, :rezoss_original_notification_timeout
 -    const-wide/16 v11, 0x1e
 +    const-wide/16 v11, 0x37
- 
+     goto :rezoss_notification_timeout_ready
+     :rezoss_original_notification_timeout
+     const-wide/16 v11, 0x3

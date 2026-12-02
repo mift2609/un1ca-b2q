@@ -1,0 +1,20 @@
+Subject: [PATCH] Complete native notification replies without chat keyboard focus
+
+0003 opts notification requests into generated replies. The 9.5 resolver still
+defers them until KeyboardChecker is true. Callback notification requests must
+complete before their result reaches SystemUI; preserve stock in-app deferral.
+No register or label changes except one new local branch label.
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -8064,2 +8064,10 @@
+ 
++    if-nez v0, :rezoss_notification_reply_ready
++
++    invoke-static {v1, v5}, Lio/mesalabs/rezoss/ai/NativeReplyBridge;->shouldGenerateNow(Landroid/content/Context;Ljava/lang/Object;)Z
++
++    move-result v0
++
++    :rezoss_notification_reply_ready
++
+     if-nez v0, :cond_6d3

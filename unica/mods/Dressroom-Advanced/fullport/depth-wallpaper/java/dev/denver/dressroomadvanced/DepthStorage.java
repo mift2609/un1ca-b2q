@@ -68,7 +68,8 @@ final class DepthStorage {
             String key = value.getString(field + "Ref");
             if (key == null) continue;
             String caller = context.getOpPackageName();
-            if (field.equals(DepthMetadata.SOURCE)
+            if ((field.equals(DepthMetadata.SOURCE) || field.equals("liveDepth")
+                    || field.equals("livePlate"))
                     && (caller.equals("com.android.systemui")
                             || caller.equals("com.samsung.android.app.aodservice"))) continue;
             byte[] bytes = cache.get(key);

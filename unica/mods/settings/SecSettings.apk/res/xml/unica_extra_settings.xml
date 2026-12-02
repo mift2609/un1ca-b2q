@@ -1,20 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto" android:title="@string/unica_extra_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_extra_settings">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto" android:title="@string/unica_dash_advanced_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_extra_settings">
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/unica_dashboard_restart" android:selectable="false" android:key="unica_dashboard_restart_advanced" settings:controller="io.mesalabs.unica.dashboard.RestartBannerController" />
+    <SecPreferenceCategory android:key="unica_dash_adv_installs" android:title="@string/unica_dash_cat_installs" />
     <SecSwitchPreference android:title="@string/unica_allow_downgrade_title" android:key="unica_allow_downgrade" settings:controller="io.mesalabs.unica.settings.pm.AppDowngradePreferenceController" />
     <SecSwitchPreference android:title="@string/unica_allow_sdkbypass_title" android:key="unica_allow_sdkbypass" settings:controller="io.mesalabs.unica.settings.pm.AppTargetSDKBypassPreferenceController" />
-    <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />
-    <SecSwitchPreference android:icon="@drawable/ic_unica_design_skull" android:title="@string/unica_design_signature_verification_title" android:key="unica_disable_signature_verification" settings:controller="io.mesalabs.unica.settings.pm.SignatureVerificationPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <com.android.settingslib.widget.LayoutPreference android:layout="@layout/unica_m3_care" android:selectable="false" android:key="unica_dash_adv_care" />
+    <SecSwitchPreference android:title="@string/unica_design_signature_verification_title" android:key="unica_disable_signature_verification" settings:controller="io.mesalabs.unica.settings.pm.SignatureVerificationPreferenceController" />
+    <SeslPreferenceCaption android:title="@string/unica_dash_sigver_caption" android:key="unica_sigver_caption" />
+    <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />
+    <SecPreferenceCategory android:key="unica_dash_adv_screen" android:title="@string/unica_dash_cat_screen" />
     <SecSwitchPreference android:title="@string/unica_secure_ss_title" android:key="unica_secure_ss" settings:controller="io.mesalabs.unica.settings.wm.SecureScreenshotPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_ss_detection_title" android:key="unica_ss_detection" settings:controller="io.mesalabs.unica.settings.wm.CaptureDetectionPreferenceController" />
-    <SecSwitchPreference android:icon="@drawable/ic_settings_gps" android:title="@string/unica_mock_location_title" android:key="unica_mock_location" android:summary="@string/unica_mock_location_summary" settings:controller="io.mesalabs.unica.settings.extra.MockLocationPreferenceController" />
-    <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecSwitchPreference android:title="@string/unica_now_nudge_experimental_title" android:key="unica_now_nudge_experimental" android:summary="@string/unica_now_nudge_experimental_summary" settings:controller="io.mesalabs.unica.settings.extra.NowNudgeExperimentalPreferenceController" />
-    <Preference android:icon="@drawable/ic_unica_design_robot" android:title="@string/unica_l10n_28" android:key="unica_ai_backend" android:summary="@string/unica_l10n_29">
+    <SecSwitchPreference android:title="@string/unica_mock_location_title" android:key="unica_mock_location" settings:controller="io.mesalabs.unica.settings.extra.MockLocationPreferenceController" />
+    <SeslPreferenceCaption android:title="@string/unica_mock_location_summary" android:key="unica_mock_location_caption" />
+    <SecPreferenceCategory android:key="unica_dash_adv_ai" android:title="@string/unica_dash_cat_ai" />
+    <SecSwitchPreference android:title="@string/unica_now_nudge_experimental_title" android:key="unica_now_nudge_experimental" settings:controller="io.mesalabs.unica.settings.extra.NowNudgeExperimentalPreferenceController" />
+    <SeslPreferenceCaption android:title="@string/unica_now_nudge_experimental_summary" android:key="unica_now_nudge_caption" />
+    <Preference android:title="@string/unica_dash_ai_backend_title" android:key="unica_ai_backend" android:summary="@string/unica_dash_ai_backend_summary">
         <intent android:action="android.intent.action.MAIN" android:targetPackage="io.mesalabs.rezoss.qwen" android:targetClass="io.mesalabs.rezoss.qwen.SettingsActivity" />
     </Preference>
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecSwitchPreference android:icon="@drawable/ic_settings_touchpad_mouse" android:title="@string/unica_galaxy_store_spoof_title" android:key="unica_galaxy_store_spoof" settings:controller="io.mesalabs.unica.settings.extra.GalaxyStoreSpoofPreferenceController" />
-    <Preference android:icon="@drawable/ic_settings_aod" android:title="@string/unica_scpm_allowlist_title" android:key="unica_scpm_allowlist" android:summary="@string/unica_scpm_allowlist_summary" android:fragment="io.mesalabs.unica.settings.extra.ScpmAllowlistFragment" />
+    <Preference android:title="@string/unica_scpm_allowlist_title" android:key="unica_scpm_allowlist" android:summary="@string/unica_scpm_allowlist_summary" android:fragment="io.mesalabs.unica.settings.extra.ScpmAllowlistFragment" />
 </PreferenceScreen>

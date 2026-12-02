@@ -1,0 +1,54 @@
+--- a/smali/com/samsung/android/gallery/support/library/v12/remster/SemRemasterManagerCompat.smali
++++ b/smali/com/samsung/android/gallery/support/library/v12/remster/SemRemasterManagerCompat.smali
+@@ -46,6 +46,10 @@
+ .method public detectImage(Landroid/net/Uri;Ljava/lang/String;JLjava/lang/String;)Z
+     .locals 0
+ 
++    invoke-static {p2, p5}, Lcom/rezoss/zoomspoof/ZoomExifSpoof;->forDetect(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object p2
++
+     iget-object p3, p0, Lcom/samsung/android/gallery/support/library/v12/remster/SemRemasterManagerCompat;->mPhotoRemasterManager:Lcom/samsung/android/media/photoremaster/SemPhotoRemasterManager;
+ 
+     const/16 p4, 0x3e9
+@@ -144,7 +148,17 @@
+ .end method
+ 
+ .method public getParameter(I)Ljava/lang/String;
+-    .locals 0
++    .locals 1
++
++    invoke-static {p1}, Lcom/rezoss/zoomspoof/ZoomExifSpoof;->overrideParam(I)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_zoom_override
++
++    return-object v0
++
++    :cond_zoom_override
+ 
+     iget-object p0, p0, Lcom/samsung/android/gallery/support/library/v12/remster/SemRemasterManagerCompat;->mPhotoRemasterManager:Lcom/samsung/android/media/photoremaster/SemPhotoRemasterManager;
+ 
+@@ -221,6 +235,10 @@
+ .method public processImage(Landroid/net/Uri;Ljava/lang/String;JIJ)Z
+     .locals 2
+ 
++    invoke-static {p2, p6, p7}, Lcom/rezoss/zoomspoof/ZoomExifSpoof;->forProcess(Ljava/lang/String;J)Ljava/lang/String;
++
++    move-result-object p2
++
+     iget-object v0, p0, Lcom/samsung/android/gallery/support/library/v12/remster/SemRemasterManagerCompat;->mPhotoRemasterManager:Lcom/samsung/android/media/photoremaster/SemPhotoRemasterManager;
+ 
+     const/16 v1, 0x3e9
+@@ -272,6 +290,10 @@
+ 
+     move-result p0
+ 
++    invoke-static {p0, p6, p7}, Lcom/rezoss/zoomspoof/ZoomExifSpoof;->afterProcess(ZJ)Z
++
++    move-result p0
++
+     return p0
+ .end method
+ 

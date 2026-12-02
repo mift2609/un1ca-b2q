@@ -30,9 +30,7 @@ public final class QwenService extends Service {
         super.onCreate();
         endpoint = new Messenger(new Handler(Looper.getMainLooper()) {
             @Override public void handleMessage(Message request) {
-                if (request.replyTo == null || checkPermission(
-                        "io.mesalabs.unica.permission.LOCAL_SUMMARY", -1, request.sendingUid)
-                        != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+                if (request.replyTo == null || !isAllowedCaller(request.sendingUid)) return;
                 Messenger callback = request.replyTo;
                 IBinder binder = callback.getBinder();
                 if (request.what == 2) {
@@ -91,6 +89,37 @@ public final class QwenService extends Service {
             }
         });
     }
+    private static final String PERMISSION = "io.mesalabs.unica.permission.LOCAL_SUMMARY";
+    private static final String SMART_SUGGESTIONS = "com.samsung.android.smartsuggestions";
+    private static final int PER_USER_RANGE = 100000;
+    // SmartSuggestions runs ContentCapture/TextClassifier in its privateComputeCore
+    // ":pcc" process under a sandbox uid (appId + 20000) that holds no grants itself.
+    private static final int PCC_APP_ID_OFFSET = 20000;
+    private static final int PCC_FIRST_APP_ID = 30000;
+    private static final int PCC_LAST_APP_ID = 39999;
+
+    private boolean holdsPermission(int uid) {
+        return checkPermission(PERMISSION, -1, uid)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    private boolean isAllowedCaller(int uid) {
+        if (holdsPermission(uid)) return true;
+        int appId = uid % PER_USER_RANGE;
+        if (appId < PCC_FIRST_APP_ID || appId > PCC_LAST_APP_ID) return false;
+        // Map the sandbox uid back to its owner and require that owner to be
+        // SmartSuggestions holding the signature permission. Never hardcode the
+        // uid: it is assigned at install time and differs between devices.
+        int ownerUid = uid - PCC_APP_ID_OFFSET;
+        String[] owners = getPackageManager().getPackagesForUid(ownerUid);
+        if (owners == null || !java.util.Arrays.asList(owners).contains(SMART_SUGGESTIONS)
+                || !holdsPermission(ownerUid)) {
+            Log.w("RezossAI", "reply status=caller_rejected");
+            return false;
+        }
+        return true;
+    }
+
     private void cancel(Job job) {
         job.cancelled = true;
         if (!job.started) {

@@ -1,0 +1,5 @@
+id=wifi-mosey
+name=Experimental Wi-Fi and Mosey
+version=1
+author=rezoss_reza
+description=Kernel-matched Wi-Fi and Mosey integration for dm3q

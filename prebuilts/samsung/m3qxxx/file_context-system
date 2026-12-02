@@ -319,8 +319,6 @@
 /system/priv-app/MediaSearch/MediaSearch\.apk u:object_r:system_file:s0
 /system/priv-app/Moments u:object_r:system_file:s0
 /system/priv-app/Moments/Moments\.apk u:object_r:system_file:s0
-/system/priv-app/PrivacyDashboard u:object_r:system_file:s0
-/system/priv-app/PrivacyDashboard/PrivacyDashboard\.apk u:object_r:system_file:s0
 /system/priv-app/SemanticSearchCore u:object_r:system_file:s0
 /system/priv-app/SemanticSearchCore/SemanticSearchCore\.apk u:object_r:system_file:s0
 /system/priv-app/wallpaper-res u:object_r:system_file:s0

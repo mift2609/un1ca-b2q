@@ -8,6 +8,7 @@ ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
 TOOLS=$SDK/build-tools/37.0.0
 WORK=$(mktemp -d /tmp/nudge-client-helper.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 [[ ! -e "$DECODED/smali_classes17" ]] || { echo 'Unexpected classes17; inspect DEX overlap' >&2; exit 1; }
 mkdir -p "$WORK/classes" "$WORK/dex"
 mapfile -t SOURCES < <(find "$ROOT/client-java" -name '*.java' ! -name 'ContextActionParser.java' -type f | sort)

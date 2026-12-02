@@ -1,0 +1,158 @@
+Subject: [PATCH] Distinguish repeated WhatsApp bubbles and refresh accepted context
+
+After cumulative native patches. Preserve Samsung new-message geometry and gates.
+WhatsApp only; missing identity falls back to original key.
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler.smali
+@@ -1071,8 +1071,36 @@
+
+     move-result v0
+
++    if-nez v0, :rezoss_include_bubble_identity
++
++    invoke-virtual {p1}, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ConversationMessage;->getPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "com.whatsapp"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :rezoss_check_bubble_identity
++
++    const-string v1, "com.whatsapp.w4b"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
+     if-eqz v0, :cond_0
+
++    :rezoss_check_bubble_identity
++    invoke-virtual {p1}, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ConversationMessage;->getAutofillId()Landroid/view/autofill/AutofillId;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    :rezoss_include_bubble_identity
+     invoke-virtual {p1}, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/ConversationMessage;->getAutofillId()Landroid/view/autofill/AutofillId;
+
+     move-result-object p1
+@@ -1160,6 +1188,33 @@
+
+     if-eqz p0, :cond_1
+
++    sget-object p0, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->currentSessionId:Landroid/view/contentcapture/ContentCaptureSessionId;
++
++    invoke-static {p0, p3}, Lkotlin/jvm/internal/h;->l(Ljava/lang/Object;Ljava/lang/Object;)Z
++
++    move-result p0
++
++    if-eqz p0, :rezoss_refresh_finished
++
++    sget-object p0, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->componentNameMap:Ljava/util/HashMap;
++
++    invoke-virtual {p0, p3}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Landroid/content/ComponentName;
++
++    if-eqz p0, :rezoss_refresh_finished
++
++    invoke-virtual {p0}, Landroid/content/ComponentName;->getPackageName()Ljava/lang/String;
++
++    move-result-object v0
++
++    sget-object p0, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->INSTANCE:Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;
++
++    invoke-virtual {p0, p1, p3, v0}, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->refreshForNewMessages(Landroid/content/Context;Landroid/view/contentcapture/ContentCaptureSessionId;Ljava/lang/String;)V
++
++    :rezoss_refresh_finished
+     sget-object p0, Lcom/samsung/android/smartsuggestions/service/deepscreencapture/screenunderstanding/SmartReplyHandler;->replySentMap:Ljava/util/HashMap;
+
+     sget-object p1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -9229,3 +9229,77 @@
+
+     return-void
+ .end method
++
++.method public final refreshForNewMessages(Landroid/content/Context;Landroid/view/contentcapture/ContentCaptureSessionId;Ljava/lang/String;)V
++    .locals 2
++
++    const-string v0, "com.whatsapp"
++
++    invoke-virtual {v0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :rezoss_refresh_whatsapp
++
++    const-string v0, "com.whatsapp.w4b"
++
++    invoke-virtual {v0, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :rezoss_refresh_done
++
++    :rezoss_refresh_whatsapp
++    sget-object v0, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->jobMap:Ljava/util/Map;
++
++    invoke-interface {v0, p2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lkotlinx/coroutines/Job;
++
++    if-eqz v0, :rezoss_refresh_reset
++
++    const/4 v1, 0x0
++
++    invoke-interface {v0, v1}, Lkotlinx/coroutines/Job;->cancel(Ljava/util/concurrent/CancellationException;)V
++
++    :rezoss_refresh_reset
++    const/4 v0, 0x0
++
++    const-string p2, "SmartReplyResolver[reply]"
++
++    monitor-enter p2
++
++    :try_start_0
++    sput-object v0, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->nowNudgeCache:Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver$NowNudgeCache;
++
++    sput-object v0, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->suggestedRepliesCache:Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver$SuggestedRepliesCache;
++
++    sget-object v0, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->keyboardNudgeHistoryKeys:Ljava/util/List;
++
++    invoke-interface {v0}, Ljava/util/List;->clear()V
++    :try_end_0
++    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++
++    monitor-exit p2
++
++    invoke-virtual {p0, p1, p3}, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->sendExitAction$service_layer_globalRelease(Landroid/content/Context;Ljava/lang/String;)V
++
++    const-string v0, "RezossMessageRefresh"
++
++    const-string v1, "accepted_new_context old_job_cancelled native_reset"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    :rezoss_refresh_done
++    return-void
++
++    :catchall_0
++    move-exception p0
++
++    monitor-exit p2
++
++    throw p0
++
++.end method

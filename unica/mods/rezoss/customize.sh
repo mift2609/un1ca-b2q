@@ -44,6 +44,9 @@ fi
 # =============================================================================
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$MODPATH" "system_ext" "." 0 0 755 "u:object_r:system_file:s0"
+# Override the legacy China overlay with the global One UI 9.5 donor.
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/priv-app/SamsungSmartSuggestions" 0 0 755 "u:object_r:system_file:s0"
 source "$MODPATH/memory/integrate.sh" || return 1
 LOG "- Adding mountless AOSP zip boot animation support"
 ADD_TO_WORK_DIR "$MODPATH/bootanimation_zip" "system" \
@@ -76,16 +79,16 @@ REZOSS_SMARTSUGGESTIONS_TMP="$TMP_DIR/rezoss_smartsuggestions_dev_mode"
 REZOSS_SMARTSUGGESTIONS_CERT_PREFIX="aosp"
 $ROM_IS_OFFICIAL && REZOSS_SMARTSUGGESTIONS_CERT_PREFIX="unica"
 EVAL "rm -rf \"$REZOSS_SMARTSUGGESTIONS_TMP\" && mkdir -p \"$REZOSS_SMARTSUGGESTIONS_TMP\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes11.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes11.dex\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes13.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes13.dex\""
-EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes14.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes14.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes12.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes12.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes3.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes3.dex\""
 EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes15.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
+EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" classes16.dex > \"$REZOSS_SMARTSUGGESTIONS_TMP/classes16.dex\""
 EVAL "unzip -q -p \"$REZOSS_SMARTSUGGESTIONS_APK\" AndroidManifest.xml > \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes14.dex\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
-EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes11.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes13.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_contents_visibility_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_now_nudge_dex.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes16.dex\""
+EVAL "python3 \"$MODPATH/smartsuggestions/patch_smartsuggestions_dev_mode.py\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes12.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes3.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/classes15.dex\" \"$REZOSS_SMARTSUGGESTIONS_TMP/AndroidManifest.xml\""
 EVAL "cp -a \"$REZOSS_SMARTSUGGESTIONS_APK\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.apk\""
-EVAL "cd \"$REZOSS_SMARTSUGGESTIONS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes11.dex classes13.dex classes14.dex classes15.dex AndroidManifest.xml"
+EVAL "cd \"$REZOSS_SMARTSUGGESTIONS_TMP\" && zip -q -0 \"SamsungSmartSuggestions.apk\" classes12.dex classes3.dex classes15.dex classes16.dex AndroidManifest.xml"
 EVAL "signapk \"$SRC_DIR/security/${REZOSS_SMARTSUGGESTIONS_CERT_PREFIX}_platform.x509.pem\" \"$SRC_DIR/security/${REZOSS_SMARTSUGGESTIONS_CERT_PREFIX}_platform.pk8\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.apk\" \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.signed.apk\""
 EVAL "mv -f \"$REZOSS_SMARTSUGGESTIONS_TMP/SamsungSmartSuggestions.signed.apk\" \"$REZOSS_SMARTSUGGESTIONS_APK\""
 SET_METADATA "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" 0 0 644 "u:object_r:system_file:s0"
@@ -100,21 +103,19 @@ if ! grep -q 'android:extractNativeLibs="true"' "$REZOSS_SMARTSUGGESTIONS_DECODE
     return 1
 fi
 unset REZOSS_SMARTSUGGESTIONS_DECODED
-LOG "- Applying SmartSuggestions China compatibility patch"
+# The China custom-card schema patches 0010-0013 and 0025 are retired for
+# the global 9.5 donor. Do not apply them to its new category/skill schema.
+LOG "- Applying SmartSuggestions global One UI 9.5 compatibility patches"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0010-China-SmartSuggestions-compatibility.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0011-Enable-Netflix-custom-card-helpers-and-forced-skills.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0012-Bind-event-travel-custom-card-sources.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0013-Allow-calendar-travel-custom-card-prompts.patch"
-APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0025-Remove-Custom-Card-category-limit.patch"
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0009-Fix-Notification-Summary-settings-action.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0014-Allow-Now-Brief-recall-calendar-reminder-fallback.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0015-Force-Now-Brief-non-empty-fallback.patch"
+# 0015 makes MORNING the default brief type; do not let a screen-off ranking
+# pass at the 06:00 policy reset consume the once-per-day morning Now Bar slot.
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0031-Defer-morning-Now-Brief-until-screen-is-interactive.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0016-Allow-more-Now-Nudge-messenger-packages.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
@@ -134,6 +135,21 @@ if [[ "$UNICA_ENABLE_NATIVE_NOW_NUDGE" == "true" ]]; then
     for REZOSS_NUDGE_PATCH in "$MODPATH/aioskernel/native-now-nudge/"000[123456789]-*.patch; do
         APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" "$REZOSS_NUDGE_PATCH"
     done
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0010-Use-verified-legacy-SamsungAiCore-transport.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0012-Restore-legacy-PCC-keyboard-visibility.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0013-Restore-signed-PCC-action-URIs.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0014-Generate-notification-replies-before-shade-focus.patch"
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0015-Recheck-ambiguous-short-reply-language.patch"
+    # Distinguish repeated WhatsApp bubbles and reset chips for accepted new context.
+    APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+        "$MODPATH/aioskernel/native-now-nudge/0016-Recognize-WhatsApp-bubble-identity-and-reset-stale-context.patch"
+    # Primitive PCC chip transport is unverified; retain the stock ArrayList format.
+    # Sender 0011 and HoneyBoard receiver 0006 are retained as .patch.disabled.
     EVAL "bash \"$MODPATH/aioskernel/native-now-nudge/build_client_helper.sh\" \"$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk\"" || return 1
     # Paradigm applied its incompatible native-model bypass before this mod.
     # Supply recall-specific inference while keeping Samsung's parser/validators.
@@ -158,34 +174,42 @@ fi
 #     'getSUPPORT_AI_SUGGESTION_EDITABLE_CARD_CHN()Z' \
 #     'true' \
 #     > /dev/null
+LOG "- Enabling native News and Spotify custom card providers on the 20263 base"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0030-Enable-native-News-and-Spotify-custom-card-subjects.patch"
+LOG "- Removing local SmartSuggestions custom card quotas"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0028-Remove-local-custom-card-count-and-daily-generation-limits.patch"
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0029-Backport-private-interface-database-helper-calls.patch"
 LOG "- Patching SmartSuggestions Now Nudge experimental runtime gates"
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isAvailableAccount(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isOnNowNudgesInApp(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/screenintelligence/setting/NowNudgesSettingHelper.smali" "return" \
     'isNowNudgesSwitchOn(Landroid/content/Context;)Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
     'checkAutofillSupported()Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/autofill/AutofillNudgeProvider.smali" "return" \
     'checkKeyboardLocale()Z' \
     'true' \
     > /dev/null
 SMALI_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
-    "smali_classes15/com/samsung/android/smartsuggestions/service/policy/AutofillPolicyManager.smali" "return" \
+    "smali_classes3/com/samsung/android/smartsuggestions/service/policy/AutofillPolicyManager.smali" "return" \
     'isNudgeAllowed(Landroid/content/ComponentName;)Z' \
     'true' \
     > /dev/null
@@ -508,29 +532,21 @@ _REZOSS_ENSURE_BOOTANIMATION_SELINUX()
 
 _REZOSS_ENSURE_BOOTANIMATION_SELINUX
 
-# =============================================================================
-# S26U One UI 9 Quick Share Apple Devices Extension
-# =============================================================================
-REZOSS_ENABLE_MOSEY_APPLE_SHARING="${REZOSS_ENABLE_MOSEY_APPLE_SHARING:-true}"
-if [[ "$REZOSS_ENABLE_MOSEY_APPLE_SHARING" == "true" ]]; then
-    LOG "- Adding S26U One UI 9 Mosey system_ext service"
-    # S23U One UI 9 already provides mosey_app/server policy and file contexts.
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "priv-app/MoseyApp" 0 0 755 "u:object_r:system_file:s0"
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "bin/mosey_server" 0 1000 755 "u:object_r:mosey_server_exec:s0"
-    ADD_TO_WORK_DIR "m3qxxx" "system_ext" "lib64/libmosey_daemon_ffi.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    for f in "init/mosey.rc" "vintf/manifest/manifest_mosey.xml" \
-        "default-permissions/default-permissions-com.google.android.mosey.xml" \
-        "permissions/privapp-permissions-com.google.android.mosey.xml" \
-        "sysconfig/preinstalled-packages-com.google.android.mosey.xml"; do
-        ADD_TO_WORK_DIR "m3qxxx" "system_ext" "etc/$f" 0 0 644 "u:object_r:system_file:s0"
-    done
+# PCC creates translation floating windows through HWUI. Samsung libhwui looks
+# up CFMS during CanvasContext creation; a denied lookup stalls the UI thread.
+if $TARGET_OS_BUILD_SYSTEM_EXT_PARTITION; then
+    REZOSS_PCC_CIL="$WORK_DIR/system_ext/etc/selinux/system_ext_sepolicy.cil"
 else
-    LOG "- Skipping Mosey Quick Share extension; REZOSS_ENABLE_MOSEY_APPLE_SHARING=false"
-    DELETE_FROM_WORK_DIR "system" "system/etc/default-permissions/default-permissions-com.google.android.mosey.xml"
-    DELETE_FROM_WORK_DIR "system" "system/etc/init/rezoss_mosey_permissions.rc"
-    DELETE_FROM_WORK_DIR "system" "system/etc/unica/rezoss_mosey_permissions.sh"
-    DELETE_FROM_WORK_DIR "system_ext" "priv-app/MoseyApp"
+    REZOSS_PCC_CIL="$WORK_DIR/system/system/system_ext/etc/selinux/system_ext_sepolicy.cil"
 fi
+if [[ -f "$REZOSS_PCC_CIL" ]]; then
+    _REZOSS_APPEND_UNIQUE_LINE "$REZOSS_PCC_CIL" \
+        "(allow pcc_component CustomFrequencyManager_service (service_manager (find)))"
+else
+    LOGE "Missing system_ext SELinux policy for PCC CFMS lookup"
+    return 1
+fi
+unset REZOSS_PCC_CIL
 
 # =============================================================================
 # S26U Prebuilts - Gallery LOG / Camera LOG-LUT / Privacy Display
@@ -981,6 +997,7 @@ DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.app.aodservi
 # The Galaxy Store APK may change obfuscated class names. Preserve any cached
 # decode (including partial failed applies) and decode the downloaded APK fresh.
 REZOSS_AOD_TEMP="$(mktemp -d /tmp/unica-aod.XXXXXX)" || return 1
+REGISTER_TMP_CLEANUP "$REZOSS_AOD_TEMP"
 REZOSS_AOD_DECODE="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"
 REZOSS_AOD_PATCH_DIR="$REZOSS_AOD_TEMP/patches"
 if [[ -d "$REZOSS_AOD_DECODE" ]]; then
@@ -1144,6 +1161,12 @@ if [ -n "$REZOSS_PRODUCT_RRO" ]; then
         org.telegram.messenger \
         org.telegram.messenger.web
 
+    # The 9.5 PCC services require the static vendor-intelligence role. Use the
+    # framework default-holder resource, preserving the sandbox package checks.
+    LOG "- Registering SmartSuggestions as default vendor intelligence"
+    APPLY_PATCH "product" "$REZOSS_PRODUCT_RRO" \
+        "$MODPATH/rro/framework-res__dm1qksx__auto_generated_rro_product.apk/0003-Register-SmartSuggestions-vendor-intelligence-role.patch"
+
     unset REZOSS_RRO_ARRAYS
 else
     LOGW "No auto-generated framework-res product overlay found; skipping overlay arrays"
@@ -1200,6 +1223,7 @@ DELETE_FROM_WORK_DIR "system" "system/bin/unica-summary-llama"
 DELETE_FROM_WORK_DIR "system" "system/bin/unica-summary-llama-server"
 DELETE_FROM_WORK_DIR "system" "system/etc/unica/local-summary/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 ADD_TO_WORK_DIR "$MODPATH" "system" "system/etc/sysconfig/rezoss-ai-associations.xml" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$MODPATH" "system" "system/etc/default-permissions/default-permissions-rezoss-video.xml" 0 0 644 "u:object_r:system_file:s0"
 LOG "- Native local backend ($TARGET_CODENAME): $UNICA_LOCAL_LLM_BACKEND; separate model and optional APIs in UN1CA Extra Settings > AI backend settings"
 LOCAL_SUMMARY_ALLOWLIST="$WORK_DIR/system/system/etc/sysconfig/allowed-system-preload-apps.xml"
 if ! grep -q -F 'package="io.mesalabs.unica.localsummary"' "$LOCAL_SUMMARY_ALLOWLIST"; then
@@ -1216,17 +1240,19 @@ unset LOCAL_SUMMARY_ALLOWLIST
 unset LOCAL_SUMMARY_SERVICE_APK LOCAL_SUMMARY_SERVICE_DIR
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/app/SketchBook/SketchBook.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG "- Overlay S26U Notification highlights AI APKs"
-LOG "- Adding S26U One UI 9 Samsung Intelligence Voice Service"
+LOG "- Adding S26U One UI 9.5 Samsung Intelligence Voice Service"
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" 0 0 644 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/priv-app/SamsungIntelliVoiceServices" 0 0 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "m3qxxx" "system" \
+    "system/etc/permissions/privapp-permissions-com.samsung.android.intellivoiceservice.xml" 0 0 644 "u:object_r:system_file:s0"
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungAiCore"
 if [[ "${UNICA_ENABLE_SAMSUNG_AICORE:-true}" == "true" ]]; then
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" 0 0 644 "u:object_r:system_file:s0"
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.aicore.xml" 0 0 644 "u:object_r:system_file:s0"
-    LOG "- Disabling SamsungAiCore neural-wallpaper pipeline"
+    LOG "- Applying tested SamsungAiCore One UI 9.5 PCC and wallpaper compatibility"
     APPLY_PATCH "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" \
-        "$MODPATH/aicore/SamsungAiCore.apk/0003-Disable-crashing-wallpaper-pipeline.patch"
+        "$MODPATH/aicore/SamsungAiCore95.apk/0001-Preserve-protected-PCC-binding-and-disabled-wallpaper.patch"
     LOG "- Patch SamsungAiCore Vision Model device mapping (dm1q/dm2q/dm3q/b5q/q5q -> m3q)"
     APPLY_PATCH "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" \
         "$MODPATH/aicore/SamsungAiCore.apk/0001-Map-dm-series-to-m3q-for-vision-model.patch"
@@ -1298,21 +1324,19 @@ unset NMT_LANG S26U_NMT_TARGET_PRELOAD
 # DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.aicore")" \
     # "$WORK_DIR/system/system/priv-app/SamsungAiCore/SamsungAiCore.apk"
 
+# Keep the SCS request model mapping scoped to its two 9.5 interceptors.
+LOG "- Patch SamsungIntelliVoiceServices SCS device-model headers to SM-S948B"
+APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
+    "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0001-Use-S26U-device-model-for-SCS-requests.patch"
+
+# PCC callers still require the existing signature/privileged bind permission.
+if [[ "$UNICA_ENABLE_NATIVE_NOW_NUDGE" == "true" ]]; then
+    APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
+        "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0002-Allow-protected-SmartReply-binding-in-PCC.patch"
+fi
+
 UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT="${UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT:-false}"
 if [[ "$UNICA_ENABLE_UNSAFE_S26U_QNN_EXPERIMENT" == "true" && "${UNICA_ENABLE_SAMSUNG_AICORE:-true}" == "true" && "${UNICA_ENABLE_AIOSKERNELSERVICE:-false}" == "true" ]]; then
-REZOSS_SIVS_MODEL_PATCHED_FILE="$APKTOOL_DIR/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk/smali/com/samsung/android/intellivoiceservice/common/connection/server/LlmClientInterceptor.smali"
-REZOSS_SIVS_MODEL_PATCH_MARKER="$APKTOOL_DIR/system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk/.rezoss_s26u_device_model_patch_applied"
-if [ -f "$REZOSS_SIVS_MODEL_PATCHED_FILE" ] && grep -qF 'const-string v4, "SM-S948B"' "$REZOSS_SIVS_MODEL_PATCHED_FILE"; then
-    touch "$REZOSS_SIVS_MODEL_PATCH_MARKER"
-fi
-if [ ! -f "$REZOSS_SIVS_MODEL_PATCH_MARKER" ]; then
-    LOG "- Patch SamsungIntelliVoiceServices SCS device-model header to SM-S948B"
-    APPLY_PATCH "system" "system/priv-app/SamsungIntelliVoiceServices/SamsungIntelliVoiceServices.apk" \
-        "$MODPATH/sivs/SamsungIntelliVoiceServices.apk/0001-Use-S26U-device-model-for-SCS-requests.patch"
-    touch "$REZOSS_SIVS_MODEL_PATCH_MARKER"
-fi
-unset REZOSS_SIVS_MODEL_PATCHED_FILE REZOSS_SIVS_MODEL_PATCH_MARKER
-
 
 LOG "- Experimentally patch SamsungAiCore SM8550/V73 QNN profile"
 APPLY_PATCH "system" "system/priv-app/SamsungAiCore/SamsungAiCore.apk" \
@@ -1512,3 +1536,169 @@ fi
 unset REZOSS_SM8550_TARGET
 
 LOG_STEP_OUT
+
+# =============================================================================
+# Kernel fallback helpers
+# =============================================================================
+REZOSS_ARCHIVED_KERNEL_DIR="$SRC_DIR/out/archived/kernel"
+
+_REZOSS_ARCHIVE_KERNEL_IMAGE()
+{
+  local IMAGE_NAME="$1"
+  local SOURCE_IMAGE="$WORK_DIR/kernel/$IMAGE_NAME"
+  local ARCHIVED_IMAGE="$REZOSS_ARCHIVED_KERNEL_DIR/$IMAGE_NAME"
+
+  if [ ! -f "$SOURCE_IMAGE" ]; then
+    LOGE "Kernel image not found: ${SOURCE_IMAGE//$SRC_DIR\//}"
+    return 1
+  fi
+
+  mkdir -p "$REZOSS_ARCHIVED_KERNEL_DIR" || return 1
+  LOG "- Archiving $IMAGE_NAME to ${ARCHIVED_IMAGE//$SRC_DIR\//}"
+  cp -f "$SOURCE_IMAGE" "$ARCHIVED_IMAGE" || return 1
+}
+
+_REZOSS_ARCHIVE_KERNEL()
+{
+  _REZOSS_ARCHIVE_KERNEL_IMAGE "boot.img" || return 1
+  _REZOSS_ARCHIVE_KERNEL_IMAGE "init_boot.img" || return 1
+}
+
+_REZOSS_RESTORE_ARCHIVED_KERNEL_IMAGE()
+{
+  local IMAGE_NAME="$1"
+  local ARCHIVED_IMAGE="$REZOSS_ARCHIVED_KERNEL_DIR/$IMAGE_NAME"
+  local TARGET_IMAGE="$WORK_DIR/kernel/$IMAGE_NAME"
+
+  if [ ! -f "$ARCHIVED_IMAGE" ]; then
+    ABORT "Archived kernel image not found: ${ARCHIVED_IMAGE//$SRC_DIR\//}"
+    return 1
+  fi
+
+  LOG "- Restoring $IMAGE_NAME from ${ARCHIVED_IMAGE//$SRC_DIR\//}"
+  cp -f "$ARCHIVED_IMAGE" "$TARGET_IMAGE" \
+    || {
+      ABORT "Failed to restore $IMAGE_NAME from archived kernel"
+      return 1
+    }
+}
+
+_REZOSS_RESTORE_ARCHIVED_KERNEL()
+{
+  local RESTORE_BOOT="$1"
+  local RESTORE_INIT_BOOT="$2"
+
+  if [ "$RESTORE_BOOT" = "true" ]; then
+    _REZOSS_RESTORE_ARCHIVED_KERNEL_IMAGE "boot.img" || return 1
+  fi
+  if [ "$RESTORE_INIT_BOOT" = "true" ]; then
+    _REZOSS_RESTORE_ARCHIVED_KERNEL_IMAGE "init_boot.img" || return 1
+  fi
+}
+
+# Local bundles are durable inputs; all image work stays in a unique /tmp directory.
+_REZOSS_KERNEL_FROM_CACHE()
+(
+  local CACHE_DIR="$MODPATH/ksu-next"
+  local TMP_DIR KERNEL_VERSION KERNEL_ZIP
+  local -a KERNEL_ZIPS
+  local KSU_KSUD KSU_MODULE
+  python3 "$CACHE_DIR/update.py" "$CACHE_DIR" || {
+    LOGE "Invalid KernelSU-Next cache/version configuration"
+    return 1
+  }
+  KERNEL_VERSION="$(sed -n 's/^kernel=//p' "$CACHE_DIR/version" | tr -d '\r')"
+  KERNEL_VERSION="${KERNEL_VERSION#5.15.}"
+  if [[ ! "$KERNEL_VERSION" =~ ^[0-9]+$ ]]; then
+    LOGE "Invalid cached kernel version: $KERNEL_VERSION"
+    return 1
+  fi
+  local KERNEL_ASSET
+  KERNEL_ASSET="$(sed -n 's/^kernel_asset=//p' "$CACHE_DIR/version" | tr -d '\r')"
+  if [[ -n "$KERNEL_ASSET" ]]; then
+    [[ "$KERNEL_ASSET" == "${KERNEL_ASSET##*/}" && "$KERNEL_ASSET" == common-5.15."$KERNEL_VERSION"-*.zip && -f "$CACHE_DIR/$KERNEL_ASSET" ]] || { LOGE "Invalid selected kernel asset"; return 1; }
+    KERNEL_ZIPS=("$CACHE_DIR/$KERNEL_ASSET")
+  else
+    mapfile -t KERNEL_ZIPS < <(find "$CACHE_DIR" -maxdepth 1 -type f -name "common-5.15.${KERNEL_VERSION}-*.zip" | sort)
+  fi
+  if [ "${#KERNEL_ZIPS[@]}" -ne 1 ]; then
+    LOGE "Expected exactly one cached kernel ZIP for 5.15.$KERNEL_VERSION"
+    return 1
+  fi
+  KERNEL_ZIP="${KERNEL_ZIPS[0]}"
+  if [ "$(uname -m)" != "x86_64" ]; then
+    LOGE "The cached ksud and magiskboot require an x86_64 build host"
+    return 1
+  fi
+
+  TMP_DIR="$(mktemp -d /tmp/rezoss-kernel.XXXXXX)" || return 1
+  trap 'rm -rf -- "$TMP_DIR"' EXIT
+  # Validate cached ZIPs too, including when every update check failed offline.
+  python3 - "$CACHE_DIR" "$KERNEL_ZIP" <<'PY_CACHE'
+import importlib.util
+from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+cache = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location('ksu_update', cache / 'update.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+module.validate(Path(sys.argv[2]), 'Image.gz')
+for name, member in module.ARTIFACTS.items():
+    module.validate(cache / (name + '.zip'), member)
+PY_CACHE
+  [ "$?" -eq 0 ] || return 1
+  cp -p "$CACHE_DIR/magiskboot" "$TMP_DIR/magiskboot" || return 1
+  chmod +x "$TMP_DIR/magiskboot" || return 1
+  unzip -p "$KERNEL_ZIP" Image.gz > "$TMP_DIR/replacement-kernel" || return 1
+  KSU_KSUD="$TMP_DIR/ksud"
+  KSU_MODULE="$TMP_DIR/android13-5.15_kernelsu.ko"
+  unzip -p "$CACHE_DIR/ksud-x86_64-unknown-linux-musl.zip" x86_64-unknown-linux-musl/release/ksud > "$KSU_KSUD" || return 1
+  unzip -p "$CACHE_DIR/aarch64-android13-5.15-ksu-lkm.zip" android13-5.15_kernelsu.ko > "$KSU_MODULE" || return 1
+  chmod +x "$KSU_KSUD" || return 1
+  "$KSU_KSUD" --help >/dev/null || return 1
+
+  LOG "- Replacing boot kernel with cached $(basename "$KERNEL_ZIP")"
+  cp -p "$WORK_DIR/kernel/boot.img" "$TMP_DIR/boot.img" || return 1
+  cd "$TMP_DIR" || return 1
+  ./magiskboot unpack boot.img || return 1
+  cp replacement-kernel kernel || return 1
+  ./magiskboot repack boot.img || return 1
+  [ -s new-boot.img ] || return 1
+  cp new-boot.img "$WORK_DIR/kernel/boot.img" || return 1
+
+  # Separate KSU outputs from magiskboot's new-boot.img to prevent stale selection.
+  mkdir "$TMP_DIR/ksu" || return 1
+  cp "$WORK_DIR/kernel/init_boot.img" "$TMP_DIR/ksu/init_boot.img" || return 1
+  cd "$TMP_DIR/ksu" || return 1
+  LOG "- Patching init_boot.img with cached $(sed -n 's/^ksu-next-CI=//p' "$CACHE_DIR/version" | tr -d '\r')"
+  "$KSU_KSUD" boot-patch -b init_boot.img --module "$KSU_MODULE" --kmi android13-5.15 || return 1
+  local -a PATCHED_IMAGES
+  mapfile -t PATCHED_IMAGES < <(find . -maxdepth 1 -type f -name '*.img' ! -name init_boot.img)
+  if [ "${#PATCHED_IMAGES[@]}" -ne 1 ] || [ ! -s "${PATCHED_IMAGES[0]}" ]; then
+    LOGE "Expected exactly one newly patched init_boot image"
+    return 1
+  fi
+  cp "${PATCHED_IMAGES[0]}" "$WORK_DIR/kernel/init_boot.img" || return 1
+  cmp -s "${PATCHED_IMAGES[0]}" "$WORK_DIR/kernel/init_boot.img" || return 1
+  LOG "- Verified cached KernelSU-Next patched init_boot.img"
+  LOG "  SHA-256: $(sha256sum "$WORK_DIR/kernel/init_boot.img" | cut -d ' ' -f 1)"
+)
+
+# =============================================================================
+# Kernel - local Edgar kernel and KernelSU-Next CI cache, with online updates
+# =============================================================================
+# The cached GKI 5.15 kernel/KSU bundle is only validated on dm3q upstream.
+if [[ "$TARGET_CODENAME" != "dm3q" ]]; then
+  LOG "- Skipping cached kernel/KSU replacement on $TARGET_CODENAME"
+elif ! _REZOSS_ARCHIVE_KERNEL; then
+  ABORT "Failed to archive original boot.img and init_boot.img"
+elif ! _REZOSS_KERNEL_FROM_CACHE; then
+  LOGW "Cached kernel/KSU patch failed; restoring archived boot.img and init_boot.img"
+  _REZOSS_RESTORE_ARCHIVED_KERNEL "true" "true"
+fi
+
+
+# S26U One UI 9.5 Gallery / Photo Editor Gen Video port (dm3q).
+source "$MODPATH/genvideo/integrate.sh" || return 1
+source "$MODPATH/zoomenhancer/integrate.sh" || return 1

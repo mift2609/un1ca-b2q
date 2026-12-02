@@ -37,7 +37,7 @@ public final class ReplyRequests {
             Method method = scopeActive;
             if (method == null) {
                 // Exact public coroutine predicate used by the inspected Samsung resolver.
-                method = Class.forName("kotlinx.coroutines.d").getMethod("z", Class.forName("kotlinx.coroutines.x"));
+                method = Class.forName("kotlinx.coroutines.d").getMethod("z", Class.forName("kotlinx.coroutines.CoroutineScope"));
                 scopeActive = method;
             }
             return (Boolean) method.invoke(null, scope);
@@ -131,6 +131,13 @@ public final class ReplyRequests {
             }
         }
         return state.cancelled ? null : state.latch;
+    }
+
+    /** 9.5 moved memory release into SrPromptProcessor.close(). */
+    public static void releaseMemoryIfUnowned(Object memory) {
+        synchronized (LOCK) {
+            if (!memoryLeases.containsKey(memory)) release(memory, "release");
+        }
     }
 
     private static State require(AtomicReference<?> result) {

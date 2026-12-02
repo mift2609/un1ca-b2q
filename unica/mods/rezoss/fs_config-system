@@ -6,9 +6,7 @@ system/app/SmartManager_v6_DeviceSecurity_CN/SmartManager_v6_DeviceSecurity_CN.a
 system/etc 0 0 755 capabilities=0x0
 system/etc/init 0 0 755 capabilities=0x0
 system/etc/init/rezoss_bootanimation.rc 0 0 644 capabilities=0x0
-system/etc/init/rezoss_mosey_permissions.rc 0 0 644 capabilities=0x0
 system/etc/default-permissions 0 0 755 capabilities=0x0
-system/etc/default-permissions/default-permissions-com.google.android.mosey.xml 0 0 644 capabilities=0x0
 system/etc/permissions 0 0 755 capabilities=0x0
 system/etc/permissions/privapp-permissions-com.samsung.android.applock.xml 0 0 644 capabilities=0x0
 system/etc/permissions/privapp-permissions-com.samsung.android.sm_cn.xml 0 0 644 capabilities=0x0
@@ -17,7 +15,6 @@ system/etc/permissions/signature-permissions-com.samsung.android.sm_cn.xml 0 0 6
 system/etc/permissions/signature-permissions-com.sec.android.app.firewall.xml 0 0 644 capabilities=0x0
 system/etc/unica 0 0 755 capabilities=0x0
 system/etc/unica/rezoss_bootanimation.sh 0 2000 755 capabilities=0x0
-system/etc/unica/rezoss_mosey_permissions.sh 0 2000 755 capabilities=0x0
 system/priv-app 0 0 755 capabilities=0x0
 system/priv-app/Firewall 0 0 755 capabilities=0x0
 system/priv-app/Firewall/Firewall.apk 0 0 644 capabilities=0x0

@@ -48,6 +48,11 @@ final class LayoutOrientation {
                 if (screen == ScreenIdentity.SUB) {
                     inherited.remove("depthMask");
                     inherited.remove("depthMaskRef");
+                    inherited.remove("liveDepth");
+                    inherited.remove("liveDepthRef");
+                    inherited.remove("livePlate");
+                    inherited.remove("livePlateRef");
+                    inherited.remove("experimentalLiveEffect");
                 }
                 edit.putString(sibling, inherited.toString());
             } catch (org.json.JSONException error) {
@@ -84,6 +89,11 @@ final class LayoutOrientation {
                 org.json.JSONObject inherited = new org.json.JSONObject(old);
                 inherited.remove("depthMask");
                 inherited.remove("depthMaskRef");
+                inherited.remove("liveDepth");
+                inherited.remove("liveDepthRef");
+                    inherited.remove("livePlate");
+                    inherited.remove("livePlateRef");
+                inherited.remove("experimentalLiveEffect");
                 inherited.put(FIELD, orientation);
                 old = inherited.toString();
             } catch (org.json.JSONException error) {

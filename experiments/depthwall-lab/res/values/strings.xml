@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Depth Wallpaper Lab</string>
+    <string name="wallpaper_name">Depth Wallpaper</string>
+    <string name="wallpaper_description">Tilt-driven 3D depth effect from your photo (on-device Depth Anything V2, Apache-2.0)</string>
+</resources>

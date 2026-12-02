@@ -1,0 +1,120 @@
+Subject: [PATCH] Preserve protected PCC binding and disabled wallpaper on AiCore 9.5
+
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="com.samsung.android.aicore" platformBuildVersionCode="37" platformBuildVersionName="17">
+     <permission android:description="@string/permission_description_supported_feature_provider" android:label="@string/permission_label_supported_feature_provider" android:name="com.samsung.android.aicore.permission.SUPPORTED_FEATURE_PROVIDER" android:protectionLevel="normal"/>
+-    <permission android:name="com.samsung.android.aicore.permission.BIND_ON_DEVICE_SERVICE" android:protectionLevel="signatureOrSystem"/>
++    <permission android:name="com.samsung.android.aicore.permission.BIND_ON_DEVICE_SERVICE" android:permissionFlags="allowedInPrivateComputeCore" android:protectionLevel="signatureOrSystem"/>
+     <permission android:name="com.samsung.android.aicore.permission.BIND_WALLPAPER_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:name="com.samsung.android.aicore.permission.BIND_DOWNLOAD_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:label="vision styler model Read Permission" android:name="com.samsung.android.vision.model.styler.provider.READ" android:protectionLevel="signatureOrSystem"/>
+@@ -56,7 +56,7 @@
+                 <action android:name="visual.intent.action.BIND_ON_DEVICE_SERVICE"/>
+             </intent-filter>
+         </service>
+-        <service android:exported="true" android:name="com.samsung.android.aicore.visual.wallpaper.WallpaperService" android:permission="com.samsung.android.aicore.permission.BIND_WALLPAPER_SERVICE">
++        <service android:enabled="false" android:exported="true" android:name="com.samsung.android.aicore.visual.wallpaper.WallpaperService" android:permission="com.samsung.android.aicore.permission.BIND_WALLPAPER_SERVICE">
+             <intent-filter>
+                 <action android:name="visual.intent.action.BIND_WALLPAPER_SERVICE"/>
+             </intent-filter>
+--- a/assets/versionConfig.json
++++ b/assets/versionConfig.json
+@@ -10,7 +10,6 @@
+                 "default": 20250812
+             },
+             "features": [
+-                "FEATURE_WALLPAPER"
+             ],
+             "use_service": false,
+             "extract_libs": false,
+@@ -27,7 +26,6 @@
+                 "default": 20260508
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE"
+@@ -47,7 +45,6 @@
+                 "default": 20251229
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",
+@@ -70,7 +67,6 @@
+                 "default": 20261106
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",
+@@ -96,7 +92,6 @@
+                 "default": 20250717
+             },
+             "features": [
+-                "FEATURE_WALLPAPER"
+             ],
+             "use_service": false,
+             "extract_libs": false,
+@@ -116,7 +111,6 @@
+                 "pa3q": 20260507
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE"
+@@ -136,7 +130,6 @@
+                 "default": 20251216
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",
+@@ -159,7 +152,6 @@
+                 "default": 20261106
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",
+@@ -185,7 +177,6 @@
+                 "default": 20261106
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",
+@@ -230,7 +221,6 @@
+                 "default": 20250717
+             },
+             "features": [
+-                "FEATURE_WALLPAPER"
+             ],
+             "use_service": false,
+             "extract_libs": false,
+@@ -247,7 +237,6 @@
+                 "default": 20260508
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE"
+@@ -267,7 +256,6 @@
+                 "default": 20260525
+             },
+             "features": [
+-                "FEATURE_WALLPAPER",
+                 "FEATURE_INOUT_PAINTING",
+                 "FEATURE_GEN_EDIT_ON_DEVICE",
+                 "FEATURE_HARMONIZATION_ON_DEVICE",

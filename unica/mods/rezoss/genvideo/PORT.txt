@@ -1,0 +1,79 @@
+S26U One UI 9.5 Gen Video source port for dm3q
+
+Donor: S948BXXU6ZZKN, /mnt/d/s26u95/beta1/filesystems.
+Gallery 16.0.00.36; Photo Editor 4.0.11.12.
+
+Integration: rezoss/customize.sh sources genvideo/integrate.sh at the end.
+Default enabled only for dm3q. To disable for a build, export
+UNICA_ENABLE_GEN_VIDEO=false before invoking the build, or add genvideo/disable.
+Disabling takes effect in a fresh build; it does not uninstall a deployed APK.
+
+Payload: pristine donor APKs, split into 48 MiB chunks; local full APKs ignored
+by their adjacent .gitignore. Both forms are hash-checked before integration.
+Includes 7 Gallery and 79 Photo Editor ARM64 native libraries inside the APKs.
+Manifest patches enable PackageManager extraction after normal rebuild/signing.
+Donor privileged permission XMLs are staged with the packages. Integration
+requires the existing Samsung preload allowlist entries and required shared
+library registrations. Existing decoded Gallery/Photo Editor stacks cause an
+explicit failure rather than discarding another mod's work.
+
+Gates: Gallery Features$237.getEnabling returns true. Photo Editor patch 0001
+lowers the Gen Video version check; ordered patch 0002 then overrides the two
+local version/device support results in ea/i.o(), and directs the Gen Video
+combined menu check ea/i.Q() through that local support result. This does not
+change global AI version or enable other apps' Premium/3D Photo GS features.
+
+Patch 0002 additionally ignores the local MasterOff hiding branch, maps the
+country availability result to supported, and allows the direct-entry callback
+to proceed regardless of the local availability result or timeout. Labels,
+catch tables, original branches and register counts are preserved. The actual
+Samsung service responses are not rewritten. Account login, consent, backend
+errors and server credit/entitlement enforcement still apply. Device/SIM/
+account region and global build properties are not spoofed: captured evidence
+shows local menu suppression, not a generation rejection for device identity.
+The only overlapping active patch is Photo Editor 0001 on ea/i.o(); patch
+0002 is validated after 0001. No outside-mod overlaps were found.
+Gallery resource repair restores state_expansion_button_floated at original
+ID 0x7f0405c3 only when missing. Apktool 3's existing untyped placeholder is
+assigned boolean format. Legacy patch 0002 is retained as .patch.disabled
+because it duplicates resources reconstructed by Apktool 3.
+
+Gallery CreateGenVideoCmd starts Photo Editor SPEActivity with image/*,
+service=spe_genedit, mode=genvideo and selectedItems. Photo Editor contains
+GenVideoRequestMaker, VgmClient, VgmStream and SCSVgmConfiguration; the request
+maker validates 1-10 images and 720p. It discovers a Samsung model_type=8
+endpoint. Copying unrelated SCS/SIVS or AI Core versions is unnecessary for
+this direct VGM transport; the existing ROM integrations are retained.
+
+Shared camera/GPU/media libraries are retained. Current libveframework exports
+match all 68 declared NativeInterface method names in donor Photo Editor;
+this is a static name check, not proof of signature/behavior compatibility.
+Photo Editor's optional 3D reconstruction libraries additionally reference
+libarc.ion.arcsoft.so and libarcsoft_ai_3d_photo_model.arcsoft.so, absent from
+current system/lib64. Those are outside Gen Video; 3D GS is not enabled here.
+Bionic libc/libdl/libm are supplied through APEX, not system/lib64.
+
+Verification:
+  python3 unica/mods/rezoss/genvideo/verify_payload.py
+  bash -n unica/mods/rezoss/genvideo/integrate.sh unica/mods/rezoss/customize.sh
+  git diff --check
+
+Evidence and build logs: out/archived/genvideo-port-20261121/.
+Temporary validation workspace: /tmp/genvideo-port.KlWpiB/.
+No out/fw or out/target files were modified by this port. No device install,
+ROM build or flash is performed. The regular ROM pipeline rebuilds/signs the
+patched APKs. Samsung endpoint availability, account/device entitlement and
+actual generation/export remain unverified until an authorized device test.
+Replacing these beta apps can affect ordinary Gallery/Photo Editor behavior;
+server rejection can still prevent generation after the UI is exposed.
+
+Host validation passed: zero-fuzz patches, donor hash/chunk verification,
+Bash syntax, isolated hook disable/target/conflict checks, both full temporary
+APK rebuilds, ZIP CRCs and DEX headers. Rebuilt APKs retain all 86 ARM64 libs.
+Validation APKs are unsigned and are not staged into the source payload.
+
+2026-11-21 eligibility update: pristine decode with repository Apktool 3
+--no-debug-info, ordered zero-fuzz patch validation. See
+out/archived/genvideo-gates-20261121/ for validation evidence.
+Both ordered patches and the complete temporary Photo Editor APK rebuild
+passed with Apktool 3 and -srp; ZIP CRC and DEX checks passed.

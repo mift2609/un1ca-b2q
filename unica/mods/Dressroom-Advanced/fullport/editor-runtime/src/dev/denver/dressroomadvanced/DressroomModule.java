@@ -34,6 +34,20 @@ public final class DressroomModule {
         if (editorActivity.get()==activity) return;
         beginEditor(); editorActivity=new java.lang.ref.WeakReference<>(activity);
         editorContext=activity;
+        primeWallpaperSource(activity);
+    }
+
+    /** The still-image check reads EditMainActivity's data; it must not wait for the Clock panel. */
+    private void primeWallpaperSource(android.app.Activity activity) {
+        try {
+            android.util.DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+            editorOrientation = SettingsScope.orientation(metrics.widthPixels, metrics.heightPixels);
+            editorScreen = ScreenIdentity.current();
+            if (wallpaperSourceBinding == null)
+                wallpaperSourceBinding = new WallpaperSourceBinding(activity.getClass().getClassLoader(), false);
+        } catch (Exception | LinkageError failure) {
+            note("Wallpaper source before Clock panel", failure);
+        }
     }
     void nativeClose(android.app.Activity activity) {
         if(editorActivity.get()==activity) beginEditor();
@@ -76,6 +90,7 @@ public final class DressroomModule {
             if(activity!=editorActivity.get()) return true;
             if(nativeSaveActive) return false;
             prepareSave(); nativeSaveActive=true; depthSaveHolds++;
+            EditorLiveDepth.hold(true);
             return true;
         }catch(Exception error){savePreparationFailed(error);return false;}
     }
@@ -87,7 +102,48 @@ public final class DressroomModule {
         try {if(nativeSaveActive && ((android.widget.Button)Reflect.field(mediator,"e")).isEnabled()) releaseSaveHold();}
         catch(Exception ignored){}
     }
-    void nativeRendererBound(View clock) { prepareRenderer(clock); applyEditorDepth(clock); }
+    void nativeRendererBound(View clock) { rememberEditorClock(clock); prepareRenderer(clock); applyEditorDepth(clock); }
+
+    /**
+     * The editor binds its clock before any Advanced panel is opened. Prime what the Samsung
+     * "Live effect" item and Widget Advanced need, so they no longer depend on the Clock panel
+     * having been opened first in this process.
+     */
+    private void rememberEditorClock(View clock) {
+        if (clock == null || !(editorActivity.get() instanceof android.app.Activity activity)) return;
+        try {
+            if (!DepthEffects.isEditorClock(clock)) return;
+            boundClock = new java.lang.ref.WeakReference<>(clock);
+            if (wallpaperSourceBinding == null) {
+                android.util.DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+                editorOrientation = SettingsScope.orientation(metrics.widthPixels, metrics.heightPixels);
+                editorScreen = ScreenIdentity.current();
+                wallpaperSourceBinding = new WallpaperSourceBinding(activity.getClass().getClassLoader(), false);
+            }
+        } catch (Exception | LinkageError failure) {
+            note("Editor clock before Advanced", failure);
+        }
+    }
+
+    /** Clock preview: the Advanced controller's renderer when open, else the bound editor clock. */
+    private View editorClockView() {
+        Object owner = activeClockController.get();
+        EditorBinding binding = editorBinding();
+        if (owner != null && binding != null) {
+            try {
+                if (binding.renderer(owner) instanceof View view && view.isAttachedToWindow()) return view;
+            } catch (Exception ignored) {
+                // Fall back to the bound clock below.
+            }
+        }
+        View clock = boundClock.get();
+        if (clock != null && clock.isAttachedToWindow()) return clock;
+        if (editorActivity.get() instanceof android.app.Activity activity) {
+            clock = DepthEffects.findEditorClock(activity.getWindow().getDecorView());
+            if (clock != null) boundClock = new java.lang.ref.WeakReference<>(clock);
+        }
+        return clock;
+    }
     boolean nativeManual(View clock) { return manualRenderer.get()==clock || Boolean.TRUE.equals(savedManualRenderers.get(clock)); }
     java.util.List<Float> nativeLocked(Object data) { return stretchLocks.get(data); }
     void nativeCopied(Object before,Object after) { java.util.List<Float> heights=stretchLocks.get(before);if(heights!=null) stretchLocks.put(after,heights); }
@@ -97,6 +153,7 @@ public final class DressroomModule {
     final java.util.Set<Integer> forceBlurTypes =
             java.util.concurrent.ConcurrentHashMap.newKeySet();
     private EditorBinding editorBinding;
+    private java.lang.ref.WeakReference<View> boundClock = new java.lang.ref.WeakReference<>(null);
     private final Set<ClassLoader> installing = Collections.newSetFromMap(new WeakHashMap<>());
     private final Set<ClassLoader> installed = Collections.newSetFromMap(new WeakHashMap<>());
     private final Set<ClassLoader> rendererInstalling =
@@ -209,7 +266,13 @@ public final class DressroomModule {
             WallpaperSourceBinding.Source current =
                     wallpaperSourceBinding.read(editorActivity.get());
             if (current == null) return;
+            // While EditMainActivity is still loading, EditorData has no source key yet. Do not
+            // treat that placeholder as a non-image or as the "previous" image (v0.15 primes this
+            // check at onCreate, before the Clock panel opened it).
+            if (current.key().isEmpty() && !state.known) return;
+            String previousKey = state.source.key();
             boolean changed = state.source.observe(current.key());
+            if (changed && (previousKey == null || previousKey.isEmpty())) changed = false;
             state.known = true;
             state.image = current.image();
             if (depthSaveHolds == 0 && (changed || !state.image)) {
@@ -231,6 +294,7 @@ public final class DressroomModule {
     }
 
     void invalidateDepth(String reason) {
+        android.util.Log.i(TAG, "Depth reset: " + reason, new Throwable("caller"));
         source().invalidate();
         try {
             Object owner = activeClockController.get();
@@ -297,8 +361,11 @@ public final class DressroomModule {
         EditorDepthSources.State state = source();
         long revision = state.revision;
         syncWallpaperSource();
-        if (revision != state.revision || (state.known && !state.image))
+        if (revision != state.revision || (state.known && !state.image)) {
+            android.util.Log.i(TAG, "Staged depth disabled: revision " + revision + "->" + state.revision
+                    + " known=" + state.known + " image=" + state.image);
             DepthSafety.disable(settings);
+        }
         if (state.known) settings.putString("depthImageKey", state.imageKey());
         DepthEffects.sourceMetadata(settings);
         android.content.Context application = context.getApplicationContext();
@@ -330,6 +397,177 @@ public final class DressroomModule {
 
     void detectDepth() {
         if (depthAuto != null) depthAuto.retry();
+    }
+
+    void generateLiveEffect() { generateLiveEffect(false); }
+
+    /** Samsung effect row: still-image wallpaper shown in an editor session. */
+    boolean liveEffectMenuAvailable() {
+        // Samsung builds the effect row before the wallpaper source is known, so the slot must
+        // not wait for depthImageAvailable(); a click checks for a still image instead.
+        return editorContext != null;
+    }
+
+    private long liveRestoreSession = -1;
+
+    /**
+     * Reopening DressRoom: show a saved Live effect again (tilt preview + highlighted effect-row
+     * item) without waiting for the Clock panel. Once per editor session; retries until the
+     * clock preview and the wallpaper source are ready.
+     */
+    void restoreSavedLiveEffect() {
+        if (liveRestoreSession == sessionGeneration) return;
+        liveRestoreSession = sessionGeneration;
+        scheduleLiveRestore(sessionGeneration, 0);
+    }
+
+    private void scheduleLiveRestore(long session, int attempt) {
+        sourceMain.postDelayed(() -> {
+            if (session != sessionGeneration || EditorLiveDepth.active()) return;
+            View clock = editorClockView();
+            if (clock == null || !depthImageAvailable()) {
+                if (attempt < 20) scheduleLiveRestore(session, attempt + 1);
+                return;
+            }
+            try {
+                int type = editorType(clock), font = editorFont(clock, type);
+                android.os.Bundle saved = editorSettings(clock.getContext(), type, font);
+                byte[] depth = saved == null ? null : saved.getByteArray("liveDepth");
+                if (depth == null || !saved.getBoolean("experimentalLiveEffect")) return;
+                EditorLiveDepth.setStrength(saved.getFloat("liveEffectStrength", Float.NaN));
+                EditorLiveDepth.start(DepthEffects.wallpaper(clock), depth,
+                        saved.getByteArray("depthMask"), saved.getByteArray("livePlate"));
+            } catch (Exception | LinkageError failure) {
+                note("Saved Live effect preview", failure);
+            }
+        }, 300);
+    }
+
+    /** Samsung effect row "Live effect" toggle. */
+    void liveEffectMenuClicked(android.content.Context context) {
+        if (EditorLiveDepth.active()) {
+            disableLiveEffect();
+            LiveEffectMenu.toast(context, "Live effect off · Apply to save");
+            return;
+        }
+        LiveEffectMenu.toast(context, "Adding live effect…");
+        generateLiveEffect(true);
+    }
+
+    private void menuStatus(boolean fromMenu, android.content.Context context, String message) {
+        depthStatus(message);
+        if (fromMenu) LiveEffectMenu.toast(context, message);
+    }
+
+    void disableLiveEffect() {
+        EditorLiveDepth.stop();
+        try {
+            View clock = editorClockView();
+            if (clock == null) return;
+            int type = editorType(clock), font = editorFont(clock, type);
+            android.os.Bundle settings = editorSettings(clock.getContext(), type, font);
+            if (settings == null) return;
+            settings.putInt("type", type);
+            settings.putInt("font", font);
+            settings.putBoolean("experimentalLiveEffect", false);
+            settings.remove("liveDepth");
+            settings.remove("liveDepthRef");
+            settings.remove("livePlate");
+            settings.remove("livePlateRef");
+            View wallpaper = DepthEffects.wallpaper(clock);
+            stageSettings(wallpaper == null ? clock.getContext() : wallpaper.getContext(), settings);
+            NativeClockPanel current = panel.get();
+            if (current != null) current.adoptDepth(settings, "Live effect off. Apply to save.");
+        } catch (Exception error) {
+            report("Live effect could not be turned off", error);
+        }
+    }
+
+    void generateLiveEffect(boolean fromMenu) {
+        android.content.Context context = editorContext;
+        if (context == null || !depthImageAvailable()) {
+            menuStatus(fromMenu, context, "Open a still-image wallpaper preview before generating the live effect.");
+            return;
+        }
+        final View clock = editorClockView();
+        if (clock == null) {
+            menuStatus(fromMenu, context, "The clock preview is not ready yet. Try again in a moment.");
+            return;
+        }
+        long session = sessionGeneration;
+        View wallpaper = DepthEffects.wallpaper(clock);
+        DepthEffects.scanLiveEffect(
+                context,
+                clock,
+                wallpaper,
+                new DepthEffects.Result() {
+                    @Override public void done(byte[] mask, String message) {
+                        if (session != sessionGeneration) return;
+                        String text = message == null ? "Live effect generation failed" : message;
+                        depthStatus(text);
+                        if (fromMenu) LiveEffectMenu.toast(context, text);
+                    }
+
+                    @Override public void liveEffect(
+                            byte[] mask, byte[] depth, byte[] preview, String message) {
+                        if (session != sessionGeneration || !clock.isAttachedToWindow()) return;
+                        NativeClockPanel current = panel.get();
+                        if (current != null) current.previewLiveEffect(clock, mask, depth, preview);
+                        else {
+                            // Effect row (clock panel closed): stage and preview directly.
+                            applyLiveEffect(clock, mask, depth, preview);
+                            float strength = Float.NaN;
+                            try {
+                                int type = editorType(clock);
+                                android.os.Bundle staged = editorSettings(
+                                        clock.getContext(), type, editorFont(clock, type));
+                                if (staged != null)
+                                    strength = staged.getFloat("liveEffectStrength", Float.NaN);
+                            } catch (Exception ignored) {
+                                // Default strength when the staged clock settings are unavailable.
+                            }
+                            EditorLiveDepth.setStrength(strength);
+                            EditorLiveDepth.start(DepthEffects.wallpaper(clock), depth, mask, preview);
+                        }
+                        depthStatus(message);
+                        if (fromMenu) LiveEffectMenu.toast(context, message);
+                    }
+                },
+                () -> {});
+    }
+
+    void applyLiveEffect(View clock, byte[] mask, byte[] plate) { applyLiveEffect(clock, mask, plate, null); }
+
+    /** plate = depth map PNG (historical name); cleanPlate = Object Eraser background or null. */
+    void applyLiveEffect(View clock, byte[] mask, byte[] plate, byte[] cleanPlate) {
+        if (clock == null || !clock.isAttachedToWindow() || mask == null || plate == null) {
+            depthStatus("Generated live effect is no longer available. Please retry.");
+            return;
+        }
+        try {
+            int type = editorType(clock), font = editorFont(clock, type);
+            android.os.Bundle settings = editorSettings(clock.getContext(), type, font);
+            if (settings == null) settings = new android.os.Bundle();
+            settings.putInt("type", type);
+            settings.putInt("font", font);
+            settings.putBoolean("depthEnabled", true);
+            settings.putBoolean("experimentalLiveEffect", true);
+            settings.putByteArray("depthMask", mask);
+            settings.remove("liveDepthRef");
+            settings.putByteArray("liveDepth", plate);
+            settings.remove("livePlateRef");
+            if (cleanPlate != null) settings.putByteArray("livePlate", cleanPlate);
+            else settings.remove("livePlate");
+            View wallpaper = DepthEffects.wallpaper(clock);
+            stageSettings(wallpaper == null ? clock.getContext() : wallpaper.getContext(), settings);
+            applyEditorDepth(clock);
+            NativeClockPanel current = panel.get();
+            if (current != null) current.adoptDepth(settings, "Preview accepted. Apply the clock changes to save it.");
+            depthStatus("Preview accepted. Apply the clock changes to save it.");
+        } catch (Exception error) {
+            report("Generated live effect could not be applied", error);
+            depthStatus("Could not apply the generated live effect: " + error.getMessage());
+        }
     }
 
     void widgetDepthChanged() {
@@ -394,6 +632,18 @@ public final class DressroomModule {
     }
 
     EditorBinding editorBinding() {
+        if (editorBinding == null) {
+            // Normally set when the Clock panel opens; resolve it for panels opened first.
+            android.content.Context context = editorContext;
+            try {
+                ClassLoader loader = context != null ? context.getClassLoader() : DressroomModule.class.getClassLoader();
+                long version = context == null ? 0 : context.getPackageManager()
+                        .getPackageInfo(context.getPackageName(), 0).getLongVersionCode();
+                editorBinding = EditorBinding.resolve(loader, version);
+            } catch (Exception | LinkageError failure) {
+                note("Editor binding before Clock panel", failure);
+            }
+        }
         return editorBinding;
     }
 
@@ -409,6 +659,39 @@ public final class DressroomModule {
         int orientation = editorOrientation == 0 ? LayoutOrientation.current(context) : editorOrientation;
         if (editorScreen != ScreenIdentity.current()) switchLayout(orientation);
         return orientation;
+    }
+
+    /**
+     * A draft staged before the Clock panel opened (Samsung "Live effect" row) is keyed without
+     * the scene and font path, which only the panel's controller provides. Re-key it for the
+     * same clock type/font/screen so the panel edits it instead of the last committed profile.
+     */
+    private android.os.Bundle adoptEarlyDraft(int type, int font, String fontPath) {
+        String target = selectionKey(type, font, fontPath);
+        String found = null;
+        for (java.util.Map.Entry<String, android.os.Bundle> entry : editorDrafts.entrySet()) {
+            android.os.Bundle draft = entry.getValue();
+            if (draft == null || entry.getKey().equals(target)) continue;
+            if (draft.getInt("type", -1) != type || draft.getInt("font", -1) != font
+                    || ScreenIdentity.value(draft) != editorScreen) continue;
+            String draftScene = draft.getString("scene", ""), draftPath = draft.getString("fontPath", "");
+            if (!draftScene.isEmpty() && !draftScene.equals(scene)) continue;
+            if (!draftPath.isEmpty() && !draftPath.equals(fontPath)) continue;
+            if (!draftScene.isEmpty() && !draftPath.isEmpty()) continue; // a complete key: not early
+            found = entry.getKey();
+            break;
+        }
+        if (found == null) return null;
+        android.os.Bundle draft = editorDrafts.remove(found);
+        draft.putString("scene", scene);
+        if (fontPath != null && !fontPath.isEmpty()) draft.putString("fontPath", fontPath);
+        editorDrafts.put(target, draft);
+        if (draftSettings != null && draftSettings.getInt("type", -1) == type
+                && draftSettings.getInt("font", -1) == font) {
+            draftSettings.putString("scene", scene);
+            if (fontPath != null && !fontPath.isEmpty()) draftSettings.putString("fontPath", fontPath);
+        }
+        return draft;
     }
 
     private String selectionKey(int type, int font) {
@@ -429,6 +712,7 @@ public final class DressroomModule {
     android.os.Bundle editorSettings(
             android.content.Context context, int type, int font, String fontPath) {
         android.os.Bundle staged = editorDrafts.get(selectionKey(type, font, fontPath));
+        if (staged == null) staged = adoptEarlyDraft(type, font, fontPath);
         if (staged != null) return new android.os.Bundle(staged);
         android.os.Bundle query = new android.os.Bundle();
         query.putInt("type", type);
@@ -476,6 +760,7 @@ public final class DressroomModule {
         savingExtras.cancel();
         editorExtras.reset();
         activeClockController.clear();
+        boundClock.clear();
         if (editorWidgets != null) editorWidgets.reset();
         EditorClockRefresh.cancelAll();
         DateEffects.resetPreviews();
@@ -539,6 +824,7 @@ public final class DressroomModule {
     }
 
     private void savePreparationFailed(Exception error) {
+        EditorLiveDepth.hold(false);
         report("Apply postponed; editor settings were kept", error);
         android.content.Context context = editorContext;
         if (context == null && editorWidgets != null) context = editorWidgets.context();
@@ -553,6 +839,7 @@ public final class DressroomModule {
     }
 
     private void releaseSaveHold() {
+        EditorLiveDepth.hold(false);
         nativeSaveActive = false;
         depthSaveHolds = Math.max(0, depthSaveHolds - 1);
         saving.cancel();

@@ -49,6 +49,12 @@ final class EditorWidgets {
         return !legacy() || legacyGridReady;
     }
 
+    /** Grid to use when enabling Custom grid: the requested one if the widgets fit, else the smallest that does. */
+    int[] fittingGrid(int columns, int rows) throws Exception {
+        int[][] spans = module.widgetEngine.spans(grid());
+        return spans == null ? null : WidgetLayout.smallestFit(columns, rows, spans, vertical());
+    }
+
     private static Object optionalDeviceRole(Object device, String role)
             throws ReflectiveOperationException {
         try {
@@ -127,7 +133,9 @@ final class EditorWidgets {
     }
 
     String rowTag(EditorBinding.Row row) {
-        return module.editorBinding().rowTag(row);
+        EditorBinding binding = module.editorBinding();
+        if (binding == null) throw new IllegalStateException("Editor controls are not ready. Reopen the editor.");
+        return binding.rowTag(row);
     }
 
     void reset() {
@@ -710,14 +718,76 @@ final class EditorWidgets {
 
 
 
+    // Samsung's editor hosts lock and home previews in one activity and shares one
+    // toolbar; Advanced (widgets/Extras) only applies to the lock-side previews.
+    private String previewScreen;
+    private WeakReference<Object> toolbar = new WeakReference<>(null);
+
+    void previewScreen(Object type) {
+        String next = type instanceof Enum<?> e ? e.name() : null;
+        if (next == null || next.equals(previewScreen)) return;
+        boolean refresh = "HOME".equals(previewScreen) || "HOME".equals(next);
+        previewScreen = next;
+        Object current = toolbar.get();
+        if (!refresh || current == null) return;
+        try {
+            View anchor = (View) Reflect.field(current, "c");
+            anchor.post(() -> {
+                try {
+                    Reflect.call(current, "l");
+                } catch (Exception e) {
+                    module.report("Widget toolbar refresh", e);
+                }
+            });
+        } catch (Exception e) {
+            module.report("Widget toolbar refresh", e);
+        }
+    }
+
+    /**
+     * EditorPreviewVisibilityMediator state: current type n, or screens l[o] before any
+     * switch. A home-only editor (Change wallpapers -> Home) never switches, so n stays null.
+     */
+    void previewMediator(Object mediator) {
+        try {
+            Object current = Reflect.field(mediator, "n");
+            if (current == null) {
+                List<?> screens = (List<?>) Reflect.field(mediator, "l");
+                int index = (Integer) Reflect.field(mediator, "o");
+                if (screens != null && index >= 0 && index < screens.size()) current = screens.get(index);
+            }
+            previewScreen(current);
+        } catch (Exception e) {
+            module.report("Preview screen", e);
+        }
+    }
+
+    private boolean homePreview() {
+        return "HOME".equals(previewScreen);
+    }
+
     void addMenu(Object toolbar, ClassLoader loader) throws Exception {
+        this.toolbar = new WeakReference<>(toolbar);
         if (legacy()) {
+            if (homePreview()) return;
             Context context = (Context) Reflect.field(toolbar, "a");
             legacyBinding.addMenu(toolbar, () -> open(context), TAG);
             return;
         }
         Object models = Reflect.field(toolbar, "g");
         if (models == null || Array.getLength(models) == 0) return;
+        if (homePreview()) {
+            List<Object> kept = new ArrayList<>();
+            for (int i = 0; i < Array.getLength(models); i++) {
+                Object value = Array.get(models, i);
+                if (!TAG.equals(Reflect.field(value, "e"))) kept.add(value);
+            }
+            if (kept.size() == Array.getLength(models)) return;
+            Object result = Array.newInstance(models.getClass().getComponentType(), kept.size());
+            for (int i = 0; i < kept.size(); i++) Array.set(result, i, kept.get(i));
+            Reflect.set(toolbar, "g", result);
+            return;
+        }
         Context c = (Context) Reflect.field(toolbar, "a");
         Class<?> model = models.getClass().getComponentType();
         if (model == null) model = Class.forName(OneUi9WidgetEditor.MENU_ITEM, false, loader);
@@ -791,7 +861,10 @@ final class EditorWidgets {
         syncManagerPreview(manager);
         Reflect.call(manager,"init",Reflect.call(manager,"getWidgetDisplayType"));
         if(draft.getBoolean("layout")) {
-            boolean vertical=(Boolean)Reflect.call(Reflect.call(data(),"getWidgetAlignType"),"isVertical");
+            // The widget editor owner is gone after its panel closes; the draft keeps the arrangement.
+            boolean vertical=this.owner.get()!=null
+                    ?(Boolean)Reflect.call(Reflect.call(data(),"getWidgetAlignType"),"isVertical")
+                    :draft.getBoolean("vertical");
             int[] dimensions=WidgetLayout.dimensions(draft.getInt("columns"),draft.getInt("rows"),draft.getBoolean("vertical"),vertical);
             // Samsung's size manager may still carry 4x1. The same draft determines both
             // the visible editor boundary and the plugin's native grid-cell capacity.

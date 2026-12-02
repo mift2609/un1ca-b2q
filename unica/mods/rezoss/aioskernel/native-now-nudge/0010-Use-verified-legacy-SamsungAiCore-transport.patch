@@ -1,0 +1,36 @@
+Subject: [PATCH] Use verified legacy SamsungAiCore transport on older PCC platforms
+
+Only the extension executor is adapted. The helper requires an absent gateway
+API, PCC UID, existing native/backend opt-ins and the exact enabled system
+SamsungAiCore service, signature and bind permission. It pins the legacy intent.
+Normal ConnectionManager binding retains system-server PCC association checks.
+Registers, callbacks, task error handling and gateway-capable devices are preserved.
+
+--- a/smali_classes14/com/samsung/android/sdk/scs/ai/core/ExtensionServiceExecutor.smali
++++ b/smali_classes14/com/samsung/android/sdk/scs/ai/core/ExtensionServiceExecutor.smali
+@@ -120,8 +120,11 @@
+     invoke-static {p0, v0, v1}, Lcom/samsung/android/sdk/scs/base/feature/Feature;->getQueryService(Landroid/content/Context;Landroid/content/Intent;Ljava/lang/String;)Ljava/lang/String;
+ 
+-    move-result-object p0
++    move-result-object v1
+ 
+-    invoke-virtual {v0, p0}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++    invoke-virtual {v0, v1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++
++    invoke-static {p0, v0}, Lio/mesalabs/rezoss/ai/LegacyScsTransport;->pinService(Landroid/content/Context;Landroid/content/Intent;)Landroid/content/Intent;
++    move-result-object v0
+ 
+     return-object v0
+ .end method
+@@ -222,7 +225,10 @@
+ .method public supportsGatewaySession()Z
+     .locals 0
+ 
+-    const/4 p0, 0x1
++    iget-object p0, p0, Lcom/samsung/android/sdk/scs/ai/core/ExtensionServiceExecutor;->context:Landroid/content/Context;
++
++    invoke-static {p0}, Lio/mesalabs/rezoss/ai/LegacyScsTransport;->supportsGatewaySession(Landroid/content/Context;)Z
++    move-result p0
+ 
+     return p0
+ .end method

@@ -36,6 +36,8 @@ final class DepthSourcePolicy {
     }
 
     private static boolean still(int type) {
-        return type == 0 || type == 19 || type == 23 || type == 401 || type == 402 || type == 408;
+        // Samsung Live Effect owns a moving/deformed scene; its source mask is
+        // not this renderer's synchronized per-frame subject attachment.
+        return type == 0 || type == 19 || type == 23 || type == 401 || type == 402;
     }
 }

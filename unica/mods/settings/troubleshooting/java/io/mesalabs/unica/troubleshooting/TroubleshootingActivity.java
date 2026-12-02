@@ -13,6 +13,7 @@ import java.io.*;
 import java.lang.Process;
 import java.util.*;
 import java.util.concurrent.*;
+import io.mesalabs.unica.m3e.M3;
 
 /** User-reviewed diagnostics. AI output is plain text and never becomes an action request. */
 public final class TroubleshootingActivity extends Activity {
@@ -27,13 +28,13 @@ public final class TroubleshootingActivity extends Activity {
             v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
         });
         LinearLayout bar=new LinearLayout(this);bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPaddingRelative(dp(8),dp(4),dp(24),dp(4));bar.setMinimumHeight(dp(56));
+        bar.setPaddingRelative(dp(8),dp(4),dp(24),dp(4));bar.setMinimumHeight(dp(64));
         TextView back=styleText(getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?"›":"‹",36,false);
         back.setGravity(Gravity.CENTER);back.setContentDescription("Navigate up");back.setFocusable(true);
         android.util.TypedValue ripple=new android.util.TypedValue();
         if(getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless,ripple,true)&&ripple.resourceId!=0)back.setBackgroundResource(ripple.resourceId);
         back.setOnClickListener(v->onBackPressed());bar.addView(back,new LinearLayout.LayoutParams(dp(48),dp(48)));
-        TextView toolbarTitle=styleText(title,22,false);toolbarTitle.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
+        TextView toolbarTitle=kit().text(title,24,m.on,true);toolbarTitle.setPaddingRelative(dp(4),0,0,0);
         toolbarTitle.setAccessibilityHeading(true);
         bar.addView(toolbarTitle,new LinearLayout.LayoutParams(0,-2,1));root.addView(bar,new LinearLayout.LayoutParams(-1,-2));
         return root;
@@ -71,9 +72,12 @@ public final class TroubleshootingActivity extends Activity {
     private boolean dark(){return (getResources().getConfiguration().uiMode&0x30)==0x20;}
     private int themed(int attr,int fallback){android.util.TypedValue value=new android.util.TypedValue();if(!getTheme().resolveAttribute(attr,value,true))return fallback;return value.resourceId!=0?getColor(value.resourceId):value.data;}
     private int color(String name,int fallback){int id=getResources().getIdentifier(name,"color",getPackageName());return id==0?fallback:getColor(id);}
-    private TextView label(String value,int size,boolean secondary){TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(themed(secondary?android.R.attr.textColorSecondary:android.R.attr.textColorPrimary,secondary?(dark()?0xffbfc1c7:0xff62656b):(dark()?0xfff4f4f6:0xff17181b)));return t;}
-    private void card(String title){page=new LinearLayout(this);page.setOrientation(1);page.setClipToOutline(true);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=dp(20);content.addView(page,lp);cards.add(page);TextView heading=text(title,20);heading.setTypeface(Typeface.create("sans-serif-medium",0));heading.setAccessibilityHeading(true);}
-    private TextView text(String value,int size){TextView t=label(value,size,size<20);t.setPaddingRelative(dp(24),dp(10),dp(24),dp(14));t.setTextIsSelectable(true);page.addView(t);return t;}
+    private M3 m;private M3.Group grp;private final ArrayList<M3.Group> groups=new ArrayList<>();private TextView scanButton;
+    private M3 kit(){if(m==null)m=new M3(this);return m;}
+    private TextView label(String value,int size,boolean secondary){M3 k=kit();int sp=size>=20?17:Math.min(size,15);return k.text(value,sp,secondary?k.onVar:k.on,false);}
+    /** Each former card is a primary-coloured header plus one connected group. */
+    private void card(String title){kit().header(content,title);grp=m.group(content);groups.add(grp);page=grp.box;}
+    private TextView text(String value,int size){TextView t=label(value,size,size<20);if(size>=17)t.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT,600,false));t.setPaddingRelative(dp(20),dp(14),dp(20),dp(14));t.setTextIsSelectable(true);grp.add(t);return t;}
     private CharSequence highlightDuplicate(String summary){
         String prefix="Same purpose as UN1CA’s ";int start=summary.indexOf(prefix);
         if(start<0)return summary;
@@ -83,10 +87,10 @@ public final class TroubleshootingActivity extends Activity {
         return styled;
     }
     private final class ActionRow extends LinearLayout {
-        ActionRow(String title,String summary,Runnable action){super(TroubleshootingActivity.this);setOrientation(HORIZONTAL);setGravity(Gravity.CENTER_VERTICAL);setMinimumHeight(dp(80));setPaddingRelative(dp(24),dp(18),dp(20),dp(18));
-            LinearLayout labels=new LinearLayout(TroubleshootingActivity.this);labels.setOrientation(VERTICAL);TextView name=label(title,20,false);name.setTypeface(Typeface.create("sans-serif-medium",0));labels.addView(name);
-            if(!summary.isEmpty()){TextView detail=label(summary,15,true);detail.setText(highlightDuplicate(summary));detail.setPadding(0,dp(5),0,0);labels.addView(detail);}
-            addView(labels,new LinearLayout.LayoutParams(0,-2,1));TextView arrow=label(getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?"‹":"›",26,true);arrow.setPaddingRelative(dp(16),0,0,0);arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);addView(arrow);
+        ActionRow(String title,String summary,Runnable action){super(TroubleshootingActivity.this);setOrientation(HORIZONTAL);setGravity(Gravity.CENTER_VERTICAL);setMinimumHeight(dp(72));setPaddingRelative(dp(20),dp(14),dp(20),dp(14));
+            LinearLayout labels=new LinearLayout(TroubleshootingActivity.this);labels.setOrientation(VERTICAL);TextView name=label(title,20,false);labels.addView(name);
+            if(!summary.isEmpty()){TextView detail=label(summary,15,true);detail.setTextSize(14);detail.setText(highlightDuplicate(summary));detail.setPadding(0,dp(2),0,0);labels.addView(detail);}
+            addView(labels,new LinearLayout.LayoutParams(0,-2,1));android.widget.ImageView arrow=kit().iconView("chevron",m.onVar,22);arrow.setRotation(getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL?180:0);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(22),dp(22));ap.setMarginStart(dp(16));addView(arrow,ap);
             labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);setContentDescription(title+(summary.isEmpty()?"":". "+summary));setFocusable(true);
             setBackground(new RippleDrawable(android.content.res.ColorStateList.valueOf(themed(android.R.attr.colorControlHighlight,0x18000000)),null,new ColorDrawable(android.graphics.Color.WHITE)));setOnClickListener(v->action.run());
             setAccessibilityDelegate(new View.AccessibilityDelegate(){@Override public void onInitializeAccessibilityNodeInfo(View host,android.view.accessibility.AccessibilityNodeInfo info){super.onInitializeAccessibilityNodeInfo(host,info);info.setClassName(Button.class.getName());}});
@@ -94,14 +98,14 @@ public final class TroubleshootingActivity extends Activity {
         @Override public void setEnabled(boolean enabled){super.setEnabled(enabled);setAlpha(enabled?1f:0.45f);}
     }
     private ActionRow button(String value,Runnable action){return button(value,"",action);}
-    private ActionRow button(String value,String summary,Runnable action){View divider=new View(this);divider.setBackgroundColor(themed(android.R.attr.textColorSecondary,0xff62656b));divider.setAlpha(0.14f);LinearLayout.LayoutParams line=new LinearLayout.LayoutParams(-1,dp(1));line.setMarginStart(dp(24));line.setMarginEnd(dp(24));page.addView(divider,line);ActionRow b=new ActionRow(value,summary,action);b.setEnabled(!busy);page.addView(b);controls.add(b);return b;}
+    private ActionRow button(String value,String summary,Runnable action){ActionRow b=new ActionRow(value,summary,action);b.setEnabled(!busy);grp.add(b);controls.add(b);return b;}
     private void info(String title,String message){new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton("OK",null).show();}
-    private void background(){boolean transparent=android.provider.Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_enabled",0)!=0;
+    private void background(){kit().applyWindow();}
+    private void unusedBackground(){boolean transparent=android.provider.Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_enabled",0)!=0;
         int level=Math.max(70,Math.min(100,android.provider.Settings.System.getInt(getContentResolver(),"unica_settings_bg_transparency_level",70)));
         if(transparent)getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER);
         getWindow().setFormat(transparent?android.graphics.PixelFormat.TRANSLUCENT:android.graphics.PixelFormat.OPAQUE);
         getWindow().setBackgroundDrawable(new ColorDrawable(transparent?0:color("sesl_round_and_bgcolor_"+(dark()?"dark":"light"),dark()?0xff000000:0xfff2f2f2)));
-        for(View v:cards){GradientDrawable shape=new GradientDrawable();int surface=color("sesl_background_color_"+(dark()?"dark":"light"),dark()?0xff17171a:0xffffffff);if(transparent)surface=(surface&0xffffff)|((255-level*255/100)<<24);shape.setColor(surface);shape.setCornerRadius(dp(28));v.setBackground(shape);}
     }
     private boolean hasConfirmedApps(){for(int i=0;i<apps.length();i++)if(apps.optJSONObject(i).optBoolean("confirmed"))return true;return false;}
     private boolean duplicate(JSONObject m){JSONArray items=m.optJSONArray("duplicates");return items!=null&&items.length()>0;}
@@ -109,21 +113,31 @@ public final class TroubleshootingActivity extends Activity {
     private void draw(){
         if(getPreferences(0).getBoolean("restart",false)&&getPreferences(0).getInt("restart_boot",-1)!=android.provider.Settings.Global.getInt(getContentResolver(),"boot_count",-1))getPreferences(0).edit().putBoolean("restart",false).apply();
         final int scrollY=rootScroll==null?0:rootScroll.getScrollY();
-        controls.clear();cards.clear();
+        controls.clear();cards.clear();groups.clear();
         if(rootScroll==null){LinearLayout root=settingsRoot("Troubleshooting");rootScroll=new ScrollView(this);rootScroll.setFillViewport(true);rootScroll.setClipToPadding(false);content=new LinearLayout(this);content.setOrientation(1);content.setPadding(dp(12),dp(12),dp(12),dp(24));rootScroll.addView(content);root.addView(rootScroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(root);}
         else content.removeAllViews();
         ScrollView scroll=rootScroll;
 
         int suspects=0;for(int i=0;i<modules.length();i++){JSONObject m=modules.optJSONObject(i);if(!m.optBoolean("disabled")&&!m.optBoolean("removed")&&finding(m))suspects++;}
         for(int i=0;i<apps.length();i++)if(apps.optJSONObject(i).optBoolean("confirmed")||apps.optJSONObject(i).optBoolean("duplicate"))suspects++;
-        card("Status");TextView heading=text(suspects>0?"Review recommended":!warning.isEmpty()?"Scan incomplete":scanned?"No known conflict detected":"Not scanned",22);heading.setTypeface(null,Typeface.BOLD);if(suspects>0)heading.setTextColor(dark()?0xffffcc80:0xff895100);
-        if(declinedActive()){TextView unresolved=text("⚠ PROBLEM DETECTED — review pending",18);unresolved.setTypeface(null,Typeface.BOLD);unresolved.setTextColor(0xffd32f2f);text("You kept a flagged module enabled. Review the recommendation below.",14);}
-        text("Last completed scan: "+getPreferences(0).getString("last_scan","Never"),13);
-        if(!warning.isEmpty())text("Coverage: "+warning,14);
-        button("About this check","What the scan can detect",()->info("About this check","Checks known duplicate-purpose root modules, selected modified files, known LSPosed duplicate purposes, and verified LSPosed conflicts. Duplicate purpose does not prove a crash or a failed integrity check. Built-in files must be present, but this does not prove that feature is enabled or working. Dynamic hooks and scripts may be missed. LSPosed checks require an exact package and matching enabled scope. Duplicate-purpose rules also require the built-in framework class. They do not establish runtime hook execution. Confirmed conflicts require additional verified evidence."));
-        button("Scan installed modules","Check root modules and enabled LSPosed conflicts",this::scan);
-        scanProgress=progress("scan");scanStatusView=text(scanStatus,15);
-        if(getPreferences(0).getBoolean("restart",false)){text("Restart required. A loaded module can remain active until restart.",15);button("Restart now",this::restart);button("Restart later",()->{setStatus("Restart postponed. Changes are pending.");draw();});}
+        // The UN1CA hub Modules tile reads the last completed scan result.
+        if(scanned&&warning.isEmpty())getSharedPreferences("unica_dashboard",MODE_PRIVATE).edit().putInt("modules_conflicts",suspects).putLong("modules_checked",System.currentTimeMillis()).apply();
+        // Verdict card: the result people open this page for, plus the one primary action.
+        int verdict=suspects>0?M3.BAD:!warning.isEmpty()?M3.OFF:scanned?M3.OK:M3.OFF;groups.clear();
+        LinearLayout hero=kit().card(m.row,32);content.addView(hero);
+        LinearLayout copy=new LinearLayout(this);copy.setOrientation(1);
+        TextView heading=m.text(suspects>0?"Review recommended":!warning.isEmpty()?"Scan incomplete":scanned?"No known conflict detected":"Not scanned",20,m.stateColor(verdict),true);heading.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);copy.addView(heading);
+        copy.addView(m.text("Last completed scan: "+getPreferences(0).getString("last_scan","Never"),14,m.onVar,false));
+        LinearLayout top=m.line(16,m.badge(verdict,52),copy);((LinearLayout.LayoutParams)copy.getLayoutParams()).weight=1;copy.getLayoutParams().width=0;hero.addView(top);
+        if(declinedActive()){m.stack(hero,m.chip("Problem detected — review pending",M3.TONE_BAD),12);m.stack(hero,m.text("You kept a flagged module enabled. Review the recommendation below.",14,m.on,false),6);}
+        if(!warning.isEmpty())m.stack(hero,m.text("Coverage: "+warning,14,m.onVar,false),8);
+        scanButton=m.button("Scan installed modules",M3.FILLED,true,this::scan);scanButton.setEnabled(!busy);if(busy)scanButton.setAlpha(0.45f);m.stack(hero,scanButton,16);
+        scanProgress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);scanProgress.setIndeterminate(true);scanProgress.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(m.primary));scanProgress.setVisibility(busy&&activeSection.equals("scan")?View.VISIBLE:View.GONE);m.stack(hero,scanProgress,8);
+        scanStatusView=m.text(scanStatus,14,m.onVar,false);scanStatusView.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);m.stack(hero,scanStatusView,8);
+        if(getPreferences(0).getBoolean("restart",false)){LinearLayout restart=m.card(m.tc,28);m.stack(content,restart,12);restart.addView(m.text("Restart required. A loaded module can remain active until restart.",15,m.onTc,true));
+            TextView later=m.button("Restart later",M3.TEXT,false,()->{setStatus("Restart postponed. Changes are pending.");draw();});later.setTextColor(m.onTc);
+            m.stack(restart,m.line(8,later,m.button("Restart now",M3.TERTIARY,false,this::restart)),10);}
+        card("About");button("About this check","What the scan can detect",()->info("About this check","Checks known duplicate-purpose root modules, selected modified files, known LSPosed duplicate purposes, and verified LSPosed conflicts. Duplicate purpose does not prove a crash or a failed integrity check. Built-in files must be present, but this does not prove that feature is enabled or working. Dynamic hooks and scripts may be missed. LSPosed checks require an exact package and matching enabled scope. Duplicate-purpose rules also require the built-in framework class. They do not establish runtime hook execution. Confirmed conflicts require additional verified evidence."));
         card("Root modules");
         for(int i=0;i<modules.length();i++){
             final JSONObject m=modules.optJSONObject(i);String state=m.optBoolean("removed")?"Pending removal":m.optBoolean("disabled")?"Disabled":"Enabled · restart state unverified";
@@ -182,9 +196,9 @@ public final class TroubleshootingActivity extends Activity {
         card("History and restoration");button("Action history","Review previous module actions",()->info("Action history",getPreferences(0).getString("history","No actions recorded.")));button("Restoration help","Undo changes made by Troubleshooting",()->info("Restoration help","Restore removes only unchanged disable markers created by this menu. For recovery restoration, remove only the selected module’s disable file whose contents start with ‘UN1CA troubleshooting v1’. Module files and app data are preserved."));
         background();rootScroll.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener(){public void onGlobalLayout(){rootScroll.getViewTreeObserver().removeOnGlobalLayoutListener(this);rootScroll.scrollTo(0,scrollY);}});
     }
-    private ProgressBar progress(String section){ProgressBar bar=new ProgressBar(this);bar.setIndeterminate(true);bar.setVisibility(busy&&activeSection.equals(section)?View.VISIBLE:View.GONE);page.addView(bar,new LinearLayout.LayoutParams(dp(32),dp(32)));return bar;}
+    private ProgressBar progress(String section){ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setIndeterminate(true);bar.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(kit().primary));bar.setPadding(dp(20),dp(8),dp(20),dp(8));bar.setVisibility(busy&&activeSection.equals(section)?View.VISIBLE:View.GONE);grp.add(bar);return bar;}
     private void setStatus(String message){status=message;if(activeSection.equals("setup")){setupStatus=message;if(setupStatusView!=null)setupStatusView.setText(message);}else if(activeSection.equals("logs")){logStatus=message;if(logStatusView!=null)logStatusView.setText(message);}else{scanStatus=message;if(scanStatusView!=null)scanStatusView.setText(message);}}
-    private void busyViews(){if(setupProgress!=null)setupProgress.setVisibility(busy&&activeSection.equals("setup")?View.VISIBLE:View.GONE);for(ActionRow control:controls)control.setEnabled(!busy);if(scanProgress!=null)scanProgress.setVisibility(busy&&activeSection.equals("scan")?View.VISIBLE:View.GONE);if(logProgress!=null)logProgress.setVisibility(busy&&activeSection.equals("logs")?View.VISIBLE:View.GONE);}
+    private void busyViews(){if(setupProgress!=null)setupProgress.setVisibility(busy&&activeSection.equals("setup")?View.VISIBLE:View.GONE);for(ActionRow control:controls)control.setEnabled(!busy);if(scanButton!=null){scanButton.setEnabled(!busy);scanButton.setAlpha(busy?0.45f:1f);}if(scanProgress!=null)scanProgress.setVisibility(busy&&activeSection.equals("scan")?View.VISIBLE:View.GONE);if(logProgress!=null)logProgress.setVisibility(busy&&activeSection.equals("logs")?View.VISIBLE:View.GONE);for(M3.Group g:groups)g.refresh();}
     private String relatedMods(JSONObject module){
         String evidence=module.optString("evidence");LinkedHashSet<String> names=new LinkedHashSet<>();JSONArray duplicates=module.optJSONArray("duplicates");if(duplicates!=null)for(int i=0;i<duplicates.length();i++)names.add(duplicates.optJSONObject(i).optString("feature"));
         if(evidence.contains("HMA"))names.add("HMA");if(evidence.contains("PIF"))names.add("PIF");if(evidence.contains("Boot property"))names.add("Prophide");if(evidence.contains("TEE"))names.add("TEE Simulator");if(evidence.contains("AI backend"))names.add("AI backend");if(evidence.contains("UN1CA Settings"))names.add("UN1CA Settings");

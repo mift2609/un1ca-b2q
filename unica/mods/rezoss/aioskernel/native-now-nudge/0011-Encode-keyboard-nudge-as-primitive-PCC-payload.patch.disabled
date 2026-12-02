@@ -1,0 +1,65 @@
+Subject: [PATCH] Encode keyboard nudge as primitive PCC payload
+
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver.smali
+@@ -3701,6 +3701,51 @@
+     return-void
+ .end method
+ 
++.method private static encodePccKeyboardNudge(Landroid/content/Intent;)V
++    .locals 4
++
++    invoke-static {}, Landroid/os/Process;->myUid()I
++    move-result v0
++    const v1, 0x186a0
++    rem-int/2addr v0, v1
++    const/16 v1, 0x7530
++    if-lt v0, v1, :pcc_chip_done
++    const v1, 0x9c40
++    if-ge v0, v1, :pcc_chip_done
++
++    const-string v0, "com.samsung.android.honeyboard"
++    invoke-virtual {p0}, Landroid/content/Intent;->getPackage()Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :pcc_chip_done
++
++    const-string v0, "com.samsung.android.intent.action.NOW_NUDGE"
++    invoke-virtual {p0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :pcc_chip_done
++
++    const-string v2, "SUGGESTIONS"
++    invoke-virtual {p0, v2}, Landroid/content/Intent;->getStringArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
++    move-result-object v0
++    if-eqz v0, :pcc_chip_done
++    const/4 v1, 0x0
++    new-array v1, v1, [Ljava/lang/String;
++    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0, [Ljava/lang/String;
++    invoke-virtual {p0, v2}, Landroid/content/Intent;->removeExtra(Ljava/lang/String;)V
++    invoke-virtual {p0, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;
++
++    const-string v0, "RezossPccNudge"
++    const-string v1, "encoded NOW_NUDGE strings"
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :pcc_chip_done
++    return-void
++.end method
++
+ .method private final sendAction(Landroid/content/Context;Landroid/content/Intent;Ljava/lang/String;Z)V
+     .locals 1
+ 
+@@ -3770,6 +3815,8 @@
+     invoke-static {p0, p4}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     invoke-virtual {p2, p3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++
++    invoke-static {p2}, Lcom/samsung/android/smartsuggestions/service/smartreply/SmartReplyResolver;->encodePccKeyboardNudge(Landroid/content/Intent;)V
+ 
+     const-string p0, "com.samsung.android.permission.SUGGESTED_REPLIES"
+ 

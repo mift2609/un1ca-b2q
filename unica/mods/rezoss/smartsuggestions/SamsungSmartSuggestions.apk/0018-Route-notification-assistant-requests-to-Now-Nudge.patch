@@ -1,22 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: UN1CA <noreply@unica.local>
-Date: Sun, 20 Sep 2026 11:34:00 +0200
-Subject: [PATCH] Route notification-assistant requests to Now Nudge
+Subject: [PATCH] Route-notification-assistant-requests-to-Now-Nudge (One UI 9.5, no debug info)
 
-Samsung's native Now Nudge TextClassifier path only enters
-NowNudgeConversationActionsHandler when the conversation-action request is
-treated as a NotificationManager request and carries the now_nudge extra.
-
-On the current port, notification conversation-action requests from the
-assistant path are delegated back to the default classifier before the Now
-Nudge branch is evaluated.  When Samsung's package extras are already present,
-or when the framework only provides notificationKey, synthesize the Now Nudge
-extras and route the request to the native Now Nudge handler.
-
-diff --git a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
---- a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-@@ -886,6 +886,156 @@
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
+@@ -929,6 +929,156 @@
 
      if-eqz v1, :cond_0
 
@@ -165,7 +151,7 @@ diff --git a/smali_classes14/com/samsung/android/smartsuggestions/extservice/ser
 +
 +    move-result-object p0
 +
-+    invoke-static {v0}, Lnd/a;->b(Ljava/lang/String;)V
++    invoke-static {v0}, Lwd/a;->b(Ljava/lang/String;)V
 +
 +    return-object p0
 +
@@ -173,5 +159,3 @@ diff --git a/smali_classes14/com/samsung/android/smartsuggestions/extservice/ser
      const-string p2, "onSuggestConversationActions, return to the AssistantService."
 
      invoke-static {v2, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
---
-2.43.0

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real wallpaper parallax proof</title>
+<style>
+  :root { color-scheme:dark; font:16px system-ui,sans-serif; background:#10151c; color:#eef4fc }
+  body { margin:0 auto; padding:20px; max-width:1100px }
+  h1 { margin:0 0 6px; font-size:1.5rem }
+  p { color:#b9c8d8; line-height:1.45 }
+  .controls { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:18px 0 }
+  button,input { accent-color:#79c7e8 }
+  button { color:#fff; background:#253447; border:1px solid #536c86; border-radius:8px; padding:9px 14px }
+  .panes { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+  figure { margin:0; position:relative; background:#080d14; border-radius:10px; overflow:hidden }
+  figcaption { padding:10px; font-weight:650; background:#1a2633 }
+  canvas { display:block; width:100%; height:auto; aspect-ratio:543/950 }
+  .note { font-size:.9rem; border-left:3px solid #73c9e9; padding-left:12px }
+  @media(max-width:650px) { body { padding:12px } .panes { gap:7px } figcaption { font-size:.75rem; padding:7px } }
+</style>
+<body>
+<h1>Real wallpaper: clean background + moving cutout</h1>
+<p>The left pane composites the inpainted background, clock, and masked foreground. The right pane draws the foreground alpha mask using the exact same moving rectangle as the cutout.</p>
+<div class="controls">
+  <label>Horizontal tilt <input id="x" type="range" min="-1" max="1" step="0.01" value="0"></label>
+  <label>Vertical tilt <input id="y" type="range" min="-1" max="1" step="0.01" value="0"></label>
+  <button id="left">Tilt left</button><button id="right">Tilt right</button><button id="center">Center</button>
+</div>
+<div class="panes">
+  <figure><figcaption>Live wallpaper composition · frame <span id="frame">0</span></figcaption><canvas id="scene" width="543" height="950"></canvas></figure>
+  <figure><figcaption>Matching subject mask · same frame</figcaption><canvas id="maskView" width="543" height="950"></canvas></figure>
+</div>
+<p class="note">The clean plate is an AI-assisted background reconstruction derived from the real imported wallpaper. The foreground pixels and mask are from the original photo. This validates layer alignment and duplicate-subject removal for this image; it is not a Samsung renderer capture or proof that every wallpaper can be inpainted automatically.</p>
+<script>
+const photoSrc = "PHOTO_DATA";
+const maskSrc = "MASK_DATA";
+const plateSrc = "PLATE_DATA";
+const photo = new Image(), mask = new Image(), plate = new Image();
+let ready = 0, frame = 0, tx = 0, ty = 0;
+const scene = document.querySelector('#scene'), sc = scene.getContext('2d');
+const maskView = document.querySelector('#maskView'), mc = maskView.getContext('2d');
+const fg = document.createElement('canvas'); fg.width=543; fg.height=950;
+const fc=fg.getContext('2d');
+function loaded(){ if(++ready===3) init(); }
+photo.onload=loaded; mask.onload=loaded; plate.onload=loaded;
+photo.src=photoSrc; mask.src=maskSrc; plate.src=plateSrc;
+function init(){
+  fc.drawImage(photo,0,0);
+  const m=document.createElement('canvas'); m.width=543; m.height=950;
+  const mx=m.getContext('2d'); mx.drawImage(mask,0,0,543,950);
+  const pix=mx.getImageData(0,0,543,950);
+  for(let i=0;i<pix.data.length;i+=4){const a=(pix.data[i]*54+pix.data[i+1]*183+pix.data[i+2]*19)>>8;pix.data[i]=255;pix.data[i+1]=255;pix.data[i+2]=255;pix.data[i+3]=a;}
+  mx.putImageData(pix,0,0);
+  fc.globalCompositeOperation='destination-in'; fc.drawImage(m,0,0); fc.globalCompositeOperation='source-over';
+  draw();
+}
+function draw(){
+  const w=543,h=950, dx=tx*w*.035, dy=ty*h*.035;
+  const scale=1.04, bw=w*scale, bh=h*scale, ox=(w-bw)/2, oy=(h-bh)/2;
+  const base={x:ox+dx*.3,y:oy+dy*.3,w:bw,h:bh}, front={x:ox-dx*.85,y:oy-dy*.85,w:bw,h:bh};
+  sc.fillStyle='#080d14';sc.fillRect(0,0,w,h);
+  sc.drawImage(plate,base.x,base.y,w,h);
+  sc.textAlign='center';sc.textBaseline='alphabetic';sc.fillStyle='white';
+  sc.shadowColor='#17202a';sc.shadowBlur=6;sc.font='300 80px sans-serif';
+  sc.fillText('11:40',w*.5+tx*w*.01925,h*.30+ty*h*.01925);
+  sc.shadowBlur=0;sc.font='22px sans-serif';sc.fillText('Wednesday',w*.5+tx*w*.01925,h*.34+ty*h*.01925);
+  sc.drawImage(fg,front.x,front.y,w,h);
+  mc.fillStyle='#080d14';mc.fillRect(0,0,w,h);mc.drawImage(m,front.x,front.y,w,h);
+  mc.fillStyle='#dcefff';mc.font='16px sans-serif';mc.textAlign='center';mc.fillText(`tilt ${tx.toFixed(2)}, ${ty.toFixed(2)}`,w/2,h-18);
+  document.querySelector('#frame').textContent=String(++frame);
+  requestAnimationFrame(draw);
+}
+const sx=document.querySelector('#x'),sy=document.querySelector('#y');
+sx.oninput=()=>tx=Number(sx.value);sy.oninput=()=>ty=Number(sy.value);
+document.querySelector('#left').onclick=()=>{tx=-.8;sx.value=tx};
+document.querySelector('#right').onclick=()=>{tx=.8;sx.value=tx};
+document.querySelector('#center').onclick=()=>{tx=ty=0;sx.value=sy.value=0};
+</script>
+</body>
+</html>

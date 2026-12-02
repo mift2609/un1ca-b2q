@@ -95,6 +95,11 @@ APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "$MODPATH/now-nudge/0001-Show-AI-backend-only-when-Now-Nudge-is-enabled.patch" \
     || ABORT "Failed to configure Now Nudge backend menu visibility"
 
+# Video Generator uses the same settings entry independently of Now Nudge.
+APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/now-nudge/0002-Keep-AI-backend-visible-for-video.patch" \
+    || ABORT "Failed to keep AI backend settings available for video"
+
 # Keep the device-specific Power schedule menu aligned with its Rezoss backend.
 python3 "$SRC_DIR/unica/mods/rezoss/scheduled-power-on/install-settings-menu.py" \
     "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml" \

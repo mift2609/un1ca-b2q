@@ -1,0 +1,6 @@
+id=s23u_wlan_fallback_test
+name=S23U stock WLAN driver + HMT.2.0 firmware test
+version=v1
+versionCode=1
+author=Rezoss
+description=Loads the stock S23U qca_cld3_kiwi_v2.ko (5.2.1.55D) instead of the ROM Mosey driver, keeping the ROM HMT.2.0 firmware. Auto-disables on failure. Logs in /data/adb/wlanfb-test.

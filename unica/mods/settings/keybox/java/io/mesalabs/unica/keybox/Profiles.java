@@ -28,7 +28,7 @@ final class Profiles {
     }
     static JSONObject defaults()throws JSONException {
         return new JSONObject().put("version",1).put("keyboxes",new JSONObject())
-            .put("profiles",new JSONArray().put(profile("unica").put("apps",new JSONArray(Arrays.asList(DEFAULT_APPS)))));
+            .put("profiles",new JSONArray().put(profile("unica").put("scope","all").put("apps",new JSONArray(Arrays.asList(DEFAULT_APPS)))));
     }
     static JSONObject load(String raw)throws JSONException {
         JSONObject root=raw==null||raw.trim().isEmpty()?defaults():new JSONObject(raw);
@@ -52,7 +52,7 @@ final class Profiles {
             if(apps.length()>4096)throw new JSONException("Too many target packages");
             for(int j=0;j<apps.length();j++){String pkg=apps.getString(j);if(!pkg.matches("[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+"))throw new JSONException("Invalid app");if(local.add(pkg)&&!packages.add(pkg))throw new JSONException("An app belongs to another profile");}
             String os=p.optString("osVersion","system_property");if(!os.equals("system_property")&&!os.equals("harvested")&&!os.isEmpty()&&!os.matches("[0-9]{1,6}(\\.[0-9]{1,2}){0,2}"))throw new JSONException("Use an Android version or encoded integer");
-            JSONObject levels=p.optJSONObject("patchLevel");if(levels!=null)for(String field:new String[]{"system","vendor","boot"}){String v=levels.optString(field,"system_property");if(!Arrays.asList("system_property","harvested","","no","today","YYYY-MM-05").contains(v)){if(!v.matches("[0-9]{4}-[0-9]{2}(-[0-9]{2})?"))throw new JSONException("Use YYYY-MM-DD, harvested, system_property or no");try{LocalDate.parse(v.length()==7?v+"-01":v);}catch(Exception e){throw new JSONException("Invalid patch date");}}}
+            JSONObject levels=p.optJSONObject("patchLevel");if(levels!=null)for(String field:new String[]{"system","vendor","boot"}){String v=levels.optString(field,field.equals("system")?"pif":"system_property");if(v.equals("pif")&&!field.equals("system"))throw new JSONException("Follow PIF is only valid for system patch");if(!Arrays.asList("pif","system_property","harvested","","no","today","YYYY-MM-05").contains(v)){if(!v.matches("[0-9]{4}-[0-9]{2}(-[0-9]{2})?"))throw new JSONException("Use YYYY-MM-DD, harvested, system_property or no");try{LocalDate.parse(v.length()==7?v+"-01":v);}catch(Exception e){throw new JSONException("Invalid patch date");}}}
             JSONObject identity=p.optJSONObject("deviceIds");if(identity!=null)for(String field:IDS){String v=identity.optString(field,"");if(v.length()>128||v.matches("(?s).*[\\x00-\\x1f].*"))throw new JSONException("Invalid identity value");}
         }
     }

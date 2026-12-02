@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
+    <!-- The video foreground worker must retain network access while waiting for
+         generation/polling. Replaces the temporary root-module exemption. -->
+    <allow-in-power-save package="io.mesalabs.rezoss.qwen" />
     <allow-association target="com.samsung.android.smartsuggestions" allowed="io.mesalabs.unica.localsummary" />
     <allow-association target="io.mesalabs.unica.localsummary" allowed="com.samsung.android.smartsuggestions" />
     <allow-association target="io.mesalabs.unica.localsummary" allowed="android" />
@@ -31,4 +34,8 @@
     <allow-association target="com.samsung.android.aioskernelservice" allowed="com.android.providers.media.module" />
     <allow-association target="com.samsung.android.aioskernelservice" allowed="com.google.android.providers.media.module" />
     <allow-association target="com.samsung.android.aioskernelservice" allowed="com.android.providers.media" />
+    <!-- Photo Editor uses the private, signature-checked video provider. -->
+    <allow-association target="io.mesalabs.rezoss.qwen" allowed="com.sec.android.mimage.photoretouching" />
+    <!-- Gallery Zoom enhancer fallback (content://io.mesalabs.rezoss.qwen.image). -->
+    <allow-association target="io.mesalabs.rezoss.qwen" allowed="com.sec.android.gallery3d" />
 </config>

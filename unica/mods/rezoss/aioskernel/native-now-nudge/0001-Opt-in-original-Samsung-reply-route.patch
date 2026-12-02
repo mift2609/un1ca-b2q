@@ -1,14 +1,11 @@
-Subject: [PATCH] Add opt-in original Samsung Now Nudge routing
+Subject: [PATCH] Opt-in-original-Samsung-reply-route (One UI 9.5, no debug info)
 
-Default is unchanged. Apply after Rezoss patch 0026; the runtime setting is
-rezoss_now_nudge_native. This does not make incompatible model binaries work.
-
---- a/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies.smali
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/InAppReplies.smali
-@@ -1075,6 +1075,15 @@
+--- a/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies.smali
++++ b/smali_classes18/io/mesalabs/rezoss/ai/InAppReplies.smali
+@@ -970,6 +970,15 @@
+         }
      .end annotation
- 
-     .line 36
+
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
 +
 +    move-result v0
@@ -19,10 +16,12 @@ rezoss_now_nudge_native. This does not make incompatible model binaries work.
 +
 +    :rezoss_keep_qwen_route
      invoke-static {p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
- 
+
      move-result v0
-@@ -1823,4 +1832,15 @@
-     .line 94
+@@ -1650,6 +1659,17 @@
+ .method public static start(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
+     .registers 16
+
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
 +
 +    move-result v0
@@ -35,14 +34,14 @@ rezoss_now_nudge_native. This does not make incompatible model binaries work.
 +
 +    :rezoss_keep_qwen_route
      invoke-static {p1}, Lio/mesalabs/rezoss/ai/InAppReplies;->supports(Ljava/lang/String;)Z
- 
+
      move-result v0
---- a/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-+++ b/smali_classes14/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
-@@ -1060,6 +1060,25 @@
- 
+--- a/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
++++ b/smali_classes15/com/samsung/android/smartsuggestions/extservice/services/CustomTextClassifierService.smali
+@@ -1100,6 +1100,25 @@
+
      move-result-object p0
- 
+
 +    invoke-static {p0}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
 +
 +    move-result v1
@@ -57,16 +56,16 @@ rezoss_now_nudge_native. This does not make incompatible model binaries work.
 +
 +    move-result-object p0
 +
-+    invoke-static {v0}, Lnd/a;->b(Ljava/lang/String;)V
++    invoke-static {v0}, Lwd/a;->b(Ljava/lang/String;)V
 +
 +    return-object p0
 +
 +    :rezoss_keep_notification_qwen
      invoke-static {p0, p1}, Lio/mesalabs/rezoss/ai/NotificationReplies;->suggest(Landroid/content/Context;Landroid/view/textclassifier/ConversationActions$Request;)Landroid/view/textclassifier/ConversationActions;
- 
+
      move-result-object p0
 --- /dev/null
-+++ b/smali_classes16/io/mesalabs/rezoss/ai/NativeNowNudgeRoute.smali
++++ b/smali_classes18/io/mesalabs/rezoss/ai/NativeNowNudgeRoute.smali
 @@ -0,0 +1,29 @@
 +.class public final Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;
 +.super Ljava/lang/Object;
@@ -97,3 +96,18 @@ rezoss_now_nudge_native. This does not make incompatible model binaries work.
 +
 +    return v0
 +.end method
+--- a/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/prompt/PromptProcessorFactory.smali
++++ b/smali_classes3/com/samsung/android/smartsuggestions/service/smartreply/prompt/PromptProcessorFactory.smali
+@@ -121,6 +121,12 @@
+
+     invoke-static {v0, p0}, Lxc/e;->i(Ljava/lang/String;Ljava/lang/String;)V
+
++    invoke-static {p1}, Lio/mesalabs/rezoss/ai/NativeNowNudgeRoute;->enabled(Landroid/content/Context;)Z
++
++    move-result p0
++
++    if-nez p0, :cond_0
++
+     sget-object p0, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig;->Companion:Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;
+
+     invoke-virtual {p0}, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;->isPcc()Z

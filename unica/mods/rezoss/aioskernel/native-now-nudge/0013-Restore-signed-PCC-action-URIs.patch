@@ -1,0 +1,40 @@
+Subject: [PATCH] Align signed action URI and settings ingress on legacy PCC
+
+Keep Samsung signing/verification and protected SettingIngressService. Activate
+only for native Now Nudge on pre9.5 framework; do not alter global Rune flags.
+No key/log export or manifest/permission change; register counts unchanged.
+
+--- a/smali_classes12/com/samsung/android/app/deepsky/data/giurl/GIUrlRepository.smali
++++ b/smali_classes12/com/samsung/android/app/deepsky/data/giurl/GIUrlRepository.smali
+@@ -682,6 +682,13 @@
+ 
+     move-result v0
+ 
++    if-nez v0, :rezoss_action_uri_route_ready
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->useInline()Z
++
++    move-result v0
++
++    :rezoss_action_uri_route_ready
+     if-eqz v0, :cond_0
+ 
+     invoke-direct {p0, p1, p2}, Lcom/samsung/android/app/deepsky/data/giurl/GIUrlRepository;->encryptInline(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+--- a/smali_classes16/com/samsung/android/smartsuggestions/pcc/ingress/PccSettingIngressManager.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/pcc/ingress/PccSettingIngressManager.smali
+@@ -1083,6 +1083,15 @@
+ .method private final isIngressRequired()Z
+     .locals 3
+ 
++    invoke-static {}, Lio/mesalabs/rezoss/ai/LegacyActionUriRoute;->enableIngress()Z
++
++    move-result v0
++
++    if-eqz v0, :rezoss_stock_ingress_gate
++
++    return v0
++
++    :rezoss_stock_ingress_gate
+     sget-object p0, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig;->Companion:Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/app/deepsky/baseutil/process/ProcessConfig$Companion;->isPcc()Z

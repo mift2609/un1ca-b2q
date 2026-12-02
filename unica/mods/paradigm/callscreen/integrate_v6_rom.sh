@@ -25,6 +25,7 @@
     # The existing candidate builder remains the single source of payload
     # generation. Stage under /tmp, never inside source firmware or target.
     CS_STAGE=$(mktemp -d /tmp/unica-callscreen-v6-rom.XXXXXX) || exit 1
+    REGISTER_TMP_CLEANUP "$CS_STAGE"
     LOG "- Build $TARGET_CODENAME Call Screening v6 isolated-codec payload: $CS_STAGE"
     CS_RC=0
     python3 "$CS_V6/build_v6.py" --output "$CS_STAGE/build" --device "$TARGET_CODENAME" \

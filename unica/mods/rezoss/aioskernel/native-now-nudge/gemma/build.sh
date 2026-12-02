@@ -15,6 +15,7 @@ for JDK in "${JAVA_HOME_21_X64:-}" "${JAVA_HOME_21_ARM64:-}" "${JAVA_HOME_21:-}"
     [[ -n "$JDK" && -x "$JDK/bin/javac" ]] && { JAVAC=$JDK/bin/javac; break; }
 done
 WORK=$(mktemp -d /tmp/unica-gemma-backends.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 BASE=$ROOT/prebuilt/AIOS-V73-base.apk
 printf '%s  %s\n' aef3822a21d4c8821bbfd0b8db2630d8db7b3a1f86bd3d3e9c5e2a0f7fbd5a8c "$BASE" | sha256sum -c -
 python3 "$HERE/fetch_runtime.py" "$WORK/deps" "${GEMMA_RUNTIME_CACHE:-$SRC_DIR/out/archived/gemma4-e2b-device-20261031}"

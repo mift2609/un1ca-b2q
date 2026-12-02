@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: UN1CA <unica@local>
+Subject: [PATCH] Track pending restart from reboot dialogs
+
+The UN1CA dashboard shows a restart banner after a reboot prompt was shown.
+
+--- a/smali_classes4/io/mesalabs/unica/utils/Utils.smali
++++ b/smali_classes4/io/mesalabs/unica/utils/Utils.smali
+@@ -73,6 +73,8 @@
+ 
+     move-result-object p0
+ 
++    invoke-static {p0}, Lio/mesalabs/unica/dashboard/Dash;->trackRebootDialog(Landroid/app/Dialog;)V
++
+     return-object p0
+ .end method
+ 

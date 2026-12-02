@@ -1,0 +1,6 @@
+id=unica_genvideo_app_compat
+name=UN1CA Gen Video - Seedance 2.5 SinarCloud Trial
+version=20261122.6.2-seedance-adaptive-ratio
+versionCode=8
+author=UN1CA experimental port
+description=Direct Seedance 2.5 through ai.sinarcloud.com, with translated Gallery presets. Paid API; no automatic generation retries. Adaptive first-frame ratio, no fixed size; gateway handling unverified. Replaces the prior Gen Video AppCompat trial.

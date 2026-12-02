@@ -1,0 +1,66 @@
+Samsung-first / Google Omni video integration (dm3q)
+
+Settings > UN1CA Extra settings > AI backend settings > Video Generator:
+1. Save a Google AI Studio API key. It is encrypted with a separate Android
+   Keystore AES-GCM alias in the settings app; backup/export is disabled.
+2. Choose Samsung first, Google Omni on failure. Default is Samsung only.
+   Saving/removing the video key returns video routing to Samsung only.
+3. Gallery Gen Video sends its original request to Samsung first. Valid success
+   passes through unchanged. Error/timeout/invalid response can trigger one
+   configured Omni request. Cancellation does not trigger cloud fallback.
+
+Omni fallback uses gemini-omni-1.2-flash at Google's Interactions REST endpoint.
+Images are sent as JPEG reference inputs, preserving the full frame and limiting
+longest edge to1280px. Up to6photos, at most2MiB encoded each. No image crop.
+Gallery orientation9:16/16:9, duration3-10s, and resolution360p/720p/1080p/4k
+are preserved in response_format. Omni's1080p/4k output is upscaled per Google.
+Custom prompt text is unchanged. Preset requests include the original Samsung
+identifier (retro_game,diorama,birthday,good_vibes,snap_cuts,doodle_deco,collage,
+photo_booth) in a short instruction. No rewritten preset recipe or automatic
+second paid attempt is used. Native audio is the Omni model's default; the donor
+GenVideoOptions exposes duration, aspect and resolution, no audio toggle.
+Google's ordinary input/output policy checks remain. No country/account spoof.
+
+Preset interpretation is experimental. These Samsung identifiers are not a
+Google preset API and may not reproduce Samsung effects. Live API acceptance,
+video quality, key storage UI and installed cross-package binding require a
+post-flash test. Current verification uses isolated processes with fake key,
+storage and HTTPS, never an actual Google key or paid generation.
+
+The signature-permission/Photo-Editor-UID bridge owns network calls and keys.
+Photos and MP4 use file-descriptor pipes; no large Binder payload or key export.
+The existing association allowlist adds only Photo Editor to the Qwen target;
+preload registration for both packages is retained by existing build wiring.
+Samsung completion waits for the final route, with one callback/cleanup.
+Cancel closes pipes/disconnects local HTTP; an accepted remote job may continue
+and incur charges. There is no automatic generation retry. Google API billing
+is separate from Flow/Google One subscription credits.
+
+Build wiring:
+- rezoss/customize.sh already builds the settings stub before genvideo/integrate.sh.
+- integration applies ordered0001-0005patches, then a generated additions-only
+  classes7helper patch from backend/build.sh. No experimental module patches stack.
+- the app-local OpenCL-to-stock-SIMGP adapter is compiled from compat/native.
+- one hash-verified missing media-buffer JNI library and public-list entry stage
+  into the ROM. Shared libsum/libsum_jni must match tested dm3q hashes.
+- settings/customize.sh applies visibility0001then0002, making the AI backend
+  menu available independently of the Now Nudge toggle. Other toggles unchanged.
+
+Build from the repository root:
+  source buildenv.sh dm3q
+  make_rom -f -r
+This forces source integration rather than relying on a completed staging tree.
+No complete ROM build/flash was performed for this change.
+
+Focused source/phone mock validation (no app install or live generation):
+  bash unica/mods/rezoss/genvideo/backend/validate.sh /tmp/unica-omni-check-UNIQUE
+  source buildenv.sh dm3q
+  bash unica/mods/rezoss/qwen-llm/system-stub/build.sh /tmp/UN1CA-AI-video-UNIQUE.apk
+
+After a manually approved ROM flash, ensure an old trial module or a /data/app
+settings update is not overriding the intended system apps. Check pm path for
+Photo Editor and io.mesalabs.rezoss.qwen, provider registration/permission, then
+save key and explicitly enable fallback. Test a non-sensitive original image.
+Logs: adb logcat -s UN1CA_VIDEO SPE_GenVideoController AndroidRuntime
+The ROM was not flashed and no existing device module was modified by this work.
+Reference: https://aistudio.google.com/docs/omni

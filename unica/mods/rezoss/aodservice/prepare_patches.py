@@ -66,6 +66,56 @@ def replace_provider_section(content, section):
     return ''.join(parts)
 
 
+AOD_CLOCK_ITEM = 'Lcom/samsung/android/sdk/aodservice/entities/item/ClockItem;'
+
+
+def aod_clock_follow_lock_patch(decoded):
+    """AOD policy must not swap the lockscreen clock item for the AodOnly item.
+
+    AODSettingDataProvider.a()I reads the LockScreenOnly ClockItem, then replaces
+    it with the separate AodOnly ClockItem ("lockstar db") when the AOD data model
+    flag is set. That renders a different clock style on AOD, so the lockscreen's
+    stretch heights land on another layout. Clear only that flag register; the
+    native fallback path (null item, theme clock, world clock) is unchanged.
+    """
+    owners = []
+    for path in decoded.glob('smali*/aod/*.smali'):
+        text = path.read_text()
+        if '    const-string v0, "set clockItem from lockstar db"\n' in text:
+            owners.append((path, text))
+    path, text = unique(owners, 'AOD setting data provider (lockstar clock item)')
+    owner = unique(re.findall(r'^\.class [^\n]* (L[^;]+;)$', text, re.M), 'AOD setting data provider descriptor')
+    method = unique(re.findall(r'^\.method public final a\(\)I\n.*?^\.end method\n', text, re.M | re.S),
+                    'AOD clock type resolver a()I')
+    getters = {}
+    for name, body in re.findall(r'^\.method public final (\w+)\(\)' + re.escape(AOD_CLOCK_ITEM)
+                                 + r'\n(.*?)^\.end method', text, re.M | re.S):
+        for scope in ('AodOnly', 'LockScreenOnly'):
+            if 'Display$AOD;->' + scope + ':' in body:
+                getters.setdefault(scope, []).append(name)
+    aod_getter = unique(getters.get('AodOnly', []), 'AodOnly clock item getter')
+    unique(getters.get('LockScreenOnly', []), 'LockScreenOnly clock item getter')
+    anchor = re.compile(
+        r'(    invoke-virtual \{(v\d+)\}, Ljava/lang/Boolean;->booleanValue\(\)Z\n\n'
+        r'    move-result \2\n)'
+        r'(\n    if-eqz \2, (:cond_\w+)\n\n'
+        r'    invoke-virtual \{p0\}, ' + re.escape(owner + '->' + aod_getter + '()' + AOD_CLOCK_ITEM) + r'\n)')
+    match = unique(list(anchor.finditer(method)), 'AodOnly clock item override guard')
+    register = match.group(2)
+    # The flag register is consumed by this branch and re-assigned after the label.
+    label = unique(list(re.finditer(r'^    ' + re.escape(match.group(4)) + r'\n', method, re.M)),
+                   'AodOnly override branch target')
+    if label.start() < match.end() or not re.match(r'\n?    iget-object ' + register + r', p0, ',
+                                                    method[label.end():]):
+        raise ValueError('AodOnly override guard register is still live after the branch')
+    patched_method = (method[:match.start()] + match.group(1)
+                      + f'\n    const/4 {register}, 0x0\n' + match.group(3) + method[match.end():])
+    new = text.replace(method, patched_method, 1)
+    relative = path.relative_to(decoded).as_posix()
+    return ''.join(difflib.unified_diff(text.splitlines(True), new.splitlines(True),
+                                        fromfile='a/' + relative, tofile='b/' + relative))
+
+
 def prepare(decoded, templates, output, native_full=False):
     owners = []
     for path in decoded.glob('smali*/**/*.smali'):
@@ -112,6 +162,7 @@ def prepare(decoded, templates, output, native_full=False):
             content = content.replace('Laod/x89;', controller_type)
             content = content.replace('smali/com/samsung/android/app/facewidget/utils/KeyguardClockProvider.smali',
                                       provider.relative_to(decoded).as_posix())
+            content = content.rstrip('\n') + '\n' + aod_clock_follow_lock_patch(decoded)
         generated.append((patch.name, content))
     # Never touch the build decode until every patch has passed in order.
     with tempfile.TemporaryDirectory(prefix='unica-aod-preflight-') as scratch:

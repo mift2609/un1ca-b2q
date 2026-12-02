@@ -25,6 +25,7 @@ elif [[ "$TARGET_CODENAME" == "dm3q" ]]; then
 fi
 if $REZOSS_POWERON_OK; then
     REZOSS_POWERON_STAGE=$(mktemp -d /tmp/rezoss-poweron.XXXXXX) || return 1
+    REGISTER_TMP_CLEANUP "$REZOSS_POWERON_STAGE"
     mkdir -p "$REZOSS_POWERON_STAGE/system/system/app/RezossPowerOn" || return 1
     bash "$MODPATH/scheduled-power-on/build.sh" \
         "$REZOSS_POWERON_STAGE/system/system/app/RezossPowerOn/RezossPowerOn.apk" || return 1

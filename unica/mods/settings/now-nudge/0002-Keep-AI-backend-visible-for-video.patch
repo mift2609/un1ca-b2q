@@ -1,0 +1,16 @@
+Subject: [PATCH] Keep AI backend settings available for independent video routing
+
+Apply after 0001. Video Generator does not depend on the Now Nudge toggle.
+Only the visibility argument is overridden; toggle state and registers unchanged.
+
+--- a/smali_classes4/io/mesalabs/unica/settings/extra/NowNudgeExperimentalPreferenceController.smali
++++ b/smali_classes4/io/mesalabs/unica/settings/extra/NowNudgeExperimentalPreferenceController.smali
+@@ -20,6 +20,8 @@
+ .method private updateBackendVisibility(Z)V
+     .locals 1
+ 
++    const/4 p1, 0x1
++
+     iget-object v0, p0, Lio/mesalabs/unica/settings/extra/NowNudgeExperimentalPreferenceController;->backendPreference:Landroidx/preference/Preference;
+ 
+     if-eqz v0, :backend_not_bound

@@ -15,7 +15,6 @@ import com.android.settings.core.TogglePreferenceController;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnStart;
 import com.android.settingslib.core.lifecycle.events.OnStop;
-import java.io.File;
 
 /** The app owns the switch and profiles; Settings never edits another app's data. */
 public final class ViperPreferenceController extends TogglePreferenceController
@@ -34,9 +33,11 @@ public final class ViperPreferenceController extends TogglePreferenceController
         this.context = context;
     }
 
+    /* The mod installs the app and the vendor driver together, so the control
+     * provider stands for both. Settings (system_app) cannot stat vendor_file
+     * paths, so a File check on the driver always failed and hid the row. */
     @Override public int getAvailabilityStatus() {
-        return context.getPackageManager().resolveContentProvider(CONTROL.getAuthority(), 0) != null
-                && new File("/vendor/lib64/soundfx/libv4a_re.so").isFile() ? 0 : 3;
+        return context.getPackageManager().resolveContentProvider(CONTROL.getAuthority(), 0) != null ? 0 : 3;
     }
 
     @Override public void onStart() {

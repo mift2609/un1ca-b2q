@@ -21,7 +21,7 @@ object RomProfiles {
 
     fun defaults(): JSONObject = JSONObject().put("version", 1)
         .put("keyboxes", JSONObject()).put("profiles", JSONArray().put(
-            JSONObject().put("id", "unica").put("keybox", "current").put("scope", "selected")
+            JSONObject().put("id", "unica").put("keybox", "current").put("scope", "all")
                 .put("apps", JSONArray(defaultApps)).put("mode", "patch")))
 
     /** Reject the entire edit on ambiguity. 'all' is a fallback for unclaimed owner-user UIDs. */
@@ -110,11 +110,16 @@ object RomProfiles {
                 Triple("osPatchLevel", "system", h.osPatchLevel),
                 Triple("vendorPatchLevel", "vendor", h.vendorPatchLevel),
                 Triple("bootPatchLevel", "boot", h.bootPatchLevel))) {
-                val value = patch.optString(kind, "system_property")
-                require(value in setOf("system_property", "harvested", "", "no", "today", "YYYY-MM-05") ||
+                val value = patch.optString(kind, if (kind == "system") "pif" else "system_property")
+                require(value in setOf("pif", "system_property", "harvested", "", "no", "today", "YYYY-MM-05") ||
                     Regex("[0-9]{4}-[0-9]{2}(-[0-9]{2})?").matches(value))
                 if (value.matches(Regex("[0-9].*"))) java.time.LocalDate.parse(if (value.length == 7) "$value-01" else value)
-                DeviceProps.resolvePatch(if (value == "harvested") "" else value, kind, captured)?.let { out.put(field, it) }
+                DeviceProps.resolvePatch(if (value == "pif") {
+                    require(kind == "system") { "Follow PIF is only valid for system patch" };
+                    val date = DeviceProps.prop("persist.sys.pif.security_patch")
+                    require(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}").matches(date)) { "PIF patch is unavailable" };
+                    java.time.LocalDate.parse(date); date
+                } else if (value == "harvested") "" else value, kind, captured)?.let { out.put(field, it) }
             }
             result.put(out)
         }

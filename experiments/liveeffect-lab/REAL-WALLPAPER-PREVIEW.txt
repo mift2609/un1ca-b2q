@@ -1,0 +1,15 @@
+Real-wallpaper clean-plate preview asset
+
+Source photo: read-only extraction from the LiveEffectLab app-private import.
+Source SHA-256: 5aad1ea4112b9f75d1bd1cc44528041be9249c3c03d95ed5ba23d5c54e34826f
+Mask: matching 543x950 grayscale two-subject mask from that same import.
+
+clean-background.png is an AI-assisted reconstruction of the subject-free winter
+forest. To preserve the source outside the filled region, the reconstructed
+image was resized to 543x950 and blended only through the original mask expanded
+by 40px with a 14px soft edge. This fills a margin large enough for the preview's
+maximum foreground displacement. It is a wallpaper-specific prototype asset,
+not a general-purpose inpainting implementation.
+
+The Android preview verifies composition and shared foreground/mask geometry.
+It does not claim Samsung ArcSoft output or runtime behavior from the DepthPix APK.

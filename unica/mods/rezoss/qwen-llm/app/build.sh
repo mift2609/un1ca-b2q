@@ -28,11 +28,7 @@ ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
 tree = ET.parse(source)
 if mode == '--stub':
     root = tree.getroot()
-    root.set('{http://schemas.android.com/apk/res/android}versionCode', '1')
-    root.set('{http://schemas.android.com/apk/res/android}versionName', '3.2-stub')
-    if backend == 'gemma-gpu' and target == 'dm3q' and native == 'true':
-        root.set('{http://schemas.android.com/apk/res/android}versionCode', '11')
-        root.set('{http://schemas.android.com/apk/res/android}versionName', '3.4-memory-api')
+    # Keep the source version: stub and full APK share settings and API code.
     app = root.find('application')
     for provider in list(app.findall('provider')):
         if provider.get('{http://schemas.android.com/apk/res/android}name') == '.ModelProvider':

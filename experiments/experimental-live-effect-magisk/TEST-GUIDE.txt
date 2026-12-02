@@ -1,0 +1,30 @@
+Experimental Live Effect test module
+
+Artifact: out/archived/liveeffect-lab-20261125/Experimental-Live-Effect-Test-v0.1-wallpaper-only.zip
+Device guard: arm64, Android API 35+, Qualcomm SM8550.
+
+This module overlays one non-privileged application under /system/app. It does not
+replace DressRoom, AODService, SystemUI, SpriteWallpaper, or Samsung wallpaper type
+408. It does not install framework hooks. The app becomes visible after reboot and
+must be selected manually as a live wallpaper to run.
+
+The clean-plate path is deliberately limited to the exact validated photo and its
+aligned mask. The app verifies both file SHA-256 values before enabling wallpaper
+selection. Import the same pair used for the isolated real-wallpaper preview if the
+files are not already in the existing lab app's private data. Other images are not
+accepted by this test build.
+
+Test:
+1. Install the ZIP from Magisk while Android is booted, then reboot.
+2. Open Experimental Live Effect, check that the verified pair is ready, and view
+the side-by-side moving cutout and synchronized mask.
+3. Tap Set wallpaper. In the wallpaper picker, select Lock screen if offered.
+4. Tilt the phone gently and check whether the live wallpaper responds smoothly.
+5. To roll back, disable/remove the module in Magisk and reboot. If the previous
+lab app does not reappear automatically, reinstall the previously installed lab APK
+from out/archived/liveeffect-lab-20261125/ with adb install -r -d; do not uninstall
+the package if app-private photo/mask data should be retained.
+
+This is a host-built prototype. It has not been installed or runtime-tested through
+the Magisk overlay. Motion and mask composition were previously tested in the lab
+activity; lockscreen wallpaper-picker behavior remains to be verified on-device.

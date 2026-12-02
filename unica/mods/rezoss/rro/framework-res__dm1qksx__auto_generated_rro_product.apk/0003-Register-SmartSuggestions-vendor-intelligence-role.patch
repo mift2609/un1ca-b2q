@@ -1,0 +1,14 @@
+Subject: [PATCH] Register SmartSuggestions as the default vendor intelligence role
+
+Match One UI 9.5 framework config_systemVendorIntelligence. PermissionController
+uses this resource for the static SYSTEM_VENDOR_INTELLIGENCE role; the PCC
+sandbox derives allowed packages from role holders. Keep its checks intact.
+
+--- /dev/null
++++ b/res/values/rezoss_pcc_role.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <!-- Default system-only vendor intelligence role holder for One UI 9.5. -->
++    <string name="config_systemVendorIntelligence" translatable="false">com.samsung.android.smartsuggestions</string>
++</resources>

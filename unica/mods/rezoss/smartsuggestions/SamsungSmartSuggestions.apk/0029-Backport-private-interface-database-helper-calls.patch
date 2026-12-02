@@ -1,0 +1,71 @@
+Subject: [PATCH] Backport private interface database helper calls for older ART
+
+--- a/smali_classes14/com/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao.smali
++++ b/smali_classes14/com/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao.smali
+@@ -250,3 +250,3 @@
+ 
+-    invoke-direct {p0, p1, p2, p3}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, p1, p2, p3}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -320,3 +320,3 @@
+ 
+-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, p1, p2, p3, p4}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -469,3 +469,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -507,3 +507,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -523,3 +523,3 @@
+ 
+-.method private resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++.method private static resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     .locals 12
+@@ -528,2 +528,3 @@
+             "(",
++            "Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;",
+             "Ljava/lang/String;",
+@@ -816,3 +817,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -854,3 +855,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -892,3 +893,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -930,3 +931,3 @@
+ 
+-    invoke-direct {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v0, p1, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->resetFeatureAnalysisStatus(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -1066,3 +1067,3 @@
+ 
+-.method private updateColumnByIdentifier(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++.method private static updateColumnByIdentifier(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     .locals 19
+@@ -1073,2 +1074,3 @@
+             ">(",
++            "Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;",
+             "Ljava/lang/String;",
+@@ -1471,2 +1473,2 @@
+-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, p1, p2, p3, p4}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 
+@@ -1708,3 +1710,3 @@
+ 
+-    invoke-direct {p0, v2, p1, v0, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
++    invoke-static {p0, v2, p1, v0, p2}, Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;->updateColumnByIdentifier(Lcom/samsung/android/pde/data/database/dao/raw/RawDataSignatureDao;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+ 

@@ -47,6 +47,7 @@ __pycache__/
 *.codex
 
 # Full APKs stored as 50 MiB split chunks for GitHub.
+unica/mods/rezoss/zoomenhancer/payload/system/priv-app/PhotoRemasterService/PhotoRemasterService.apk
 prebuilts/samsung/dm3qxxx/system/app/SamsungSans/SamsungSans.apk
 prebuilts/samsung/m3qxxx/system/app/SketchBook/SketchBook.apk
 prebuilts/samsung/m3qxxx/system/priv-app/AODService_v80/AODService_v80.apk
@@ -416,3 +417,6 @@ security/ssch71_ota.pk8
 /platform/*/patches/**/tests/
 /target/*/patches/**/src/
 /target/*/patches/**/tests/
+
+# Selected CI kernel ZIP (wifi-mosey validates its driver/ against the boot image)
+!/unica/mods/rezoss/ksu-next/common-5.15.*.zip

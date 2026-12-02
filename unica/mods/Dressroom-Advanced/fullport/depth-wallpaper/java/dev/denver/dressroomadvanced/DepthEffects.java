@@ -31,6 +31,11 @@ final class DepthEffects {
     interface Result {
         void done(byte[] mask, String message);
 
+        /** Live effect: subject mask plus a depth map (PNG, near = white); preview is unused. */
+        default void liveEffect(byte[] mask, byte[] liveDepth, byte[] preview, String message) {
+            done(mask, message);
+        }
+
         default void retry(String message) {
             done(null, message);
         }
@@ -430,6 +435,18 @@ final class DepthEffects {
         return false;
     }
 
+    /** First editor clock preview (AbsClockView under clock_preview) below root, or null. */
+    static View findEditorClock(View root) {
+        if (root == null || !root.isShown()) return null;
+        if (isClockView(root) && isEditorClock(root)) return root;
+        if (root instanceof android.view.ViewGroup group)
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findEditorClock(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        return null;
+    }
+
     static boolean isEditorClock(View view) {
         for (View current = view;
                 current != null;
@@ -792,6 +809,25 @@ final class DepthEffects {
             View preferred,
             Result callback,
             Runnable finished) {
+        scan(editorContext, clock, preferred, callback, finished, false);
+    }
+
+    static void scanLiveEffect(
+            android.content.Context editorContext,
+            View clock,
+            View preferred,
+            Result callback,
+            Runnable finished) {
+        scan(editorContext, clock, preferred, callback, finished, true);
+    }
+
+    private static void scan(
+            android.content.Context editorContext,
+            View clock,
+            View preferred,
+            Result callback,
+            Runnable finished,
+            boolean generateLiveEffect) {
         final Bitmap wallpaper;
         final LiveSubject capture;
         final long generation = editorGeneration;
@@ -844,6 +880,13 @@ final class DepthEffects {
                             throw new IllegalStateException("No subject found in this wallpaper");
                         final Bitmap readyMask = prepared;
                         byte[] mask = MaskAlpha.encode(readyMask);
+                        byte[] liveDepth = null;
+                        if (generateLiveEffect) {
+                            // On-device Depth Anything V2 (Dressroom depth engine) on the same
+                            // source-space capture as the mask.
+                            liveDepth = DepthClient.estimate(editorContext, wallpaper);
+                        }
+                        final byte[] generatedPlate = liveDepth;
                         Path outline = contour(readyMask);
                         if (!scanMain.post(
                                 () -> {
@@ -864,9 +907,16 @@ final class DepthEffects {
                                     capture.png = mask;
                                     activeSubject = capture;
                                     capture.watch(DepthEffects::updateLiveMask);
-                                    callback.done(
-                                            mask,
-                                            "Subject detected · follows" + " wallpaper movement");
+                                    if (generateLiveEffect)
+                                        callback.liveEffect(
+                                                mask,
+                                                generatedPlate,
+                                                null,
+                                                "Live effect ready · tilt the phone to preview, then Apply");
+                                    else
+                                        callback.done(
+                                                mask,
+                                                "Subject detected · follows" + " wallpaper movement");
                                 }))
                             throw new IllegalStateException("Editor result handler stopped");
                         prepared = null;

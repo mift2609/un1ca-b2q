@@ -1,0 +1,16 @@
+Subject: [PATCH] Allow protected SIVS SmartReply binding inside PCC
+
+Retain signatureOrSystem protection and mark only the SmartReply bind permission
+as allowed in Private Compute Core. Other service permissions are unchanged.
+
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -725,7 +725,7 @@
+     <permission android:description="@string/description_permission_bind_summarization_service" android:label="@string/permission_bind_summarization_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUMMARIZATION_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:description="@string/description_permission_bind_summarization_service" android:label="@string/permission_bind_summarization_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUMMARIZATION_SERVICE_FOR_EXTERNAL" android:protectionLevel="normal"/>
+     <permission android:description="@string/description_permission_bind_smart_cover_service" android:label="@string/permission_bind_smart_cover_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_COVER_SERVICE" android:protectionLevel="signatureOrSystem"/>
+-    <permission android:description="@string/description_permission_bind_smart_reply_service" android:label="@string/permission_bind_smart_reply_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_REPLY_SERVICE" android:protectionLevel="signatureOrSystem"/>
++    <permission android:description="@string/description_permission_bind_smart_reply_service" android:label="@string/permission_bind_smart_reply_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_REPLY_SERVICE" android:permissionFlags="allowedInPrivateComputeCore" android:protectionLevel="signatureOrSystem"/>
+     <permission android:description="@string/description_permission_bind_smart_reply_service" android:label="@string/permission_bind_smart_reply_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_REPLY_SERVICE_FOR_EXTERNAL" android:protectionLevel="normal"/>
+     <permission android:description="@string/description_permission_bind_emoji_augmentation_service" android:label="@string/permission_bind_emoji_augmentation_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_EMOJI_AUGMENTATION_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:description="@string/description_permission_bind_notes_organization_service" android:label="@string/permission_bind_notes_organization_service" android:name="com.samsung.android.intellivoiceservice.permission.BIND_NOTES_ORGANIZATION_SERVICE" android:protectionLevel="signatureOrSystem"/>

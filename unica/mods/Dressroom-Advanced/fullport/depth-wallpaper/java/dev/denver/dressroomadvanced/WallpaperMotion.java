@@ -177,6 +177,7 @@ final class WallpaperMotion implements Choreographer.FrameCallback {
         Matrix motion = new Matrix();
         motion.setScale(frame.scaleX(), frame.scaleY());
         motion.postTranslate(frame.offsetX() * width, frame.offsetY() * height);
+        motion.postTranslate(frame.subjectOffsetX() * width, frame.subjectOffsetY() * height);
         transform.postConcat(motion);
     }
 }

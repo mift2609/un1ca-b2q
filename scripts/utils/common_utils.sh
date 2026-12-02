@@ -688,6 +688,46 @@ READ_BYTES_AT()
     echo ""
 }
 
+# REGISTER_TMP_CLEANUP <path> [<path>...]
+# Registers temporary paths under /tmp for removal by CLEAN_REGISTERED_TMP.
+# Mod scripts are sourced, so they must use this instead of their own EXIT trap.
+REGISTER_TMP_CLEANUP()
+{
+    local P
+
+    for P in "$@"; do
+        if [[ "$P" != /tmp/?* || "$P" == *..* ]]; then
+            LOGW "Refusing to register cleanup outside /tmp: $P"
+            continue
+        fi
+        UNICA_TMP_CLEANUP+=("$P")
+    done
+
+    return 0
+}
+
+# CLEAN_REGISTERED_TMP
+# Removes paths registered with REGISTER_TMP_CLEANUP.
+# Set UNICA_KEEP_TMP=true to retain them for debugging.
+CLEAN_REGISTERED_TMP()
+{
+    local P
+
+    if [[ "${UNICA_KEEP_TMP:-false}" == "true" ]]; then
+        for P in ${UNICA_TMP_CLEANUP[@]+"${UNICA_TMP_CLEANUP[@]}"}; do
+            LOG "- Keeping temporary path $P (UNICA_KEEP_TMP=true)"
+        done
+        return 0
+    fi
+
+    for P in ${UNICA_TMP_CLEANUP[@]+"${UNICA_TMP_CLEANUP[@]}"}; do
+        rm -rf -- "$P"
+    done
+    UNICA_TMP_CLEANUP=()
+
+    return 0
+}
+
 # SET_METADATA <partition> <file/dir> <user> <group> <mode> <label>
 # Adds the supplied file/directory entry attrs in fs_config/file_context.
 SET_METADATA()

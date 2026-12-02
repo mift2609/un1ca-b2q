@@ -25,7 +25,7 @@ public final class SettingsActivity extends Activity {
     private final ExecutorService storage=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private LinearLayout page;
-    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState;
+    private TextView active,backend,screening,memory,endpointRow,modelRow,keyState,videoRoute,videoKey,videoProvider,videoEndpoint,videoModel,zoomRoute,zoomModel;
     private String endpoint,model;
     private boolean dark;
     private String localModelName(){
@@ -39,6 +39,10 @@ public final class SettingsActivity extends Activity {
         boolean night=(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
         setTheme(night?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
         super.onCreate(state);
+        if(android.os.Build.VERSION.SDK_INT>=33 && VideoSettingsStore.enabled(this)
+                && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    !=android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},7302);
         String localModel=localModelName();LABELS[0]="ROM default ("+localModel+")";
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         dark=(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
@@ -66,8 +70,23 @@ public final class SettingsActivity extends Activity {
         row(config,"Configure API provider",this::provider);
         endpointRow=row(config,"",()->edit(false));modelRow=row(config,"",()->edit(true));
         keyState=row(config,"",this::saveKey);
-        row(config,"Remove saved API key",()->new AlertDialog.Builder(this).setMessage("Remove the API key and return all backends to ROM default?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{ApiSettingsStore.clearKey(this);main.post(this::refresh);})).show());
-        note("Saving API configuration returns all backends to ROM default. Select a cloud backend afterward to enable transmission. Endpoint changes require a new key. The saved key is encrypted with Android Keystore and is never displayed.");
+        row(config,"Remove saved API key",()->new AlertDialog.Builder(this).setMessage("Remove the text API key and return text backends to ROM default?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{ApiSettingsStore.clearKey(this);main.post(this::refresh);})).show());
+        note("Saving API configuration returns text backends to ROM default. Video settings are separate. Select a cloud backend afterward to enable transmission. Endpoint changes require a new key. The saved key is encrypted with Android Keystore and is never displayed.");
+        TextView videoTitle=new TextView(this);videoTitle.setText("Video Generator");videoTitle.setTextSize(21);videoTitle.setTextColor(text());videoTitle.setPadding(dp(12),dp(12),dp(12),dp(12));page.addView(videoTitle);
+        LinearLayout video=card(transparent);
+        videoRoute=row(video,"",this::chooseVideo);
+        videoProvider=row(video,"",this::configureVideo);
+        videoEndpoint=row(video,"",this::saveVideoKey);
+        videoModel=row(video,"",this::saveVideoKey);
+        videoKey=row(video,"",this::saveVideoKey);
+        row(video,"Remove video API key",()->new AlertDialog.Builder(this).setMessage("Remove the video key and use Samsung only?").setNegativeButton("Cancel",null).setPositiveButton("Remove",(d,w)->storage.execute(()->{VideoSettingsStore.clear(this);main.post(this::refresh);})).show());
+        note("Gallery tries Samsung first. When video API fallback is enabled, a Samsung failure sends the selected photos and a visual preset description or custom prompt to the selected provider. Gallery duration, orientation and resolution are preserved. Provider API billing is separate from subscription credits. Cancel stops local waiting; a submitted remote job may still complete and be charged.");
+        note("API presets use ROM-authored visual descriptions; results may differ from Samsung's previews. There is one generation attempt, with no automatic paid retry. The separate video key is encrypted with Android Keystore and is never displayed.");
+        TextView zoomTitle=new TextView(this);zoomTitle.setText("Zoom enhancer");zoomTitle.setTextSize(21);zoomTitle.setTextColor(text());zoomTitle.setPadding(dp(12),dp(12),dp(12),dp(12));page.addView(zoomTitle);
+        LinearLayout zoom=card(transparent);
+        zoomRoute=row(zoom,"",this::chooseZoom);
+        zoomModel=row(zoom,"",this::editZoomModel);
+        note("Gallery tries Samsung's Zoom enhancer first. When API fallback is enabled, a Samsung failure sends that one photo (resized to at most 3072 px) to the image model of the provider saved under Video Generator (Google Gemini or OpenRouter), using that key. The result is AI-generated and may differ from the real scene. Provider API billing applies per photo; there is no automatic retry.");
         setContentView(scroll);refresh();
     }
     private int text(){return dark?Color.WHITE:0xff111111;}
@@ -102,7 +121,53 @@ public final class SettingsActivity extends Activity {
         setRow(screening,"Call Screening\n"+label(ApiSettingsStore.backend(this,true)));
         setRow(memory,"Memory backend\n"+label(ApiSettingsStore.memoryBackend(this)));
         setRow(endpointRow,"API endpoint\n"+host+"\n"+endpoint);setRow(modelRow,"API model\n"+(model.isEmpty()?"Not configured":model));
+        setRow(videoRoute,"Video backend\n"+(VideoSettingsStore.enabled(this)?"Samsung first → "+VideoSettingsStore.label(this)+" on failure":"Samsung only"));
+        setRow(videoProvider,"Provider\n"+VideoSettingsStore.label(this));
+        setRow(videoEndpoint,"API endpoint\n"+VideoSettingsStore.endpoint(this));
+        setRow(videoModel,"API model\n"+VideoSettingsStore.model(this));
+        setRow(videoKey,"Save video configuration / key\n"+(VideoSettingsStore.hasKey(this)?"Key saved; never displayed":"No video API key saved"));
+        setRow(zoomRoute,"Zoom enhancer backend\n"+(ImageSettingsStore.enabled(this)?"Samsung first → "+ImageSettingsStore.label(this)+" on failure":"Samsung only")
+                +(ImageSettingsStore.available(this)?"":"\nNeeds a Google or OpenRouter key under Video Generator"));
+        setRow(zoomModel,"Image model\n"+ImageSettingsStore.model(this));
         setRow(keyState,"Save API configuration / key\n"+(ApiSettingsStore.hasSavedKey(this)?"Key saved; never displayed":"No API key saved"));
+    }
+    private void chooseVideo(){
+        new AlertDialog.Builder(this).setTitle("Video Generator").setItems(new String[]{"Samsung only","Samsung first, selected API on failure"},(d,i)->{
+            if(i==0){storage.execute(()->{try{VideoSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save video settings.");}});return;}
+            new AlertDialog.Builder(this).setTitle("Enable video API fallback?").setMessage("After Samsung fails, selected Gallery photos and a visual preset description or your prompt will be sent to "+VideoSettingsStore.endpoint(this)+" using model "+VideoSettingsStore.model(this)+". Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{VideoSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a valid video API configuration and key first.");}})).show();
+        }).show();
+    }
+    private void chooseZoom(){
+        new AlertDialog.Builder(this).setTitle("Zoom enhancer").setItems(new String[]{"Samsung only","Samsung first, API image model on failure"},(d,i)->{
+            if(i==0){storage.execute(()->{try{ImageSettingsStore.select(this,false);main.post(this::refresh);}catch(Exception e){error("Could not save zoom settings.");}});return;}
+            new AlertDialog.Builder(this).setTitle("Enable Zoom enhancer API fallback?").setMessage("After Samsung fails, the selected photo will be sent to "+ImageSettingsStore.label(this)+" ("+ImageSettingsStore.model(this)+") using the key saved under Video Generator. Provider charges may apply.").setNegativeButton("Cancel",null).setPositiveButton("Enable",(a,b)->storage.execute(()->{try{ImageSettingsStore.select(this,true);main.post(this::refresh);}catch(Exception e){error("Save a Google or OpenRouter key under Video Generator first.");}})).show();
+        }).show();
+    }
+    private void editZoomModel(){
+        EditText field=new EditText(this);field.setSingleLine(true);field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);field.setText(ImageSettingsStore.model(this));
+        new AlertDialog.Builder(this).setTitle("Image model ID").setMessage("Blank restores "+ImageSettingsStore.DEFAULT_MODEL+". OpenRouter adds google/ when no vendor is given.").setView(field).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{
+            String m=field.getText().toString();storage.execute(()->{try{ImageSettingsStore.saveModel(this,m);main.post(this::refresh);}catch(Exception e){error(e instanceof IllegalArgumentException?e.getMessage():"Could not save model.");}});
+        }).show();
+    }
+    private void configureVideo(){
+        new AlertDialog.Builder(this).setTitle("Video API provider").setItems(new String[]{"Google Gemini Omni API","OpenRouter API","Custom API"},(d,i)->
+            videoConfig(new String[]{"google","openrouter","custom"}[i])).show();
+    }
+    private void saveVideoKey(){videoConfig(VideoSettingsStore.provider(this));}
+    private void videoConfig(String provider){
+        LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(dp(20),dp(8),dp(20),0);
+        EditText url=new EditText(this);url.setSingleLine(true);url.setHint("HTTPS video endpoint");
+        url.setText(VideoSettingsStore.endpoint(this,provider));
+        url.setEnabled("custom".equals(provider));fields.addView(url);
+        EditText model=new EditText(this);model.setSingleLine(true);model.setHint("Video model ID");
+        model.setText(VideoSettingsStore.model(this,provider));fields.addView(model);
+        EditText key=new EditText(this);key.setSingleLine(true);key.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        key.setHint("API key (blank keeps key for same endpoint)");fields.addView(key);
+        new AlertDialog.Builder(this).setTitle("Video API configuration").setMessage("Custom API must support OpenRouter-compatible POST /videos, job polling and MP4 content download with Bearer authentication. Saving switches to Samsung only; enable fallback afterward.")
+            .setView(fields).setNegativeButton("Cancel",(d,w)->key.setText("")).setPositiveButton("Save",(d,w)->{
+                String u=url.getText().toString(),m=model.getText().toString(),k=key.getText().toString();key.setText("");
+                storage.execute(()->{try{VideoSettingsStore.save(this,provider,u,m,k);main.post(this::refresh);}catch(Exception e){error(e instanceof IllegalArgumentException?e.getMessage():"Could not save video configuration.");}});
+            }).show();
     }
     private void chooseMemory(){
         new AlertDialog.Builder(this).setTitle("Memory backend").setItems(LABELS,(d,i)->{

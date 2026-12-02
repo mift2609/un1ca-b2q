@@ -1,0 +1,1298 @@
+Subject: [PATCH] Verify PCC notification reply sender through framework UID mapping
+
+--- a/smali_classes5/io/mesalabs/rezoss/ai/ShadeReplyKeyboard.smali
++++ b/smali_classes5/io/mesalabs/rezoss/ai/ShadeReplyKeyboard.smali
+@@ -158,7 +158,7 @@
+ .method public static active()Z
+     .registers 1
+ 
+-    .line 50
++    .line 51
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+     if-eqz v0, :cond_6
+@@ -177,7 +177,7 @@
+ .method public static allowClick(Ljava/lang/Object;)Z
+     .registers 6
+ 
+-    .line 148
++    .line 164
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->tickets:Ljava/util/List;
+ 
+     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+@@ -207,7 +207,7 @@
+ 
+     if-ne v3, p0, :cond_6
+ 
+-    .line 149
++    .line 165
+     sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->service:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+@@ -216,7 +216,7 @@
+ 
+     check-cast p0, Landroid/inputmethodservice/InputMethodService;
+ 
+-    .line 150
++    .line 166
+     iget-wide v0, v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$Ticket;->epoch:J
+ 
+     sget-wide v3, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->epoch:J
+@@ -235,7 +235,7 @@
+ 
+     if-eqz p0, :cond_52
+ 
+-    .line 151
++    .line 167
+     invoke-static {p0}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->matches(Landroid/inputmethodservice/InputMethodService;)Z
+ 
+     move-result v0
+@@ -269,11 +269,11 @@
+     :cond_52
+     const/4 v2, 0x0
+ 
+-    .line 150
++    .line 166
+     :goto_53
+     return v2
+ 
+-    .line 153
++    .line 169
+     :cond_54
+     return v2
+ .end method
+@@ -281,7 +281,7 @@
+ .method private static clear()V
+     .registers 5
+ 
+-    .line 83
++    .line 84
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->pinned:Z
+ 
+     const/4 v1, 0x0
+@@ -294,31 +294,31 @@
+ 
+     sput-object v2, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->shown:Ljava/util/List;
+ 
+-    .line 84
++    .line 85
+     sget-object v2, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->receiver:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {v2}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+-    .line 85
++    .line 86
+     sget-object v3, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+ 
+     sget-object v4, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->expiry:Ljava/lang/Runnable;
+ 
+     invoke-virtual {v3, v4}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+ 
+-    .line 86
++    .line 87
+     if-eqz v0, :cond_30
+ 
+     if-eqz v2, :cond_30
+ 
+-    .line 87
++    .line 88
+     const/4 v0, 0x1
+ 
+     sput-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->clearing:Z
+ 
+-    .line 88
++    .line 89
+     :try_start_1f
+     const-string v0, "q"
+ 
+@@ -341,7 +341,7 @@
+ 
+     throw v0
+ 
+-    .line 90
++    .line 91
+     :cond_30
+     :goto_30
+     return-void
+@@ -350,7 +350,7 @@
+ .method public static command(Ljava/lang/String;Landroid/os/Bundle;)V
+     .registers 4
+ 
+-    .line 56
++    .line 57
+     const-string v0, "rezoss.shade.invalidate"
+ 
+     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+@@ -367,7 +367,7 @@
+ 
+     sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+-    .line 57
++    .line 58
+     const-string v0, "rezoss.shade.token"
+ 
+     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+@@ -382,7 +382,7 @@
+ 
+     goto :goto_3d
+ 
+-    .line 58
++    .line 59
+     :cond_1d
+     const-string p0, "rezoss.shade.blocked"
+ 
+@@ -412,42 +412,44 @@
+ 
+     goto :goto_3c
+ 
+-    .line 59
++    .line 60
+     :cond_39
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->finish()V
+ 
+-    .line 60
++    .line 61
+     :goto_3c
+     return-void
+ 
+-    .line 57
++    .line 58
+     :cond_3d
+     :goto_3d
+     return-void
+ .end method
+ 
+ .method public static consume(Ljava/lang/Object;Landroid/content/Intent;Landroid/content/Context;)Z
+-    .registers 15
+-
+-    .line 96
++    .registers 16
++
++    .line 107
++    const-string v1, "RezossShadeReply"
++
+     const-string v0, "rezoss.shade.bridge"
+ 
+-    const/4 v1, 0x0
+-
+-    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
++    const/4 v2, 0x0
++
++    invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+ 
+     move-result v0
+ 
+-    const/4 v2, 0x1
+-
+-    if-nez v0, :cond_1e
+-
+-    .line 98
++    const/4 v3, 0x1
++
++    if-nez v0, :cond_20
++
++    .line 109
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->active()Z
+ 
+     move-result p0
+ 
+-    if-eqz p0, :cond_1d
++    if-eqz p0, :cond_1f
+ 
+     const-string p0, "com.samsung.android.intent.action.INPUT_SUGGESTED_REPLIES"
+ 
+@@ -459,31 +461,31 @@
+ 
+     move-result p0
+ 
+-    if-nez p0, :cond_1d
+-
+-    move v1, v2
+-
+-    :cond_1d
+-    return v1
+-
+-    .line 100
+-    :cond_1e
++    if-nez p0, :cond_1f
++
++    move v2, v3
++
++    :cond_1f
++    return v2
++
++    .line 111
++    :cond_20
+     new-instance v0, Ljava/lang/ref/WeakReference;
+ 
+     invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+ 
+     sput-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->receiver:Ljava/lang/ref/WeakReference;
+ 
+-    .line 102
+-    :try_start_25
++    .line 113
++    :try_start_27
+     instance-of v0, p0, Landroid/content/BroadcastReceiver;
+ 
+-    if-nez v0, :cond_2a
+-
+-    return v2
+-
+-    .line 103
+-    :cond_2a
++    if-nez v0, :cond_2c
++
++    return v3
++
++    .line 114
++    :cond_2c
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->service:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+@@ -492,132 +494,222 @@
+ 
+     check-cast v0, Landroid/inputmethodservice/InputMethodService;
+ 
+-    .line 104
+-    if-nez p2, :cond_35
+-
+-    return v2
+-
+-    .line 105
+-    :cond_35
++    .line 115
++    if-nez p2, :cond_37
++
++    return v3
++
++    .line 116
++    :cond_37
+     invoke-virtual {p2}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+ 
+     move-result-object p2
+ 
+-    .line 106
++    .line 117
+     const-string v0, "com.samsung.android.smartsuggestions"
+ 
+-    invoke-virtual {p2, v0, v1}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
++    invoke-virtual {p2, v0, v2}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
+ 
+     move-result-object v0
+ 
+     iget v0, v0, Landroid/content/pm/ApplicationInfo;->uid:I
+ 
+-    .line 107
++    .line 118
+     check-cast p0, Landroid/content/BroadcastReceiver;
+ 
+     invoke-virtual {p0}, Landroid/content/BroadcastReceiver;->getSentFromUid()I
+ 
+     move-result p0
+ 
+-    if-ne p0, v0, :cond_84
+-
+-    .line 108
+-    invoke-static {}, Landroid/os/Process;->myUid()I
++    .line 119
++    invoke-static {p2, p0, v0}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->trustedSender(Landroid/content/pm/PackageManager;II)Z
++
++    move-result p2
++
++    if-nez p2, :cond_70
++
++    .line 120
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string p2, "receive rejected sender="
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    const-string p1, " app="
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 121
++    return v3
++
++    .line 123
++    :cond_70
++    const-string p0, "SUGGESTIONS"
++
++    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
++
++    move-result-object v10
++
++    .line 124
++    sget-object v4, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->state:Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;
++
++    const-string p0, "rezoss.shade.key"
++
++    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v5
++
++    const-string p0, "rezoss.shade.package"
++
++    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v6
++
++    const-string p0, "rezoss.shade.fingerprint"
++
++    .line 125
++    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v7
++
++    const-string p0, "rezoss.shade.started"
++
++    const-wide/16 v8, 0x0
++
++    invoke-virtual {p1, p0, v8, v9}, Landroid/content/Intent;->getLongExtra(Ljava/lang/String;J)J
++
++    move-result-wide v8
++
++    invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->now()J
++
++    move-result-wide v11
++
++    .line 124
++    invoke-virtual/range {v4 .. v12}, Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;->receive(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/util/List;J)Z
+ 
+     move-result p0
+ 
+-    invoke-virtual {p2, v0, p0}, Landroid/content/pm/PackageManager;->checkSignatures(II)I
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_54
+-
+-    goto :goto_84
+-
+-    .line 109
+-    :cond_54
+-    const-string p0, "SUGGESTIONS"
+-
+-    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringArrayListExtra(Ljava/lang/String;)Ljava/util/ArrayList;
+-
+-    move-result-object v9
+-
+-    .line 110
+-    sget-object v3, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->state:Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;
+-
+-    const-string p0, "rezoss.shade.key"
+-
+-    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    const-string p0, "rezoss.shade.package"
+-
+-    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    const-string p0, "rezoss.shade.fingerprint"
+-
+-    .line 111
+-    invoke-virtual {p1, p0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v6
+-
+-    const-string p0, "rezoss.shade.started"
+-
+-    const-wide/16 v0, 0x0
+-
+-    invoke-virtual {p1, p0, v0, v1}, Landroid/content/Intent;->getLongExtra(Ljava/lang/String;J)J
+-
+-    move-result-wide v7
+-
+-    invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->now()J
+-
+-    move-result-wide v10
+-
+-    .line 110
+-    invoke-virtual/range {v3 .. v11}, Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;->receive(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/util/List;J)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_86
+-
+-    .line 111
++    .line 126
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string p2, "receive trusted accepted="
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    const-string p2, " count="
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    if-nez v10, :cond_b2
++
++    goto :goto_b6
++
++    :cond_b2
++    invoke-interface {v10}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    :goto_b6
++    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p1
++
++    invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 127
++    if-eqz p0, :cond_c6
++
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->refresh()V
+-    :try_end_83
+-    .catch Ljava/lang/Exception; {:try_start_25 .. :try_end_83} :catch_85
+-
+-    goto :goto_86
+-
+-    .line 108
+-    :cond_84
+-    :goto_84
+-    return v2
+-
+-    .line 112
+-    :catch_85
++    :try_end_c6
++    .catch Ljava/lang/Exception; {:try_start_27 .. :try_end_c6} :catch_c7
++
++    .line 128
++    :cond_c6
++    goto :goto_e7
++
++    :catch_c7
+     move-exception v0
+ 
+-    :cond_86
+-    :goto_86
+-    nop
+-
+-    .line 113
+-    return v2
++    move-object p0, v0
++
++    new-instance p1, Ljava/lang/StringBuilder;
++
++    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string p2, "receive unavailable="
++
++    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p1
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++
++    .line 129
++    :goto_e7
++    return v3
+ .end method
+ 
+ .method public static finish()V
+     .registers 4
+ 
+-    .line 52
++    .line 53
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+     if-nez v0, :cond_5
+ 
+     return-void
+ 
+-    .line 53
++    .line 54
+     :cond_5
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->state:Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;
+ 
+@@ -645,14 +737,14 @@
+ 
+     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->clear()V
+ 
+-    .line 54
++    .line 55
+     return-void
+ .end method
+ 
+ .method private static invoke(Ljava/lang/Object;Ljava/lang/String;Landroid/content/Intent;)Z
+     .registers 8
+ 
+-    .line 92
++    .line 93
+     const/4 v0, 0x0
+ 
+     :try_start_1
+@@ -682,7 +774,7 @@
+ 
+     return v2
+ 
+-    .line 93
++    .line 94
+     :catch_18
+     move-exception p0
+ 
+@@ -722,7 +814,7 @@
+ .method public static isBridgeItem(Ljava/lang/Object;)Z
+     .registers 3
+ 
+-    .line 144
++    .line 160
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->tickets:Ljava/util/List;
+ 
+     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+@@ -754,7 +846,7 @@
+ 
+     return p0
+ 
+-    .line 145
++    .line 161
+     :cond_1c
+     const/4 p0, 0x0
+ 
+@@ -764,7 +856,7 @@
+ .method public static keep()Z
+     .registers 1
+ 
+-    .line 81
++    .line 82
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->rendering:Z
+ 
+     if-eqz v0, :cond_6
+@@ -793,7 +885,7 @@
+ .method static synthetic lambda$tagItem$0(Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$Ticket;)Z
+     .registers 1
+ 
+-    .line 140
++    .line 156
+     iget-object p0, p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$Ticket;->item:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {p0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+@@ -816,12 +908,12 @@
+ .method private static matches(Landroid/inputmethodservice/InputMethodService;)Z
+     .registers 3
+ 
+-    .line 62
++    .line 63
+     invoke-virtual {p0}, Landroid/inputmethodservice/InputMethodService;->getCurrentInputEditorInfo()Landroid/view/inputmethod/EditorInfo;
+ 
+     move-result-object p0
+ 
+-    .line 63
++    .line 64
+     if-eqz p0, :cond_54
+ 
+     const-string v0, "com.android.systemui"
+@@ -836,7 +928,7 @@
+ 
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+-    .line 64
++    .line 65
+     const-string v1, "rezoss.shade.token"
+ 
+     invoke-static {p0, v1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->value(Landroid/view/inputmethod/EditorInfo;Ljava/lang/String;)Ljava/lang/String;
+@@ -851,7 +943,7 @@
+ 
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->key:Ljava/lang/String;
+ 
+-    .line 65
++    .line 66
+     const-string v1, "rezoss.shade.key"
+ 
+     invoke-static {p0, v1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->value(Landroid/view/inputmethod/EditorInfo;Ljava/lang/String;)Ljava/lang/String;
+@@ -866,7 +958,7 @@
+ 
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->pkg:Ljava/lang/String;
+ 
+-    .line 66
++    .line 67
+     const-string v1, "rezoss.shade.package"
+ 
+     invoke-static {p0, v1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->value(Landroid/view/inputmethod/EditorInfo;Ljava/lang/String;)Ljava/lang/String;
+@@ -881,7 +973,7 @@
+ 
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->fp:Ljava/lang/String;
+ 
+-    .line 67
++    .line 68
+     const-string v1, "rezoss.shade.fingerprint"
+ 
+     invoke-static {p0, v1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->value(Landroid/view/inputmethod/EditorInfo;Ljava/lang/String;)Ljava/lang/String;
+@@ -896,7 +988,7 @@
+ 
+     iget-object p0, p0, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
+ 
+-    .line 68
++    .line 69
+     const-string v0, "rezoss.shade.blocked"
+ 
+     invoke-virtual {p0, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+@@ -912,7 +1004,7 @@
+     :cond_54
+     const/4 p0, 0x0
+ 
+-    .line 63
++    .line 64
+     :goto_55
+     return p0
+ .end method
+@@ -931,7 +1023,7 @@
+ .method public static refresh()V
+     .registers 8
+ 
+-    .line 116
++    .line 132
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->rendering:Z
+ 
+     if-nez v0, :cond_cb
+@@ -942,7 +1034,7 @@
+ 
+     goto/16 :goto_cb
+ 
+-    .line 117
++    .line 133
+     :cond_a
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+ 
+@@ -950,7 +1042,7 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+ 
+-    .line 118
++    .line 134
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->service:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+@@ -959,7 +1051,7 @@
+ 
+     check-cast v0, Landroid/inputmethodservice/InputMethodService;
+ 
+-    .line 119
++    .line 135
+     sget-object v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+     if-eqz v1, :cond_ca
+@@ -968,7 +1060,7 @@
+ 
+     goto/16 :goto_ca
+ 
+-    .line 120
++    .line 136
+     :cond_21
+     invoke-static {v0}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->matches(Landroid/inputmethodservice/InputMethodService;)Z
+ 
+@@ -980,11 +1072,11 @@
+ 
+     return-void
+ 
+-    .line 121
++    .line 137
+     :cond_2b
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->selection()V
+ 
+-    .line 122
++    .line 138
+     sget-object v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->state:Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;
+ 
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->now()J
+@@ -995,7 +1087,7 @@
+ 
+     move-result-object v1
+ 
+-    .line 123
++    .line 139
+     invoke-static {v0}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->text(Landroid/inputmethodservice/InputMethodService;)I
+ 
+     move-result v2
+@@ -1016,7 +1108,7 @@
+ 
+     goto/16 :goto_c6
+ 
+-    .line 124
++    .line 140
+     :cond_4c
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->pinned:Z
+ 
+@@ -1040,7 +1132,7 @@
+ 
+     return-void
+ 
+-    .line 125
++    .line 141
+     :cond_62
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->receiver:Ljava/lang/ref/WeakReference;
+ 
+@@ -1048,12 +1140,12 @@
+ 
+     move-result-object v0
+ 
+-    .line 126
++    .line 142
+     if-nez v0, :cond_6b
+ 
+     return-void
+ 
+-    .line 127
++    .line 143
+     :cond_6b
+     sget-wide v4, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->epoch:J
+ 
+@@ -1067,21 +1159,21 @@
+ 
+     sput-boolean v4, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->rendering:Z
+ 
+-    .line 128
++    .line 144
+     new-instance v4, Landroid/content/Intent;
+ 
+     const-string v5, "com.samsung.android.intent.action.SUGGESTED_REPLIES"
+ 
+     invoke-direct {v4, v5}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+ 
+-    .line 129
++    .line 145
+     const-string v5, "PACKAGE_NAME"
+ 
+     const-string v6, "com.android.systemui"
+ 
+     invoke-virtual {v4, v5, v6}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+ 
+-    .line 130
++    .line 146
+     new-instance v5, Ljava/util/ArrayList;
+ 
+     invoke-direct {v5, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+@@ -1090,7 +1182,7 @@
+ 
+     invoke-virtual {v4, v6, v5}, Landroid/content/Intent;->putStringArrayListExtra(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;
+ 
+-    .line 131
++    .line 147
+     const/4 v5, 0x0
+ 
+     :try_start_8e
+@@ -1106,15 +1198,15 @@
+     :try_end_98
+     .catchall {:try_start_8e .. :try_end_98} :catchall_c2
+ 
+-    .line 132
++    .line 148
+     sput-boolean v5, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->rendering:Z
+ 
+-    .line 133
++    .line 149
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->pinned:Z
+ 
+     if-eqz v0, :cond_c1
+ 
+-    .line 134
++    .line 150
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+@@ -1141,18 +1233,18 @@
+ 
+     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    .line 135
++    .line 151
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+ 
+     sget-object v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->expiry:Ljava/lang/Runnable;
+ 
+     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+ 
+-    .line 137
++    .line 153
+     :cond_c1
+     return-void
+ 
+-    .line 132
++    .line 148
+     :catchall_c2
+     move-exception v0
+ 
+@@ -1160,19 +1252,19 @@
+ 
+     throw v0
+ 
+-    .line 123
++    .line 139
+     :cond_c6
+     :goto_c6
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->clear()V
+ 
+     return-void
+ 
+-    .line 119
++    .line 135
+     :cond_ca
+     :goto_ca
+     return-void
+ 
+-    .line 116
++    .line 132
+     :cond_cb
+     :goto_cb
+     return-void
+@@ -1181,7 +1273,7 @@
+ .method public static selection()V
+     .registers 4
+ 
+-    .line 78
++    .line 79
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->service:Ljava/lang/ref/WeakReference;
+ 
+     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+@@ -1190,7 +1282,7 @@
+ 
+     check-cast v0, Landroid/inputmethodservice/InputMethodService;
+ 
+-    .line 79
++    .line 80
+     sget-object v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+     if-eqz v1, :cond_28
+@@ -1223,7 +1315,7 @@
+ 
+     sput-wide v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->epoch:J
+ 
+-    .line 80
++    .line 81
+     :cond_28
+     return-void
+ .end method
+@@ -1239,7 +1331,7 @@
+     move-result-object v0
+ 
+     .line 34
+-    if-eqz p1, :cond_95
++    if-eqz p1, :cond_b4
+ 
+     const-string v1, "com.android.systemui"
+ 
+@@ -1249,9 +1341,9 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_95
+-
+-    if-eqz v0, :cond_95
++    if-eqz v1, :cond_b4
++
++    if-eqz v0, :cond_b4
+ 
+     .line 35
+     const-string v1, "rezoss.shade.key"
+@@ -1278,19 +1370,19 @@
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_2d
+-
+-    goto :goto_95
++    if-nez v2, :cond_2e
++
++    goto/16 :goto_b4
+ 
+     .line 40
+-    :cond_2d
++    :cond_2e
+     sget-object v2, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+     invoke-static {v2, v0}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_3f
++    if-nez v2, :cond_40
+ 
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->clear()V
+ 
+@@ -1303,7 +1395,7 @@
+     sput-wide v6, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->epoch:J
+ 
+     .line 41
+-    :cond_3f
++    :cond_40
+     new-instance v2, Ljava/lang/ref/WeakReference;
+ 
+     invoke-direct {v2, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+@@ -1352,31 +1444,51 @@
+     .line 45
+     iget-object p0, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
+ 
+-    const-string p1, "rezoss.shade.blocked"
+-
+-    invoke-virtual {p0, p1}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++    const-string v0, "rezoss.shade.blocked"
++
++    invoke-virtual {p0, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result p0
+ 
+-    if-eqz p0, :cond_7e
++    if-eqz p0, :cond_7f
+ 
+     sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->state:Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;
+ 
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->now()J
+ 
+-    move-result-wide v0
+-
+-    invoke-virtual {p0, v0, v1}, Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;->typed(J)V
++    move-result-wide v1
++
++    invoke-virtual {p0, v1, v2}, Lio/mesalabs/rezoss/ai/ShadeReplyContract$State;->typed(J)V
+ 
+     .line 46
+-    :cond_7e
+-    sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+-
+-    new-instance p1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;
+-
+-    invoke-direct {p1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;-><init>()V
+-
+-    invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++    :cond_7f
++    new-instance p0, Ljava/lang/StringBuilder;
++
++    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "editor paired blocked="
++
++    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    iget-object p1, p1, Landroid/view/inputmethod/EditorInfo;->extras:Landroid/os/Bundle;
++
++    invoke-virtual {p1, v0}, Landroid/os/Bundle;->getBoolean(Ljava/lang/String;)Z
++
++    move-result p1
++
++    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    const-string p1, "RezossShadeReply"
++
++    invoke-static {p1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     .line 47
+     sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+@@ -1385,38 +1497,47 @@
+ 
+     invoke-direct {p1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;-><init>()V
+ 
++    invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    .line 48
++    sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
++
++    new-instance p1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;
++
++    invoke-direct {p1}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;-><init>()V
++
+     const-wide/16 v0, 0x96
+ 
+     invoke-virtual {p0, p1, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+ 
+-    .line 48
++    .line 49
+     return-void
+ 
+     .line 37
+-    :cond_95
+-    :goto_95
++    :cond_b4
++    :goto_b4
+     sget-object p0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->token:Ljava/lang/String;
+ 
+-    if-eqz p0, :cond_9c
++    if-eqz p0, :cond_bb
+ 
+     invoke-static {}, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->finish()V
+ 
+     .line 38
+-    :cond_9c
++    :cond_bb
+     return-void
+ .end method
+ 
+ .method public static tagItem(Ljava/lang/Object;)V
+     .registers 3
+ 
+-    .line 139
++    .line 155
+     sget-boolean v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->rendering:Z
+ 
+     if-nez v0, :cond_5
+ 
+     return-void
+ 
+-    .line 140
++    .line 156
+     :cond_5
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->tickets:Ljava/util/List;
+ 
+@@ -1426,7 +1547,7 @@
+ 
+     invoke-interface {v0, v1}, Ljava/util/List;->removeIf(Ljava/util/function/Predicate;)Z
+ 
+-    .line 141
++    .line 157
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->tickets:Ljava/util/List;
+ 
+     new-instance v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$Ticket;
+@@ -1435,26 +1556,26 @@
+ 
+     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
+-    .line 142
++    .line 158
+     return-void
+ .end method
+ 
+ .method private static text(Landroid/inputmethodservice/InputMethodService;)I
+     .registers 6
+ 
+-    .line 71
++    .line 72
+     invoke-virtual {p0}, Landroid/inputmethodservice/InputMethodService;->getCurrentInputConnection()Landroid/view/inputmethod/InputConnection;
+ 
+     move-result-object p0
+ 
+-    .line 72
++    .line 73
+     const/4 v0, -0x1
+ 
+     if-nez p0, :cond_8
+ 
+     return v0
+ 
+-    .line 73
++    .line 74
+     :cond_8
+     const/4 v1, 0x1
+ 
+@@ -1472,14 +1593,14 @@
+ 
+     move-result-object p0
+ 
+-    .line 74
++    .line 75
+     if-eqz v3, :cond_31
+ 
+     if-nez v4, :cond_1b
+ 
+     goto :goto_31
+ 
+-    .line 75
++    .line 76
+     :cond_1b
+     invoke-interface {v3}, Ljava/lang/CharSequence;->length()I
+ 
+@@ -1510,12 +1631,126 @@
+     :goto_30
+     return v1
+ 
+-    .line 74
++    .line 75
+     :cond_31
+     :goto_31
+     return v0
+ .end method
+ 
++.method private static trustedSender(Landroid/content/pm/PackageManager;II)Z
++    .registers 9
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Ljava/lang/Exception;
++        }
++    .end annotation
++
++    .line 97
++    nop
++
++    .line 98
++    const/4 v0, 0x1
++
++    const/4 v1, 0x0
++
++    if-eq p1, p2, :cond_49
++
++    .line 101
++    const-class v2, Landroid/os/Process;
++
++    new-array v3, v0, [Ljava/lang/Class;
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v3, v1
++
++    const-string v4, "isPrivateComputeCoreUid"
++
++    invoke-virtual {v2, v4, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    filled-new-array {v3}, [Ljava/lang/Object;
++
++    move-result-object v3
++
++    const/4 v4, 0x0
++
++    invoke-virtual {v2, v4, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/lang/Boolean;
++
++    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v2
++
++    if-nez v2, :cond_29
++
++    return v1
++
++    .line 102
++    :cond_29
++    const-class v2, Landroid/os/Process;
++
++    new-array v3, v0, [Ljava/lang/Class;
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v1
++
++    const-string v5, "getAppUidForPrivateComputeCoreUid"
++
++    invoke-virtual {v2, v5, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object p1
++
++    filled-new-array {p1}, [Ljava/lang/Object;
++
++    move-result-object p1
++
++    invoke-virtual {v2, v4, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object p1
++
++    check-cast p1, Ljava/lang/Integer;
++
++    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
++
++    move-result p1
++
++    .line 104
++    :cond_49
++    if-ne p1, p2, :cond_56
++
++    invoke-static {}, Landroid/os/Process;->myUid()I
++
++    move-result p1
++
++    invoke-virtual {p0, p2, p1}, Landroid/content/pm/PackageManager;->checkSignatures(II)I
++
++    move-result p0
++
++    if-nez p0, :cond_56
++
++    goto :goto_57
++
++    :cond_56
++    move v0, v1
++
++    :goto_57
++    return v0
++.end method
++
+ .method private static value(Landroid/view/inputmethod/EditorInfo;Ljava/lang/String;)Ljava/lang/String;
+     .registers 3
+ 
+@@ -1548,7 +1783,7 @@
+ .method public static viewStarted()V
+     .registers 2
+ 
+-    .line 49
++    .line 50
+     sget-object v0, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard;->handler:Landroid/os/Handler;
+ 
+     new-instance v1, Lio/mesalabs/rezoss/ai/ShadeReplyKeyboard$1;

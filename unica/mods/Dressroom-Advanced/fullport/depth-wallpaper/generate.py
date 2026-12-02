@@ -103,6 +103,50 @@ def depth_draw_methods(text):
 '''
     return text
 
+def crop_live_draw(text):
+    """Live effect preview: overlay the depth mesh after Samsung's own wallpaper drawing."""
+    if re.search(r'^\.method .* draw\(Landroid/graphics/Canvas;\)V', text, re.M):
+        raise ValueError('CropImageView now overrides draw; reassess the Live effect overlay')
+    parent = re.search(r'^\.super (L[^;]+;)$', text, re.M)[1]
+    return text + f'''
+# Live effect: the depth-mesh preview draws over the normally rendered wallpaper image.
+.method public draw(Landroid/graphics/Canvas;)V
+    .locals 0
+    invoke-super {{p0, p1}}, {parent}->draw(Landroid/graphics/Canvas;)V
+    invoke-static {{p0, p1}}, {BASE}NativeDepth;->editorLiveDraw(Landroid/view/View;Landroid/graphics/Canvas;)V
+    return-void
+.end method
+'''
+
+def live_effect_menu_count(text):
+    """Samsung effect row: reserve a slot for the restored Live effect item (e7.h0.V1)."""
+    text = replace_once(text, '.method public final V1()I\n', '.method public final nativeDepthOriginalV1()I\n')
+    return text + f'''
+# Live effect (depth engine) restores Samsung's effect-row item; original count is kept.
+.method public final V1()I
+    .locals 1
+    invoke-virtual {{p0}}, Le7/h0;->nativeDepthOriginalV1()I
+    move-result v0
+    invoke-static {{p0, v0}}, {BASE}NativeDepth;->liveEffectMenuCount(Ljava/lang/Object;I)I
+    move-result v0
+    return v0
+.end method
+'''
+
+def live_effect_menu_items(text):
+    """Samsung effect row: insert the Live effect item into the reserved slot (e7.w0.U1)."""
+    text = replace_once(text, '.method public final U1()[Lk6/m;\n', '.method public final nativeDepthOriginalU1()[Lk6/m;\n')
+    return text + f'''
+# Live effect (depth engine): original items first, then the restored item and re-registration.
+.method public final U1()[Lk6/m;
+    .locals 1
+    invoke-virtual {{p0}}, Le7/w0;->nativeDepthOriginalU1()[Lk6/m;
+    move-result-object v0
+    invoke-static {{p0, v0}}, {BASE}NativeDepth;->liveEffectMenu(Ljava/lang/Object;[Ljava/lang/Object;)V
+    return-object v0
+.end method
+'''
+
 def generate(root, kind):
     changes = {}
     def edit(suffix, fn):
@@ -116,6 +160,9 @@ def generate(root, kind):
         crop = 'com/samsung/android/app/dressroom/presentation/preview/widget/CropImageView.smali'
         edit(crop, lambda s: method(s, 'onDraw(Landroid/graphics/Canvas;)V', lambda b: entry(b,
             f'    invoke-static/range {{p0 .. p0}}, {BASE}NativeDepth;->editorWallpaperDraw(Landroid/view/View;)V')))
+        edit(crop, crop_live_draw)
+        edit('e7/h0.smali', live_effect_menu_count)
+        edit('e7/w0.smali', live_effect_menu_items)
         weather = 'com/samsung/android/app/dressroom/editorcomponent/component/wallpaper/image/effects/weather/WeatherSurfaceView.smali'
         for signature in ['surfaceCreated(Landroid/view/SurfaceHolder;)V', 'surfaceChanged(Landroid/view/SurfaceHolder;III)V']:
             edit(weather, lambda s, sig=signature: method(s, sig, lambda b: entry(b,
@@ -158,8 +205,12 @@ def generate(root, kind):
             return method(s,'b(Landroid/view/SurfaceHolder;)V',transform)
         edit('f3/a.smali', engine)
         anchor = '    invoke-virtual {v0, v3}, Landroid/graphics/drawable/Drawable;->draw(Landroid/graphics/Canvas;)V'
-        edit('i3/c.smali',lambda s: replace_once(s,anchor,
-            f'    invoke-static {{v3}}, {BASE}NativeWallpaper;->bitmap(Landroid/graphics/Canvas;)V\n\n'+anchor))
+        def image_layer(s):
+            return replace_once(s, anchor,
+                f'    invoke-static {{v3, v0}}, {BASE}NativeWallpaper;->bitmap(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;)V\n\n'
+                + anchor + '\n\n'
+                + f'    invoke-static {{v3, v0}}, {BASE}NativeWallpaper;->subject(Landroid/graphics/Canvas;Landroid/graphics/drawable/Drawable;)V')
+        edit('i3/c.smali', image_layer)
         endpoint = 'com/samsung/android/wallpaper/live/sdk/service/switchable/SwitchableWallpaperService$DelegatorEngine.smali'
         def command(b):
             return entry(b,f'''    invoke-static {{p1, p5}}, {BASE}NativeWallpaper;->command(Ljava/lang/String;Landroid/os/Bundle;)Z

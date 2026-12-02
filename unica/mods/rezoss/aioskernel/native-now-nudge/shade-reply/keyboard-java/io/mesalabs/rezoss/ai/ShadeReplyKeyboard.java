@@ -43,6 +43,7 @@ public final class ShadeReplyKeyboard {
         pkg = value(info, ShadeReplyContract.PACKAGE); fp = value(info, ShadeReplyContract.FINGERPRINT);
         state.open(key, pkg, fp, token, now());
         if (info.extras.getBoolean(ShadeReplyContract.BLOCKED)) state.typed(now());
+        android.util.Log.i("RezossShadeReply", "editor paired blocked=" + info.extras.getBoolean(ShadeReplyContract.BLOCKED));
         handler.post(ShadeReplyKeyboard::refresh);
         handler.postDelayed(ShadeReplyKeyboard::refresh, 150);
     }
@@ -92,6 +93,16 @@ public final class ShadeReplyKeyboard {
         try { target.getClass().getMethod(method, Intent.class).invoke(target, intent); return true; }
         catch (Exception failure) { android.util.Log.w("RezossShadeReply", "render status=" + failure.getClass().getSimpleName()); return false; }
     }
+    private static boolean trustedSender(PackageManager pm, int sender, int uid) throws Exception {
+        int owner = sender;
+        if (sender != uid) {
+            // Resolve PCC identity with the running framework, preserving the user ID.
+            // Missing APIs and non-PCC senders fail closed; never trust a numeric offset.
+            if (!(Boolean) android.os.Process.class.getMethod("isPrivateComputeCoreUid", int.class).invoke(null, sender)) return false;
+            owner = (Integer) android.os.Process.class.getMethod("getAppUidForPrivateComputeCoreUid", int.class).invoke(null, sender);
+        }
+        return owner == uid && pm.checkSignatures(uid, android.os.Process.myUid()) == PackageManager.SIGNATURE_MATCH;
+    }
     public static boolean consume(Object target, Intent intent, Context context) {
         if (!intent.getBooleanExtra(ShadeReplyContract.BRIDGE, false)) {
             // Ordinary display-nudge broadcasts cannot supply a shade conversation identity.
@@ -104,12 +115,17 @@ public final class ShadeReplyKeyboard {
             if (context == null) return true;
             PackageManager pm = context.getPackageManager();
             int uid = pm.getApplicationInfo("com.samsung.android.smartsuggestions", 0).uid;
-            if (((BroadcastReceiver) target).getSentFromUid() != uid
-                    || pm.checkSignatures(uid, android.os.Process.myUid()) != PackageManager.SIGNATURE_MATCH) return true;
+            int sender = ((BroadcastReceiver) target).getSentFromUid();
+            if (!trustedSender(pm, sender, uid)) {
+                android.util.Log.i("RezossShadeReply", "receive rejected sender=" + sender + " app=" + uid);
+                return true;
+            }
             List<String> replies = intent.getStringArrayListExtra("SUGGESTIONS");
-            if (state.receive(intent.getStringExtra(ShadeReplyContract.KEY), intent.getStringExtra(ShadeReplyContract.PACKAGE),
-                    intent.getStringExtra(ShadeReplyContract.FINGERPRINT), intent.getLongExtra(ShadeReplyContract.STARTED, 0), replies, now())) refresh();
-        } catch (Exception ignored) { /* Malformed or untrusted delivery fails closed. */ }
+            boolean accepted = state.receive(intent.getStringExtra(ShadeReplyContract.KEY), intent.getStringExtra(ShadeReplyContract.PACKAGE),
+                    intent.getStringExtra(ShadeReplyContract.FINGERPRINT), intent.getLongExtra(ShadeReplyContract.STARTED, 0), replies, now());
+            android.util.Log.i("RezossShadeReply", "receive trusted accepted=" + accepted + " count=" + (replies == null ? 0 : replies.size()));
+            if (accepted) refresh();
+        } catch (Exception failure) { android.util.Log.w("RezossShadeReply", "receive unavailable=" + failure.getClass().getSimpleName()); }
         return true;
     }
     public static void refresh() {

@@ -1,0 +1,19 @@
+{
+  "firmware": "S948BXXU6ZZKN",
+  "apps": [
+    {
+      "app": "SamsungGallery2018",
+      "package": "com.sec.android.gallery3d",
+      "sha256": "d330b5f6ca5aca869898a6ab890305e04ac02d2594a548be40ac762b7521c249",
+      "size": 69285601,
+      "chunks": 2
+    },
+    {
+      "app": "PhotoEditor_AIFull",
+      "package": "com.sec.android.mimage.photoretouching",
+      "sha256": "6003d210a82112b4a0f4112f531e4dc9d4d93c592271b419cadfc4b8c5a57dcc",
+      "size": 144081906,
+      "chunks": 3
+    }
+  ]
+}

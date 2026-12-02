@@ -43,6 +43,16 @@ if [ -n "$INTEGRITY_SHA256" ]; then
         ui_print "E: Integrity manifest checksum failed. Download the ZIP again."
         exit 1
     }
+    # AOSP ziptool ("unzip" in TWRP/stock recovery) buffers a whole entry in RAM for
+    # "unzip -p". system.new.dat.br is >6 GB, which OOM-panics 8 GB devices
+    # (kernel "System is deadlocked on memory"). Entries above STREAM_LIMIT are
+    # verified with "unzip -t" instead, which streams and checks the ZIP CRC-32.
+    STREAM_LIMIT=268435456
+    SIZES="$TMPDIR/entry-sizes"
+    unzip -l "$ZIPFILE" > "$SIZES" || {
+        ui_print "E: Unable to list ZIP entries. Installation stopped."
+        exit 1
+    }
     FIFO="$TMPDIR/integrity-stream"
     mkfifo "$FIFO" || exit 1
     COUNT=0
@@ -52,6 +62,25 @@ if [ -n "$INTEGRITY_SHA256" ]; then
         case "$EXPECTED" in *[!0-9a-f]*|'') exit 1;; esac
         [ "${#EXPECTED}" = 64 ] || exit 1
         [ "$ENTRY" != "$ROW" ] && [ -n "$ENTRY" ] || exit 1
+        SIZE=""
+        while read -r LEN _ _ NAME; do
+            [ "$NAME" = "$ENTRY" ] && { SIZE="$LEN"; break; }
+        done < "$SIZES"
+        case "$SIZE" in *[!0-9]*|'')
+            ui_print "E: ZIP integrity failed: $ENTRY (missing)"
+            ui_print "E: Download the ZIP again. No partition writes performed."
+            exit 1;;
+        esac
+        if [ "$SIZE" -gt "$STREAM_LIMIT" ]; then
+            ui_print "- Testing $ENTRY (CRC-32, streamed)"
+            unzip -tq "$ZIPFILE" "$ENTRY" > /dev/null 2>&1 || {
+                ui_print "E: ZIP integrity failed: $ENTRY"
+                ui_print "E: Download the ZIP again. No partition writes performed."
+                exit 1
+            }
+            COUNT=$((COUNT + 1))
+            continue
+        fi
         unzip -p "$ZIPFILE" "$ENTRY" > "$FIFO" &
         EXTRACT_PID=$!
         ACTUAL="$(sha256sum < "$FIFO")"
@@ -66,7 +95,7 @@ if [ -n "$INTEGRITY_SHA256" ]; then
         COUNT=$((COUNT + 1))
     done < "$MANIFEST"
     [ "$COUNT" -gt 0 ] || exit 1
-    rm -f "$FIFO"
+    rm -f "$FIFO" "$SIZES"
     ui_print "ROM integrity verified."
 fi
 

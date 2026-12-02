@@ -57,6 +57,7 @@ final class NativeProfileStore {
         try {
             JSONObject profile = load().getJSONObject("profiles").optJSONObject(identity(scope, identity));
             if (profile == null && "widgets".equals(scope)) profile=load().getJSONObject("profiles").optJSONObject("widget-depth:"+identity.getInt("wallpaperId")+":"+identity.getInt("layoutScreen",0));
+            if (profile == null && "widgets".equals(scope)) profile = inheritedWidgets(identity);
             if (profile == null) return new Bundle();
             Bundle result = decode(profile);
             String requested = identity == null ? "" : identity.getString("scene", "");
@@ -80,6 +81,53 @@ final class NativeProfileStore {
             }
             result.putBoolean("found", true); return result;
         } catch (JSONException error) { throw new IllegalStateException("Invalid stored profile", error); }
+    }
+    /**
+     * A wallpaper set outside DressRoom (Device care, Gallery, restore) gets a new wallpaper id
+     * without a widget profile. Samsung keeps the widget cell positions, so falling back to the
+     * stock 4 x 1 grid strands widgets outside it. Inherit the latest layout for this screen and
+     * orientation instead; per-wallpaper scene and depth data are not carried over.
+     */
+    private JSONObject inheritedWidgets(Bundle identity) throws JSONException {
+        JSONObject profiles = load().getJSONObject("profiles");
+        int wallpaper = identity.getInt("wallpaperId");
+        String suffix = ":" + identity.getInt("layoutScreen", 0) + ":" + identity.getInt("layoutOrientation", 0);
+        String best = null; int bestId = -1;
+        for (java.util.Iterator<String> keys = profiles.keys(); keys.hasNext();) {
+            String key = keys.next();
+            if (!key.startsWith("widgets:") || !key.endsWith(suffix)) continue;
+            String[] parts = key.split(":");
+            if (parts.length != 4) continue;
+            int id;
+            try { id = Integer.parseInt(parts[1]); } catch (NumberFormatException ignored) { continue; }
+            // Wallpaper ids increase; prefer the newest older profile, else the newest one.
+            boolean older = id < wallpaper, bestOlder = bestId < wallpaper;
+            if (id != wallpaper && (best == null || (older && !bestOlder) || (older == bestOlder && id > bestId))) { best = key; bestId = id; }
+        }
+        if (best == null) return null;
+        JSONObject copy = new JSONObject(profiles.getJSONObject(best).toString());
+        for (java.util.Iterator<String> keys = new JSONObject(copy.toString()).keys(); keys.hasNext();) {
+            String key = keys.next();
+            if (key.equals("wallpaperId") || key.equals("scene") || key.equals("depthImageKey")
+                    || key.startsWith("depthMask") || key.startsWith("liveDepth")
+                    || key.startsWith("livePlate") || key.startsWith("liveEffect")) copy.remove(key);
+        }
+        return copy;
+    }
+    synchronized Bundle readWallpaperDepth(Bundle identity) {
+        if (identity == null || identity.getInt("wallpaperId", -1) < 0)
+            throw new IllegalArgumentException("Wallpaper identity required");
+        int screen = identity.getInt("layoutScreen", 0);
+        int orientation = identity.getInt("layoutOrientation", 0);
+        if (screen < 0 || screen > 2 || orientation < 0 || orientation > 2)
+            throw new IllegalArgumentException("Invalid display identity");
+        try {
+            String key = "wallpaper-depth:" + identity.getInt("wallpaperId") + ":" + screen + ":" + orientation;
+            JSONObject profile = load().getJSONObject("profiles").optJSONObject(key);
+            return profile == null ? new Bundle() : decode(profile);
+        } catch (JSONException error) {
+            throw new IllegalStateException("Invalid wallpaper depth profile", error);
+        }
     }
     synchronized Bundle commit(String scope,Bundle profile) {
         JSONObject database=load();put(database,scope,profile);save(database);
@@ -117,6 +165,32 @@ final class NativeProfileStore {
                 }
             }
             database.getJSONObject("profiles").put(key, encode(saved));
+            if ("clock".equals(scope)) {
+                String depthKey = "wallpaper-depth:" + saved.getInt("wallpaperId") + ":"
+                        + saved.getInt("layoutScreen", 0) + ":" + saved.getInt("layoutOrientation", 0);
+                String maskRef = saved.getString("depthMaskRef", "");
+                if (saved.getBoolean("depthEnabled") && maskRef.matches("[0-9a-f]{64}")) {
+                    Bundle depth = new Bundle();
+                    depth.putInt("wallpaperId", saved.getInt("wallpaperId"));
+                    depth.putInt("layoutScreen", saved.getInt("layoutScreen", 0));
+                    depth.putInt("layoutOrientation", saved.getInt("layoutOrientation", 0));
+                    depth.putBoolean("depthEnabled", true);
+                    depth.putString("depthMaskRef", maskRef);
+                    String liveDepthRef = saved.getString("liveDepthRef", "");
+                    if (saved.getBoolean("experimentalLiveEffect")
+                            && liveDepthRef.matches("[0-9a-f]{64}")) {
+                        depth.putBoolean("experimentalLiveEffect", true);
+                        depth.putString("liveDepthRef", liveDepthRef);
+                        String livePlateRef = saved.getString("livePlateRef", "");
+                        if (livePlateRef.matches("[0-9a-f]{64}")) depth.putString("livePlateRef", livePlateRef);
+                        if (saved.containsKey("liveEffectStrength"))
+                            depth.putFloat("liveEffectStrength", saved.getFloat("liveEffectStrength"));
+                    }
+                    database.getJSONObject("profiles").put(depthKey, encode(depth));
+                } else {
+                    database.getJSONObject("profiles").remove(depthKey);
+                }
+            }
             if("widgets".equals(scope)) {
                 String policy="widget-depth:"+profile.getInt("wallpaperId")+":"+profile.getInt("layoutScreen",0);
                 if(saved.getInt("depthLayouts")==0) database.getJSONObject("profiles").remove(policy);

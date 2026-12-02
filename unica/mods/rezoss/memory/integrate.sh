@@ -54,6 +54,7 @@ LC_ALL=C patch --dry-run --fuzz=0 -p1 -N --forward \
 APPLY_PATCH "system" "system/framework/services.jar" \
     "$REZOSS_MEMORY_ROOT/sidekey/0001-Add-Memory-volume-up-side-key.patch" || return 1
 REZOSS_MEMORY_STAGE=$(mktemp -d /tmp/rezoss-memory-stage.XXXXXX) || return 1
+REGISTER_TMP_CLEANUP "$REZOSS_MEMORY_STAGE"
 mkdir -p "$REZOSS_MEMORY_STAGE/system/system/priv-app/TouchWizHome_2017" || return 1
 mkdir -p "$REZOSS_MEMORY_STAGE/system/system/priv-app/Memory" || return 1
 cat "$REZOSS_MEMORY_ROOT/system/system/priv-app/Memory/Memory.apk.00" \

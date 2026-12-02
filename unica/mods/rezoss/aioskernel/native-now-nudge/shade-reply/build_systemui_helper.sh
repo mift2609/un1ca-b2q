@@ -6,6 +6,7 @@ DECODED=${1:?Usage: build_systemui_helper.sh SYSTEMUI_DECODE}
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
 WORK=$(mktemp -d /tmp/shade-systemui-helper.XXXXXX)
+[[ "${UNICA_KEEP_TMP:-false}" == true ]] || trap 'rm -rf -- "$WORK"' EXIT
 [[ ! -e "$DECODED/smali_classes7" ]] || { echo 'Unexpected SystemUI classes7; inspect DEX overlap' >&2; exit 1; }
 mkdir -p "$WORK/classes" "$WORK/dex"
 mapfile -t SOURCES < <(find "$ROOT/shared-java" "$ROOT/shared-android-java" "$ROOT/systemui-java" -name '*.java' -type f | sort)

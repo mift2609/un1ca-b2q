@@ -1,0 +1,24 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -173,7 +173,7 @@
+     <uses-permission android:name="com.samsung.android.liveeffectservice.REQUEST_SERVICE"/>
+     <uses-permission android:name="com.samsung.android.sdk.handwriting.permission.RESOURCE_LANGUAGE_UPDATE"/>
+     <uses-permission android:name="com.samsung.android.sdk.handwriting.permission.RESOURCE_LANGUAGE_UPDATE_COMMAND"/>
+-    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="false" android:hardwareAccelerated="true" android:icon="@drawable/icon_app_new" android:label="@string/app_name" android:largeHeap="true" android:name="com.sec.android.mimage.photoretouching.PhotoEditorApplication" android:supportsRtl="true" android:usesCleartextTraffic="true">
++    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/icon_app_new" android:label="@string/app_name" android:largeHeap="true" android:name="com.sec.android.mimage.photoretouching.PhotoEditorApplication" android:supportsRtl="true" android:usesCleartextTraffic="true">
+         <meta-data android:name="support_object_eraser" android:value="true"/>
+         <meta-data android:name="support_generative_edit" android:value="true"/>
+         <meta-data android:name="com.samsung.android.samsungaccount.b2b.CLIENT_ID" android:value="@string/b2b_samsung_account_client_id"/>
+--- a/smali_classes5/ea/i.smali
++++ b/smali_classes5/ea/i.smali
+@@ -1880,9 +1880,9 @@
+ 
+ .method public static o()Z
+     .locals 1
+ 
+-    invoke-static {}, Lea/i;->z()Z
++    invoke-static {}, Lea/i;->y()Z
+ 
+     move-result v0
+ 
+     if-eqz v0, :cond_0

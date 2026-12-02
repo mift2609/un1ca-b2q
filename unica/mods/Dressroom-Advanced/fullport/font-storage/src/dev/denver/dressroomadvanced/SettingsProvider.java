@@ -49,6 +49,10 @@ public final class SettingsProvider extends ContentProvider {
         throw new SecurityException("Unsupported settings caller");
     }
     @Override public Bundle call(String method, String argument, Bundle extras) {
+        if ("readWallpaperDepth".equals(method)) {
+            checkCaller(false);
+            return store.readWallpaperDepth(extras);
+        }
         if ("beginFontPick".equals(method) || "fontPickResult".equals(method)) {
             checkCaller(true);
             return "beginFontPick".equals(method) ? FontFiles.begin(getContext()) : FontFiles.result(getContext(), argument);

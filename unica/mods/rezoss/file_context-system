@@ -6,9 +6,7 @@
 /system/etc u:object_r:system_file:s0
 /system/etc/init u:object_r:system_file:s0
 /system/etc/init/rezoss_bootanimation\.rc u:object_r:system_file:s0
-/system/etc/init/rezoss_mosey_permissions\.rc u:object_r:system_file:s0
 /system/etc/default-permissions u:object_r:system_file:s0
-/system/etc/default-permissions/default-permissions-com\.google\.android\.mosey\.xml u:object_r:system_file:s0
 /system/etc/permissions u:object_r:system_file:s0
 /system/etc/permissions/privapp-permissions-com\.samsung\.android\.applock\.xml u:object_r:system_file:s0
 /system/etc/permissions/privapp-permissions-com\.samsung\.android\.sm_cn\.xml u:object_r:system_file:s0
@@ -17,7 +15,6 @@
 /system/etc/permissions/signature-permissions-com\.sec\.android\.app\.firewall\.xml u:object_r:system_file:s0
 /system/etc/unica u:object_r:system_file:s0
 /system/etc/unica/rezoss_bootanimation\.sh u:object_r:system_file:s0
-/system/etc/unica/rezoss_mosey_permissions\.sh u:object_r:system_file:s0
 /system/priv-app u:object_r:system_file:s0
 /system/priv-app/Firewall u:object_r:system_file:s0
 /system/priv-app/Firewall/Firewall\.apk u:object_r:system_file:s0

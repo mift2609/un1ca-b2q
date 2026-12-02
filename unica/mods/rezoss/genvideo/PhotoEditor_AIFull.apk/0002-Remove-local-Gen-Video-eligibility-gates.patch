@@ -1,0 +1,108 @@
+--- a/smali_classes5/ea/i.smali
++++ b/smali_classes5/ea/i.smali
+@@ -810,15 +810,15 @@
+     move-result v0
+ 
+     if-eqz v0, :cond_0
+ 
+-    invoke-static {}, Lea/i;->W()Z
++    invoke-static {}, Lea/i;->o()Z
+ 
+     move-result v0
+ 
+     if-eqz v0, :cond_0
+ 
+-    invoke-static {}, Lea/i;->K()Z
++    invoke-static {}, Lea/i;->o()Z
+ 
+     move-result v0
+ 
+     if-eqz v0, :cond_0
+@@ -1884,13 +1884,17 @@
+     invoke-static {}, Lea/i;->y()Z
+ 
+     move-result v0
+ 
++    const/4 v0, 0x1
++
+     if-eqz v0, :cond_0
+ 
+     invoke-static {}, Lea/i;->d()Z
+ 
+     move-result v0
++
++    const/4 v0, 0x1
+ 
+     if-eqz v0, :cond_0
+ 
+     const/4 v0, 0x1
+--- a/smali_classes5/a6/x.smali
++++ b/smali_classes5/a6/x.smali
+@@ -223,8 +223,10 @@
+ 
+     :goto_3
+     instance-of p0, p0, Lcom/samsung/android/galaxypremium/sdk/model/GalaxyPremiumServiceAvailability$MasterOff;
+ 
++    const/4 p0, 0x0
++
+     if-eqz p0, :cond_7
+ 
+     const-string p0, "getAvailability MasterOff: usage limit policy off, Gen Video hidden"
+ 
+@@ -297,8 +299,10 @@
+     move-result-object v6
+ 
+     :cond_a
+     :goto_5
++    sget-object v6, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++
+     invoke-direct {p2, p0, v6}, La6/b;-><init>(Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+ 
+     return-object p2
+ 
+@@ -2228,9 +2232,9 @@
+ 
+ .method public static final s(Lcom/samsung/android/galaxypremium/sdk/model/GalaxyPremiumAvailability;)Ljava/lang/Boolean;
+     .locals 2
+ 
+-    const/4 v0, 0x0
++    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+     if-eqz p0, :cond_0
+ 
+     invoke-virtual {p0}, Lcom/samsung/android/galaxypremium/sdk/model/GalaxyPremiumAvailability;->getAvailability()Lcom/samsung/android/galaxypremium/sdk/model/GalaxyPremiumServiceAvailability;
+@@ -2255,9 +2259,9 @@
+     instance-of v0, p0, Lcom/samsung/android/galaxypremium/sdk/model/GalaxyPremiumServiceAvailability$MasterOff;
+ 
+     if-eqz v0, :cond_2
+ 
+-    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+     return-object p0
+ 
+     :cond_2
+@@ -2279,9 +2283,9 @@
+ 
+     goto :goto_1
+ 
+     :cond_3
+-    const/4 p0, 0x0
++    const/4 p0, 0x1
+ 
+     :goto_1
+     invoke-static {p0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+--- a/smali_classes5/p6/s4.smali
++++ b/smali_classes5/p6/s4.smali
+@@ -73,8 +73,10 @@
+ .end method
+ 
+ .method public static E(Lp6/s4;ILjava/lang/Boolean;)V
+     .locals 3
++
++    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+ 
+     iget-object v0, p0, Lp6/s4;->X:Lh8/a;
+ 
+     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;

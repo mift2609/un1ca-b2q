@@ -1,0 +1,17 @@
+Subject: [PATCH] Mark SamsungAiCore on-device bind permission usable inside PCC
+
+PermissionService.checkUidPermission rejects PCC callers unless the permission
+definition includes FLAG_ALLOWED_IN_PRIVATE_COMPUTE_CORE (0x20). Retain the
+existing signatureOrSystem protection; no framework permission check changes.
+
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="com.samsung.android.aicore" platformBuildVersionCode="37" platformBuildVersionName="17">
+     <permission android:description="@string/permission_description_supported_feature_provider" android:label="@string/permission_label_supported_feature_provider" android:name="com.samsung.android.aicore.permission.SUPPORTED_FEATURE_PROVIDER" android:protectionLevel="normal"/>
+-    <permission android:name="com.samsung.android.aicore.permission.BIND_ON_DEVICE_SERVICE" android:protectionLevel="signatureOrSystem"/>
++    <permission android:name="com.samsung.android.aicore.permission.BIND_ON_DEVICE_SERVICE" android:permissionFlags="allowedInPrivateComputeCore" android:protectionLevel="signatureOrSystem"/>
+     <permission android:name="com.samsung.android.aicore.permission.BIND_WALLPAPER_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:name="com.samsung.android.aicore.permission.BIND_DOWNLOAD_SERVICE" android:protectionLevel="signatureOrSystem"/>
+     <permission android:label="vision styler model Read Permission" android:name="com.samsung.android.vision.model.styler.provider.READ" android:protectionLevel="signatureOrSystem"/>

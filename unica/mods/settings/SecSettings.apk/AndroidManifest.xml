@@ -6,7 +6,11 @@
         <receiver android:name="io.mesalabs.unica.battery.BatteryBoot" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/></intent-filter>
         </receiver>
+        <service android:name="io.mesalabs.unica.battery.AutoMonitor" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User enabled battery app-restriction monitor"/>
+        </service>
         <service android:name="io.mesalabs.unica.battery.BatteryBoot$ApplyJob" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:name="io.mesalabs.unica.dashboard.DashboardJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:label="@string/unica_settings_title" android:name="com.android.settings.Settings$UnicaSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
