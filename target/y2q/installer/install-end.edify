@@ -2,3 +2,6 @@ is_mounted("/prism") || mount("ext4", "EMMC", "/dev/block/bootdevice/by-name/pri
 run_program("/system/bin/test", "-e", "/prism/etc/carriers/single/TUR/default_application_order.xml") == "0" &&
   run_program("/system/bin/sed", "-i", "s/SplashActivity\">/SplashActivity\" \/>/g", "/prism/etc/carriers/single/TUR/default_application_order.xml");
 is_mounted("/prism") && unmount("/prism");
+# UN1CA Updates installs from /data/fota through TWRP ORS, and TWRP stays in
+# recovery afterwards. Reboot once the updater has exited, for those installs only.
+run_program("/system/bin/sh", "-c", "tr '\\0' '\\n' < /proc/$PPID/cmdline | grep -q '^/data/fota/' && { setsid sh -c 'sleep 5; sync; reboot || setprop sys.powerctl reboot' </dev/null >/dev/null 2>&1 & }");
