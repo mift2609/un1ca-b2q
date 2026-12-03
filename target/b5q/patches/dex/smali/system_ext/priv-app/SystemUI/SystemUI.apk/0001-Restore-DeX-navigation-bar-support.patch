@@ -1885,11 +1885,7 @@ diff --git a/smali_classes2/com/android/systemui/navigationbar/interactor/Deskto
 index 1343b7b..66abc44 100644
 --- a/smali_classes2/com/android/systemui/navigationbar/interactor/DesktopModeInteractor.smali
 +++ b/smali_classes2/com/android/systemui/navigationbar/interactor/DesktopModeInteractor.smali
-@@ -1,12 +1,24 @@
- .class public final Lcom/android/systemui/navigationbar/interactor/DesktopModeInteractor;
- .super Ljava/lang/Object;
--.source "qb/115382841 f377a533225c203df7d5d01eb2a8bbcff4878bc0bf71638761f414a236237c53"
-+.source "qb/115377634 67532c40eb579d358d88853dc981ad7d4d1481b384c76a688c5b519328094be8"
+@@ -4,9 +4,21 @@
  
  
  # instance fields
