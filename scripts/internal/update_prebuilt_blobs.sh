@@ -46,8 +46,10 @@ UPDATE_BLOBS()
         FILE_PATH="$PREBUILTS_DIR/${i//system\/system\//system/}"
 
         if [ ! -f "$FW_DIR/${MODEL}_${CSC}/$i" ]; then
-            LOGE "File not found: ${FW_DIR//$SRC_DIR\//}/${MODEL}_${CSC}/$i"
-            exit 1
+            # Dropped from the new firmware: keep the copy we already have, since
+            # targets may still use it.
+            LOGW "Not in ${MODEL}_${CSC} anymore, keeping current prebuilt: $i"
+            continue
         fi
 
         LOG "- Updating prebuilts/samsung/$DEVICE/$i"
