@@ -264,13 +264,23 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
 fi
 
 # Ensure IMAGE_CODEC_SAMSUNG support (pre-API 35)
+# - The source camera app only registers image_codec.samsung.v2. With v1 (or no image_codec at all)
+#   NodeFactory falls back to ImageCodecDummyNode, whose initialize() throws and kills video mode
+#   ("BeautyVideoMaker Initializing Thread" crash, seen on y2q).
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
-    if [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")" ] && \
-            [[ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")" != *"image_codec.samsung"* ]]; then
-        PATCHED=true
-        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
-            "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO"),image_codec.samsung.v1"
+    VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
+    if [ "$VENDOR_LIB_INFO" ]; then
+        if [[ "$VENDOR_LIB_INFO" == *"image_codec.samsung.v1"* ]]; then
+            PATCHED=true
+            SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
+                "${VENDOR_LIB_INFO//image_codec.samsung.v1/image_codec.samsung.v2}"
+        elif [[ "$VENDOR_LIB_INFO" != *"image_codec.samsung"* ]]; then
+            PATCHED=true
+            SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
+                "$VENDOR_LIB_INFO,image_codec.samsung.v2"
+        fi
     fi
+    unset VENDOR_LIB_INFO
 fi
 
 # Ensure Knox Matrix support
