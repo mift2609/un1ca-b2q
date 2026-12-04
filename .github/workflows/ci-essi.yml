@@ -102,6 +102,15 @@ jobs:
       - name: Extract stock firmwares
         run: ./scripts/extract_fw.sh
 
+      - name: Set Gemma runtime cache dir
+        run: echo "GEMMA_RUNTIME_CACHE=$RUNNER_TEMP/gemma-runtime" >> "$GITHUB_ENV"
+
+      - name: Restore Gemma runtime cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/gemma-runtime
+          key: gemma-runtime-${{ hashFiles('unica/mods/rezoss/aioskernel/native-now-nudge/**/runtime-lock.json') }}
+
       - name: Build ROM
         run: ./scripts/make_rom.sh
         
