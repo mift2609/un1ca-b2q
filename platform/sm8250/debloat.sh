@@ -55,3 +55,22 @@ system/priv-app/SamsungMagnifier3
 system/priv-app/SwiftkeyIme
 system/priv-app/SwiftkeySetting
 "
+# Misc
+SYSTEM_DEBLOAT+="
+system/app/LGUplusTsmProxy
+system/app/PhotoTable
+system/app/StickerCenter
+"
+
+# Gear VR (discontinued)
+SYSTEM_DEBLOAT+="
+system/app/HMT
+"
+
+# No S Pen / factory test apps
+SYSTEM_DEBLOAT+="
+system/app/FactoryAirCommandManager
+system/app/FactoryCameraFB
+system/app/WlanTest
+system/priv-app/FactoryTestProvider
+"

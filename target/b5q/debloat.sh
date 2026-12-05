@@ -20,7 +20,3 @@
 # - DO NOT add the partition name at the start of any entry (eg. "/system/dpolicy_system")
 # - DO NOT add a slash at the start of any entry (eg. "/dpolicy_system")
 
-# Common z3q/dm1q/b5q list
-source "$SRC_DIR/unica/debloat-phones.sh"
-# Common z3q/dm1q/b5q list
-source "$SRC_DIR/unica/debloat-phones.sh"
