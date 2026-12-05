@@ -159,7 +159,7 @@ ADD_TO_WORK_DIR "m3qxxx" "system" \
     "system/hidden/INTERNAL_SDCARD/Music/Samsung/Over_the_Horizon.m4a" 0 0 644 "u:object_r:system_file:s0"
 DELETE_FROM_WORK_DIR "system" "system/media/audio/notifications"
 DELETE_FROM_WORK_DIR "system" "system/media/audio/ringtones"
-if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE; then
+if $TARGET_AUDIO_SUPPORT_ACH_RINGTONE || [[ "$TARGET_CODENAME" =~ ^(x1q|y2q|z3q|c1q|c2q)$ ]]; then
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/ringtones_count_list.txt" 0 0 644 "u:object_r:system_file:s0"
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/media/audio/notifications" 0 0 755 "u:object_r:system_file:s0"
     ADD_TO_WORK_DIR "m3qxxx" "system" "system/media/audio/ringtones" 0 0 755 "u:object_r:system_file:s0"
