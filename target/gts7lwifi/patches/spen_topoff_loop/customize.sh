@@ -13,7 +13,7 @@ SKIPUNZIP=1
 #
 # WHY. When the pen's 1-minute START charge ends it reports DISCHARGING and Battery:100 over BLE.
 # The BLE driver calls every listener with (new level, old level) without comparing them, and the
-# charge controller (BleSpenGenericChargeController, obfuscated K2/i.a) re-arms on every report:
+# charge controller (BleSpenGenericChargeController, obfuscated - K2/i.a on 7.2.30.2) re-arms on every report:
 # a 60 s wakelock, then one second later, at 100 percent with no charger, STOP(5) + START(3) - the
 # pen charges for another minute, reports 100 again, and round it goes. 97.6 percent of the reports
 # in the capture were 100 -> 100.
@@ -27,30 +27,57 @@ SKIPUNZIP=1
 # or unplugging the charger, the temperature cut-off lifting, and DISCHARGING below 100 still re-arm
 # exactly as before - those come through other paths or with a changed level.
 #
-# The anchor is the listener's own log string, not .locals or a label: apktool decodes the method
+# The anchor is the listener's own log string, not .locals, a label or the obfuscated class name: apktool decodes the method
 # with .locals 2 (baksmali says .registers 6), and its labels are renumbered on every decode.
 
 LOG_STEP_IN "- S Pen 100% top-off loop"
 
 _APK="system/priv-app/AirCommand/AirCommand.apk"
-_SMALI="smali/K2/i.smali"
-_ANCHOR='const-string v0, "onBatteryLevelChanged : "'
+_DIR="$APKTOOL_DIR/system/priv-app/AirCommand/AirCommand.apk"
+
+DECODE_APK "system" "$_APK" || ABORT "! Failed to decode $_APK"
+
+# The obfuscated names (K2/i, Y2/g, ...) move with every AirCommand update, so find the listener by
+# its strings: the class that logs "onBatteryLevelChanged : " and names itself
+# "BleSpenGenericChargeController".
+_EP=""
+while IFS= read -r _F; do
+    grep -qF '"BleSpenGenericChargeController"' "$_F" || continue
+    [ -z "$_EP" ] || ABORT "! More than one S Pen charge-controller candidate:
+      ${_EP#"$_DIR"/}
+      ${_F#"$_DIR"/}"
+    _EP="$_F"
+done < <(grep -rlF --include='*.smali' '"onBatteryLevelChanged : "' "$_DIR")
+[ -n "$_EP" ] || ABORT "! S Pen charge-controller listener not found in $_APK"
+_SMALI="${_EP#"$_DIR"/}"
+
+# The listener is the (L...;II)V method holding the anchor. Take its signature and the anchor line
+# (register included) from the decoded file instead of hardcoding them.
+_METHOD_LINE="$(awk '/^\.method/ { m = $0 } /const-string v[0-9]+, "onBatteryLevelChanged : "/ { print m; exit }' "$_EP")"
+_METHOD="${_METHOD_LINE##* }"
+[[ "$_METHOD" =~ \;II\)V$ ]] || ABORT "! Unexpected listener signature in $_SMALI: \"$_METHOD_LINE\""
+_ANCHOR="$(grep -m1 -E '^\s*const-string v[0-9]+, "onBatteryLevelChanged : "' "$_EP" | sed 's/^[[:space:]]*//')"
+_REG="$(sed -E 's/^const-string (v[0-9]+),.*/\1/' <<< "$_ANCHOR")"
+
+# (new level, old level) are p2/p3 on an instance method, p1/p2 on a static one.
+if [[ "$_METHOD_LINE" == *" static "* ]]; then
+    _NEW="p1"; _OLD="p2"
+else
+    _NEW="p2"; _OLD="p3"
+fi
+
+LOG "- Listener: $_SMALI -> $_METHOD"
 
 SMALI_PATCH "system" "$_APK" "$_SMALI" "replace" \
-    'a(LY2/g;II)V' \
+    "$_METHOD" \
     "$_ANCHOR" \
-    "    if-ne p2, p3, :minsos_level_changed\n\n    const/16 v0, 0x64\n\n    if-ne p2, v0, :minsos_level_changed\n\n    return-void\n\n    :minsos_level_changed\n    $_ANCHOR"
+    "    if-ne $_NEW, $_OLD, :minsos_level_changed\n\n    const/16 $_REG, 0x64\n\n    if-ne $_NEW, $_REG, :minsos_level_changed\n\n    return-void\n\n    :minsos_level_changed\n    $_ANCHOR" \
+    || ABORT "! SMALI_PATCH failed on $_SMALI"
 
-# SMALI_PATCH returns 0 on a missing class, method or line. The obfuscated names move with every
-# AirCommand update, so assert on the file instead of trusting the call.
-_EP="$(RESOLVE_SMALI "system" "priv-app/AirCommand/AirCommand.apk" "$_SMALI")"
-[ -f "$_EP" ] || ABORT "! $_SMALI not found - re-derive with ops/spen_topoff/derive.sh (the class holding
-      \"onBatteryLevelChanged : \" and \"BleSpenGenericChargeController\")"
-grep -qF '"BleSpenGenericChargeController"' "$_EP" \
-    || ABORT "! $_SMALI is no longer the S Pen charge-controller listener"
+# SMALI_PATCH returns 0 on a missing line, so assert on the file instead of trusting the call.
 [ "$(grep -c ':minsos_level_changed' "$_EP")" = "3" ] \
     || ABORT "! 100 -> 100 guard not applied - the S Pen top-off loop would ship"
 
 LOG "- S Pen charge controller no longer re-arms on an unchanged 100% report"
-unset _APK _SMALI _ANCHOR _EP
+unset _APK _DIR _F _EP _SMALI _METHOD_LINE _METHOD _ANCHOR _REG _NEW _OLD
 LOG_STEP_OUT
