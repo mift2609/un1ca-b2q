@@ -51,3 +51,39 @@ system/app/FactoryCameraFB
 system/app/WlanTest
 system/priv-app/FactoryTestProvider
 "
+
+# I don't need
+SYSTEM_DEBLOAT+="
+system/app/BookmarkProvider
+system/app/Fast
+system/app/KidsHome_Installer
+system/app/Rampart
+system/app/SmartManager_v6_DeviceSecurity
+system/priv-app/AREmoji
+system/priv-app/HybridRadio
+system/priv-app/QRreader
+system/priv-app/SPPPushClient
+system/priv-app/SamsungMagnifier3
+system/priv-app/SwiftkeyIme
+system/priv-app/SwiftkeySetting
+"
+
+# Misc
+SYSTEM_DEBLOAT+="
+system/app/LGUplusTsmProxy
+system/app/PhotoTable
+system/app/StickerCenter
+"
+
+# Gear VR (discontinued)
+SYSTEM_DEBLOAT+="
+system/app/HMT
+"
+
+# No S Pen / factory test apps
+SYSTEM_DEBLOAT+="
+system/app/FactoryAirCommandManager
+system/app/FactoryCameraFB
+system/app/WlanTest
+system/priv-app/FactoryTestProvider
+"
