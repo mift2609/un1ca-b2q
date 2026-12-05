@@ -20,19 +20,7 @@
 # - DO NOT add the partition name at the start of any entry (eg. "/system/dpolicy_system")
 # - DO NOT add a slash at the start of any entry (eg. "/dpolicy_system")
 
-#I don't need
-SYSTEM_DEBLOAT+="
-system/app/BookmarkProvider
-system/app/Fast
-system/app/KidsHome_Installer
-system/app/Rampart
-system/app/SmartManager_v6_DeviceSecurity
-system/priv-app/AREmoji
-system/priv-app/HybridRadio
-system/priv-app/QRreader
-system/priv-app/SOAgent77
-system/priv-app/SPPPushClient
-system/priv-app/SamsungMagnifier3
-system/priv-app/SwiftkeyIme
-system/priv-app/SwiftkeySetting
-"
+# Common z3q/dm1q/b5q list
+source "$SRC_DIR/unica/debloat-phones.sh"
+# Common z3q/dm1q/b5q list
+source "$SRC_DIR/unica/debloat-phones.sh"
