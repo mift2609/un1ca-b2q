@@ -33,9 +33,7 @@ SYSTEM_DEBLOAT+="
 system/app/HMT
 "
 
-# Unsupported on all three: no S Pen / factory test apps (absent on b5q stock)
+# Unsupported on all three: no S Pen
 SYSTEM_DEBLOAT+="
 system/app/FactoryAirCommandManager
-system/app/FactoryCameraFB
-system/app/WlanTest
 "
