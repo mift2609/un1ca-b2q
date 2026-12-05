@@ -21,16 +21,21 @@ system/priv-app/SwiftkeyIme
 system/priv-app/SwiftkeySetting
 "
 
-# AR Zone / AR Doodle / Sticker center
-SYSTEM_DEBLOAT+="
-system/priv-app/ARDrawing
-system/priv-app/ARZone
-system/priv-app/StickerCenter
-"
-
 # Misc
 SYSTEM_DEBLOAT+="
 system/app/LGUplusTsmProxy
 system/app/PhotoTable
-system/app/WebManual
+system/app/StickerCenter
+"
+
+# Gear VR (discontinued)
+SYSTEM_DEBLOAT+="
+system/app/HMT
+"
+
+# Unsupported on all three: no S Pen / factory test apps (absent on b5q stock)
+SYSTEM_DEBLOAT+="
+system/app/FactoryAirCommandManager
+system/app/FactoryCameraFB
+system/app/WlanTest
 "
