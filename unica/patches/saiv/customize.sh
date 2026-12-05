@@ -232,7 +232,24 @@ if [ ! -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ] || \
     if [ -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ]; then
         DELETE_FROM_WORK_DIR "vendor" "saiv/image_understanding/db/sce_detector"
     fi
-    # ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 0 644 "u:object_r:vendor_snap_file:s0"
+    # The source firmware moved the scene detector model to /system/saiv/imageCropper, but
+    # older target vendor snap-service still loads it from /vendor/saiv/image_understanding/db/sce_detector
+    # and aborts (armnn::FileNotFoundException) on every image analysis request without it.
+    if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
+        if [ -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/imageCropper/sce_detector_cnn.tflite" ]; then
+            LOG "- Adding /vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite from $SOURCE_FIRMWARE"
+            mkdir -p "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector"
+            cp -a "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/imageCropper/sce_detector_cnn.tflite" \
+                "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite"
+            SET_METADATA "vendor" "saiv/image_understanding/db/sce_detector" 0 2000 755 "u:object_r:vendor_snap_file:s0"
+            SET_METADATA "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 2000 644 "u:object_r:vendor_snap_file:s0"
+        else
+            LOGW "Skipping SAIV payload, not found in $SOURCE_FIRMWARE: /system/system/saiv/imageCropper/sce_detector_cnn.tflite"
+        fi
+    fi
+fi
+if [ ! -d "$WORK_DIR/system/system/saiv/imageCropper" ]; then
+    SAIV_ADD "$SOURCE_FIRMWARE" "system" "system/saiv/imageCropper" 0 0 755 "u:object_r:system_file:s0"
 fi
 
 # SEC_PRODUCT_FEATURE_CAMERA_CONFIG_STRIDE_OCR_VERSION
