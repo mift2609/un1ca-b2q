@@ -76,19 +76,6 @@ final class ApiSettingsStore {
                 prefs.getString("model", ""), "");
     }
 
-    /** Offline model used by the ROM default route. Gemma 4 E2B (LiteRT) is the only one. */
-    static String localModel(Context context) { return "gemma"; }
-
-    /** LiteRT accelerator for Gemma: "gpu" or "cpu". */
-    static String gemmaBackend(Context context) {
-        String value = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("gemma_backend", "gpu");
-        return "cpu".equals(value) ? "cpu" : "gpu";
-    }
-
-    static void setGemmaBackend(Context context, String backend) {
-        if (!"gpu".equals(backend) && !"cpu".equals(backend)) throw new IllegalArgumentException("Invalid Gemma backend");
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("gemma_backend", backend).apply();
-    }
 
     static boolean configured(Context context) {
         try {

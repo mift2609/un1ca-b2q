@@ -58,13 +58,7 @@ public final class SettingsActivity extends Activity {
         backend=row(routing,"Now Nudge, replies and summaries",()->choose(false));
         screening=row(routing,"Call Screening",()->choose(true));
         memory=row(routing,"Memory backend",()->chooseMemory());
-        if(localModel.startsWith("Gemma")){
-            row(routing,"Local model setup\nImport or prepare "+localModel,()->{
-                try{startActivity(new android.content.Intent().setClassName("com.samsung.android.aioskernelservice","io.mesalabs.rezoss.nudge.GemmaSetupActivity"));}
-                catch(android.content.ActivityNotFoundException e){error("Local model setup is unavailable. Check the AIOS installation.");}
-            });
-            note("ROM default runs "+localModel+" offline after importing the separate model file. First GPU preparation can take over ten seconds; prepare it before testing.");
-        }else note("ROM default uses Qwen3 offline after installing the separate QWEN model APK.");
+        note("Samsung apps run on-device through Samsung Language Core. AIOS local generation uses Qwen3 offline after installing the separate QWEN model APK.");
         note("Cloud providers receive conversation, notification or Memory text only after you explicitly select an API backend. Call Screening has a short response deadline.");
         LinearLayout config=card(transparent);
         row(config,"Configure API provider",this::provider);
