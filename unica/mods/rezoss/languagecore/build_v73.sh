@@ -107,17 +107,28 @@ PY
 
 # The ROM AIOS backend sends ready-made ss_llm_1b prompts as type "generic";
 # the stock prompt table has no template for it, so pass the content through.
+# One UI 9 Smart Suggestions (keyboard AI reply) asks for type "reply_config",
+# which 2.0.00.4 resolves to suggested_replies_v2 {short,long}. The 1B table
+# lacks it ("Not supported task"), so point both lengths at the stock "reply"
+# template, which already takes the same "Others:/User:" dialogue.
 python3 - stock/assets/prompts.json prompts.json <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding='utf-8'))
 for e in d['prompts']:
     if e.get('model') != 'Sllm': continue
     e.setdefault('generic', '%s')
-    # One UI 9 Smart Suggestions sends "reply_config", which 2.0.00.4 resolves
-    # to suggested_replies_v2 {short,long}; the 1B table lacks it, so reuse
-    # the stock "reply" template (same Others:/User: dialogue).
     if e.get('reply'):
         e.setdefault('suggested_replies_v2', {'short': e['reply'], 'long': e['reply']})
+    # "summarize" reads summarization.{call,note,voice_recorder,title,keywords};
+    # the 1B table has none. Use the layout the ss_llm_1b summary data uses.
+    T = '[{<(Task)>}]\n%s\n\n[{<(Input)>}]\n%%s\n\n[{<(Summary)>}]\n'
+    S = {'ko': ('통화 내용을 간략하게 요약한다.', '입력 내용을 간략하게 요약한다.',
+                '입력 내용에 어울리는 짧은 제목을 만든다.', '입력 내용의 핵심 키워드를 쉼표로 나열한다.'),
+         'en': ('Summarize the call briefly.', 'Summarize the input briefly.',
+                'Write a short title for the input.', 'List the key keywords of the input, separated by commas.')}
+    if e.get('language') in S:
+        c, n, t, k = (T % x for x in S[e['language']])
+        e.setdefault('summarization', {'call': c, 'voice_recorder': c, 'note': n, 'title': t, 'keywords': k})
 json.dump(d, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 PY
 
@@ -138,6 +149,49 @@ open(out, 'wb').write(b)
 print('  Patched SSNeuralCore chipset allow-list')
 PY
 
+# The FUNCTION_INFO manifest meta-data is what SamsungAiCore checks before it
+# routes a feature here (FunctionInfoUtil.getFeatureSupportStatus); 2.0.00.4
+# only lists ToneConversion/Correction/SmartReply/Suggestion, so Summary was
+# UNSUPPORTED_FEATURE. Advertise Summary for ko/en (matching the prompts above)
+# by rewriting the binary manifest's UTF-16 string pool.
+python3 - "$IN" "$WORK/AndroidManifest.xml" <<'PY'
+import sys, zipfile, struct, json
+src, out = sys.argv[1], sys.argv[2]
+b = zipfile.ZipFile(src).read('AndroidManifest.xml')
+assert struct.unpack_from('<HHI', b, 0)[0] == 0x0003
+p = 8
+t, hs, sz, cnt, scnt, flags, sstart, stystart = struct.unpack_from('<HHIIIIII', b, p)
+assert t == 0x0001 and scnt == 0 and not flags & 0x100, 'unexpected string pool'
+offs = struct.unpack_from('<%dI' % cnt, b, p + 28)
+def rd(o):
+    q = p + sstart + o; n = struct.unpack_from('<H', b, q)[0]; q += 2
+    if n & 0x8000: n = ((n & 0x7fff) << 16) | struct.unpack_from('<H', b, q)[0]; q += 2
+    return b[q:q + 2 * n].decode('utf-16le')
+strs = [rd(o) for o in offs]
+key = 'com.samsung.android.offline.languagemodel.FUNCTION_INFO'
+assert key in strs
+idx = [i for i, s in enumerate(strs) if s.lstrip().startswith('[') and '"supportFunction"' in s]
+assert len(idx) == 1, 'FUNCTION_INFO value not found'
+i = idx[0]
+info = json.loads(strs[i])
+for e in info:
+    if e['language'] in ('ko', 'en') and 'Summary' not in e['supportFunction']:
+        e['supportFunction'].append('Summary')
+strs[i] = json.dumps(info, indent=4)
+pool = bytearray(); newoffs = []
+for s in strs:
+    newoffs.append(len(pool)); e = s.encode('utf-16le'); n = len(e) // 2
+    pool += struct.pack('<H', n) if n < 0x8000 else struct.pack('<HH', 0x8000 | (n >> 16), n & 0xffff)
+    pool += e + b'\0\0'
+while len(pool) % 4: pool += b'\0'
+hdr = struct.pack('<HHIIIIII', 1, 28, 28 + 4 * cnt + len(pool), cnt, 0, flags, 28 + 4 * cnt, 0)
+chunk = hdr + struct.pack('<%dI' % cnt, *newoffs) + pool
+rest = b[p + sz:]
+nb = bytearray(struct.pack('<HHI', 3, 8, 8 + len(chunk) + len(rest)) + chunk + rest)
+open(out, 'wb').write(nb)
+print('  FUNCTION_INFO: Summary added for', [e['language'] for e in info if 'Summary' in e['supportFunction']])
+PY
+
 echo "- Repacking the APK"
 python3 - "$IN" "$WORK" "$SDK" "$MODEL" <<'PY'
 import sys, zipfile, shutil
@@ -149,7 +203,8 @@ repl = {model: work / 'ctx_v73.bin',
         'assets/prompts.json': work / 'prompts.json',
         'lib/arm64-v8a/libQnnHtp.so': A / 'libQnnHtp.so',
         'lib/arm64-v8a/libQnnSystem.so': A / 'libQnnSystem.so',
-        'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so'}
+        'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so',
+        'AndroidManifest.xml': work / 'AndroidManifest.xml'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
        'assets/ssgen/libs/libQnnHtpV73Skel.so': sdk / 'lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so'}
 def fresh(n, like=None):
