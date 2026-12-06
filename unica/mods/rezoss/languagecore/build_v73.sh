@@ -111,7 +111,13 @@ python3 - stock/assets/prompts.json prompts.json <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding='utf-8'))
 for e in d['prompts']:
-    if e.get('model') == 'Sllm': e.setdefault('generic', '%s')
+    if e.get('model') != 'Sllm': continue
+    e.setdefault('generic', '%s')
+    # One UI 9 Smart Suggestions sends "reply_config", which 2.0.00.4 resolves
+    # to suggested_replies_v2 {short,long}; the 1B table lacks it, so reuse
+    # the stock "reply" template (same Others:/User: dialogue).
+    if e.get('reply'):
+        e.setdefault('suggested_replies_v2', {'short': e['reply'], 'long': e['reply']})
 json.dump(d, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 PY
 
