@@ -31,6 +31,16 @@ if [[ ! -x "$SDK/bin/x86_64-linux-clang/qnn-context-binary-generator" ]]; then
     [[ -n "${QAIRT_SDK_ZIP:-}" ]] || rm -f "$ZIP"
 fi
 
+# The x86 QAIRT tools are built against LLVM libc++.
+LIBCXX_DIR=
+if ! ldconfig -p 2>/dev/null | grep -q 'libc++\.so\.1 '; then
+    for D in /usr/lib/llvm-*/lib; do [[ -e "$D/libc++.so.1" ]] && LIBCXX_DIR=$D; done
+    if [[ -z "$LIBCXX_DIR" ]]; then
+        echo "- Installing libc++ for QAIRT" >&2
+        sudo apt-get install -yq libc++1 libc++abi1 >&2 || { echo "libc++.so.1 missing; install libc++1" >&2; exit 1; }
+    fi
+fi
+
 if [[ ! -x "$VENV/bin/python3" ]]; then
     echo "- Creating QAIRT Python venv" >&2
     DEPS=("numpy==1.26.4" "onnx==1.17.0" onnxruntime protobuf pyyaml packaging pandas scipy setuptools safetensors tokenizers)
@@ -50,6 +60,6 @@ fi
 cat <<EOF
 export QAIRT_SDK_ROOT="$SDK" QNN_SDK_ROOT="$SDK"
 export PYTHONPATH="$SDK/lib/python\${PYTHONPATH:+:\$PYTHONPATH}"
-export LD_LIBRARY_PATH="$SDK/lib/x86_64-linux-clang\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
+export LD_LIBRARY_PATH="$SDK/lib/x86_64-linux-clang${LIBCXX_DIR:+:$LIBCXX_DIR}\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
 export PATH="$VENV/bin:$SDK/bin/x86_64-linux-clang:\$PATH"
 EOF

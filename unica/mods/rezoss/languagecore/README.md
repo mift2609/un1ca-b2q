@@ -13,9 +13,9 @@ libraries change.
 
 ## Pipeline (`build_v73.sh`)
 
-1. `fetch_apk.sh` joins the stock APK from the `prebuilts/languagecore`
-   branch and checks its sha256. Set `LANGUAGECORE_APK=/path/to.apk` to skip
-   the fetch.
+1. `fetch_apk.sh` joins the stock APK kept in `prebuilt/` as 95 MB parts
+   and checks its sha256. Set `LANGUAGECORE_APK=/path/to.apk` to use
+   another copy.
 2. `tools/ctx2hf.py` rebuilds the weights from the stock context. It uses
    `tools/ssllm_recipe.json`, which holds offsets and scales only, never
    weights.
