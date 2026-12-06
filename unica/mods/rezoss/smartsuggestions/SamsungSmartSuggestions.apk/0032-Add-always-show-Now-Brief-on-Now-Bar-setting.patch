@@ -1,0 +1,101 @@
+Subject: [PATCH] Add-always-show-Now-Brief-on-Now-Bar-setting (One UI 9.5, no debug info)
+
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -794,6 +794,8 @@
+     <string name="brief_settings_show_now_brief_without_unlock_title">Expand Now brief without unlocking</string>
+     <string name="brief_settings_show_on_now_bar_caption">When your Now brief has new content, it will appear on the Now bar until you tap to open it.</string>
+     <string name="brief_settings_show_on_now_bar_title">Show on Now bar</string>
++    <string name="unica_brief_settings_always_show_on_now_bar_summary">Show Now brief on the Now bar at any time, even outside the morning and evening briefing times.</string>
++    <string name="unica_brief_settings_always_show_on_now_bar_title">Always show on Now bar</string>
+     <string name="brief_settings_title">Now brief</string>
+     <string name="brief_settings_top_stories_description">To provide general (non-personalized) news and ads</string>
+     <string name="brief_settings_top_stories_title">Top news</string>
+--- a/res/values-ko/strings.xml
++++ b/res/values-ko/strings.xml
+@@ -639,6 +639,8 @@
+     <string name="brief_settings_show_now_brief_without_unlock_title">잠겨 있어도 Now brief 열기</string>
+     <string name="brief_settings_show_on_now_bar_caption">나우 브리프에 새로운 콘텐츠가 생기면, 나우 바에 표시되고 직접 눌러서 열기 전까지 계속 표시됩니다.</string>
+     <string name="brief_settings_show_on_now_bar_title">Now bar에 표시</string>
++    <string name="unica_brief_settings_always_show_on_now_bar_summary">아침·저녁 브리핑 시간이 아니어도 Now brief를 Now bar에 항상 표시합니다.</string>
++    <string name="unica_brief_settings_always_show_on_now_bar_title">Now bar에 항상 표시</string>
+     <string name="brief_settings_title">Now brief</string>
+     <string name="brief_settings_top_stories_description">일반 뉴스 (개인 맞춤형 아님) 및 광고 제공</string>
+     <string name="brief_settings_top_stories_title">인기 뉴스</string>
+--- a/res/xml/brief_settings_lock_screen_layout.xml
++++ b/res/xml/brief_settings_lock_screen_layout.xml
+@@ -3,5 +3,6 @@
+   xmlns:android="http://schemas.android.com/apk/res/android">
+     <com.samsung.android.smartsuggestions.feature.aisuggestion.briefsettings.preference.MainSwitchPreferenceCompat android:persistent="false" android:title="@string/on" android:key="show_ai_brief_on_now_bar" />
+     <SeslPreferenceCaption android:title="@string/brief_settings_show_on_now_bar_caption" android:key="show_ai_brief_on_now_bar_caption" />
++    <SwitchPreference android:persistent="true" android:defaultValue="false" android:title="@string/unica_brief_settings_always_show_on_now_bar_title" android:summary="@string/unica_brief_settings_always_show_on_now_bar_summary" android:key="unica_always_show_brief_on_now_bar" android:dependency="show_ai_brief_on_now_bar" />
+     <SwitchPreference android:persistent="false" android:title="@string/brief_settings_show_now_brief_without_unlock_title" android:key="show_ai_brief_without_unlock" android:dependency="show_ai_brief_on_now_bar" />
+ </PreferenceScreen>
+--- a/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl.smali
++++ b/smali_classes16/com/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl.smali
+@@ -487,6 +487,45 @@
+     return p0
+ .end method
+ 
++.method private final isUnicaAlwaysShowNowBar()Z
++    .locals 3
++
++    iget-object v0, p0, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl;->context:Landroid/content/Context;
++
++    if-eqz v0, :unica_always_off
++
++    sget-object v1, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/briefsettings/utils/Utils;->INSTANCE:Lcom/samsung/android/smartsuggestions/feature/aisuggestion/briefsettings/utils/Utils;
++
++    invoke-virtual {v1, v0}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/briefsettings/utils/Utils;->getNowBarSettingEnabled(Landroid/content/Context;)Z
++
++    move-result v1
++
++    if-eqz v1, :unica_always_off
++
++    const-string v1, "com.samsung.android.smartsuggestions_preferences"
++
++    const/4 v2, 0x4
++
++    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
++
++    move-result-object v0
++
++    const-string v1, "unica_always_show_brief_on_now_bar"
++
++    const/4 v2, 0x0
++
++    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
++
++    move-result v0
++
++    return v0
++
++    :unica_always_off
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method private final isMorningBriefShown()Z
+     .locals 0
+ 
+@@ -1013,6 +1052,19 @@
+     return v0
+ 
+     :cond_0
++    invoke-direct {p0}, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/BriefUiPolicyRepositoryImpl;->isUnicaAlwaysShowNowBar()Z
++
++    move-result p1
++
++    if-eqz p1, :unica_nowbar_policy
++
++    const-string p1, "canShowNowBar true due to UN1CA always show setting."
++
++    invoke-static {p0, p1}, Lpg0/b;->k(Lcom/samsung/android/smartsuggestions/feature/aisuggestion/utils/log/d;Ljava/lang/String;)V
++
++    return v0
++
++    :unica_nowbar_policy
+     sget-object p1, Lcom/samsung/android/smartsuggestions/feature/aisuggestion/documentrepository/data/repository/d;->a:[I
+ 
+     invoke-virtual {p2}, Ljava/lang/Enum;->ordinal()I

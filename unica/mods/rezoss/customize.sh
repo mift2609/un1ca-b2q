@@ -123,6 +123,11 @@ APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSugges
 # pass at the 06:00 policy reset consume the once-per-day morning Now Bar slot.
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0031-Defer-morning-Now-Brief-until-screen-is-interactive.patch"
+# Optional "Now bar > Always show" switch. When enabled it bypasses the
+# once-per-day morning/evening slot, so the brief chip does not depend on
+# Rubin's sleep pattern confidence.
+APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0032-Add-always-show-Now-Brief-on-Now-Bar-setting.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
     "$MODPATH/smartsuggestions/SamsungSmartSuggestions.apk/0016-Allow-more-Now-Nudge-messenger-packages.patch"
 APPLY_PATCH "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
