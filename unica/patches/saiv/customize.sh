@@ -236,16 +236,27 @@ if [ ! -d "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector" ] || \
     # older target vendor snap-service still loads it from /vendor/saiv/image_understanding/db/sce_detector
     # and aborts (armnn::FileNotFoundException) on every image analysis request without it.
     if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "$SOURCE_PLATFORM_SDK_VERSION" ]; then
-        if [ -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/imageCropper/sce_detector_cnn.tflite" ]; then
-            LOG "- Adding /vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite from $SOURCE_FIRMWARE"
+        # The source model keeps FP16 weights behind DEQUANTIZE ops, which the older armnn TfLite
+        # parser in the target libsnap_compute.so can't handle ("Buffer #489 has 0 bytes" abort).
+        # sce_detector/sce_detector_cnn.tflite is the same model with every DEQUANTIZE folded
+        # into FP32 constants (outputs verified identical), so ship that one when it matches.
+        SCE_SRC="$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/imageCropper/sce_detector_cnn.tflite"
+        SCE_FOLDED="$SRC_DIR/unica/patches/saiv/sce_detector/sce_detector_cnn.tflite"
+        if [ -f "$SCE_SRC" ]; then
             mkdir -p "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector"
-            cp -a "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/saiv/imageCropper/sce_detector_cnn.tflite" \
-                "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite"
+            if [ "$(sha256sum "$SCE_SRC" | cut -d " " -f 1)" = "5ee6feae9f8307b7f0c363ec6f41e764ef97b5d2afeb83e72714659268b887f5" ]; then
+                LOG "- Adding /vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite (DEQUANTIZE folded)"
+                cp -a "$SCE_FOLDED" "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite"
+            else
+                LOGW "Unknown sce_detector_cnn.tflite in $SOURCE_FIRMWARE, copying it unmodified (may abort snap-service)"
+                cp -a "$SCE_SRC" "$WORK_DIR/vendor/saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite"
+            fi
             SET_METADATA "vendor" "saiv/image_understanding/db/sce_detector" 0 2000 755 "u:object_r:vendor_snap_file:s0"
             SET_METADATA "vendor" "saiv/image_understanding/db/sce_detector/sce_detector_cnn.tflite" 0 2000 644 "u:object_r:vendor_snap_file:s0"
         else
             LOGW "Skipping SAIV payload, not found in $SOURCE_FIRMWARE: /system/system/saiv/imageCropper/sce_detector_cnn.tflite"
         fi
+        unset SCE_SRC SCE_FOLDED
     fi
 fi
 if [ ! -d "$WORK_DIR/system/system/saiv/imageCropper" ]; then
