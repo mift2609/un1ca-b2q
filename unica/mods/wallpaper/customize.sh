@@ -68,21 +68,28 @@ ENCODE_MP4()
 }
 # ]
 
-# b5q uses the b8sxxx wallpapers, every other target the m3qxxx ones.
+# b5q keeps the b8sxxx wallpapers (lighter than its stock set). The bar-type
+# m3qxxx port is commented out: those targets use the S23 stock wallpapers
+# until the port moves to another donor.
 case "$TARGET_CODENAME" in
     b5q) WALLPAPER_SOURCE="b8sxxx" ;;
-    *) WALLPAPER_SOURCE="m3qxxx" ;;
+    # *) WALLPAPER_SOURCE="m3qxxx" ;;
+    *) WALLPAPER_SOURCE="" ;;
 esac
-WALLPAPER_APK="system/priv-app/wallpaper-res/wallpaper-res.apk"
-if [ -e "$SRC_DIR/prebuilts/samsung/$WALLPAPER_SOURCE/$WALLPAPER_APK" ] || \
-        [ -e "$SRC_DIR/prebuilts/samsung/$WALLPAPER_SOURCE/$WALLPAPER_APK.00" ]; then
-    LOG "- Using $WALLPAPER_SOURCE wallpapers for $TARGET_CODENAME"
+if [ -n "$WALLPAPER_SOURCE" ]; then
+    WALLPAPER_APK="system/priv-app/wallpaper-res/wallpaper-res.apk"
+    if [ -e "$SRC_DIR/prebuilts/samsung/$WALLPAPER_SOURCE/$WALLPAPER_APK" ] || \
+            [ -e "$SRC_DIR/prebuilts/samsung/$WALLPAPER_SOURCE/$WALLPAPER_APK.00" ]; then
+        LOG "- Using $WALLPAPER_SOURCE wallpapers for $TARGET_CODENAME"
+    else
+        LOGW "No wallpaper-res.apk in prebuilts/samsung/$WALLPAPER_SOURCE, using source firmware"
+        WALLPAPER_SOURCE="$SOURCE_FIRMWARE"
+    fi
+    ADD_TO_WORK_DIR "$WALLPAPER_SOURCE" "system" \
+        "$WALLPAPER_APK" 0 0 644 "u:object_r:system_file:s0"
 else
-    LOGW "No wallpaper-res.apk in prebuilts/samsung/$WALLPAPER_SOURCE, using source firmware"
-    WALLPAPER_SOURCE="$SOURCE_FIRMWARE"
+    LOG "- Keeping the source firmware wallpapers for $TARGET_CODENAME"
 fi
-ADD_TO_WORK_DIR "$WALLPAPER_SOURCE" "system" \
-    "$WALLPAPER_APK" 0 0 644 "u:object_r:system_file:s0"
 unset WALLPAPER_SOURCE WALLPAPER_APK
 # DECODE_APK "system" "system/priv-app/wallpaper-res/wallpaper-res.apk"
 # WALLPAPER_RES_DIR="$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res"
