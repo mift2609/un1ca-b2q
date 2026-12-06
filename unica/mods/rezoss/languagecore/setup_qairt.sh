@@ -15,7 +15,7 @@ SDK=$CACHE/qairt-$QAIRT_VERSION
 VENV=$CACHE/venv-qairt
 mkdir -p "$CACHE"
 
-if [[ ! -x "$SDK/bin/x86_64-linux-clang/qnn-context-binary-generator" ]]; then
+if [[ ! -x "$SDK/bin/x86_64-linux-clang/qnn-context-binary-generator" || ! -f "$SDK/include/QNN/System/QnnSystemInterface.h" ]]; then
     ZIP=${QAIRT_SDK_ZIP:-$CACHE/v$QAIRT_VERSION.zip}
     if [[ ! -f "$ZIP" ]]; then
         echo "- Downloading QAIRT $QAIRT_VERSION" >&2
@@ -26,8 +26,8 @@ if [[ ! -x "$SDK/bin/x86_64-linux-clang/qnn-context-binary-generator" ]]; then
     P="qairt/$QAIRT_VERSION"
     unzip -q "$ZIP" "$P/bin/x86_64-linux-clang/*" "$P/lib/x86_64-linux-clang/*" "$P/lib/python/*" \
         "$P/lib/hexagon-v73/*" "$P/lib/aarch64-android/libQnnHtp.so" "$P/lib/aarch64-android/libQnnHtpV73Stub.so" \
-        "$P/lib/aarch64-android/libQnnSystem.so" -d "$SDK.tmp"
-    mv "$SDK.tmp/$P" "$SDK"; rm -rf "$SDK.tmp"
+        "$P/lib/aarch64-android/libQnnSystem.so" "$P/include/QNN/*" -d "$SDK.tmp"
+    rm -rf "$SDK"; mv "$SDK.tmp/$P" "$SDK"; rm -rf "$SDK.tmp"
     [[ -n "${QAIRT_SDK_ZIP:-}" ]] || rm -f "$ZIP"
 fi
 

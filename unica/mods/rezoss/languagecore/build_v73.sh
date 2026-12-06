@@ -192,6 +192,33 @@ open(out, 'wb').write(nb)
 print('  FUNCTION_INFO: Summary added for', [e['language'] for e in info if 'Summary' in e['supportFunction']])
 PY
 
+# libsnap_qnn.so (QNN 2.22 client) cannot read the BinaryInfo V3 that the 2.52
+# libQnnSystem.so reports ("Unrecognized system context binary info version",
+# then SIGSEGV in SnapQnnTvmModelRuntime::deserialize). Ship a small shim as
+# libQnnSystem.so that rewrites it to BinaryInfo V2 / GraphInfo V1, and the real
+# library as libQnnSysRl.so (SONAME renamed so the linker never confuses them).
+echo "- Building the libQnnSystem shim"
+if ! command -v ld.lld >/dev/null || ! command -v clang >/dev/null; then
+    sudo apt-get install -yq clang lld >&2
+fi
+bash "$HERE/qnnsys_shim/build.sh" "$SDK/include" "$WORK/libQnnSystem.so"
+python3 - "$SDK/lib/aarch64-android/libQnnSystem.so" "$WORK/libQnnSysRl.so" <<'PY'
+import sys, struct
+b = bytearray(open(sys.argv[1], 'rb').read())
+shoff, = struct.unpack_from('<Q', b, 0x28); shentsize, shnum = struct.unpack_from('<HH', b, 0x3a)
+secs = [struct.unpack_from('<IIQQQQIIQQ', b, shoff + i * shentsize) for i in range(shnum)]
+dyn = [s for s in secs if s[1] == 6][0]          # SHT_DYNAMIC
+dynstr = secs[dyn[6]]                            # sh_link -> .dynstr
+soname = None
+for off in range(dyn[4], dyn[4] + dyn[5], 16):
+    tag, val = struct.unpack_from('<qQ', b, off)
+    if tag == 14: soname = dynstr[4] + val      # DT_SONAME
+old, new = b'libQnnSystem.so\0', b'libQnnSysRl.so\0\0'
+assert soname is not None and bytes(b[soname:soname + len(old)]) == old, 'libQnnSystem.so: SONAME not found'
+b[soname:soname + len(new)] = new
+open(sys.argv[2], 'wb').write(b)
+PY
+
 echo "- Repacking the APK"
 python3 - "$IN" "$WORK" "$SDK" "$MODEL" <<'PY'
 import sys, zipfile, shutil
@@ -202,10 +229,11 @@ repl = {model: work / 'ctx_v73.bin',
         'assets/ssgen/data/executor_config.json': work / 'executor_config.json',
         'assets/prompts.json': work / 'prompts.json',
         'lib/arm64-v8a/libQnnHtp.so': A / 'libQnnHtp.so',
-        'lib/arm64-v8a/libQnnSystem.so': A / 'libQnnSystem.so',
+        'lib/arm64-v8a/libQnnSystem.so': work / 'libQnnSystem.so',
         'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so',
         'AndroidManifest.xml': work / 'AndroidManifest.xml'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
+       'lib/arm64-v8a/libQnnSysRl.so': work / 'libQnnSysRl.so',
        'assets/ssgen/libs/libQnnHtpV73Skel.so': sdk / 'lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so'}
 def fresh(n, like=None):
     zi = zipfile.ZipInfo(n, date_time=like.date_time if like else (1980, 1, 1, 0, 0, 0))
