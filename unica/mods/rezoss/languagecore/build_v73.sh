@@ -121,6 +121,23 @@ for e in d['prompts']:
 json.dump(d, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 PY
 
+# SSNeuralCore only enables LoRA scenarios (typo, tone, smart reply, ...) on an
+# allow-list of ro.soc.model values (SM8650, SM8750, s5e9945, MT6989); on
+# SM8550 initSSNeuralCore logs "Device is not supported" and every
+# updateScenarioAdapterConfiguration fails ("SLLM init failed"). The library
+# honours SSNEURAL_FORCE_DEVICE=1, which an app process cannot set, so turn the
+# getenv() check (cbz x0) into an unconditional branch to that bypass.
+python3 - "$IN" "$WORK/libSSNeuralCoreVNDK.so" <<'PY'
+import sys, zipfile
+src, out = sys.argv[1], sys.argv[2]
+b = bytearray(zipfile.ZipFile(src).read('lib/arm64-v8a/libSSNeuralCoreVNDK.so'))
+OFF, OLD, NEW = 0xc593c4, bytes.fromhex('a00000b4'), bytes.fromhex('de000014')  # cbz x0,+0x14 -> b +0x378
+assert bytes(b[OFF:OFF + 4]) == OLD, 'libSSNeuralCoreVNDK.so: chipset check not found'
+b[OFF:OFF + 4] = NEW
+open(out, 'wb').write(b)
+print('  Patched SSNeuralCore chipset allow-list')
+PY
+
 echo "- Repacking the APK"
 python3 - "$IN" "$WORK" "$SDK" "$MODEL" <<'PY'
 import sys, zipfile, shutil
@@ -131,7 +148,8 @@ repl = {model: work / 'ctx_v73.bin',
         'assets/ssgen/data/executor_config.json': work / 'executor_config.json',
         'assets/prompts.json': work / 'prompts.json',
         'lib/arm64-v8a/libQnnHtp.so': A / 'libQnnHtp.so',
-        'lib/arm64-v8a/libQnnSystem.so': A / 'libQnnSystem.so'}
+        'lib/arm64-v8a/libQnnSystem.so': A / 'libQnnSystem.so',
+        'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
        'assets/ssgen/libs/libQnnHtpV73Skel.so': sdk / 'lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so'}
 def fresh(n, like=None):
