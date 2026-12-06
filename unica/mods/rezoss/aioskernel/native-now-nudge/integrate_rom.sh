@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Sourced by Rezoss customize.sh for the opt-in SM8550/SM8250 configuration.
 NUDGE_ROOT="$MODPATH/aioskernel/native-now-nudge"
-LOG "- Build AIOS backend (V73 runner); retain optional APIs"
+LOG "- Build AIOS backend (Samsung Language Core); retain optional APIs"
 NUDGE_BUILD=$(mktemp -d "$TMP_DIR/native-nudge.XXXXXX") || return 1
 EVAL "bash \"$NUDGE_ROOT/build_rom_backend.sh\" \"$NUDGE_BUILD/AIOSKernelService.apk\"" || return 1
 mkdir -p "$NUDGE_BUILD/system/priv-app/AIOSKernelService" || return 1
@@ -19,16 +19,12 @@ done
 for NUDGE_LIB in "$NUDGE_BUILD/system/priv-app/AIOSKernelService/lib/arm64/"*.so; do
     ADD_TO_WORK_DIR "$NUDGE_BUILD" "system" "system/priv-app/AIOSKernelService/lib/arm64/${NUDGE_LIB##*/}" 0 0 644 "u:object_r:system_lib_file:s0" || return 1
 done
-# This ELF is executed as a subprocess. platform_app_36 may map shared libs
-# but cannot execute_no_trans a system_lib_file; use the executable's label.
-SET_METADATA "system" "system/priv-app/AIOSKernelService/lib/arm64/libnudge_runner.so" 0 0 755 "u:object_r:system_file:s0" || return 1
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.aioskernelservice.xml" 0 0 644 "u:object_r:system_file:s0" || return 1
 ADD_TO_WORK_DIR "pa2qxxx" "system" "system/etc/sysconfig/aioskernelservice.xml" 0 0 644 "u:object_r:system_file:s0" || return 1
 # Samsung Language Core itself is handled by rezoss/languagecore.
 # Remove the previous bundled weights when rebuilding an existing work tree.
 DELETE_FROM_WORK_DIR "system" "system/etc/unica/now-nudge-v73" || return 1
-LOG "- Local AIOS generation uses the separate Qwen3 V73 model APK"
-SET_PROP "system" "ro.unica.local_llm" "${UNICA_LOCAL_LLM_BACKEND:-v73}" || return 1
+SET_PROP "system" "ro.unica.local_llm" "${UNICA_LOCAL_LLM_BACKEND:-languagecore}" || return 1
 SET_PROP "system" "ro.unica.now_nudge_v73" "1" || return 1
 SET_PROP "system" "persist.sys.unica.enable_aioskernelservice" "1" || return 1
 unset NUDGE_ROOT NUDGE_BUILD NUDGE_LIB NUDGE_DIR

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build the ROM AIOS backend: the V73 base runner plus the Rezoss text backend.
-# Local generation uses the separately installed Qwen3 V73 model APK; API
-# providers stay optional. Samsung apps use the on-device Language Core.
+# Build the ROM AIOS backend: the AIOS base APK plus the Rezoss text backend.
+# Local generation goes to the built-in Samsung Language Core; API providers
+# stay optional.
 set -euo pipefail
 : "${SRC_DIR:?Source buildenv.sh <target> first}"
 OUTPUT=${1:?Usage: build_rom_backend.sh NEW_OUTPUT_APK}
@@ -21,7 +21,8 @@ import sys,xml.etree.ElementTree as ET
 path=sys.argv[1];ns='{http://schemas.android.com/apk/res/android}'
 ET.register_namespace('android',ns[1:-1]);tree=ET.parse(path);root=tree.getroot()
 root.set(ns+'versionCode','142801300');root.set(ns+'versionName','1.4.30')
-root.find('application').set(ns+'label','AIOS')
+app=root.find('application');app.set(ns+'label','AIOS')
+ET.SubElement(app,'meta-data',{ns+'name':'unica.local_model_name',ns+'value':'Samsung Language Core'})
 tree.write(path,encoding='utf-8',xml_declaration=True)
 PY
 mapfile -t SOURCES < <(find "$STAGE/backend/java" -name '*.java' -type f | sort)
@@ -38,5 +39,4 @@ mkdir -p "$(dirname -- "$OUTPUT")"
 "$TOOLS/apksigner" verify "$OUTPUT"
 "$TOOLS/zipalign" -c -P 16 4 "$OUTPUT"
 unzip -tq "$OUTPUT"
-unzip -l "$OUTPUT" | grep -q 'lib/arm64-v8a/libnudge_runner.so' || { echo "V73 runner missing from AIOS backend" >&2; exit 1; }
 printf 'Built AIOS backend: %s\n' "$OUTPUT"

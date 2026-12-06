@@ -18,6 +18,8 @@ with ZipFile(base) as src, ZipFile(stage / 'manifest.apk') as manifest, ZipFile(
     seen = classes(src.read('classes.dex'))
     assert 'Lio/mesalabs/rezoss/nudge/TextBackend;' not in seen
     for info in src.infolist():
+        # The Qwen3 ExecuTorch runner is gone; local generation uses Samsung Language Core.
+        if info.filename == 'lib/arm64-v8a/libnudge_runner.so': continue
         if info.filename.startswith('META-INF/') or (info.filename.startswith('classes') and info.filename.endswith('.dex') and info.filename != 'classes.dex'): continue
         dst.writestr(info, manifest.read('AndroidManifest.xml') if info.filename == 'AndroidManifest.xml' else src.read(info))
     for i, p in enumerate(sorted((stage / 'dex').glob('classes*.dex')), 2):

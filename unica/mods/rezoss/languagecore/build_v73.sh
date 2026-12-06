@@ -20,7 +20,7 @@ STOCK_SHA=d6a83cd78e01f2d534466296dbeb76e1d089978e190f63ece3506adae3dc701c
 MODEL=assets/ssgen/models/qnn_1105_mp_embed_8_0905_rel_mp_seqmse_mlr_30puc_cal_mlr_500puc_qnn_2_22_8.serialized.bin.so
 GRAPHS=(bert_graph_v1_1_of_1 kv_graph_v1_1_of_1 kv_graph_v2_1_of_1)
 CACHE=${LANGUAGECORE_CACHE:-$SRC_DIR/out/archived/languagecore}
-PIPE_ID=$(cat "$HERE/build_v73.sh" "$T"/* | sha256sum | cut -c1-16)
+PIPE_ID=$(cat "$T"/* | sha256sum | cut -c1-16)
 CTX_CACHE=$CACHE/ctx-v73-$PIPE_ID.bin
 
 echo "$STOCK_SHA  $IN" | sha256sum -c - >/dev/null || { echo "Unexpected Language Core APK (want 2.0.00.4)" >&2; exit 1; }
@@ -31,7 +31,7 @@ eval "$(bash "$HERE/setup_qairt.sh" "$CACHE")"
 SDK=$QAIRT_SDK_ROOT
 
 cd "$WORK"
-unzip -q "$IN" "$MODEL" assets/ssgen/data/tokenizer.json assets/ssgen/data/executor_config.json \
+unzip -q "$IN" "$MODEL" assets/prompts.json assets/ssgen/data/tokenizer.json assets/ssgen/data/executor_config.json \
     assets/ssgen/models/lora_flatbuffer_style_style_v2_rc1_2505.bin \
     assets/ssgen/models/lora_flatbuffer_correction_v0_14_correction_lora_pcj_1606.bin -d stock
 qnn-context-binary-utility --context_binary "stock/$MODEL" --json_file ctx_info.json > /dev/null
@@ -105,6 +105,16 @@ json.dump(cfg, open(cfg_out, 'w'), indent=4)
 print('  I/O contract identical; spill buffer', cfg['spill_buffer_size'])
 PY
 
+# The ROM AIOS backend sends ready-made ss_llm_1b prompts as type "generic";
+# the stock prompt table has no template for it, so pass the content through.
+python3 - stock/assets/prompts.json prompts.json <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1], encoding='utf-8'))
+for e in d['prompts']:
+    if e.get('model') == 'Sllm': e.setdefault('generic', '%s')
+json.dump(d, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+PY
+
 echo "- Repacking the APK"
 python3 - "$IN" "$WORK" "$SDK" "$MODEL" <<'PY'
 import sys, zipfile, shutil
@@ -113,6 +123,7 @@ src, work, sdk, model = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), sys.a
 A = sdk / 'lib/aarch64-android'
 repl = {model: work / 'ctx_v73.bin',
         'assets/ssgen/data/executor_config.json': work / 'executor_config.json',
+        'assets/prompts.json': work / 'prompts.json',
         'lib/arm64-v8a/libQnnHtp.so': A / 'libQnnHtp.so',
         'lib/arm64-v8a/libQnnSystem.so': A / 'libQnnSystem.so'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
