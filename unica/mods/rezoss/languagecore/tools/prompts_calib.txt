@@ -1,0 +1,8 @@
+[{<(Task)>}]\n입력 내용을 간략하게 요약한다.\n\n[{<(Input)>}]\n오늘 오후 3시에 팀 회의가 있고, 회의 전에 발표 자료를 공유해야 한다. 자료는 김 대리가 정리 중이다.\n\n[{<(Summary)>}]\n
+[{<(Task)>}]\n맞춤법과 띄어쓰기를 교정한다.\n\n[{<(Input)>}]\n내일 몇시에 만날까요 저는 오후에 시간이되요\n\n[{<(Correction)>}]\n
+[{<(Task)>}]\n통화 내용을 간략하게 요약한다.\n\n[{<(Input)>}]\n나: 여보세요.\n엄마: 오는 길에 두부랑 우유 좀 사 와.\n나: 알았어 6시 반쯤 도착해.\n\n[{<(Summary)>}]\n
+[{<(Task)>}]\nSummarize the input briefly.\n\n[{<(Input)>}]\nThe city council approved a new bike lane plan on Monday. Construction starts next spring and will take about eight months.\n\n[{<(Summary)>}]\n
+[{<(Task)>}]\n알림 내용을 간략하게 요약한다.\n\n[{<(Input)>}]\n[카카오톡] 엄마: 저녁 먹고 와?\n[쿠팡] 배송 완료: 문 앞에 배송되었습니다.\n\n[{<(Summary)>}]\n
+[{<(Task)>}]\n입력 문장을 정중한 말투로 바꾼다.\n\n[{<(Input)>}]\n이거 내일까지 보내줘\n\n[{<(StyleTransfer)>}]\n
+삼성 갤럭시 S23은 2023년 2월 출시된 플래그십 스마트폰으로, 스냅드래곤 8 Gen 2 for Galaxy 칩셋을 탑재했다.
+Please reply to this message: Are we still meeting tomorrow at 10?

@@ -1283,8 +1283,8 @@ else
     LOG "- Disabling AIOSKernelService; UN1CA Qwen provider handles notification AI replies"
 fi
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
-# Keep the stub; the full OfflineLanguageModel is installed later as an update.
-ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
+# Samsung Language Core: converted for Hexagon V73 on SM8550, stub elsewhere.
+source "$MODPATH/languagecore/integrate_rom.sh" || return 1
 
 LOG "- Adding S26U NMT languagepack preload metadata"
 S26U_NMT_TARGET_PRELOAD="$WORK_DIR/system/system/etc/removable_preload.txt"
