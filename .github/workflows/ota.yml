@@ -271,14 +271,23 @@ jobs:
           sudo apt install -yq smali
           echo "$ANDROID_HOME/build-tools/37.0.0" >> "$GITHUB_PATH"
 
-      - name: Set Gemma runtime cache dir
-        run: echo "GEMMA_RUNTIME_CACHE=$RUNNER_TEMP/gemma-runtime" >> "$GITHUB_ENV"
+      - name: Set Language Core cache dir
+        run: echo "LANGUAGECORE_CACHE=$RUNNER_TEMP/languagecore" >> "$GITHUB_ENV"
 
-      - name: Restore Gemma runtime cache
+      - name: Restore Language Core V73 cache
         uses: actions/cache@v5
         with:
-          path: ${{ runner.temp }}/gemma-runtime
-          key: gemma-runtime-${{ hashFiles('unica/mods/rezoss/aioskernel/native-now-nudge/**/runtime-lock.json') }}
+          path: ${{ runner.temp }}/languagecore
+          key: languagecore-v73-${{ hashFiles('unica/mods/rezoss/languagecore/**') }}
+          restore-keys: languagecore-v73-
+
+      - name: Add swap for the Language Core conversion
+        run: |
+          sudo fallocate -l 16G /mnt/languagecore.swap
+          sudo chmod 600 /mnt/languagecore.swap
+          sudo mkswap /mnt/languagecore.swap
+          sudo swapon /mnt/languagecore.swap
+          free -h
 
       - name: Build ROM (target-files + full package)
         run: ./scripts/make_rom.sh --build-rom-zip
