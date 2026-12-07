@@ -197,12 +197,13 @@ PY
 # then SIGSEGV in SnapQnnTvmModelRuntime::deserialize). Ship a small shim as
 # libQnnSystem.so that rewrites it to BinaryInfo V2 / GraphInfo V1, and the real
 # library as libQnnSysRl.so (SONAME renamed so the linker never confuses them).
-# libsllm-native picks the LoRA adapter for each operation from lora_config.json
-# and rejects anything it has no entry for ("Not supported operation
-# summarization" / "(suggested_replies_v2"). Give suggested_replies_v2 (keyboard
-# and Now Nudge replies) the smart_reply adapters, and point summarization and
-# generic (AIOS backend) at an all-zero LoRA, i.e. the plain ss_llm_1b weights.
-echo "- Adding LoRA operations"
+# libsllm-native (QCGenAICoreImpl::inference) only runs a hard-coded set of
+# operations: correction, style, smart_reply, health, extraction_schedule,
+# extraction_4w and custom; anything else is "Not supported operation". The
+# Java side is patched below to send reply_config as smart_reply and
+# summarize/generic as health; here "health" gets an all-zero LoRA, i.e. the
+# plain ss_llm_1b weights (Samsung Health suggestions are not used on these).
+echo "- Pointing the health operation at a zero LoRA"
 python3 - "$IN" ctx_info.json "$WORK/lora_rezoss_base.bin" <(unzip -p "$IN" assets/ssgen/data/lora_config.json) "$WORK/lora_config.json" <<'PY'
 import sys, json, re, struct, zipfile
 import numpy as np
@@ -230,11 +231,10 @@ for k in range(u32(vec)):
 assert n == 4 * 28, n
 open(out_lora, 'wb').write(b)
 cfg = json.load(open(cfg_in, encoding='utf-8'))
-cfg['suggested_replies_v2'] = dict(cfg['smart_reply'])
-base = {l: 'lora_rezoss_base.bin' for l in cfg['smart_reply']}
-for op in ('summarization', 'generic'): cfg.setdefault(op, dict(base))
+assert set(cfg['health']) == set(cfg['smart_reply'])
+cfg['health'] = {l: 'lora_rezoss_base.bin' for l in cfg['health']}
 json.dump(cfg, open(cfg_out, 'w', encoding='utf-8'), ensure_ascii=False)
-print(f'  Zero LoRA ({n} B tensors) + lora_config ops:', ', '.join(cfg))
+print(f'  Zero LoRA ({n} B tensors) now backs the "health" operation')
 PY
 
 # 2.0.00.4 only splits the answer into separate replies for type "reply";
@@ -263,6 +263,25 @@ assert len(m) == 1, 'PostProcessManager: reply split branch not found'
 blk, r, a, _ = m[0]
 s = s.replace(blk, f'\n    sget-object {r}, {T}->reply_config:{T}\n\n    if-eq {a}, {r}, :rezoss_split_replies\n'
               + blk + '\n    :rezoss_split_replies\n')
+open(p, 'w').write(s)
+PY
+python3 - dex/src/smali/com/samsung/android/offline/languagemodel/engine/sllm/SLLM.smali <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+C = 'Lcom/samsung/android/offline/languagemodel/engine/sllm/SLLM;'
+def sub(old, new):
+    global s
+    assert s.count(old) == 1, 'SLLM.getNativeType: ' + old
+    s = s.replace(old, new)
+# reply_config -> smart_reply, summarize -> health
+sub(f'{C}->TASK_REPLY_CONFIG:Ljava/lang/String;\n\n    goto :goto_0',
+    f'{C}->TASK_REPLY:Ljava/lang/String;\n\n    goto :goto_0')
+sub(f'{C}->TASK_SUMMARIZE:Ljava/lang/String;\n\n    goto :goto_0',
+    f'{C}->TASK_SUGGESTION:Ljava/lang/String;\n\n    goto :goto_0')
+# unmapped types (generic from the AIOS backend) -> health instead of name
+m = re.search(r'(    packed-switch p2, :pswitch_data_0\n\n)    invoke-virtual \{p1\}, Ljava/lang/Object;->toString\(\)Ljava/lang/String;\n\n    move-result-object p0\n', s)
+assert m, 'SLLM.getNativeType: default branch'
+s = s[:m.start()] + m.group(1) + f'    iget-object p0, p0, {C}->TASK_SUGGESTION:Ljava/lang/String;\n' + s[m.end():]
 open(p, 'w').write(s)
 PY
 java -jar "$APKTOOL_JAR" b -o dex/rebuilt.apk dex/src > /dev/null
