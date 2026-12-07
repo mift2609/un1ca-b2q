@@ -103,21 +103,30 @@ jobs:
       - name: Extract stock firmwares
         run: ./scripts/extract_fw.sh
 
-      - name: Set Gemma runtime cache dir
-        run: echo "GEMMA_RUNTIME_CACHE=$RUNNER_TEMP/gemma-runtime" >> "$GITHUB_ENV"
+      - name: Set Language Core cache dir
+        run: echo "LANGUAGECORE_CACHE=$RUNNER_TEMP/languagecore" >> "$GITHUB_ENV"
 
-      - name: Restore Gemma runtime cache
+      - name: Restore Language Core V73 cache
         uses: actions/cache@v5
         with:
-          path: ${{ runner.temp }}/gemma-runtime
-          key: gemma-runtime-${{ hashFiles('unica/mods/rezoss/aioskernel/native-now-nudge/**/runtime-lock.json') }}
+          path: ${{ runner.temp }}/languagecore
+          key: languagecore-v73-${{ hashFiles('unica/mods/rezoss/languagecore/**') }}
+          restore-keys: languagecore-v73-
+
+      - name: Add swap for the Language Core conversion
+        run: |
+          sudo fallocate -l 16G /mnt/languagecore.swap
+          sudo chmod 600 /mnt/languagecore.swap
+          sudo mkswap /mnt/languagecore.swap
+          sudo swapon /mnt/languagecore.swap
+          free -h
 
       - name: Build ROM
         run: ./scripts/make_rom.sh
         
       - name: Upload to GoFile
         run: |
-          ZIP_FILE=$(find out -type f -name "*sign_GZI1.zip" | head -n 1)
+          ZIP_FILE=$(find out -maxdepth 1 -type f -name "*-sign_*.zip" | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
             echo "Error: No ZIP file found in out/ directory!"

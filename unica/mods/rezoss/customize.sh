@@ -1222,7 +1222,7 @@ fi
 unset REZOSS_AI_BUILD_LOG
 # Ship the lightweight API/settings app; users install model assets as an update.
 # Build in a temporary directory so a previous combined APK cannot be reused.
-LOG "- Build small Qwen settings stub (offline model APK installed separately)"
+LOG "- Build AI backend settings app"
 QWEN_STUB_BUILD=$(mktemp -d "$TMP_DIR/qwen-stub.XXXXXX") || return 1
 EVAL "bash \"$MODPATH/qwen-llm/system-stub/build.sh\" \"$QWEN_STUB_BUILD/system/priv-app/QWEN_LLM_rezoss_stub/QWEN_LLM_rezoss_stub.apk\"" || return 1
 ADD_TO_WORK_DIR "$QWEN_STUB_BUILD" "system" "system/priv-app/QWEN_LLM_rezoss_stub/QWEN_LLM_rezoss_stub.apk" 0 0 644 "u:object_r:system_file:s0" || return 1
@@ -1283,8 +1283,8 @@ else
     LOG "- Disabling AIOSKernelService; UN1CA Qwen provider handles notification AI replies"
 fi
 ADD_TO_WORK_DIR "m3qxxx" "system" "system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml" 0 0 644 "u:object_r:system_file:s0"
-# Keep the stub; the full OfflineLanguageModel is installed later as an update.
-ADD_TO_WORK_DIR "m3qxxx" "system" "system/priv-app/OfflineLanguageModel_stub/OfflineLanguageModel_stub.apk" 0 0 644 "u:object_r:system_file:s0"
+# Samsung Language Core: converted for Hexagon V73 on SM8550, stub elsewhere.
+source "$MODPATH/languagecore/integrate_rom.sh" || return 1
 
 LOG "- Adding S26U NMT languagepack preload metadata"
 S26U_NMT_TARGET_PRELOAD="$WORK_DIR/system/system/etc/removable_preload.txt"

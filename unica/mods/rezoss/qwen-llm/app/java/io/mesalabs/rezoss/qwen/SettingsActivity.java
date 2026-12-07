@@ -33,7 +33,7 @@ public final class SettingsActivity extends Activity {
             android.content.pm.ApplicationInfo app=getPackageManager().getApplicationInfo("com.samsung.android.aioskernelservice",android.content.pm.PackageManager.GET_META_DATA);
             if(app.metaData!=null){String name=app.metaData.getString("unica.local_model_name");if(name!=null&&!name.isEmpty())return name;}
         }catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
-        return "Qwen3";
+        return "Samsung Language Core";
     }
     @Override public void onCreate(Bundle state){
         boolean night=(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
@@ -58,13 +58,7 @@ public final class SettingsActivity extends Activity {
         backend=row(routing,"Now Nudge, replies and summaries",()->choose(false));
         screening=row(routing,"Call Screening",()->choose(true));
         memory=row(routing,"Memory backend",()->chooseMemory());
-        if(localModel.startsWith("Gemma")){
-            row(routing,"Local model setup\nImport or prepare "+localModel,()->{
-                try{startActivity(new android.content.Intent().setClassName("com.samsung.android.aioskernelservice","io.mesalabs.rezoss.nudge.GemmaSetupActivity"));}
-                catch(android.content.ActivityNotFoundException e){error("Local model setup is unavailable. Check the AIOS installation.");}
-            });
-            note("ROM default runs "+localModel+" offline after importing the separate model file. First GPU preparation can take over ten seconds; prepare it before testing.");
-        }else note("ROM default uses Qwen3 offline after installing the separate QWEN model APK.");
+        note("ROM default runs offline on Samsung Language Core (ss_llm_1b on the NPU).");
         note("Cloud providers receive conversation, notification or Memory text only after you explicitly select an API backend. Call Screening has a short response deadline.");
         LinearLayout config=card(transparent);
         row(config,"Configure API provider",this::provider);

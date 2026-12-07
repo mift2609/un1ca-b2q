@@ -17,22 +17,20 @@ public final class TextBackend {
     private static final Map<Service,TextBackend> INSTANCES=new HashMap<>();
     private static TextBackend shared;
     private final Context context;
-    private final ModelStore store;
+    private final LanguageCoreClient core;
     private final ApiProviderClient api;
-    private File modelDirectory;
     private final java.util.concurrent.locks.ReentrantLock runnerLock=new java.util.concurrent.locks.ReentrantLock(true);
     private final ThreadPoolExecutor worker=new ThreadPoolExecutor(1,1,0,TimeUnit.SECONDS,new ArrayBlockingQueue<Runnable>(1));
     private final ScheduledExecutorService deadlines=Executors.newSingleThreadScheduledExecutor();
     private final Map<Integer,String> profiles=new ConcurrentHashMap<>();
     private final Set<Task> tasks=Collections.synchronizedSet(new HashSet<Task>());
-    private volatile boolean validated;
     private volatile Process auxiliary;
-    private TextBackend(Service service) { context=service.getApplicationContext(); store=new ModelStore(context); api=new ApiProviderClient(context); }
+    private TextBackend(Service service) { context=service.getApplicationContext(); core=new LanguageCoreClient(context); api=new ApiProviderClient(context); }
     public static synchronized boolean create(Service service) {
         if(Settings.Global.getInt(service.getContentResolver(),"rezoss_aios_v73_backend",1)!=1) return false;
         if(shared==null)shared=new TextBackend(service);
         INSTANCES.put(service,shared);
-        Log.i(TAG,"Replacement Qwen3 V73 profile enabled; Samsung weights are not used"); return true;
+        Log.i(TAG,"Replacement profile enabled; local generation uses Samsung Language Core"); return true;
     }
     public static synchronized IBinder bind(Service service) { TextBackend b=INSTANCES.get(service); return b==null?null:b.endpoint; }
     static synchronized TextBackend local(Service service) { return INSTANCES.get(service); }
@@ -40,7 +38,7 @@ public final class TextBackend {
         TextBackend b=INSTANCES.remove(service); if(b==null)return false;
         if(!INSTANCES.isEmpty())return true;
         synchronized(b.tasks) { for(Task task:new ArrayList<Task>(b.tasks))task.binderDied(); }
-        if(b.auxiliary!=null)b.auxiliary.destroyForcibly(); b.worker.shutdownNow(); b.deadlines.shutdownNow(); b.profiles.clear();shared=null;return true;
+        if(b.auxiliary!=null)b.auxiliary.destroyForcibly(); b.core.close(); b.worker.shutdownNow(); b.deadlines.shutdownNow(); b.profiles.clear();shared=null;return true;
     }
     static Object get(Object value,String name)throws Exception{return value.getClass().getMethod(name).invoke(value);}
     static Object read(Parcel p,String name)throws Exception {
@@ -51,48 +49,21 @@ public final class TextBackend {
         return (Parcelable)Class.forName(PREFIX+"TaskIOTensor").getConstructor(List.class,List.class,List.class,List.class)
             .newInstance(ids,Collections.singletonList(prompt),Collections.emptyList(),Collections.emptyList());
     }
-    private File models(){
-        if(modelDirectory==null)throw new IllegalStateException("Model package not imported");
-        return modelDirectory;
-    }
-    boolean filesPresent(){return store.info()!=null;}
+    boolean filesPresent(){return LanguageCoreClient.installed(context);}
     boolean configured(){try{return "default".equals(api.route(false))?filesPresent():api.configured();}catch(Exception e){return false;}}
     void cancel(String id){api.cancel(id);}
     private boolean ready(String route){return "default".equals(route)?filesPresent():api.configured();}
     private void prepareModel(long deadline)throws Exception {
-        File next=store.ensure(deadline);
-        if(!next.equals(modelDirectory)){validated=false;modelDirectory=next;}
+        if(!core.ensureBound(deadline))throw new IOException("language_core_unavailable");
     }
     void submit(Runnable job){worker.execute(job);}
     void remove(Runnable job){worker.remove(job);}
-    private List<String> command(File job,String prompt,String mode,int maxTokens)throws Exception {
-        File input=new File(job,"prompt.txt");Files.write(input.toPath(),prompt.getBytes("UTF-8"));
-        String libs=context.getApplicationInfo().nativeLibraryDir;
-        List<String> args=new ArrayList<>(Arrays.asList(libs+"/libnudge_runner.so","--model_path",new File(models(),"hybrid_llama_qnn.pte").toString(),
-            "--tokenizer_path",new File(models(),"tokenizer.json").toString(),"--decoder_model_version","qwen3","--prompt_file",input.toString(),
-            "--seq_len","1024","--max_new_tokens",Integer.toString(maxTokens),"--temperature","0","--reply_only","--output_path",new File(job,"output.txt").toString(),
-            "--performance_output_path",new File(job,"performance.txt").toString()));
-        if(mode!=null)args.add(mode);return args;
-    }
     private Process launch(File job,String prompt,String mode)throws Exception { return launch(job,prompt,mode,96); }
-    private Process launch(File job,String prompt,String mode,int maxTokens)throws Exception {
-        ProcessBuilder pb=new ProcessBuilder(command(job,prompt,mode,maxTokens)).directory(job).redirectErrorStream(true).redirectOutput(new File(job,"runner.txt"));
-        String libs=context.getApplicationInfo().nativeLibraryDir;
-        pb.environment().put("LD_LIBRARY_PATH",libs+":/vendor/lib64");pb.environment().put("ADSP_LIBRARY_PATH",libs);
-        pb.environment().put("REZOSS_LEGACY_FLOAT_IO","1");return pb.start();
-    }
+    private Process launch(File job,String prompt,String mode,int maxTokens)throws Exception { return new CoreProcess(job,prompt,mode); }
     private boolean validate() {
         if(!filesPresent())return false;
-        runnerLock.lock();
-        try {
-            prepareModel(SystemClock.elapsedRealtime()+45000);
-            if(validated)return true;
-            File job=Files.createTempDirectory(context.getCacheDir().toPath(),"load-").toFile();
-            auxiliary=launch(job,"test","--load_only");
-            if(!auxiliary.waitFor(45,TimeUnit.SECONDS)){auxiliary.destroyForcibly();return false;}
-            validated=auxiliary.exitValue()==0;auxiliary=null;Log.i(TAG,"V73 model validation="+validated);return validated;
-        }catch(Exception e){Log.e(TAG,"Model validation failed",e);return false;}
-        finally{if(auxiliary!=null){auxiliary.destroyForcibly();auxiliary=null;}runnerLock.unlock();}
+        boolean ok=core.ensureBound(SystemClock.elapsedRealtime()+15000);
+        Log.i(TAG,"Language Core binding="+ok);return ok;
     }
     private int count(String prompt)throws Exception {
         return count(prompt,null);
@@ -372,5 +343,39 @@ public final class TextBackend {
             return MemoryContract.output(raw,input);
         }finally{memoryThread=null;runnerLock.unlock();}
     }
-    private String memoryLocal(String prompt,Control control)throws Exception {throw new IOException("memory_gemma_required");}
+    private String memoryLocal(String prompt,Control control)throws Exception {return core.generate(prompt,control.deadline());}
+
+    /**
+     * Process-shaped wrapper around one Language Core request, so the existing
+     * job/deadline/cancel plumbing keeps working: output goes to output.txt.
+     */
+    private final class CoreProcess extends Process {
+        private final Thread thread; private volatile int exit=-1; private volatile boolean destroyed;
+        CoreProcess(final File job,final String prompt,final String mode){
+            thread=new Thread(new Runnable(){public void run(){
+                try{
+                    String out;
+                    if("--count_only".equals(mode)){
+                        // ss_llm_1b tokenizer averages about 2.5 UTF-8 bytes per token for mixed ko/en text.
+                        out=Integer.toString(Math.max(1,(int)Math.ceil(prompt.getBytes("UTF-8").length/2.5)));
+                    }else if("--load_only".equals(mode)){
+                        if(!core.ensureBound(SystemClock.elapsedRealtime()+30000))throw new IOException("language_core_unavailable");
+                        out="ok";
+                    }else out=core.generate(prompt,SystemClock.elapsedRealtime()+30000);
+                    if(destroyed)return;
+                    Files.write(new File(job,"output.txt").toPath(),out.getBytes("UTF-8"));exit=0;
+                }catch(Exception e){Log.e(TAG,"Language Core request failed",e);exit=1;}
+            }},"rezoss-language-core");
+            thread.start();
+        }
+        @Override public OutputStream getOutputStream(){return new ByteArrayOutputStream();}
+        @Override public InputStream getInputStream(){return new ByteArrayInputStream(new byte[0]);}
+        @Override public InputStream getErrorStream(){return new ByteArrayInputStream(new byte[0]);}
+        @Override public int waitFor()throws InterruptedException{thread.join();return exitValue();}
+        @Override public boolean waitFor(long timeout,TimeUnit unit)throws InterruptedException{thread.join(Math.max(1,unit.toMillis(timeout)));return !thread.isAlive();}
+        @Override public int exitValue(){if(thread.isAlive())throw new IllegalThreadStateException();return destroyed?137:exit;}
+        @Override public void destroy(){destroyed=true;}
+        @Override public Process destroyForcibly(){destroyed=true;return this;}
+        @Override public boolean isAlive(){return thread.isAlive();}
+    }
 }

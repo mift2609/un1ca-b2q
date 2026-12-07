@@ -128,14 +128,23 @@ jobs:
             printf "%s: " "$t"; command -v "$t" || echo MISSING
           done
 
-      - name: Set Gemma runtime cache dir
-        run: echo "GEMMA_RUNTIME_CACHE=$RUNNER_TEMP/gemma-runtime" >> "$GITHUB_ENV"
+      - name: Set Language Core cache dir
+        run: echo "LANGUAGECORE_CACHE=$RUNNER_TEMP/languagecore" >> "$GITHUB_ENV"
 
-      - name: Restore Gemma runtime cache
+      - name: Restore Language Core V73 cache
         uses: actions/cache@v5
         with:
-          path: ${{ runner.temp }}/gemma-runtime
-          key: gemma-runtime-${{ hashFiles('unica/mods/rezoss/aioskernel/native-now-nudge/**/runtime-lock.json') }}
+          path: ${{ runner.temp }}/languagecore
+          key: languagecore-v73-${{ hashFiles('unica/mods/rezoss/languagecore/**') }}
+          restore-keys: languagecore-v73-
+
+      - name: Add swap for the Language Core conversion
+        run: |
+          sudo fallocate -l 16G /mnt/languagecore.swap
+          sudo chmod 600 /mnt/languagecore.swap
+          sudo mkswap /mnt/languagecore.swap
+          sudo swapon /mnt/languagecore.swap
+          free -h
 
       - name: Build ROM
         run: ./scripts/make_rom.sh
@@ -145,7 +154,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 40
         run: |
-          ZIP_FILE=$(find out -maxdepth 1 -type f -name "*sign_HZIJ.zip" | head -n 1)
+          ZIP_FILE=$(find out -maxdepth 1 -type f -name "*-sign_*.zip" | head -n 1)
           [ -n "$ZIP_FILE" ] || { echo "::error::No signed zip found"; exit 1; }
           echo "Uploading $ZIP_FILE ($(du -h "$ZIP_FILE" | cut -f1))"
           for SERVER in upload upload-eu-par upload-na-phx upload-ap-sgp; do
@@ -171,6 +180,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rom-${{ matrix.target }}
-          path: out/*sign_HZIJ.zip
+          path: out/*-sign_*.zip
           compression-level: 0
           retention-days: 3

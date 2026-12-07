@@ -17,7 +17,7 @@ final class ApiEngine {
 
     String generate(String input, boolean summary, long deadline, String requestId) throws Exception {
         String backend=ApiSettingsStore.backend(context,false);
-        // ROM default runs Gemma inside AIOS; this app only serves explicit API backends.
+        // ROM default runs locally inside AIOS; this app only serves explicit API backends.
         if("default".equals(backend))throw new ApiClient.ApiException("local_requires_aios_v73");
         if(!ApiSettingsStore.matchesEndpoint(backend,ApiSettingsStore.display(context).endpoint))throw new ApiClient.ApiException("provider_mismatch");
         if (input == null || input.isEmpty() || input.length() > 12000)
