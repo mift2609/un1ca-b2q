@@ -152,7 +152,7 @@ PY
 # The FUNCTION_INFO manifest meta-data is what SamsungAiCore checks before it
 # routes a feature here (FunctionInfoUtil.getFeatureSupportStatus); 2.0.00.4
 # only lists ToneConversion/Correction/SmartReply/Suggestion, so Summary was
-# UNSUPPORTED_FEATURE. Advertise Summary for ko/en (matching the prompts above)
+# UNSUPPORTED_FEATURE. Advertise Summary (prompts exist for ko/en)
 # by rewriting the binary manifest's UTF-16 string pool.
 python3 - "$IN" "$WORK/AndroidManifest.xml" <<'PY'
 import sys, zipfile, struct, json
@@ -175,7 +175,9 @@ assert len(idx) == 1, 'FUNCTION_INFO value not found'
 i = idx[0]
 info = json.loads(strs[i])
 for e in info:
-    if e['language'] in ('ko', 'en') and 'Summary' not in e['supportFunction']:
+    # Call Assistant's OnDeviceFunctionChecker only looks at the first entry of
+    # a HashMap keyed by language, so every entry has to list Summary.
+    if 'Summary' not in e['supportFunction']:
         e['supportFunction'].append('Summary')
 strs[i] = json.dumps(info, indent=4)
 pool = bytearray(); newoffs = []
