@@ -197,6 +197,46 @@ PY
 # then SIGSEGV in SnapQnnTvmModelRuntime::deserialize). Ship a small shim as
 # libQnnSystem.so that rewrites it to BinaryInfo V2 / GraphInfo V1, and the real
 # library as libQnnSysRl.so (SONAME renamed so the linker never confuses them).
+# libsllm-native picks the LoRA adapter for each operation from lora_config.json
+# and rejects anything it has no entry for ("Not supported operation
+# summarization" / "(suggested_replies_v2"). Give suggested_replies_v2 (keyboard
+# and Now Nudge replies) the smart_reply adapters, and point summarization and
+# generic (AIOS backend) at an all-zero LoRA, i.e. the plain ss_llm_1b weights.
+echo "- Adding LoRA operations"
+python3 - "$IN" ctx_info.json "$WORK/lora_rezoss_base.bin" <(unzip -p "$IN" assets/ssgen/data/lora_config.json) "$WORK/lora_config.json" <<'PY'
+import sys, json, re, struct, zipfile
+import numpy as np
+src_apk, ctx_info, out_lora, cfg_in, cfg_out = sys.argv[1:6]
+z = zipfile.ZipFile(src_apk)
+b = bytearray(z.read('assets/ssgen/models/lora_flatbuffer_ko_v0_12_smartreply_rel_expdt_1107.bin'))
+g = json.load(open(ctx_info))['info']['graphs'][0]['info']['graphInputs']
+qp = {t['info']['name']: t['info']['quantizeParams']['scaleOffset'] for t in g}
+u32 = lambda o: struct.unpack_from('<I', b, o)[0]
+i32 = lambda o: struct.unpack_from('<i', b, o)[0]
+u16 = lambda o: struct.unpack_from('<H', b, o)[0]
+def table(t):
+    vt = t - i32(t); return [u16(vt + 4 + 2 * k) for k in range((u16(vt) - 4) // 2)]
+ref = lambda a: a + u32(a)
+def s(a): a = ref(a); return bytes(b[a + 4:a + 4 + u32(a)]).decode('latin1')
+root = u32(0); vec = ref(root + table(root)[0]); n = 0
+for k in range(u32(vec)):
+    t = ref(vec + 4 + 4 * k); fo = table(t); d = ref(t + fo[2])
+    m = re.match(r'([qkvo])_lora_d_(\d+)_B$', s(t + fo[0]))
+    if not m: continue
+    zero = -qp[f'{m.group(1)}_lora_B_weights_d_{m.group(2)}']['offset']
+    assert 0 <= zero <= 65535
+    cnt = u32(d) // 2
+    b[d + 4:d + 4 + 2 * cnt] = np.full(cnt, zero, np.uint16).tobytes(); n += 1
+assert n == 4 * 28, n
+open(out_lora, 'wb').write(b)
+cfg = json.load(open(cfg_in, encoding='utf-8'))
+cfg['suggested_replies_v2'] = dict(cfg['smart_reply'])
+base = {l: 'lora_rezoss_base.bin' for l in cfg['smart_reply']}
+for op in ('summarization', 'generic'): cfg.setdefault(op, dict(base))
+json.dump(cfg, open(cfg_out, 'w', encoding='utf-8'), ensure_ascii=False)
+print(f'  Zero LoRA ({n} B tensors) + lora_config ops:', ', '.join(cfg))
+PY
+
 echo "- Building the libQnnSystem shim"
 if ! command -v ld.lld >/dev/null || ! command -v clang >/dev/null; then
     sudo apt-get install -yq clang lld >&2
@@ -231,9 +271,11 @@ repl = {model: work / 'ctx_v73.bin',
         'lib/arm64-v8a/libQnnHtp.so': A / 'libQnnHtp.so',
         'lib/arm64-v8a/libQnnSystem.so': work / 'libQnnSystem.so',
         'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so',
-        'AndroidManifest.xml': work / 'AndroidManifest.xml'}
+        'AndroidManifest.xml': work / 'AndroidManifest.xml',
+        'assets/ssgen/data/lora_config.json': work / 'lora_config.json'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
        'lib/arm64-v8a/libQnnSysRl.so': work / 'libQnnSysRl.so',
+       'assets/ssgen/models/lora_rezoss_base.bin': work / 'lora_rezoss_base.bin',
        'assets/ssgen/libs/libQnnHtpV73Skel.so': sdk / 'lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so'}
 def fresh(n, like=None):
     zi = zipfile.ZipInfo(n, date_time=like.date_time if like else (1980, 1, 1, 0, 0, 0))
