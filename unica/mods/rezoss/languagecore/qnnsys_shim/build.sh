@@ -13,7 +13,7 @@ TGT=--target=aarch64-linux-android29
 for l in c:"calloc memcpy" dl:"dlopen dlsym" log:"__android_log_print"; do
     name=${l%%:*} syms=${l#*:}
     : > "$T/$name.c"; for s in $syms; do echo "void $s(void){}" >> "$T/$name.c"; done
-    $CC $TGT -w -fuse-ld=lld -nostdlib -shared -Wl,-soname,lib$name.so -o "$T/lib$name.so" "$T/$name.c"
+    $CC $TGT -w -fuse-ld=lld -nostdlib -shared -Wl,-soname,"lib$name.so" -o "$T/lib$name.so" "$T/$name.c"
 done
 $CC $TGT -fuse-ld=lld -O2 -fPIC -ffreestanding -fvisibility=hidden -I"$INC" -I"$INC/QNN" \
     -nostdlib -shared -Wl,-soname,libQnnSystem.so -Wl,-z,max-page-size=16384 -Wl,--hash-style=both \
