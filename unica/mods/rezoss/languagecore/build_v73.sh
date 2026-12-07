@@ -237,6 +237,37 @@ json.dump(cfg, open(cfg_out, 'w', encoding='utf-8'), ensure_ascii=False)
 print(f'  Zero LoRA ({n} B tensors) + lora_config ops:', ', '.join(cfg))
 PY
 
+# 2.0.00.4 only splits the answer into separate replies for type "reply";
+# "reply_config" (One UI 9 Smart Suggestions) got the whole multi-line answer
+# as one suggestion. Route reply_config through the same split/dedupe branch
+# (PostProcessManager in classes2.dex), as the 3B Language Core does.
+echo "- Patching reply_config post-processing"
+APKTOOL_JAR=${APKTOOL_JAR:-${TOOLS_DIR:-$SRC_DIR/out/tools}/bin/apktool.jar}
+[[ -f "$APKTOOL_JAR" ]] || { echo "apktool.jar not found ($APKTOOL_JAR)" >&2; exit 1; }
+mkdir -p dex && unzip -q -o "$IN" AndroidManifest.xml classes2.dex -d dex
+python3 - dex <<'PY'
+import sys, zipfile
+d = sys.argv[1]
+with zipfile.ZipFile(f'{d}/mini.apk', 'w') as z:
+    z.writestr('AndroidManifest.xml', open(f'{d}/AndroidManifest.xml', 'rb').read())
+    z.writestr('classes.dex', open(f'{d}/classes2.dex', 'rb').read())
+PY
+java -jar "$APKTOOL_JAR" d -r -f -o dex/src dex/mini.apk > /dev/null
+python3 - dex/src/smali/com/samsung/android/offline/languagemodel/policy/PostProcessManager.smali <<'PY'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+T = 'Lcom/samsung/android/offline/languagemodel/data/Type;'
+m = re.findall(r'(\n    sget-object (v\d+), ' + re.escape(T) + r'->reply:' + re.escape(T)
+               + r'\n\n    if-ne (v\d+), \2, (:cond_\w+)\n)', s)
+assert len(m) == 1, 'PostProcessManager: reply split branch not found'
+blk, r, a, _ = m[0]
+s = s.replace(blk, f'\n    sget-object {r}, {T}->reply_config:{T}\n\n    if-eq {a}, {r}, :rezoss_split_replies\n'
+              + blk + '\n    :rezoss_split_replies\n')
+open(p, 'w').write(s)
+PY
+java -jar "$APKTOOL_JAR" b -o dex/rebuilt.apk dex/src > /dev/null
+unzip -p dex/rebuilt.apk classes.dex > "$WORK/classes2.dex"
+
 echo "- Building the libQnnSystem shim"
 if ! command -v ld.lld >/dev/null || ! command -v clang >/dev/null; then
     sudo apt-get install -yq clang lld >&2
@@ -272,7 +303,8 @@ repl = {model: work / 'ctx_v73.bin',
         'lib/arm64-v8a/libQnnSystem.so': work / 'libQnnSystem.so',
         'lib/arm64-v8a/libSSNeuralCoreVNDK.so': work / 'libSSNeuralCoreVNDK.so',
         'AndroidManifest.xml': work / 'AndroidManifest.xml',
-        'assets/ssgen/data/lora_config.json': work / 'lora_config.json'}
+        'assets/ssgen/data/lora_config.json': work / 'lora_config.json',
+        'classes2.dex': work / 'classes2.dex'}
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
        'lib/arm64-v8a/libQnnSysRl.so': work / 'libQnnSysRl.so',
        'assets/ssgen/models/lora_rezoss_base.bin': work / 'lora_rezoss_base.bin',
