@@ -286,6 +286,40 @@ assert m, 'SLLM.getNativeType: default branch'
 s = s[:m.start()] + m.group(1) + f'    iget-object p0, p0, {C}->TASK_SUGGESTION:Ljava/lang/String;\n' + s[m.end():]
 open(p, 'w').write(s)
 PY
+# Summaries: fit long call transcripts into the 384-token prompt instead of
+# failing with "Input is too long" (java/.../rezoss/PromptFit.java).
+SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
+D8=$(find "$SDK/build-tools" -mindepth 2 -maxdepth 2 -name d8 2>/dev/null | sort -V | tail -1)
+ANDROID_JAR=$(find "$SDK/platforms" -mindepth 2 -maxdepth 2 -name android.jar 2>/dev/null | sort -V | tail -1)
+[[ -x "$D8" && -f "$ANDROID_JAR" ]] || { echo "Android SDK d8/android.jar not found under $SDK" >&2; exit 1; }
+mkdir -p dex/fit/classes dex/fit/dex
+javac -source 8 -target 8 -Xlint:-options -d dex/fit/classes \
+    "$HERE/java/com/samsung/android/offline/languagemodel/rezoss/PromptFit.java"
+mapfile -t FIT_CLASSES < <(find dex/fit/classes -name '*.class')
+"$D8" --min-api 30 --lib "$ANDROID_JAR" --output dex/fit/dex "${FIT_CLASSES[@]}"
+python3 - dex/fit <<'PY'
+import sys, zipfile
+d = sys.argv[1]
+with zipfile.ZipFile(f'{d}/fit.apk', 'w') as z:
+    z.writestr('AndroidManifest.xml', open('dex/AndroidManifest.xml', 'rb').read())
+    z.writestr('classes.dex', open(f'{d}/dex/classes.dex', 'rb').read())
+PY
+java -jar "$APKTOOL_JAR" d -r -f -o dex/fit/src dex/fit/fit.apk > /dev/null
+cp -r dex/fit/src/smali/com/samsung/android/offline/languagemodel/rezoss \
+    dex/src/smali/com/samsung/android/offline/languagemodel/
+python3 - dex/src/smali/com/samsung/android/offline/languagemodel/OndevicePack.smali <<'PY'
+import sys
+p = sys.argv[1]; s = open(p).read()
+C = 'Lcom/samsung/android/offline/languagemodel/OndevicePack;'
+old = (f'    invoke-direct/range {{p0 .. p0}}, {C}->loadModel()V\n\n'
+       f'    invoke-virtual/range {{p0 .. p0}}, {C}->getModelEngine()')
+assert s.count(old) == 1, 'OndevicePack.inference: token check not found'
+glue = ('    move-object/from16 v0, p0\n\n'
+        '    invoke-static {v0, v15, v13}, Lcom/samsung/android/offline/languagemodel/rezoss/PromptFit;'
+        '->fit(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V\n\n')
+s = s.replace(old, old.split('\n\n')[0] + '\n\n' + glue + old.split('\n\n')[1])
+open(p, 'w').write(s)
+PY
 java -jar "$APKTOOL_JAR" b -o dex/rebuilt.apk dex/src > /dev/null
 unzip -p dex/rebuilt.apk classes.dex > "$WORK/classes2.dex"
 
