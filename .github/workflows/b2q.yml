@@ -20,6 +20,10 @@ jobs:
       # Without this, target/b2q/config.sh falls back to the donor's placeholder
       # IMEI and FUS answers DownloadBinaryInform with 408.
       B2Q_TARGET_FIRMWARE: ${{ secrets.B2Q_TARGET_FIRMWARE }}
+      # The donor (One UI 9 S911N) moved SamsungCamera's smali around, so the
+      # three-stage quick-setting guard finds no match. auto = leave the APK
+      # untouched instead of aborting the build.
+      B2Q_CAMERA_GUARD_MODE: auto
 
     strategy:
       fail-fast: false
