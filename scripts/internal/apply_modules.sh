@@ -10,6 +10,10 @@ source "$SRC_DIR/scripts/utils/module_utils.sh" || exit 1
 # Sourced mods register /tmp staging dirs; remove them when this stage exits.
 trap 'CLEAN_REGISTERED_TMP' EXIT
 
+# `set -e` kills the stage on the first failing command, and several helpers
+# swallow their own error text. Print the offending command before dying.
+trap 'RC=$?; LOGE "module stage failed (rc=$RC): ${BASH_COMMAND}" ; LOGE "  at ${BASH_SOURCE[0]}:${LINENO} in ${FUNCNAME[1]:-main}"' ERR
+
 APPLY_MODULE()
 {
     local MODPATH="$1"
