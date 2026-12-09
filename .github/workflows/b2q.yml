@@ -89,6 +89,39 @@ jobs:
           sed -e "/Automatically/d" -e "s/\"//g" "$OUT_DIR/config.sh" >> "$GITHUB_ENV"
           echo "$TOOLS_DIR/bin" >> "$GITHUB_PATH"
 
+      - name: Prefer Maven Central for apktool plugins
+        run: |
+          f=external/apktool/settings.gradle.kts
+          if ! grep -q '^pluginManagement' "$f"; then
+            printf 'pluginManagement {\n    repositories {\n        gradlePluginPortal()\n        mavenCentral()\n    }\n}\n\n' | cat - "$f" > "$f.new" && mv "$f.new" "$f"
+          fi
+          head -8 "$f"
+
+      - name: Probe plugin repositories
+        run: |
+          for u in \
+            "https://plugins.gradle.org/m2/com/vanniktech/maven/publish/com.vanniktech.maven.publish.gradle.plugin/0.37.0/com.vanniktech.maven.publish.gradle.plugin-0.37.0.pom" \
+            "https://repo1.maven.org/maven2/com/vanniktech/maven/publish/com.vanniktech.maven.publish.gradle.plugin/0.37.0/com.vanniktech.maven.publish.gradle.plugin-0.37.0.pom"; do
+            printf '%s -> ' "$u"
+            curl -sS -o /dev/null -w '%{http_code}\n' -m 30 "$u" || echo 'curl failed'
+          done
+
+      - name: Cache UN1CA tools (apktool, venv, avb, erofs-utils)
+        uses: actions/cache@v5
+        with:
+          path: out/tools
+          key: unica-tools-${{ runner.os }}-${{ hashFiles('.gitmodules', 'external/make.sh') }}
+          restore-keys: unica-tools-${{ runner.os }}-
+
+      - name: Cache Gradle (apktool build)
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('external/apktool/gradle/wrapper/gradle-wrapper.properties', 'external/apktool/build.gradle.kts') }}
+          restore-keys: gradle-${{ runner.os }}-
+
       - name: Build dependencies
         run: ./scripts/build_dependencies.sh
 
