@@ -11,30 +11,47 @@ REZOSS_INSTALL_HORIZON_LOCK()
     fi
     local hl_payload="$hl_root/rom/payload"
     local hl_node="lib64/camera/components/com.qti.node.eisv3.so"
-    local hl_node_payload="lib64/camera/components/com.qti.node.eisv3_rezoss_custom.so"
-    local hl_original="7e4f72bc10082e074424fe6f5a9d411b1740d2b9b3a9df3cec8ae4f1d4ec26a7"
-    local hl_patched="350cdfbbec2cb092d665ff42c3071fe6e29e5fe853ce14a1b184eb9e2a908689"
-    local hl_previous="67cf4235ab0da4b4972435b07bdd6aaec943107bc76d88693b0bf3ddca13c04a"
     local hl_algo="26dce4357773abe512592f4400e45e35d863ac53c1d78708c873ade1d4792abc"
-    local hl_actual
-    [[ -f "$WORK_DIR/vendor/$hl_node" ]] || { LOGW "Horizontal Lock: S23U EIS node missing, skipping"; return 0; }
+    local hl_actual hl_build hl_node_payload
+    [[ -f "$WORK_DIR/vendor/$hl_node" ]] || { LOGW "Horizontal Lock: EIS node missing, skipping"; return 0; }
     hl_actual="$(sha256sum "$WORK_DIR/vendor/$hl_node" | cut -d ' ' -f 1)"
-    [[ "$hl_actual" == "$hl_original" || "$hl_actual" == "$hl_patched" || "$hl_actual" == "$hl_previous" ]] || {
-        LOGW "Horizontal Lock: unsupported EIS node (requires S918BXXUAZZI8), skipping"; return 0;
-    }
+    # Stock node hash, then the patched result (for re-runs on the same work dir).
+    case "$hl_actual" in
+        7e4f72bc10082e074424fe6f5a9d411b1740d2b9b3a9df3cec8ae4f1d4ec26a7|\
+        350cdfbbec2cb092d665ff42c3071fe6e29e5fe853ce14a1b184eb9e2a908689|\
+        67cf4235ab0da4b4972435b07bdd6aaec943107bc76d88693b0bf3ddca13c04a)
+            hl_build="S918BXXUAZZI8"
+            hl_node_payload="lib64/camera/components/com.qti.node.eisv3_rezoss_custom.so"
+            ;;
+        b931c265ab9c51c41bef444080e1611ea7f64aa4fd7aee3e3f9451aef81d52de|\
+        fcce1baf3fbc44d9a39bee90077b4e4e47c6db5a039e6c75dfddea599fcb64c9)
+            # Generated with tools/port_node.py from the S918B transplant
+            hl_build="S911NKSS8GZK3"
+            hl_node_payload="lib64/camera/components/com.qti.node.eisv3_rezoss_custom_S911NKSS8GZK3.so"
+            ;;
+        *)
+            LOGW "Horizontal Lock: unsupported EIS node ($hl_actual), skipping"
+            return 0
+            ;;
+    esac
     hl_actual="$(sha256sum "$WORK_DIR/vendor/lib64/camera/components/com.qti.eisv3.so" | cut -d ' ' -f 1)"
     [[ "$hl_actual" == "$hl_algo" ]] || { LOGW "Horizontal Lock: unsupported EIS algorithm, skipping"; return 0; }
     (cd "$hl_payload" && sha256sum --check --status SHA256SUMS) || {
         ABORT "Horizontal Lock: payload checksum failure"; return 1;
     }
-    LOG "- Installing experimental S23U mode-2 horizon adapter (180-degree target, fixed crop configured)"
+    LOG "- Installing experimental mode-2 horizon adapter for $hl_build EIS node (180-degree target, fixed crop configured)"
     local hl_file hl_mode
-    for hl_file in \
-        "etc/camera/unica_horizon_lock" \
-        "etc/camera/unica_horizon_lock.conf" \
-        "lib64/librezoss_horizon_adapter_rezoss_custom.so" \
-        "lib64/librezoss_horizon_adapter.so" \
-        "$hl_node_payload"; do
+    local -a hl_files=(
+        "etc/camera/unica_horizon_lock.conf"
+        "lib64/librezoss_horizon_adapter_rezoss_custom.so"
+        "lib64/librezoss_horizon_adapter.so"
+        "$hl_node_payload"
+    )
+    # The bundled stock-node backup is the S918B one; only ship it on that build.
+    if [[ "$hl_build" == "S918BXXUAZZI8" ]]; then
+        hl_files=("etc/camera/unica_horizon_lock" "${hl_files[@]}")
+    fi
+    for hl_file in "${hl_files[@]}"; do
         hl_mode=644
         [[ -d "$hl_payload/vendor/$hl_file" ]] && hl_mode=755
         if [[ "$hl_file" == "$hl_node_payload" ]]; then
