@@ -49,6 +49,26 @@ APPLY_CAMERA_PATCH()
     fi
 }
 
+# Legacy backports are written against the smali layout of the donor build that
+# existed when upstream released them. Samsung keeps moving that smali, and a
+# legacy target (e.g. an SDK 35 device ported onto a One UI 9 donor) can end up
+# with a jar that no longer matches. Dry-run first and skip with a warning
+# instead of aborting the whole build.
+APPLY_PATCH_SOFT() {
+    local PARTITION="$1"
+    local FILE="$2"
+    local PATCH_FILE="$3"
+    local APK_DIR="$APKTOOL_DIR/${PARTITION}/${FILE//${PARTITION}\//}"
+
+    DECODE_APK "$PARTITION" "$FILE" || return 1
+
+    if LC_ALL=C patch -p1 -d "$APK_DIR" -N --forward -l --dry-run -s < "$PATCH_FILE" &> /dev/null; then
+        APPLY_PATCH "$PARTITION" "$FILE" "$PATCH_FILE"
+    else
+        LOGW "Skipping \"$(basename "$PATCH_FILE")\": ${FILE} smali does not match this donor build"
+    fi
+}
+
 BACKPORT_SF_PROPS()
 {
     local FILE="$WORK_DIR/vendor/build.prop"
@@ -200,7 +220,7 @@ fi
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     if [ ! -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.biometrics.face@3.0-service" ]; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/services.jar" \
+        APPLY_PATCH_SOFT "system" "system/framework/services.jar" \
             "$MODPATH/face/services.jar/0001-Fallback-to-Face-HIDL-2.0.patch"
         SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlCallbackConverter.smali" "replaceall" \
@@ -233,7 +253,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if [ -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" ] && \
             ! xxd -p -c 4 "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" | grep -q "1853$"; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/services.jar" \
+        APPLY_PATCH_SOFT "system" "system/framework/services.jar" \
             "$MODPATH/lights/services.jar/0001-Backport-legacy-SehLights-HAL-code.patch"
     fi
 fi
@@ -245,7 +265,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
             ! grep -q "ro.telephony.sim_slots.count" "$WORK_DIR/vendor/bin/secril_config_svc" && \
             ! grep -q -r "config_num_physical_slots" "$WORK_DIR/vendor/overlay"; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/telephony-common.jar" \
+        APPLY_PATCH_SOFT "system" "system/framework/telephony-common.jar" \
             "$MODPATH/ril/telephony-common.jar/0001-Backport-legacy-UiccController-code.patch"
     fi
 fi
@@ -674,7 +694,7 @@ if [ -f "$WORK_DIR/system/system/priv-app/LedCoverService/LedCoverService.apk" ]
     if [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -ge "30" ] && \
             [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -lt "100" ]; then
         PATCHED=true
-        APPLY_PATCH "system" "system/priv-app/LedCoverService/LedCoverService.apk" \
+        APPLY_PATCH_SOFT "system" "system/priv-app/LedCoverService/LedCoverService.apk" \
             "$MODPATH/ledcover/LedCoverService.apk/0001-Switch-to-ISamsungNfcAdapter-interface.patch"
     fi
 fi
@@ -737,4 +757,4 @@ if [ -d "$TMP_DIR" ]; then
 fi
 
 unset PATCHED TARGET_FIRMWARE_PATH
-unset -f APPLY_CAMERA_PATCH PATCH_OMX_COLOR_FORMAT BACKPORT_SF_PROPS EXTRACT_KERNEL_IMAGE EXTRACT_KERNEL_MODULES
+unset -f APPLY_CAMERA_PATCH APPLY_PATCH_SOFT PATCH_OMX_COLOR_FORMAT BACKPORT_SF_PROPS EXTRACT_KERNEL_IMAGE EXTRACT_KERNEL_MODULES
