@@ -68,3 +68,4 @@ unica/mods/rezoss/fancam/sm8250/vendor/** binary
 *.caffemodel binary
 *.nnc binary
 *.dla binary
+*.npz binary
