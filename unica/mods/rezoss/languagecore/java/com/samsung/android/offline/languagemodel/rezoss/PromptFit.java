@@ -120,4 +120,49 @@ public final class PromptFit {
         }
         throw new NoSuchMethodException(name);
     }
+
+    /**
+     * Call Assistant and Voice Recorder only accept call summaries laid out as
+     * "Keywords: a, b" and "Summary: ..." lines (otherwise "no keywords" /
+     * summary failed). The summary LoRA writes that layout; when the model
+     * still answers with plain text, rebuild the layout here. Called first in
+     * PostProcessManager.runPostProcess; only prompts that ask for the two
+     * keywords (summarization.call) are touched. A repeated answer is cut off.
+     */
+    public static String fixSummary(String out, Object request, Object policy) {
+        try {
+            if (out == null) return null;
+            Object type = call(request, "getType");
+            if (type == null || !"summarize".equals(type.toString())) return out;
+            String prompt = (String) call(policy, "getPrompt");
+            if (prompt == null || !(prompt.contains("키워드 2개") || prompt.contains("2 keywords"))) return out;
+            String t = out.trim();
+            // a second "Keywords:" means the model started over; keep the first answer
+            int k = t.indexOf("Keywords:"), again = k < 0 ? -1 : t.indexOf("Keywords:", k + 1);
+            if (again > 0) t = t.substring(0, again).trim();
+            if (t.contains("Keywords:") && t.contains("Summary:")) return t.replaceAll("\\n{2,}", "\n");
+            String body = t.replace("Keywords:", "").replace("Summary:", "").trim();
+            if (body.length() == 0) return out;
+            List<String> kw = new ArrayList<String>();
+            for (String w : body.split("[^\\p{L}\\p{N}]+")) {
+                w = stripParticle(w);
+                if (w.length() >= 2 && !kw.contains(w)) kw.add(w);
+                if (kw.size() == 2) break;
+            }
+            if (kw.isEmpty()) return out;
+            if (kw.size() == 1) kw.add(kw.get(0));
+            return "Keywords: " + kw.get(0) + ", " + kw.get(1) + "\nSummary: " + body;
+        } catch (Throwable e) {
+            return out;
+        }
+    }
+
+    private static final String[] PARTICLES = {"에서", "으로", "은", "는", "이", "가",
+            "을", "를", "에", "로", "과", "와", "의", "도"};
+
+    private static String stripParticle(String w) {
+        for (String p : PARTICLES)
+            if (w.endsWith(p) && w.length() > p.length()) return w.substring(0, w.length() - p.length());
+        return w;
+    }
 }

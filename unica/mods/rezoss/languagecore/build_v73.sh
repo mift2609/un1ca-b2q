@@ -6,7 +6,8 @@
 # context) into an SM8550 (Hexagon V73) build:
 #   1. rebuild the weights from the stock context with a fixed offset recipe
 #   2. rebuild prefill/decode graphs as ONNX with the exact stock graph I/O
-#   3. calibrate, quantize (A16/W8) and compile one weight-shared V73 context
+#   3. calibrate, quantize (A16/W8, MLP gate/up W4, 8-bit embedding table as in the
+#      stock mixed-precision context) and compile one weight-shared V73 context
 #   4. swap the context and the QNN runtime (V73 stub/skel) inside the APK
 # The Java/Kotlin code and every other asset of the stock APK stay untouched.
 #
@@ -20,7 +21,9 @@ STOCK_SHA=d6a83cd78e01f2d534466296dbeb76e1d089978e190f63ece3506adae3dc701c
 MODEL=assets/ssgen/models/qnn_1105_mp_embed_8_0905_rel_mp_seqmse_mlr_30puc_cal_mlr_500puc_qnn_2_22_8.serialized.bin.so
 GRAPHS=(bert_graph_v1_1_of_1 kv_graph_v1_1_of_1 kv_graph_v2_1_of_1)
 CACHE=${LANGUAGECORE_CACHE:-$SRC_DIR/out/archived/languagecore}
-PIPE_ID=$(cat "$T"/* | sha256sum | cut -c1-16)
+# LC_MLP_BITS=8 keeps the MLP gate/up weights at W8 (embedding table stays 8-bit).
+MLP_BITS=${LC_MLP_BITS:-4}
+PIPE_ID=$( (cat "$T"/*; echo "mlp$MLP_BITS") | sha256sum | cut -c1-16)
 CTX_CACHE=$CACHE/ctx-v73-$PIPE_ID.bin
 
 echo "$STOCK_SHA  $IN" | sha256sum -c - >/dev/null || { echo "Unexpected Language Core APK (want 2.0.00.4)" >&2; exit 1; }
@@ -53,8 +56,8 @@ else
         stock/assets/ssgen/models/lora_flatbuffer_correction_v0_14_correction_lora_pcj_1606.bin > calib.log
     rm -rf hf
     for G in "${GRAPHS[@]}"; do
-        echo "- Quantizing $G (A16/W8)"
-        bash "$T/qnn_graph.sh" "$G" "onnx/$G.onnx" ctx_info.json "$WORK/cal/$G.txt" "$WORK/dlc" 8 > /dev/null
+        echo "- Quantizing $G (A16/W8, MLP gate/up W$MLP_BITS)"
+        bash "$T/qnn_graph.sh" "$G" "onnx/$G.onnx" ctx_info.json "$WORK/cal/$G.txt" "$WORK/dlc" 8 "$MLP_BITS" > /dev/null
         rm -f "onnx/$G.onnx" "onnx/$G.onnx.data"
     done
     rm -rf cal
@@ -122,9 +125,11 @@ for e in d['prompts']:
     # "summarize" reads summarization.{call,note,voice_recorder,title,keywords};
     # the 1B table has none. Use the layout the ss_llm_1b summary data uses.
     T = '[{<(Task)>}]\n%s\n\n[{<(Input)>}]\n%%s\n\n[{<(Summary)>}]\n'
-    S = {'ko': ('통화 내용을 간략하게 요약한다.', '입력 내용을 간략하게 요약한다.',
+    # summarization.call (Call Assistant and Voice Recorder) asks for the
+    # "Keywords:/Summary:" layout those apps parse; {NUM} is count_of_summary_lines.
+    S = {'ko': ('통화 내용을 {NUM}줄로 요약하고 핵심 키워드 2개를 뽑는다.', '입력 내용을 간략하게 요약한다.',
                 '입력 내용에 어울리는 짧은 제목을 만든다.', '입력 내용의 핵심 키워드를 쉼표로 나열한다.'),
-         'en': ('Summarize the call briefly.', 'Summarize the input briefly.',
+         'en': ('Summarize the call in {NUM} lines and pick 2 keywords.', 'Summarize the input briefly.',
                 'Write a short title for the input.', 'List the key keywords of the input, separated by commas.')}
     if e.get('language') in S:
         c, n, t, k = (T % x for x in S[e['language']])
@@ -203,13 +208,17 @@ PY
 # operations: correction, style, smart_reply, health, extraction_schedule,
 # extraction_4w and custom; anything else is "Not supported operation". The
 # Java side is patched below to send reply_config as smart_reply and
-# summarize/generic as health; here "health" gets an all-zero LoRA, i.e. the
-# plain ss_llm_1b weights (Samsung Health suggestions are not used on these).
-echo "- Pointing the health operation at a zero LoRA"
-python3 - "$IN" ctx_info.json "$WORK/lora_rezoss_base.bin" <(unzip -p "$IN" assets/ssgen/data/lora_config.json) "$WORK/lora_config.json" <<'PY'
+# summarize/generic as health (Samsung Health suggestions are not used on
+# these). "health" gets the summary LoRA for Korean (lora/summary_ko_v8.npz:
+# r32 q/k/v/o trained by ssch71 on call/recording/note summaries in the
+# "Keywords:/Summary:" layout, already quantized to the context's LoRA input
+# encodings) and an all-zero LoRA, i.e. the plain ss_llm_1b weights, elsewhere.
+echo "- Pointing the health operation at the summary LoRA"
+python3 - "$IN" ctx_info.json "$WORK/lora_rezoss_base.bin" <(unzip -p "$IN" assets/ssgen/data/lora_config.json) "$WORK/lora_config.json" \
+    "$HERE/lora/summary_ko_v8.npz" "$WORK/lora_rezoss_summary.bin" <<'PY'
 import sys, json, re, struct, zipfile
 import numpy as np
-src_apk, ctx_info, out_lora, cfg_in, cfg_out = sys.argv[1:6]
+src_apk, ctx_info, out_lora, cfg_in, cfg_out, sum_npz, out_sum = sys.argv[1:8]
 z = zipfile.ZipFile(src_apk)
 b = bytearray(z.read('assets/ssgen/models/lora_flatbuffer_ko_v0_12_smartreply_rel_expdt_1107.bin'))
 g = json.load(open(ctx_info))['info']['graphs'][0]['info']['graphInputs']
@@ -222,9 +231,18 @@ def table(t):
 ref = lambda a: a + u32(a)
 def s(a): a = ref(a); return bytes(b[a + 4:a + 4 + u32(a)]).decode('latin1')
 root = u32(0); vec = ref(root + table(root)[0]); n = 0
+tensors = []
 for k in range(u32(vec)):
-    t = ref(vec + 4 + 4 * k); fo = table(t); d = ref(t + fo[2])
-    m = re.match(r'([qkvo])_lora_d_(\d+)_B$', s(t + fo[0]))
+    t = ref(vec + 4 + 4 * k); fo = table(t); tensors.append((s(t + fo[0]), ref(t + fo[2])))
+summ = bytearray(b); q = np.load(sum_npz); ns = 0
+for name, d in tensors:
+    if name not in q.files: continue
+    u = q[name].astype('<u2').ravel(); assert u.size * 2 == u32(d), name
+    summ[d + 4:d + 4 + u.size * 2] = u.tobytes(); ns += 1
+assert ns == len(q.files) == 8 * 28, ns
+open(out_sum, 'wb').write(summ)
+for name, d in tensors:
+    m = re.match(r'([qkvo])_lora_d_(\d+)_B$', name)
     if not m: continue
     zero = -qp[f'{m.group(1)}_lora_B_weights_d_{m.group(2)}']['offset']
     assert 0 <= zero <= 65535
@@ -234,15 +252,16 @@ assert n == 4 * 28, n
 open(out_lora, 'wb').write(b)
 cfg = json.load(open(cfg_in, encoding='utf-8'))
 assert set(cfg['health']) == set(cfg['smart_reply'])
-cfg['health'] = {l: 'lora_rezoss_base.bin' for l in cfg['health']}
+cfg['health'] = {l: 'lora_rezoss_summary.bin' if l == 'ko' else 'lora_rezoss_base.bin' for l in cfg['health']}
 json.dump(cfg, open(cfg_out, 'w', encoding='utf-8'), ensure_ascii=False)
-print(f'  Zero LoRA ({n} B tensors) now backs the "health" operation')
+print(f'  "health": summary LoRA ({ns} tensors) for ko, zero LoRA ({n} B tensors) otherwise')
 PY
 
 # 2.0.00.4 only splits the answer into separate replies for type "reply";
 # "reply_config" (One UI 9 Smart Suggestions) got the whole multi-line answer
 # as one suggestion. Route reply_config through the same split/dedupe branch
 # (PostProcessManager in classes2.dex), as the 3B Language Core does.
+# The same class also gets the call-summary layout fix (see below).
 echo "- Patching reply_config post-processing"
 APKTOOL_JAR=${APKTOOL_JAR:-${TOOLS_DIR:-$SRC_DIR/out/tools}/bin/apktool.jar}
 [[ -f "$APKTOOL_JAR" ]] || { echo "apktool.jar not found ($APKTOOL_JAR)" >&2; exit 1; }
@@ -265,6 +284,13 @@ assert len(m) == 1, 'PostProcessManager: reply split branch not found'
 blk, r, a, _ = m[0]
 s = s.replace(blk, f'\n    sget-object {r}, {T}->reply_config:{T}\n\n    if-eq {a}, {r}, :rezoss_split_replies\n'
               + blk + '\n    :rezoss_split_replies\n')
+# Call summaries: rebuild the "Keywords:/Summary:" layout when the model skips
+# it (PromptFit.fixSummary, added below), before any other post-processing.
+M = '.method public final runPostProcess(Ljava/lang/String;'
+i = s.index(M); j = s.index('    const-string v0, "modelResponse"\n', i)
+s = s[:j] + ('    invoke-static {p1, p2, p3}, Lcom/samsung/android/offline/languagemodel/rezoss/PromptFit;'
+             '->fixSummary(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/String;\n\n'
+             '    move-result-object p1\n\n') + s[j:]
 open(p, 'w').write(s)
 PY
 python3 - dex/src/smali/com/samsung/android/offline/languagemodel/engine/sllm/SLLM.smali <<'PY'
@@ -288,12 +314,12 @@ open(p, 'w').write(s)
 PY
 # Summaries: fit long call transcripts into the 384-token prompt instead of
 # failing with "Input is too long" (java/.../rezoss/PromptFit.java).
-SDK=${ANDROID_HOME:-$HOME/Android/Sdk}
-D8=$(find "$SDK/build-tools" -mindepth 2 -maxdepth 2 -name d8 2>/dev/null | sort -V | tail -1)
-ANDROID_JAR=$(find "$SDK/platforms" -mindepth 2 -maxdepth 2 -name android.jar 2>/dev/null | sort -V | tail -1)
-[[ -x "$D8" && -f "$ANDROID_JAR" ]] || { echo "Android SDK d8/android.jar not found under $SDK" >&2; exit 1; }
+ASDK=${ANDROID_HOME:-$HOME/Android/Sdk}
+D8=$(find "$ASDK/build-tools" -mindepth 2 -maxdepth 2 -name d8 2>/dev/null | sort -V | tail -1)
+ANDROID_JAR=$(find "$ASDK/platforms" -mindepth 2 -maxdepth 2 -name android.jar 2>/dev/null | sort -V | tail -1)
+[[ -x "$D8" && -f "$ANDROID_JAR" ]] || { echo "Android SDK d8/android.jar not found under $ASDK" >&2; exit 1; }
 mkdir -p dex/fit/classes dex/fit/dex
-javac -source 8 -target 8 -Xlint:-options -d dex/fit/classes \
+javac -encoding UTF-8 -source 8 -target 8 -Xlint:-options -d dex/fit/classes \
     "$HERE/java/com/samsung/android/offline/languagemodel/rezoss/PromptFit.java"
 mapfile -t FIT_CLASSES < <(find dex/fit/classes -name '*.class')
 "$D8" --min-api 30 --lib "$ANDROID_JAR" --output dex/fit/dex "${FIT_CLASSES[@]}"
@@ -363,6 +389,7 @@ repl = {model: work / 'ctx_v73.bin',
 add = {'lib/arm64-v8a/libQnnHtpV73Stub.so': A / 'libQnnHtpV73Stub.so',
        'lib/arm64-v8a/libQnnSysRl.so': work / 'libQnnSysRl.so',
        'assets/ssgen/models/lora_rezoss_base.bin': work / 'lora_rezoss_base.bin',
+       'assets/ssgen/models/lora_rezoss_summary.bin': work / 'lora_rezoss_summary.bin',
        'assets/ssgen/libs/libQnnHtpV73Skel.so': sdk / 'lib/hexagon-v73/unsigned/libQnnHtpV73Skel.so'}
 def fresh(n, like=None):
     zi = zipfile.ZipInfo(n, date_time=like.date_time if like else (1980, 1, 1, 0, 0, 0))
