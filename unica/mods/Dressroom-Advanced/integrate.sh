@@ -9,7 +9,7 @@ DRESSROOM_ADVANCED_APPLY_STAGE()
     local PORT_DIR="$SRC_DIR/unica/mods/Dressroom-Advanced"
     local PARTITION="system" APK_FILE DECODED PREPARED PATCH_FILE
     [[ ! -f "$PORT_DIR/disable" ]] || return 0
-    [[ "$TARGET_CODENAME" =~ ^(dm1q|dm2q|dm3q|x1q|y2q|z3q|c1q|c2q|r8q)$ && "$SOURCE_PLATFORM_SDK_VERSION" == "37" ]] || return 0
+    [[ "$SOURCE_PLATFORM_SDK_VERSION" == "37" ]] || return 0
     case "$STAGE" in
         dressroom) APK_FILE="system/priv-app/DressRoom/DressRoom.apk" ;;
         aod) APK_FILE="system/priv-app/AODService_v80/AODService_v80.apk" ;;
@@ -26,7 +26,15 @@ DRESSROOM_ADVANCED_APPLY_STAGE()
     for PATCH_FILE in "$PREPARED/patches/"*.patch; do
         APPLY_PATCH "$PARTITION" "$APK_FILE" "$PATCH_FILE" || return 1
     done
-    [[ "$STAGE" != "dressroom" ]] || DRESSROOM_ADVANCED_ADD_DEPTH_ENGINE || return 1
+    # The Live effect engine ships an HTP V73 (SM8550) DLC/skel; other SoCs keep the
+    # depth effect (ArcSoft object capture) and DressRoom reports Live effect as unavailable.
+    if [[ "$STAGE" == "dressroom" ]]; then
+        if [[ "$TARGET_PLATFORM" == "sm8550" || "$TARGET_CODENAME" =~ ^dm[123]q$ ]]; then
+            DRESSROOM_ADVANCED_ADD_DEPTH_ENGINE || return 1
+        else
+            LOG "- Dressroom-Advanced: skip Live effect depth engine (HTP V73 only, ${TARGET_PLATFORM:-unknown})"
+        fi
+    fi
 }
 
 # Live effect depth engine: on-device Depth Anything V2 Small (Apache-2.0) on the SM8550 HTP.
