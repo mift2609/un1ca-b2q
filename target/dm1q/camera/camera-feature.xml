@@ -280,6 +280,9 @@
     <local name="SUPPORT_CAMERA_ASSISTANT_CROP_ZOOM_X2" value="true"/>
     <local name="SUPPORT_CAMERA_ASSISTANT_DIGITAL_ZOOM_UPSCALE" value="true"/>
 
+    <!-- super steady features -->
+    <local name="SUPPORT_SUPER_STEADY_HORIZONTAL_LOCK" value="true"/>
+
     <!-- default value feature -->
     <local name="DEFAULT_DIGITAL_ZOOM_UPSCALE" value="true"/>
 </resources>
