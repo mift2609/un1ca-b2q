@@ -312,6 +312,20 @@ assert m, 'SLLM.getNativeType: default branch'
 s = s[:m.start()] + m.group(1) + f'    iget-object p0, p0, {C}->TASK_SUGGESTION:Ljava/lang/String;\n' + s[m.end():]
 open(p, 'w').write(s)
 PY
+# Language Core copies assets/ssgen/data (lora_config.json, ...) into its data
+# directory once and only recopies when the saved model version changes, so a
+# phone that ever ran the stock 2.0.00.04 kept the stock LoRA mapping. Tag the
+# version with the patched data so every changed build refreshes the copy.
+DATA_TAG=$(cat "$WORK/lora_config.json" "$WORK/lora_rezoss_summary.bin" | sha256sum | cut -c1-10)
+python3 - dex/src/smali/com/samsung/android/offline/languagemodel/engine/sllm/SLLMUtil.smali "$DATA_TAG" <<'PY'
+import sys
+p, tag = sys.argv[1:3]; s = open(p).read()
+old = 'const-string v0, "2.0.00.04"\n'
+assert s.count(old) == 2, 'SLLMUtil: model version ' + str(s.count(old))
+s = s.replace(old, f'const-string v0, "2.0.00.04-rz{tag}"\n')
+open(p, 'w').write(s)
+PY
+echo "  Model data version tagged 2.0.00.04-rz$DATA_TAG"
 # Summaries: fit long call transcripts into the 384-token prompt instead of
 # failing with "Input is too long" (java/.../rezoss/PromptFit.java).
 ASDK=${ANDROID_HOME:-$HOME/Android/Sdk}
