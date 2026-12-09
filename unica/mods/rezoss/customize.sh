@@ -1094,6 +1094,30 @@ print("Patched " + str(hits[0][0].relative_to(sys.argv[1])))
 PY
 fi
 
+# Now brief on the lockscreen Now Bar binds SmartSuggestions' GenUIService
+# (restored by smartsuggestions 0033) with a fixed 10s timeout and no retry.
+# At boot SmartSuggestions cold-starts slower than that, so the brief never
+# appears until SystemUI restarts. Raise only that timeout to 60s.
+LOG "- Patch AODService Now brief GenUI bind timeout"
+python3 - "$REZOSS_AOD_DECODE" << 'PY' || LOGW "Now brief bind timeout not found, skipping"
+import pathlib, re, sys
+hits = []
+for f in pathlib.Path(sys.argv[1]).glob("smali*/**/*.smali"):
+    t = f.read_text()
+    if '"bindService start "' not in t or "DEFAULT_SECURE_SUGGESTION_CHANNEL" not in t:
+        continue
+    for m in re.finditer(r"\.method[^\n]*\n.*?\.end method\n", t, re.S):
+        body = m.group(0)
+        if '"bindService start "' in body and "DEFAULT_SECURE_SUGGESTION_CHANNEL" in body:
+            nb, c = re.subn(r"const-wide/16 (v\d+), 0x2710\n", r"const-wide/32 \1, 0xea60\n", body)
+            if c == 1:
+                hits.append((f, t.replace(body, nb, 1)))
+if len(hits) != 1:
+    sys.exit(1)
+hits[0][0].write_text(hits[0][1])
+print("Patched " + str(hits[0][0].relative_to(sys.argv[1])))
+PY
+
 # The port replaces old normalization and widget overrides with one native owner.
 source "$SRC_DIR/unica/mods/Dressroom-Advanced/integrate.sh" aod || return 1
 source "$SRC_DIR/unica/mods/Dressroom-Advanced/integrate.sh" systemui || return 1
