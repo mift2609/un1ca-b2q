@@ -111,7 +111,7 @@ jobs:
       - name: Set up Android SDK (local-summary build)
         uses: android-actions/setup-android@v3
         with:
-          packages: "platforms;android-37.0 build-tools;37.0.0"
+          packages: "platforms;android-37.0 build-tools;37.0.0 ndk;27.2.12479018"
 
       - name: Install smali tools
         run: |
