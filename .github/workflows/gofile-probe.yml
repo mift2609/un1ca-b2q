@@ -1,0 +1,18 @@
+name: gofile-probe
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List the uploaded content with the account token
+        run: |
+          R=$(curl -sS -H "Authorization: Bearer ***" \
+            "https://api.gofile.io/contents/rNL5hEYn?wt=4fd6sg89d7s6")
+          echo "$R" | head -c 600
+          echo
+          echo "$R" | jq -r '.data.children[]? | "\(.name) | \(.size) | \(.link)"'
+          L=$(echo "$R" | jq -r '.data.children[]? | .link' | head -1)
+          echo "first link: $L"
+          [ -n "$L" ] && curl -s -o /dev/null -r 0-5000000 -H "Authorization: Bearer ***" \
+            -w "probe HTTP %{http_code} got %{size_download} bytes at %{speed_download} B/s\n" "$L" || true
