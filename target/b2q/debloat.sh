@@ -198,3 +198,28 @@ priv-app/SOAgent
 priv-app/DeviceQualityAgent
 priv-app/CommonService
 "
+
+
+# --- Heavyweight pass, ordered by the real payload dump from run 48603965057 ---
+# The first trim list was guesswork; this one is the top of the actual work_dir
+# (total 12587 MB, system 9230 MB). Keep the phone usable: launcher, camera,
+# gallery, keyboard, Settings, SystemUI, SamsungMessages, TTS, magnifier,
+# Phonesky (Play) and SBrowser stay. Libs are never touched -- a missing .so
+# that the gallery/camera dlopens is a crash, not a missing feature.
+SYSTEM_DEBLOAT+="
+system/priv-app/SemanticSearchCore
+system/priv-app/SamsungSmartSuggestions
+system/priv-app/MediaSearch
+system/priv-app/SamsungCloudClient
+system/app/OCRDataProvider
+system/app/PrivateLM
+system/app/BixbyWakeup
+system/priv-app/Routines
+"
+PRODUCT_DEBLOAT+="
+priv-app/Velvet
+app/Velvet
+priv-app/SemanticSearchCore
+priv-app/SamsungSmartSuggestions
+priv-app/MediaSearch
+"
