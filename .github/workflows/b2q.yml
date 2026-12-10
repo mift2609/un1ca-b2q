@@ -112,7 +112,7 @@ jobs:
             "https://plugins.gradle.org/m2/com/vanniktech/maven/publish/com.vanniktech.maven.publish.gradle.plugin/0.37.0/com.vanniktech.maven.publish.gradle.plugin-0.37.0.pom" \
             "https://repo1.maven.org/maven2/com/vanniktech/maven/publish/com.vanniktech.maven.publish.gradle.plugin/0.37.0/com.vanniktech.maven.publish.gradle.plugin-0.37.0.pom"; do
             printf '%s -> ' "$u"
-            curl -sS -o /dev/null -w '%{http_code}\n' -m 30 "$u" || echo 'curl failed'
+            curl -sSL -o /dev/null -w '%{http_code}\n' -m 30 "$u" || echo 'curl failed'
           done
 
       - name: Cache UN1CA tools (apktool, venv, avb, erofs-utils)
@@ -132,7 +132,18 @@ jobs:
           restore-keys: gradle-${{ runner.os }}-
 
       - name: Build dependencies
-        run: ./scripts/build_dependencies.sh
+        run: |
+          # Maven Central rate-limits runner IPs (HTTP 429) and the Gradle plugin
+          # portal is flaky, so the apktool Gradle build dies at random. Nothing is
+          # installed on failure, so a retry just re-runs the whole script.
+          for attempt in 1 2 3; do
+            if ./scripts/build_dependencies.sh; then
+              exit 0
+            fi
+            echo "::warning::build_dependencies attempt $attempt failed"
+            sleep 30
+          done
+          exit 1
 
 
       - name: Prepare Android SDK directory
