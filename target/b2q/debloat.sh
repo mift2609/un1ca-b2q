@@ -82,8 +82,6 @@ priv-app/BixbyVisionFramework
 SYSTEM_DEBLOAT+="
 system/app/KnoxAttestationAgent
 system/priv-app/KnoxAttestationAgent
-system/app/KnoxCore
-system/priv-app/KnoxCore
 system/app/KnoxGuard
 system/priv-app/KnoxGuard
 system/app/KnoxMposAgent
@@ -183,7 +181,6 @@ app/DiagMonAgent
 app/SOAgent
 app/DeviceQualityAgent
 app/CommonService
-priv-app/KnoxCore
 priv-app/KnoxGuard
 priv-app/KnoxAttestationAgent
 priv-app/SamsungDeXHome
@@ -207,19 +204,22 @@ priv-app/CommonService
 # Phonesky (Play) and SBrowser stay. Libs are never touched -- a missing .so
 # that the gallery/camera dlopens is a crash, not a missing feature.
 SYSTEM_DEBLOAT+="
-system/priv-app/SemanticSearchCore
-system/priv-app/SamsungSmartSuggestions
 system/priv-app/MediaSearch
 system/priv-app/SamsungCloudClient
 system/app/OCRDataProvider
-system/app/PrivateLM
 system/app/BixbyWakeup
 system/priv-app/Routines
 "
 PRODUCT_DEBLOAT+="
 priv-app/Velvet
 app/Velvet
-priv-app/SemanticSearchCore
-priv-app/SamsungSmartSuggestions
 priv-app/MediaSearch
 "
+
+# NEVER delete a file that unica/mods/* patches or checks: APPLY_PATCH/DECODE and
+# `[[ -f ... ]] || ABORT` are hard failures on a missing file. Kept for that reason:
+#   system/priv-app/KnoxCore          (deknox: nuke DualDAR patch)
+#   system/priv-app/SamsungSmartSuggestions, system/priv-app/SemanticSearchCore
+#                                     (rezoss Now Nudge/Now Brief, paradigm S26U QNN)
+#   system/app/PrivateLM              (privatelm mod aborts without it)
+# run 48622573888 died on exactly this: DECODE KnoxCore.apk -> File not found.
