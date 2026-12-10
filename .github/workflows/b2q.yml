@@ -192,6 +192,16 @@ jobs:
       - name: Build ROM
         run: ./scripts/build_b2q.sh --skip-deps
 
+      - name: Diagnose OOM / kill
+        if: failure()
+        run: |
+          echo "--- free ---"; free -h || true
+          echo "--- memory pressure ---"; cat /proc/pressure/memory 2>/dev/null || true
+          echo "--- kernel oom/kill ---"
+          sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory|oom" | tail -20 || true
+          sudo dmesg 2>/dev/null | tail -15 || true
+          echo "--- disk ---"; df -h / /tmp || true
+
       - name: Upload to GoFile
         id: gofile
         continue-on-error: true
