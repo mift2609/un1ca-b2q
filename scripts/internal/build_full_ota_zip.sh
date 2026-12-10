@@ -62,6 +62,14 @@ GENERATE_OP_LIST()
 
     if [ "$OCCUPIED_SPACE" -gt "$SUPER_GROUP_SIZE" ]; then
         LOGE "OS size ($OCCUPIED_SPACE) is bigger than the target group size ($SUPER_GROUP_SIZE)"
+        # Point at what to trim next: the overflow is a content problem, so print the
+        # largest payloads and the fattest directories instead of only the byte count.
+        LOG "- Largest files in the work dir:"
+        find "$WORK_DIR" -type f -printf "%s %p\n" 2>/dev/null | sort -rn | head -25 | \
+            awk '{printf "    %6.1f MB  %s\n", $1/1048576, $2}'
+        LOG "- Work dir size by directory (top 15):"
+        du -m "$WORK_DIR" 2>/dev/null | sort -rn | head -15 | \
+            awk '{printf "    %6d MB  %s\n", $1, $2}'
         exit 1
     fi
 }
