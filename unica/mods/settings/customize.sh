@@ -31,6 +31,16 @@ if [[ "$TARGET_CODENAME" == "dm3q" ]]; then
         || ABORT "Failed to install Relax SDHMS policy control"
 fi
 
+# Let SamsungCamera read the camera-feature override written by UN1CA Settings.
+# The FeatureLoader class is obfuscated, so locate it instead of a fixed diff.
+if [ -f "$WORK_DIR/system/system/priv-app/SamsungCamera/SamsungCamera.apk" ]; then
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" || return 1
+    if ! python3 "$MODPATH/camera/inject-feature-override.py" \
+            "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk"; then
+        LOGW "Skipping SamsungCamera feature override: FeatureLoader layout not recognized"
+    fi
+fi
+
 # SoftwareUpdateUtils no longer exposes isOTAUpgradeAllowed(Context) on One UI 9.
 
 # Always show One UI minor version. The controller is not in the same dex on
