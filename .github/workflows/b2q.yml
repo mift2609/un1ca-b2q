@@ -228,8 +228,10 @@ jobs:
           echo "::warning::GoFile upload failed on all servers, falling back to workflow artifact"
           exit 1
 
-      - name: Upload ROM as artifact (GoFile fallback)
-        if: steps.gofile.outcome == 'failure'
+      # GoFile hands the download link to free accounts but refuses to serve the file
+      # back over its API (error-notPremium), so the artifact is always kept.
+      - name: Upload ROM as artifact
+        if: always() && !cancelled()
         uses: actions/upload-artifact@v4
         with:
           name: rom-${{ matrix.target }}
